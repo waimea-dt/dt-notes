@@ -24,12 +24,12 @@
     --knapsack-comparison-equal: var(--theme-color);
     --knapsack-comparison-different: var(--color-attention);
 
-    --knapsack-padding: var(--padding);
-    --knapsack-padding-small: var(--padding-small);
-    --knapsack-padding-tiny: var(--padding-tiny);
+    --knapsack-padding: var(--space-m);
+    --knapsack-padding-small: var(--space-xs);
+    --knapsack-padding-tiny: var(--space-xxs);
 
-    --knapsack-gap: var(--gap);
-    --knapsack-gap-small: var(--gap-small);
+    --knapsack-gap: var(--space-m);
+    --knapsack-gap-small: var(--space-xs);
 
     --knapsack-status-bg: rgba(0, 0, 0, 0.5);
 
@@ -56,14 +56,14 @@
 
     .knapsack-title {
         margin: 0 0 0.25rem 0;
-        font-size: var(--font-xlarge);
+        font-size: var(--font-size-l);
         font-weight: 600;
         color: var(--plugin-header-title);
     }
 
     .knapsack-subtitle {
         margin: 0;
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
         color: var(--plugin-header-subtitle);
     }
 
@@ -135,7 +135,7 @@
     .knapsack-items-label {
         display: block;
         text-wrap: nowrap;
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
         color: var(--knapsack-label-color);
     }
 
@@ -151,22 +151,22 @@
         width: 4rem;
         padding: var(--knapsack-padding-tiny);
         border: 1px solid var(--plugin-wrapper-border);
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
         background: var(--knapsack-input-bg);
         color: var(--theme-color);
         font: inherit;
         font-weight: 600;
-        font-size: var(--font-base);
+        font-size: var(--font-size-m);
         text-align: center;
     }
 
     .knapsack-combo-label {
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
         color: var(--knapsack-label-color);
     }
 
     .knapsack-combo-value {
-        font-size: var(--font-large);
+        font-size: var(--font-size-l);
         font-weight: 650;
         color: var(--knapsack-value-color);
     }
@@ -196,7 +196,7 @@
         position: relative;
         background: var(--plugin-panel-bg);
         border: 1px solid var(--plugin-wrapper-border);
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
         overflow: hidden;
 
         .knapsack-canvas {
@@ -225,7 +225,7 @@
         .knapsack-stat {
             background: var(--knapsack-bg-stat);
             border: 1px solid var(--plugin-wrapper-border);
-            border-radius: var(--border-radius-small);
+            border-radius: var(--border-radius-xs);
             padding: var(--knapsack-padding-small) var(--knapsack-padding);
             min-width: 0;
             display: flex;
@@ -242,14 +242,14 @@
         }
 
         .knapsack-stat-label {
-            font-size: var(--font-small);
+            font-size: var(--font-size-xs);
             color: var(--knapsack-muted);
             text-transform: uppercase;
             letter-spacing: 0.05em;
         }
 
         .knapsack-stat-value {
-            font-size: var(--font-large);
+            font-size: var(--font-size-l);
             font-weight: 600;
             color: var(--knapsack-value-color);
             word-wrap: break-word;
@@ -259,7 +259,7 @@
 
         .knapsack-stat-status {
             grid-column: 1 / -1;
-            font-size: var(--font-small);
+            font-size: var(--font-size-xs);
             color: var(--knapsack-label-color);
             line-height: 1.3;
             font-style: italic;
@@ -270,10 +270,10 @@
     /* ---- Bag Visualization ---- */
 
     .knapsack-sacks {
-        padding: var(--padding-large);
+        padding: var(--space-l);
         display: flex;
         flex-direction: column;
-        gap: var(--gap-xlarge);
+        gap: var(--space-xl);
 
         .knapsack-sack-card {
             display: flex;
@@ -285,7 +285,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: var(--font-med);
+            font-size: var(--font-size-s);
             margin-bottom: 0.35rem;
 
             span:first-child {
@@ -295,7 +295,7 @@
         }
 
         .knapsack-sack-summary {
-            font-size: var(--font-med);
+            font-size: var(--font-size-s);
             color: var(--knapsack-muted);
             font-weight: 450;
         }
@@ -344,8 +344,8 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: var(--gap-micro, var(--space-micro));
-            font-size: var(--font-large);
+            gap: var(--space-xxxs);
+            font-size: var(--font-size-l);
             font-weight: 700;
             color: white;
             text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
@@ -366,7 +366,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
         color: var(--knapsack-muted);
         font-style: italic;
     }
@@ -375,7 +375,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: var(--font-small);
+        font-size: var(--font-size-xs);
         color: var(--knapsack-muted);
         background: repeating-linear-gradient(
             45deg,
@@ -391,7 +391,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
         font-weight: 600;
         color: white;
         background: var(--color-attention);
@@ -415,10 +415,10 @@
         padding: var(--knapsack-padding);
         background-color: var(--plugin-panel-bg);
         border: 1px solid var(--plugin-wrapper-border);
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
 
         .knapsack-panel-title {
-            font-size: var(--font-med);
+            font-size: var(--font-size-s);
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.06em;
@@ -429,7 +429,7 @@
         .knapsack-item-list {
             display: flex;
             flex-wrap: wrap;
-            gap: var(--gap-small);
+            gap: var(--space-xs);
             align-items: flex-end;
         }
     }
@@ -481,7 +481,7 @@
         }
 
         .knapsack-item-tile-label {
-            font-size: var(--font-large);
+            font-size: var(--font-size-l);
             font-weight: 700;
             color: var(--color-text);
             text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
@@ -490,7 +490,7 @@
         }
 
         .knapsack-item-tile-stats {
-            font-size: var(--font-tiny);
+            font-size: var(--font-size-xxs);
             font-weight: 500;
             color: var(--knapsack-label-color);
             text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
@@ -512,7 +512,7 @@
             right: -0.35rem;
             background: rgba(0, 0, 0, 0.7);
             color: white;
-            font-size: var(--font-tiny);
+            font-size: var(--font-size-xxs);
             font-weight: 600;
             padding: 0.15rem 0.35rem;
             border-radius: 0.3rem;
@@ -527,7 +527,7 @@
         grid-area: history;
         padding: var(--knapsack-padding);
         border: 1px solid var(--plugin-wrapper-border);
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
     }
 
 
@@ -537,11 +537,11 @@
         grid-area: comparison;
         background: var(--knapsack-bg-stat);
         border: 1px solid var(--plugin-wrapper-border);
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
         padding: var(--knapsack-padding);
 
         .knapsack-comparison-title {
-            font-size: var(--font-base);
+            font-size: var(--font-size-m);
             font-weight: 600;
             color: var(--knapsack-label-color);
             margin-bottom: 0.75rem;
@@ -560,7 +560,7 @@
         .knapsack-comparison-item {
             background: var(--plugin-panel-bg);
             border: 1px solid var(--plugin-wrapper-border);
-            border-radius: var(--border-radius-small);
+            border-radius: var(--border-radius-xs);
             padding: var(--knapsack-padding-small);
             transition: all 0.2s;
 
@@ -581,7 +581,7 @@
         }
 
         .knapsack-comparison-label {
-            font-size: var(--font-small);
+            font-size: var(--font-size-xs);
             color: var(--knapsack-muted);
             margin-bottom: 0.5rem;
             text-transform: uppercase;
@@ -589,19 +589,19 @@
         }
 
         .knapsack-comparison-value {
-            font-size: var(--font-base);
+            font-size: var(--font-size-m);
             font-weight: 600;
             color: var(--knapsack-value-color);
             margin-bottom: 0.25rem;
         }
 
         .knapsack-comparison-time {
-            font-size: var(--font-med);
+            font-size: var(--font-size-s);
             color: var(--knapsack-label-color);
         }
 
         .knapsack-comparison-diff {
-            font-size: var(--font-med);
+            font-size: var(--font-size-s);
             font-weight: 600;
             color: var(--knapsack-value-color);
         }

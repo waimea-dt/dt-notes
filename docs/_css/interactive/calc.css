@@ -37,75 +37,75 @@
     --calc-font-mono: var(--font-family-mono);
 
     /* Font sizes (em units - scale with base) */
-    --font-size-base: var(--font-tiny);
+    --calc-font-size-base: var(--font-size-xxs);
 
-    --font-size-stack: 1.6em;
-    --font-size-col-head: 0.5em;
-    --font-size-row-label: 1.2em;
-    --font-size-carry-bit: 0.75em;
+    --calc-font-size-stack: 1.6em;
+    --calc-font-size-col-head: 0.5em;
+    --calc-font-size-row-label: 1.2em;
+    --calc-font-size-carry-bit: 0.75em;
 
-    --font-size-op-name: var(--font-xlarge);
-    --font-size-value-input: var(--font-display);
-    --font-size-op-label: var(--font-hero);
-    --font-size-steps: var(--font-med);
+    --calc-font-size-op-name: var(--font-size-l);
+    --calc-font-size-value-input: var(--font-size-xl);
+    --calc-font-size-op-label: var(--font-size-xxl);
+    --calc-font-size-steps: var(--font-size-s);
 
     /* Padding (em units - scale with font) */
-    --padding-wrapper: 1em;
-    --padding-input: 0.2em 0.5em;
-    --padding-digit: 0.05em 0.25em;
-    --padding-button: 0.5em 1em;
-    --padding-stack: 0.75em;
+    --calc-padding-wrapper: 1em;
+    --calc-padding-input: 0.2em 0.5em;
+    --calc-padding-digit: 0.05em 0.25em;
+    --calc-padding-button: 0.5em 1em;
+    --calc-padding-stack: 0.75em;
 
     /* Gaps (em units - scale with base) */
-    --gap-tight: 0.2em;
-    --gap-small: 0.1em;
-    --gap-normal: 1em;
-    --gap-large: 1em;
-    --gap-inputs: 1em;
+    --calc-gap-tight: 0.2em;
+    --calc-gap-small: 0.1em;
+    --calc-gap-normal: 1em;
+    --calc-gap-large: 1em;
+    --calc-gap-inputs: 1em;
 
     display: block;
     margin: var(--margin-block) 0;
-    font-size: var(--font-size-base);
+    font-size: var(--calc-font-size-base);
 
     .calc-wrapper {
         background: var(--wrapper-bg);
         border: 1px solid var(--wrapper-border);
         border-radius: var(--border-radius);
-        padding: var(--padding-wrapper);
+        padding: var(--calc-padding-wrapper);
         box-shadow: var(--box-shadow);
     }
 
     @container (min-width: 640px) {
-        --font-size-base: var(--font-small);
+        --calc-font-size-base: var(--font-size-xs);
     }
 
     @container (min-width: 850px) {
-        --font-size-base: var(--font-base);
+        --calc-font-size-base: var(--font-size-m);
     }
 
     .calc-container {
         display: flex;
         flex-direction: column;
-        gap: var(--gap-large);
+        gap: var(--calc-gap-large);
     }
 
     /* Header with operation display */
     .calc-header {
         display: flex;
-        gap: var(--gap-normal);
+        gap: var(--calc-gap-normal);
         align-items: center;
         justify-content: center;
         text-align: center;
 
         .calc-op-name {
-            font-size: var(--font-size-op-name);
+            font-size: var(--calc-font-size-op-name);
             font-weight: 600;
             color: var(--operation-color);
         }
     }
 
     .calc-op-symbol {
-        font-size: var(--font-size-op-label);
+        font-size: var(--calc-font-size-op-label);
         font-weight: 600;
         color: var(--operation-color);
         font-family: var(--calc-font-mono);
@@ -116,11 +116,11 @@
     .calc-inputs {
         display: flex;
         flex-direction: column;
-        gap: var(--gap-inputs);
+        gap: var(--calc-gap-inputs);
         justify-content: center;
         align-items: center;
         flex-wrap: wrap;
-        margin-block: var(--gap-normal);
+        margin-block: var(--calc-gap-normal);
 
         @container (min-width: 600px) {
             flex-direction: row;
@@ -130,12 +130,12 @@
     .calc-input-group {
         display: flex;
         align-items: center;
-        gap: var(--gap-normal);
+        gap: var(--calc-gap-normal);
 
     }
 
     .calc-input-label {
-        font-size: var(--font-size-op-label);
+        font-size: var(--calc-font-size-op-label);
         font-weight: 600;
         color: var(--label-color);
         text-align: center;
@@ -155,12 +155,12 @@
 
     .calc-input {
         width: 11ch;
-        padding: var(--padding-input);
+        padding: var(--calc-padding-input);
         background: var(--input-bg);
         border: 2px solid var(--input-border);
         border-radius: var(--border-radius);
         font-family: var(--calc-font-mono);
-        font-size: var(--font-size-value-input);
+        font-size: var(--calc-font-size-value-input);
         font-weight: 600;
         color: var(--input-color);
         transition: border-color 0.2s, box-shadow 0.2s;
@@ -253,7 +253,7 @@
     .calc-binary-stack {
         display: flex;
         justify-content: flex-start;
-        padding: var(--padding-stack);
+        padding: var(--calc-padding-stack);
         overflow-x: auto;
         background: color-mix(in srgb, var(--color-mono-0), transparent 50%);
         border: 1px solid var(--wrapper-border);
@@ -263,9 +263,9 @@
     .calc-stack {
         display: grid;
         grid-template-columns: max-content 0.3em repeat(10, 1.1em) 0em repeat(3, minmax(2.6em, auto));
-        gap: var(--gap-small) var(--gap-tight);
+        gap: var(--calc-gap-small) var(--calc-gap-tight);
         font-family: var(--calc-font-mono);
-        font-size: var(--font-size-stack);
+        font-size: var(--calc-font-size-stack);
         line-height: 1.6;
         align-items: center;
         margin: 0 auto;
@@ -304,7 +304,7 @@
     .calc-stack-interp-header .calc-stack-interp-item {
         text-align: center;
         font-weight: 600;
-        font-size: var(--font-size-col-head);
+        font-size: var(--calc-font-size-col-head);
         color: var(--label-color);
     }
 
@@ -315,7 +315,7 @@
     .calc-stack-operator {
         text-align: right;
         font-weight: 600;
-        font-size: var(--font-size-row-label);
+        font-size: var(--calc-font-size-row-label);
         grid-column: 1;
     }
 
@@ -345,7 +345,7 @@
     .calc-stack-digit {
         text-align: center;
         font-weight: 500;
-        padding: var(--padding-digit);
+        padding: var(--calc-padding-digit);
         border-radius: 4px;
         transition: transform 0.2s, box-shadow 0.3s, background-color 0.3s;
     }
@@ -432,7 +432,7 @@
     .calc-stack-overflow-bit {
         color: var(--overflow-color);
         background: var(--overflow-bg);
-        padding: var(--padding-digit);
+        padding: var(--calc-padding-digit);
         border-radius: 4px;
         font-weight: 600;
         animation: calcPulseOverflow 1.5s ease-in-out infinite;
@@ -443,7 +443,7 @@
         grid-column: 1 / -1;
         height: 3px;
         background: var(--input-border);
-        margin: var(--gap-small) 0;
+        margin: var(--calc-gap-small) 0;
         /* opacity: 0.6; */
         border-radius: 2px;
     }
@@ -456,11 +456,11 @@
     .calc-stack-carry-bit {
         text-align: center;
         font-weight: 500;
-        font-size: var(--font-size-carry-bit);
+        font-size: var(--calc-font-size-carry-bit);
         color: var(--palette-color-2);
         opacity: 0.8;
         font-style: italic;
-        padding: var(--padding-digit);
+        padding: var(--calc-padding-digit);
         border-radius: 4px;
     }
 
@@ -504,7 +504,7 @@
 
     /* Steps explanation */
     .calc-steps {
-        font-size: var(--font-size-steps);
+        font-size: var(--calc-font-size-steps);
         border-radius: var(--border-radius);
         border: 1px solid var(--wrapper-border);
         margin: 0;
@@ -541,7 +541,7 @@
         font-family: var(--calc-font-mono);
         font-size: 0.9em;
         color: var(--color-text);
-        padding-top: var(--padding);
+        padding-top: var(--space-m);
 
         p {
             margin: 0.5em 0;

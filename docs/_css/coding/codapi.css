@@ -16,7 +16,7 @@
         > code {
             display: block;
             margin: 0;
-            padding: var(--padding) var(--padding-large) !important;
+            padding: var(--space-m) var(--space-l) !important;
             border: none !important;
         }
     }
@@ -31,12 +31,12 @@
     margin-bottom: var(--margin-block);
     codapi-toolbar {
         display: flex;
-        padding: var(--padding-small) var(--padding);
-        font-size: var(--font-med);
+        padding: var(--space-xs) var(--space-m);
+        font-size: var(--font-size-s);
         width: 100%;
         align-items: center;
         justify-content: space-between;
-        gap: var(--gap);
+        gap: var(--space-m);
         background-color: var(--code-control-back-color);
         border-top: 1px solid var(--border-color);
 
@@ -55,7 +55,7 @@
         }
 
         button {
-            margin-right: var(--space);
+            margin-right: var(--space-m);
             padding-left: 30px;
             flex: 1;
             height: 1.3em;
@@ -95,7 +95,7 @@
                 width: 100%;
                 margin: 0;
                 border: none !important;
-                padding: var(--padding) !important;
+                padding: var(--space-m) !important;
                 overflow-x: auto;
                 font-family: var(--code-font-family);
                 line-height: var(--code-output-line-height);

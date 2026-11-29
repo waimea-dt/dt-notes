@@ -9,7 +9,7 @@
     overflow-x: auto;
     overflow-y: hidden;
     margin: var(--margin-block) 0;
-    padding: var(--padding-small) 0;
+    padding: var(--space-xs) 0;
     -webkit-overflow-scrolling: touch;
 
     /* Scrollbar styling */
@@ -61,7 +61,7 @@
     }
 
     th, td {
-        padding: var(--padding-small) var(--table-cell-inline-padding);
+        padding: var(--space-xs) var(--table-cell-inline-padding);
         text-align: left;
         border: 1px solid var(--table-border-color);
 

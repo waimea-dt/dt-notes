@@ -20,15 +20,15 @@
 
     --accessibility-accent: var(--theme-color);
 
-    --accessibility-gap: var(--gap);
-    --accessibility-gap-med: var(--gap-med);
-    --accessibility-gap-small: var(--gap-small);
-    --accessibility-gap-tint: var(--gap-tiny);
-    --accessibility-padding: var(--padding);
-    --accessibility-padding-med: var(--padding-med);
-    --accessibility-padding-small: var(--padding-small);
-    --accessibility-padding-tiny: var(--padding-tiny);
-    --accessibility-padding-micro: var(--padding-micro);
+    --accessibility-gap: var(--space-m);
+    --accessibility-gap-med: var(--space-s);
+    --accessibility-gap-small: var(--space-xs);
+    --accessibility-gap-tint: var(--space-xxs);
+    --accessibility-padding: var(--space-m);
+    --accessibility-padding-med: var(--space-s);
+    --accessibility-padding-small: var(--space-xs);
+    --accessibility-padding-tiny: var(--space-xxs);
+    --accessibility-padding-micro: var(--space-xxxs);
     --accessibility-preview-min-height: 10rem;
 
     /* Component micro-geometry */
@@ -55,12 +55,12 @@
 
         .accessibility-title {
             margin: 0 0 var(--accessibility-gap-small) 0;
-                font-size: var(--font-xlarge);
+                font-size: var(--font-size-l);
         }
 
         .accessibility-subtitle {
             margin: 0;
-            font-size: var(--font-med);
+            font-size: var(--font-size-s);
             color: var(--accessibility-subtitle);
         }
     }
@@ -76,7 +76,7 @@
             min-height: var(--accessibility-preview-min-height);
             height: auto;
             border: 1px solid var(--accessibility-border-high);
-            border-radius: var(--border-radius-small);
+            border-radius: var(--border-radius-xs);
             background: #ffffff;
         }
     }
@@ -217,7 +217,7 @@
             align-items: center;
             flex-wrap: wrap;
             gap: var(--accessibility-gap-small);
-            font-size: var(--font-med);
+            font-size: var(--font-size-s);
             color: var(--accessibility-text);
 
             input,
@@ -230,7 +230,7 @@
             grid-area: sim;
             position: relative;
             overflow: hidden;
-            border-radius: var(--border-radius-small);
+            border-radius: var(--border-radius-xs);
 
             iframe {
                 display: block;
@@ -289,9 +289,9 @@
 
     .accessibility-code-block {
         margin: 0;
-        padding: var(--padding-med) var(--padding);
+        padding: var(--space-s) var(--space-m);
         border: 1px solid var(--accessibility-border-high);
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
         background: var(--code-bg-color);
         overflow: auto;
 
@@ -313,9 +313,9 @@
         .accessibility-checklist-wcag {
             display: inline-block;
             border: 1px solid var(--accessibility-border-high);
-            border-radius: var(--border-radius-small);
+            border-radius: var(--border-radius-xs);
             padding: var(--accessibility-padding-micro) var(--accessibility-padding-tiny);
-            font-size: var(--font-tiny);
+            font-size: var(--font-size-xxs);
             font-weight: 500;
             color: var(--accessibility-subtitle);
             background-color: var(--color-mono-1);
@@ -338,14 +338,14 @@
             background-color: var(--color-mono-1);
             color: var(--accessibility-text);
             display: flex;
-            gap: var(--gap-small);
+            gap: var(--space-xs);
             align-items: flex-start;
 
             .accessibility-checklist-icon {
                 width: 2rem;
                 height: 2rem;
                 flex: 0 0 2rem;
-                margin-top: var(--space-micro);
+                margin-top: var(--space-xxxs);
 
                 svg {
                     width: 2rem;
@@ -366,7 +366,7 @@
 
             .accessibility-checklist-detail {
                 margin: 0;
-                font-size: var(--font-med);
+                font-size: var(--font-size-s);
                 color: var(--accessibility-text-muted);
             }
 
@@ -402,9 +402,9 @@
         background-size: 150px 150px;
 
         .accessibility-order-item {
-            font-size: var(--font-base);
+            font-size: var(--font-size-m);
             color: var(--secondary-color);
-            border-radius: var(--border-radius-small);
+            border-radius: var(--border-radius-xs);
             padding: var(--accessibility-order-item-padding);
             transition: background-color 0.2s ease, color 0.2s ease;
 
@@ -447,7 +447,7 @@
             list-style: none;
             margin: 0;
             padding: var(--accessibility-padding-small);
-            font-size: var(--font-med);
+            font-size: var(--font-size-s);
             color: var(--accessibility-text-muted);
         }
 
@@ -465,7 +465,7 @@
                 "swatches label"
                 "swatches stats";
             align-items: start;
-            font-size: var(--font-med);
+            font-size: var(--font-size-s);
             line-height: 1.25;
 
             &[data-status="pass"] {
@@ -493,7 +493,7 @@
             display: inline-block;
             width: 1.5rem;
             height: 1.5rem;
-            border-radius: var(--border-radius-small);
+            border-radius: var(--border-radius-xs);
             /* border: 1px solid var(--accessibility-border-high); */
             flex: 0 0 auto;
 
@@ -524,7 +524,7 @@
         }
 
         .accessibility-contrast-note {
-            font-size: var(--font-small);
+            font-size: var(--font-size-xs);
             font-weight: 400;
             color: var(--accessibility-text-muted);
         }
@@ -551,8 +551,8 @@
         .accessibility-contrast-badge {
             flex: 0 0 auto;
             padding: var(--accessibility-badge-padding);
-            border-radius: var(--border-radius-small);
-            font-size: var(--font-small);
+            border-radius: var(--border-radius-xs);
+            font-size: var(--font-size-xs);
             font-weight: 600;
 
             &.accessibility-contrast-badge--pass {

@@ -40,12 +40,12 @@
 
     /* Typography - base size for scaling */
     --convertor-base-font-size: 0.45rem;
-    --convertor-note-font-size: var(--font-small);
+    --convertor-note-font-size: var(--font-size-xs);
     --convertor-font-mono:      var(--font-family-mono);
 
     /* Bits used */
     --convertor-bits:           8;
-    --nibble-gap:               var(--gap);
+    --nibble-gap:               var(--space-m);
 
     &[bits="4"] {
         --convertor-bits:       4;
@@ -61,13 +61,13 @@
     }
 
     @container (min-width: 480px) {
-        --convertor-base-font-size: var(--font-tiny);
+        --convertor-base-font-size: var(--font-size-xxs);
         --convertor-note-font-size: 0.8rem;
     }
 
     @container (min-width: 800px) {
-        --convertor-base-font-size: var(--font-base);
-        --convertor-note-font-size: var(--font-base);
+        --convertor-base-font-size: var(--font-size-m);
+        --convertor-note-font-size: var(--font-size-m);
     }
 
     .convertor-wrapper {
@@ -179,7 +179,7 @@
         border-radius: calc(var(--border-radius) * 1);
         padding: 0.5em;
         font-family: var(--convertor-font-mono);
-        font-size: var(--font-display);
+        font-size: var(--font-size-xl);
         color: var(--input-color);
         transition: border-color 200ms, box-shadow 200ms;
         text-align: center;
@@ -214,13 +214,13 @@
 
     .convertor-nibble-breakdown {
         display: grid;
-        gap: var(--gap-small);
+        gap: var(--space-xs);
 
         .convertor-nibble-row {
             display: grid;
             grid-template-columns: 1fr calc((var(--convertor-bits) * 5.2cqw) + var(--nibble-gap)) 1fr;
             align-items: center;
-            gap: var(--gap);
+            gap: var(--space-m);
 
             .convertor-nibble-label {
                 font-family: var(--convertor-font-mono);
@@ -232,7 +232,7 @@
             .convertor-nibble-values {
                 display: flex;
                 justify-content: center;
-                gap: var(--gap);
+                gap: var(--space-m);
 
                 .convertor-nibble-value {
                     flex: 1;

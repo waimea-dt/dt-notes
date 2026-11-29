@@ -64,7 +64,7 @@
     overflow-x: auto;
     overflow-y: clip;
     margin: var(--margin-block) 0;
-    padding: var(--padding-small) 0;
+    padding: var(--space-xs) 0;
     container-type: inline-size;
 
     /* Smooth scrolling on touch devices */
@@ -100,11 +100,11 @@
     align-items: flex-start;
     width: max-content;
     margin: 0 auto;
-    padding: var(--padding-small) 0
+    padding: var(--space-xs) 0
 }
 
 .db-data-wrapper {
-    gap: var(--gap-xlarge);
+    gap: var(--space-xl);
     flex-wrap: wrap;
     max-width: 100%;
 }
@@ -182,7 +182,7 @@ table.db-schema {
         text-align: center;
 
         em {
-            font-size: var(--font-med);
+            font-size: var(--font-size-s);
             margin-left: 0.5em;
             color: var(--table-border-color);
             color: var(--schema-heading-text-color);
@@ -204,7 +204,7 @@ table.db-schema {
     /* overflow: hidden; */
 
     tbody tr > td:nth-child(n+3) {
-        font-size: var(--font-small);
+        font-size: var(--font-size-xs);
     }
 
     tbody tr > td:nth-child(2) { color: var(--schema-fieldname-color); }
@@ -244,7 +244,7 @@ table.db-data {
 
     td {
         padding: 0.2em 0.5em;
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
     }
 
     thead tr:nth-child(2) {
@@ -488,7 +488,7 @@ table.db-schema .icon.foreign svg {
     }
 
     .table {
-        font-size: var(--font-xlarge);
+        font-size: var(--font-size-l);
         text-align: center;
         min-width: 6em;
         padding: 1.5em 0.75em;

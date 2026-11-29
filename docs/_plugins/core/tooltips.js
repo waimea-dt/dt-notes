@@ -51,7 +51,7 @@
     const containerRect = contentContainer.getBoundingClientRect()
     const baseFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize)
     const safetyMargin = baseFontSize * 0.5
-    const gap = baseFontSize // matches --space (1rem) used as the trigger-to-tooltip gap
+    const gap = baseFontSize // matches --space-m (1rem) used as the trigger-to-tooltip gap
 
     // Centre under the trigger by default, then clamp to the content bounds
     let left = elementRect.left + elementRect.width / 2 - tooltipRect.width / 2

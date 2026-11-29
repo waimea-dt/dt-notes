@@ -1,5 +1,12 @@
 /** Global Theme
  * Design tokens, color system, typography, spacing, and base element styling
+ *
+ * Single source of truth: plugins use these tokens directly - no plugin-prefixed
+ * copies (e.g. --x-gap-small). Docsify's own variables are set here on :root.
+ *   Colour   --color-*, --theme-color(-N), --secondary-color(-N), --palette-color-N
+ *   Size     --font-size-xxs/xs/s/m/l/xl/xxl (Docsify names + xxs), --space-xxxs/xxs/xs/s/m/l/xl
+ *   Shape    --border-radius-xs/s, --border-radius, --box-shadow(-small/-large)
+ *   Plugins  --plugin-wrapper-*, --plugin-panel-*, --plugin-header-*, --butt-*
  */
 
 /* Base colors */
@@ -128,59 +135,37 @@
     --link-underline-color:       var(--theme-color-4);
     --link-underline-color-hover: var(--theme-color-6);
 
-    /* Typography */
+    /* Typography
+       Font sizes use Docsify's own scale names (xs - xxxl); we set the values.
+       --font-size-m is Docsify's var(--font-size), i.e. 1rem. Docsify derives
+       --font-size-xxxl (h1) from --font-size-xxl. */
     --font-family-mono:           monospace;
     --font-weight-heading:        300;
     --font-size:                  18px;
     --font-size-mono:             1em;
-    --font-tiny:                  0.6rem;
-    --font-small:                 0.75rem;
-    --font-med:                   0.9rem;
-    --font-base:                  1rem;
-    --font-large:                 1.1rem;
-    --font-xlarge:                1.25rem;
-    --font-display:               1.5rem;
-    --font-hero:                  2rem;
-
-    --font-size-tiny:             var(--font-tiny);
-    --font-size-small:            var(--font-small);
-    --font-size-med:              var(--font-med);
-    --font-size-base:             var(--font-base);
-    --font-size-large:            var(--font-large);
-    --font-size-xlarge:           var(--font-xlarge);
-    --font-size-display:          var(--font-display);
-    --font-size-hero:             var(--font-hero);
+    --font-size-xxs:              0.6rem;   /* ours: below Docsify's xs */
+    --font-size-xs:               0.75rem;
+    --font-size-s:                0.9rem;
+    --font-size-l:                1.25rem;
+    --font-size-xl:               1.5rem;
+    --font-size-xxl:              2rem;
     --line-height:                1.5;
+
+    /* Spacing: one scale for gap, padding and margin */
+    --space-xxxs:                 0.1rem;   /* hairline gaps */
+    --space-xxs:                  0.25rem;
+    --space-xs:                   0.5rem;
+    --space-s:                    0.75rem;
+    --space-m:                    1rem;
+    --space-l:                    1.5rem;
+    --space-xl:                   2rem;
 
     /* Layout */
     --border-color:               var(--color-mono-2);
+    --border-radius-xs:           0.27rem;
+    --border-radius-s:            0.4rem;
     --border-radius:              0.5rem;
-    --border-radius-med:          0.4rem;
-    --border-radius-small:        0.27rem;
     --margin-block:               1.75rem;
-
-    --space-micro:                0.1rem;
-    --space-tiny:                 0.25rem;
-    --space-small:                0.5rem;
-    --space-med:                  0.75rem;
-    --space:                      1rem;
-    --space-large:                1.5rem;
-    --space-xlarge:               2rem;
-
-    --padding-micro:              var(--space-micro);
-    --padding-tiny:               var(--space-tiny);
-    --padding-small:              var(--space-small);
-    --padding-med:                var(--space-med);
-    --padding:                    var(--space);
-    --padding-large:              var(--space-large);
-    --padding-xlarge:             var(--space-xlarge);
-
-    --gap-tiny:                   var(--space-tiny);
-    --gap-small:                  var(--space-small);
-    --gap-med:                    var(--space-med);
-    --gap:                        var(--space);
-    --gap-large:                  var(--space-large);
-    --gap-xlarge:                 var(--space-xlarge);
 
     /* Plugin primitives */
     --plugin-wrapper-bg:          var(--color-mono-1);
@@ -190,7 +175,7 @@
 
     --plugin-panel-bg:            var(--color-mono-0);
     --plugin-panel-border:        var(--color-mono-3);
-    --plugin-panel-radius:        var(--border-radius-small);
+    --plugin-panel-radius:        var(--border-radius-xs);
 
     --plugin-header-bg:           var(--color-mono-2);
     --plugin-header-border:       var(--color-mono-3);
@@ -199,18 +184,16 @@
 
     --butt-bg:                     var(--theme-color-3);
     --butt-bg-hover:               var(--theme-color-4);
-    --butt-bg-active:              var(--theme-color-5);
     --butt-bg-disabled:            var(--color-mono-4);
 
     --butt-text:                   var(--color-text);
-    --butt-text-strong:            var(--color-mono-min);
-    --butt-font-size:              var(--font-med);
+    --butt-font-size:              var(--font-size-s);
     --butt-font-weight:            500;
 
     --butt-border:                 var(--border-color);
-    --butt-radius:                 var(--border-radius-small);
-    --butt-padding-block:          var(--padding-small);
-    --butt-padding-inline:         var(--padding-small);
+    --butt-radius:                 var(--border-radius-xs);
+    --butt-padding-block:          var(--space-xs);
+    --butt-padding-inline:         var(--space-xs);
     --butt-transition:             all 0.16s ease;
     --butt-shadow-hover:           var(--box-shadow-small);
 
@@ -240,7 +223,6 @@
     --butt-icon-link:              url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/%3E%3C/svg%3E");
     --butt-icon-unlink:            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m18.84 12.25 1.72-1.71h-.02a5.004 5.004 0 0 0-.12-7.07 5.006 5.006 0 0 0-6.95 0l-1.72 1.71'/%3E%3Cpath d='m5.17 11.75-1.71 1.71a5.004 5.004 0 0 0 .12 7.07 5.006 5.006 0 0 0 6.95 0l1.71-1.71'/%3E%3Cline x1='8' x2='8' y1='2' y2='5'/%3E%3Cline x1='2' x2='5' y1='8' y2='8'/%3E%3Cline x1='16' x2='16' y1='19' y2='22'/%3E%3Cline x1='19' x2='22' y1='16' y2='16'/%3E%3C/svg%3E");
     --butt-icon-check:             url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
-    --butt-icon-reset-code:        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 5H3'/%3E%3Cpath d='M7 12H3'/%3E%3Cpath d='M7 19H3'/%3E%3Cpath d='M12 18a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L11 14'/%3E%3Cpath d='M11 10v4h4'/%3E%3C/svg%3E");
     --butt-icon-github:            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2C6.475 2 2 6.475 2 12C2 16.425 4.8625 20.1625 8.8375 21.4875C9.3375 21.575 9.525 21.275 9.525 21.0125C9.525 20.775 9.5125 19.9875 9.5125 19.15C7 19.6125 6.35 18.5375 6.15 17.975C6.0375 17.6875 5.55 16.8 5.125 16.5625C4.775 16.375 4.275 15.9125 5.1125 15.9C5.9 15.8875 6.4625 16.625 6.65 16.925C7.55 18.4375 8.9875 18.0125 9.5625 17.75C9.65 17.1 9.9125 16.6625 10.2 16.4125C7.975 16.1625 5.65 15.3 5.65 11.475C5.65 10.3875 6.0375 9.4875 6.675 8.7875C6.575 8.5375 6.225 7.5125 6.775 6.1375C6.775 6.1375 7.6125 5.875 9.525 7.1625C10.325 6.9375 11.175 6.825 12.025 6.825C12.875 6.825 13.725 6.9375 14.525 7.1625C16.4375 5.8625 17.275 6.1375 17.275 6.1375C17.825 7.5125 17.475 8.5375 17.375 8.7875C18.0125 9.4875 18.4 10.375 18.4 11.475C18.4 15.3125 16.0625 16.1625 13.8375 16.4125C14.2 16.725 14.5125 17.325 14.5125 18.2625C14.5125 19.6 14.5 20.675 14.5 21.0125C14.5 21.275 14.6875 21.5875 15.1875 21.4875C17.1727 20.8173 18.8977 19.5415 20.1198 17.8395C21.3419 16.1376 21.9995 14.0953 22 12C22 6.475 17.525 2 12 2Z' fill-rule='evenodd' clip-rule='evenodd' /%3E%3C/svg%3E");
 
     --content-max-width:          60rem;
@@ -270,12 +252,11 @@
     --strong-color:               var(--tertiary-color);
     --strong-font-weight:         600;
 
-    --table-head-row-bg:          var(--color-mono-2);
     --table-row-alt-bg:           var(--color-mono-1);
 
     --blockquote-color:           var(--theme-color-6);
     --blockquote-bg:              var(--color-mono-0);
-    --blockquote-padding:         var(--padding);
+    --blockquote-padding:         var(--space-m);
 
     --form-element-bg:            var(--color-mono-0);
 
@@ -355,7 +336,7 @@
         overflow: hidden;
 
         &:not(.callout) {
-            font-size: var(--font-xlarge);
+            font-size: var(--font-size-l);
             font-style: italic;
         }
     }

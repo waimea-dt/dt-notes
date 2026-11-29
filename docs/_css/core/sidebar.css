@@ -62,15 +62,15 @@
     --sidebar-sub-link-color-muted:         var(--color-mono-5);
     --sidebar-sub-sub-link-color:           var(--theme-color-7);
 
-    --sidebar-group-spacing:                var(--gap-med);
-    --sidebar-group-indent:                 var(--gap);
+    --sidebar-group-spacing:                var(--space-s);
+    --sidebar-group-indent:                 var(--space-m);
 
     --sidebar-link-spacing:                 0;
-    --sidebar-link-padding-block:           var(--padding-micro);
-    --sidebar-link-padding-block-active:    var(--padding-small);
-    --sidebar-link-padding-inline:          var(--padding-med);
+    --sidebar-link-padding-block:           var(--space-xxxs);
+    --sidebar-link-padding-block-active:    var(--space-xs);
+    --sidebar-link-padding-inline:          var(--space-s);
 
-    --sidebar-sub-link-indent:              var(--gap-large);
+    --sidebar-sub-link-indent:              var(--space-l);
 
     --plugin-search-input-bg:                   var(--color-bg) !important;
     --plugin-search-kbd-bg:                     var(--color-mono-1) !important;
@@ -80,7 +80,7 @@
     /* Flexbox layout */
     display: flex;
     flex-direction: column;
-    gap: var(--gap-med);
+    gap: var(--space-s);
 
     scrollbar-width: thin;
     scrollbar-color: var(--color-mono-4) transparent;
@@ -88,7 +88,7 @@
     /* Section ordering */
     .app-name {
         order: 1;
-        margin: var(--space-large) var(--space) 0;
+        margin: var(--space-l) var(--space-m) 0;
     }
 
     .search {
@@ -110,7 +110,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: var(--gap);
+        gap: var(--space-m);
 
         img {
             max-height: 5rem;
@@ -142,7 +142,7 @@
 
     /* Gaps */
     hr {
-        margin-block: var(--gap-small);
+        margin-block: var(--space-xs);
     }
 }
 
@@ -158,7 +158,7 @@
     }
 
     > ul > li {
-        margin-left: var(--gap-small);
+        margin-left: var(--space-xs);
     }
 
     /* Menu sub-headings / notes */
@@ -169,7 +169,7 @@
     > ul ul li {
         &:not(:has(a)) {
             padding-left: calc(var(--sidebar-link-padding-inline) + 0.1rem);
-            font-size: var(--font-med);
+            font-size: var(--font-size-s);
             color: var(--sidebar-sub-link-color-muted);
             line-height: 1.2;
             text-wrap: balance;
@@ -190,9 +190,9 @@
         background-color: var(--sidebar-link-color-active-bg);
         border-radius: var(--border-radius);
         padding: var(--sidebar-link-padding-block-active) var(--sidebar-link-padding-inline);
-        margin-block: var(--gap-tiny);
+        margin-block: var(--space-xxs);
         font-weight: 600;
-        font-size: var(--font-large);
+        font-size: var(--font-size-m);
 
         a[href] {
            padding-inline: 0;
@@ -204,7 +204,6 @@
     ul:not(.app-sub-sidebar) > li:not([aria-current]) > p > a[href],
     ul:not(.app-sub-sidebar) > li:not([aria-current]) > a[href] {
         padding: var(--sidebar-link-padding-block) var(--sidebar-link-padding-inline);
-        /* font-size: var(--font-large); */
         color: inherit;
 
         &:hover {
@@ -252,9 +251,9 @@
         margin-block: 0;
         padding-block: 0;
         border: none;
-        font-size: var(--font-large);
+        font-size: var(--font-size-m);
         font-weight: 500;
-        margin-bottom: var(--gap-tiny);
+        margin-bottom: var(--space-xxs);
 
         &:not(:last-of-type) {
             padding-bottom: var(--sidebar-group-spacing);
@@ -314,13 +313,13 @@
         font-size: var(--font-size-s);
         line-height: 1.2;
         list-style: square;
-        margin-top: var(--gap-tiny);
-        margin-bottom: var(--gap-small);
+        margin-top: var(--space-xxs);
+        margin-bottom: var(--space-xs);
         color: var(--sidebar-sub-link-color);
 
         a {
             color: var(--sidebar-sub-link-color);
-            padding-block: var(--padding-micro);
+            padding-block: var(--space-xxxs);
             font-weight: normal;
 
             &:hover {
@@ -344,7 +343,7 @@
         a {
             color: var(--sidebar-sub-sub-link-color);
             font-style: italic;
-            font-size: var(--font-small);
+            font-size: var(--font-size-xs);
             font-weight: 300;
         }
     }
@@ -368,7 +367,7 @@
     li.group > p,
     li a:has(img, svg, i.si) {
         display: flex;
-        gap: var(--gap-small);
+        gap: var(--space-xs);
         align-items: center;
 
         :is(img, svg, i.si) {

@@ -21,24 +21,24 @@
     --bigo-chart-line-color-8:    var(--palette-color-6);
 
     --bigo-chart-title-color:     var(--theme-color);
-    --bigo-chart-title-font-size: var(--font-med);
+    --bigo-chart-title-font-size: var(--font-size-s);
     --bigo-chart-label-color:     var(--theme-color-6);
     --bigo-chart-note-color:      var(--color-mono-6);
     --bigo-chart-muted:           var(--color-mono-4);
 
     --bigo-chart-axis-color:      var(--color-mono-5);
-    --bigo-chart-axis-font-size:  var(--font-small);
+    --bigo-chart-axis-font-size:  var(--font-size-xs);
     --bigo-chart-grid-color:      var(--color-mono-2);
     --bigo-chart-marker-color:    var(--color-mono-5);
 
     --bigo-chart-tick-color:      var(--color-mono-6);
-    --bigo-chart-tick-font-size:  var(--font-tiny);
+    --bigo-chart-tick-font-size:  var(--font-size-xxs);
 
-    --bigo-chart-info-font-size:  var(--font-med);
+    --bigo-chart-info-font-size:  var(--font-size-s);
     --bigo-chart-slider-accent:   var(--theme-color);
     --bigo-chart-font-mono:       var(--font-family-mono);
 
-    --bigo-chart-legend-font-size: var(--font-med);
+    --bigo-chart-legend-font-size: var(--font-size-s);
     --bigo-chart-legend-color:     var(--color-text);
 
     display: block;
@@ -50,11 +50,11 @@
         background:    var(--bigo-chart-bg);
         border:        2px solid var(--bigo-chart-border);
         border-radius: var(--border-radius);
-        padding:       var(--padding);
+        padding:       var(--space-m);
         box-shadow:    var(--box-shadow);
         display:       flex;
         flex-direction: column;
-        gap:           var(--gap-med);
+        gap:           var(--space-s);
 
         .bigo-legend {
             display:   flex;
@@ -64,11 +64,11 @@
                 display:     flex;
                 width: 100%;
                 align-items: center;
-                gap:         var(--gap-small);
+                gap:         var(--space-xs);
                 cursor:      pointer;
                 user-select: none;
-                padding:     var(--padding-tiny) var(--padding-small);
-                border-radius: var(--border-radius-small);
+                padding:     var(--space-xxs) var(--space-xs);
+                border-radius: var(--border-radius-xs);
                 border:      1px solid transparent;
                 transition:  border-color 120ms, opacity 120ms;
 

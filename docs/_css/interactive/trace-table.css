@@ -19,9 +19,9 @@
     --trace-row-active-bg: color-mix(in srgb, var(--theme-color) 15%, transparent);
     --trace-cell-highlight: var(--theme-color);
 
-    --trace-padding: var(--padding);
-    --trace-padding-small: var(--padding-small);
-    --trace-padding-tiny: var(--padding-tiny);
+    --trace-padding: var(--space-m);
+    --trace-padding-small: var(--space-xs);
+    --trace-padding-tiny: var(--space-xxs);
 
     display: block;
     margin: var(--margin-block) 0;
@@ -46,14 +46,14 @@
 
         .trace-table-title {
             margin: 0 0 0.25rem 0;
-            font-size: var(--font-xlarge);
+            font-size: var(--font-size-l);
             font-weight: 600;
             color: var(--plugin-header-title);
         }
 
         .trace-table-subtitle {
             margin: 0;
-            font-size: var(--font-med);
+            font-size: var(--font-size-s);
             color: var(--plugin-header-subtitle);
         }
     }
@@ -87,7 +87,7 @@
         border-radius: var(--border-radius);
         overflow: auto;
         font-family: 'Courier New', monospace;
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
         padding: var(--trace-padding-small) var(--trace-padding);
     }
 
@@ -125,7 +125,7 @@
             right: 0.5rem;
             top: 50%;
             transform: translateY(-50%);
-            font-size: var(--font-hero);
+            font-size: var(--font-size-xxl);
             font-weight: 700;
             line-height: 1;
         }

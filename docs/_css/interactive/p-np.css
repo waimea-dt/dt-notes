@@ -24,8 +24,8 @@
 
     --pnp-card-shadow: var(--box-shadow-small);
 
-    --pnp-padding: var(--padding);
-    --pnp-padding-small: var(--padding-small);
+    --pnp-padding: var(--space-m);
+    --pnp-padding-small: var(--space-xs);
 
     display: block;
     margin: var(--margin-block) 0;
@@ -120,14 +120,14 @@
 
     .pnp-title {
         margin: 0 0 0.25rem 0;
-        font-size: var(--font-xlarge);
+        font-size: var(--font-size-l);
         font-weight: 600;
         color: var(--plugin-header-title);
     }
 
     .pnp-subtitle {
         margin: 0;
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
         color: var(--plugin-header-subtitle);
     }
 
@@ -171,13 +171,13 @@
         left: 0;
         top: 0;
         width: min(260px, calc(100% - 1.5rem));
-        padding: var(--padding-med);
+        padding: var(--space-s);
         border: 1px solid var(--pnp-card-border);
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
         background: color-mix(in srgb, var(--pnp-card-bg) 92%, black);
         box-shadow: var(--box-shadow-large);
         color: var(--pnp-label-color);
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
         line-height: 1.4;
         pointer-events: none;
         opacity: 0;
@@ -200,15 +200,15 @@
 
     .pnp-marker-title {
         font-weight: 700;
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
         display: flex;
-        gap: var(--gap-small);
+        gap: var(--space-xs);
         align-items: center;
     }
 
     .pnp-marker-class {
         margin-top: 0.3rem;
-        font-size: var(--font-small);
+        font-size: var(--font-size-xs);
 
         strong {
             font-weight: 600;
@@ -230,7 +230,7 @@
         .pnp-legend-item {
             display: flex;
             align-items: flex-start;
-            gap: var(--gap-med);
+            gap: var(--space-s);
             padding: var(--pnp-padding);
             background: var(--pnp-card-bg);
             border: 1px solid var(--pnp-card-border);
@@ -270,7 +270,7 @@
     .pnp-problem-selector {
         display: flex;
         flex-direction: row;
-        gap: var(--gap-small);
+        gap: var(--space-xs);
         align-items: center;
         flex-wrap: wrap;
 
@@ -280,7 +280,7 @@
     }
 
     .pnp-label {
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
         font-weight: 500;
         color: var(--pnp-label-color);
         white-space: nowrap;
@@ -289,9 +289,9 @@
     .pnp-select {
         padding: 0.5em 1em;
         border: 1px solid var(--plugin-wrapper-border);
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
         background: var(--butt-bg);
-        font-size: var(--font-base);
+        font-size: var(--font-size-m);
         cursor: pointer;
         flex: 1;
         min-width: 180px;
@@ -300,11 +300,11 @@
 
     .pnp-time-badge {
         display: inline-block;
-        padding: var(--padding-small) var(--padding);
+        padding: var(--space-xs) var(--space-m);
         background: var(--color-mono-1);
         border: 1px solid var(--plugin-wrapper-border);
-        border-radius: var(--border-radius-small);
-        font-size: var(--font-display);
+        border-radius: var(--border-radius-xs);
+        font-size: var(--font-size-xl);
         font-weight: 600;
         width: fit-content;
         color: var(--theme-color);
@@ -315,7 +315,7 @@
         padding: var(--pnp-padding);
         background: var(--pnp-card-bg);
         border-top: 5px solid var(--pnp-class-color);
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
         display: grid;
         grid-template-columns: 1fr;
         gap: var(--pnp-padding);
@@ -327,7 +327,7 @@
         .pnp-problem-details {
             padding: var(--pnp-padding);
             border: 1px solid var(--pnp-card-border);
-            border-radius: var(--border-radius-small);
+            border-radius: var(--border-radius-xs);
             background: var(--plugin-wrapper-bg);
 
             h4 {
@@ -347,13 +347,13 @@
 
             .pnp-description {
                 margin-block: 0.75em;
-                font-size: var(--font-med);
+                font-size: var(--font-size-s);
                 color: var(--pnp-label-color);
             }
 
             .pnp-example {
                 margin-block: 0.75em;
-                font-size: var(--font-med);
+                font-size: var(--font-size-s);
             }
         }
 
@@ -381,7 +381,7 @@
                 grid-area: header;
                 display: flex;
                 flex-direction: column;
-                gap: var(--gap-tiny);
+                gap: var(--space-xxs);
 
                 .pnp-category-title {
                     margin: 0;
@@ -396,25 +396,25 @@
                 padding: var(--pnp-padding);
                 background: var(--pnp-card-bg);
                 border: 1px solid var(--pnp-card-border);
-                border-radius: var(--border-radius-small);
+                border-radius: var(--border-radius-xs);
                 box-shadow: var(--pnp-card-shadow);
                 display: flex;
                 flex-direction: column;
-                gap: var(--gap-med);
+                gap: var(--space-s);
                 text-align: center;
 
                 h5 {
                     margin: 0;
-                    font-size: var(--font-large);
+                    font-size: var(--font-size-l);
                     color: var(--pnp-label-color);
                     display: flex;
-                    gap: var(--gap-small);
+                    gap: var(--space-xs);
                     text-align: center;
                     justify-content: center;
                 }
 
                 p {
-                    font-size: var(--font-med);
+                    font-size: var(--font-size-s);
                     color: var(--pnp-muted);
                     margin: 0;
                 }
@@ -463,7 +463,7 @@
 
                 .pnp-note {
                     color: var(--color-text);
-                    font-size: var(--font-med);
+                    font-size: var(--font-size-s);
                     margin: 0;
 
                     svg {
@@ -484,17 +484,17 @@
 
     .pnp-tabs {
         display: flex;
-        gap: var(--gap-small);
+        gap: var(--space-xs);
         flex-wrap: wrap;
     }
 
     .pnp-tab-btn {
-        padding: var(--padding-small) var(--padding);
+        padding: var(--space-xs) var(--space-m);
         border: 2px solid transparent;
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
         background: var(--color-mono-1);
         color: var(--pnp-label-color);
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
         font-weight: 500;
         transition: all 0.2s;
 
@@ -519,7 +519,7 @@
         padding: var(--pnp-padding);
         background: var(--pnp-card-bg);
         border: 1px solid var(--pnp-card-border);
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
     }
 
     .pnp-category-title {
@@ -554,12 +554,12 @@
         background: var(--pnp-card-bg);
         border: 1px solid var(--pnp-card-border);
         border-top: 4px solid var(--pnp-class-color, var(--pnp-card-border));
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
         box-shadow: var(--pnp-card-shadow);
         transition: all 0.2s;
         display: flex;
         flex-direction: column;
-        gap: var(--gap-small);
+        gap: var(--space-xs);
 
         &:hover {
             transform: translateY(-2px);
@@ -586,7 +586,7 @@
 
     .pnp-problem-description {
         margin: 0;
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
         color: var(--pnp-label-color);
         line-height: 1.4;
         text-align: center;
@@ -599,7 +599,7 @@
 
     .pnp-problem-complexity {
         display: flex;
-        gap: var(--gap);
+        gap: var(--space-m);
         padding-top: 0.75rem;
         margin-top: auto;
         border-top: 1px solid var(--plugin-wrapper-border);
@@ -608,9 +608,9 @@
             flex: 1;
             display: flex;
             flex-direction: column;
-            gap: var(--gap-small);
+            gap: var(--space-xs);
             align-items: center;
-            font-size: var(--font-med);
+            font-size: var(--font-size-s);
 
             .pnp-complexity-label {
                 font-weight: 500;

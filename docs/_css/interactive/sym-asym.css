@@ -29,7 +29,7 @@
         padding: var(--exchange-padding-small);
         background: color-mix(in srgb, var(--exchange-accent-shared), var(--exchange-step-bg) 90%);
         border: 2px solid var(--exchange-accent-shared);
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
 
         .sa-mode-label {
             font-weight: 600;
@@ -107,7 +107,7 @@
         padding: var(--exchange-padding-small);
         background: var(--exchange-step-bg);
         border: 1px solid var(--exchange-step-border);
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
         align-self: center;
     }
 

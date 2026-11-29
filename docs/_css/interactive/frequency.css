@@ -22,8 +22,8 @@
     --frequency-bar-label-color: var(--color-text);
     --frequency-bar-inactive: var(--color-mono-3);
 
-    --frequency-padding: var(--padding);
-    --frequency-padding-small: var(--padding-small);
+    --frequency-padding: var(--space-m);
+    --frequency-padding-small: var(--space-xs);
 }
 
 .markdown-section frequency {
@@ -53,14 +53,14 @@
 
     .frequency-title {
         margin: 0 0 0.25rem 0;
-        font-size: var(--font-xlarge);
+        font-size: var(--font-size-l);
         font-weight: 600;
         color: var(--plugin-header-title);
     }
 
     .frequency-subtitle {
         margin: 0;
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
         color: var(--plugin-header-subtitle);
     }
 
@@ -92,7 +92,7 @@
         width: 100%;
         padding: var(--frequency-padding-small);
         font-family: var(--font-family-mono);
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
         line-height: 1.5;
         background: var(--plugin-panel-bg);
         border: 1px solid var(--plugin-wrapper-border);
@@ -139,7 +139,7 @@
     }
 
     .frequency-stat-value {
-        font-size: var(--font-display);
+        font-size: var(--font-size-xl);
         font-weight: 700;
         color: var(--frequency-value-color);
     }
@@ -250,7 +250,7 @@
 
                 .frequency-bar-fill {
                     width: 100%;
-                    border-radius: var(--border-radius-small) var(--border-radius-small) 0 0;
+                    border-radius: var(--border-radius-xs) var(--border-radius-xs) 0 0;
                     transition: height 0.3s ease;
                     flex-shrink: 0;
                     background: var(--frequency-bar-fill);
@@ -282,7 +282,7 @@
             cursor: pointer;
 
             .frequency-toggle-label {
-                font-size: var(--font-small);
+                font-size: var(--font-size-xs);
                 font-weight: 600;
                 color: var(--frequency-label-color);
                 margin-right: var(--frequency-padding-small);

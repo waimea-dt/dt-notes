@@ -47,7 +47,7 @@
         margin: 0;
         padding: 0;
         font-weight: 600;
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
         letter-spacing: 0.06em;
         text-transform: uppercase;
         color: var(--callout-color);

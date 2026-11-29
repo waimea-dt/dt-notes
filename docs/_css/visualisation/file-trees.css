@@ -20,18 +20,18 @@
     --file-tree-comment-gap:        3rem;
 
     --file-tree-icon-size:          1.2em;
-    --file-tree-indent:             var(--space);
+    --file-tree-indent:             var(--space-m);
     --file-tree-line-width:         2px;
-    --file-tree-line-radius:        var(--space-small);
+    --file-tree-line-radius:        var(--space-xs);
 
     /* Base styling */
     font-family: var(--font-family);
     background-color: var(--file-tree-back-color);
-    padding: var(--padding-med) var(--padding);
+    padding: var(--space-s) var(--space-m);
     width: fit-content;
     border: 1px solid var(--file-tree-border-color);
     border-radius: var(--border-radius);
-    font-size: var(--font-base);
+    font-size: var(--font-size-m);
     margin: var(--margin-block) auto;
     list-style: none;
 

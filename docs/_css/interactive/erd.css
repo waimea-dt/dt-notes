@@ -18,11 +18,11 @@
     --erd-label-color: var(--color-text);
     --erd-muted: var(--color-mono-6);
 
-    --erd-padding: var(--padding);
-    --erd-padding-small: var(--padding-small);
-    --erd-padding-tiny: var(--padding-tiny);
-    --erd-gap: var(--gap);
-    --erd-gap-small: var(--gap-small);
+    --erd-padding: var(--space-m);
+    --erd-padding-small: var(--space-xs);
+    --erd-padding-tiny: var(--space-xxs);
+    --erd-gap: var(--space-m);
+    --erd-gap-small: var(--space-xs);
 
     display: block;
     margin: var(--margin-block) 0;
@@ -53,18 +53,18 @@
             .erd-header-text {
                 display: flex;
                 flex-direction: column;
-                gap: var(--gap-tiny);
+                gap: var(--space-xxs);
 
                 .erd-title {
                     margin: 0;
-                    font-size: var(--font-xlarge);
+                    font-size: var(--font-size-l);
                     font-weight: 600;
                     color: var(--plugin-header-title);
                 }
 
                 .erd-subtitle {
                     margin: 0 !important;
-                    font-size: var(--font-med);
+                    font-size: var(--font-size-s);
                     color: var(--plugin-header-subtitle);
                 }
             }

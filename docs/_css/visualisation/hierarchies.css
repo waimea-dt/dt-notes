@@ -16,7 +16,7 @@
     --hierarchy-border-width:  4px;
     --hierarchy-focus-width:   4px;
     --hierarchy-border-radius: var(--border-radius);
-    --hierarchy-gap:           var(--gap);
+    --hierarchy-gap:           var(--space-m);
 
     --hierarchy-half-border:   calc(var(--hierarchy-border-width) / 2);
     --hierarchy-spacing:       calc(var(--hierarchy-gap) + var(--hierarchy-half-border));
@@ -75,7 +75,7 @@
 .markdown-section .hierarchy .hierarchy-item {
     > p,
     &:not(:has(p)) {
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
         padding: calc(var(--hierarchy-gap) / 3) calc(var(--hierarchy-gap) / 2);
         margin: 0;
         position: relative;
@@ -87,7 +87,7 @@
     }
 
     > p:not(:first-child) {
-        font-size: var(--font-small);
+        font-size: var(--font-size-xs);
         font-weight: normal;
         background-color: transparent;
     }

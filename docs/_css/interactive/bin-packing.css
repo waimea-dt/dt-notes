@@ -22,12 +22,12 @@
     --bin-packing-comparison-equal: var(--theme-color);
     --bin-packing-comparison-different: var(--color-attention);
 
-    --bin-packing-padding: var(--padding);
-    --bin-packing-padding-small: var(--padding-small);
-    --bin-packing-padding-tiny: var(--padding-tiny);
+    --bin-packing-padding: var(--space-m);
+    --bin-packing-padding-small: var(--space-xs);
+    --bin-packing-padding-tiny: var(--space-xxs);
 
-    --bin-packing-gap: var(--gap);
-    --bin-packing-gap-small: var(--gap-small);
+    --bin-packing-gap: var(--space-m);
+    --bin-packing-gap-small: var(--space-xs);
 
     --bin-width: 50px;
     --bin-height: 250px;
@@ -55,14 +55,14 @@
 
     .bin-packing-title {
         margin: 0 0 0.25rem 0;
-        font-size: var(--font-xlarge);
+        font-size: var(--font-size-l);
         font-weight: 600;
         color: var(--plugin-header-title);
     }
 
     .bin-packing-subtitle {
         margin: 0;
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
         color: var(--plugin-header-subtitle);
         line-height: 1.4;
     }
@@ -129,7 +129,7 @@
     .bin-packing-items-label {
         display: block;
         text-wrap: nowrap;
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
         color: var(--bin-packing-label-color);
     }
 
@@ -145,22 +145,22 @@
         width: 4rem;
         padding: var(--bin-packing-padding-tiny);
         border: 1px solid var(--plugin-wrapper-border);
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
         background: var(--bin-packing-input-bg);
         color: var(--theme-color);
         font: inherit;
         font-weight: 600;
-        font-size: var(--font-base);
+        font-size: var(--font-size-m);
         text-align: center;
     }
 
     .bin-packing-combo-label {
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
         color: var(--bin-packing-label-color);
     }
 
     .bin-packing-combo-value {
-        font-size: var(--font-large);
+        font-size: var(--font-size-l);
         font-weight: 650;
         color: var(--bin-packing-value-color);
     }
@@ -195,7 +195,7 @@
         position: relative;
         background: var(--plugin-panel-bg);
         border: 1px solid var(--plugin-wrapper-border);
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
         padding: var(--bin-packing-padding);
         min-height: var(--bin-height);
         overflow-x: auto;
@@ -230,7 +230,7 @@
             flex-direction: column;
             justify-content: space-between;
             align-items: center;
-            font-size: var(--font-med);
+            font-size: var(--font-size-s);
         }
 
         .bin-packing-bin-label {
@@ -239,7 +239,7 @@
         }
 
         .bin-packing-bin-summary {
-            font-size: var(--font-small);
+            font-size: var(--font-size-xs);
             color: var(--bin-packing-muted);
             font-weight: 500;
         }
@@ -274,7 +274,7 @@
         align-items: center;
         justify-content: center;
         gap: var(--bin-packing-gap-small);
-        padding: 0 var(--padding-tiny);
+        padding: 0 var(--space-xxs);
         position: relative;
         border-bottom: 1px solid var(--plugin-wrapper-bg);
         transition: all 0.2s;
@@ -289,7 +289,7 @@
         }
 
         .bin-packing-slice-text {
-            font-size: var(--font-base);
+            font-size: var(--font-size-m);
             font-weight: 700;
             color: white;
             text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
@@ -297,7 +297,7 @@
         }
 
         .bin-packing-slice-size {
-            font-size: var(--font-small);
+            font-size: var(--font-size-xs);
             font-weight: 600;
             color: rgba(255, 255, 255, 0.8);
             text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
@@ -323,7 +323,7 @@
         display: flex;
         align-items: center;
         justify-content: flex-end;
-        font-size: var(--font-small);
+        font-size: var(--font-size-xs);
         color: var(--bin-packing-muted);
     }
 
@@ -346,7 +346,7 @@
         .bin-packing-stat {
             background: var(--bin-packing-bg-stat);
             border: 1px solid var(--plugin-wrapper-border);
-            border-radius: var(--border-radius-small);
+            border-radius: var(--border-radius-xs);
             padding: var(--bin-packing-padding-small) var(--bin-packing-padding);
             min-width: 0;
             display: flex;
@@ -363,14 +363,14 @@
         }
 
         .bin-packing-stat-label {
-            font-size: var(--font-small);
+            font-size: var(--font-size-xs);
             color: var(--bin-packing-muted);
             text-transform: uppercase;
             letter-spacing: 0.05em;
         }
 
         .bin-packing-stat-value {
-            font-size: var(--font-large);
+            font-size: var(--font-size-l);
             font-weight: 600;
             color: var(--bin-packing-value-color);
             word-wrap: break-word;
@@ -380,7 +380,7 @@
 
         .bin-packing-stat-status {
             grid-column: 1 / -1;
-            font-size: var(--font-small);
+            font-size: var(--font-size-xs);
             color: var(--bin-packing-label-color);
             line-height: 1.3;
             font-style: italic;
@@ -401,10 +401,10 @@
         padding: var(--bin-packing-padding);
         background-color: var(--plugin-panel-bg);
         border: 1px solid var(--plugin-wrapper-border);
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
 
         .bin-packing-panel-title {
-            font-size: var(--font-med);
+            font-size: var(--font-size-s);
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.06em;
@@ -415,7 +415,7 @@
         .bin-packing-item-list {
             display: flex;
             flex-wrap: wrap;
-            gap: var(--gap-small);
+            gap: var(--space-xs);
             align-items: flex-end;
         }
     }
@@ -427,7 +427,7 @@
         gap: var(--bin-packing-gap-small);
         padding: 0;
         border: 2px solid var(--plugin-wrapper-border);
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
         transition: all 0.2s;
         cursor: default;
         min-height: 2rem;
@@ -440,7 +440,7 @@
         }
 
         .bin-packing-item-tile-label {
-            font-size: var(--font-base);
+            font-size: var(--font-size-m);
             font-weight: 700;
             color: white;
             text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
@@ -449,7 +449,7 @@
         }
 
         .bin-packing-item-tile-size {
-            font-size: var(--font-small);
+            font-size: var(--font-size-xs);
             font-weight: 600;
             color: rgba(255, 255, 255, 0.85);
             text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
@@ -465,14 +465,14 @@
         padding: var(--bin-packing-padding);
         background-color: var(--plugin-panel-bg);
         border: 1px solid var(--plugin-wrapper-border);
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
 
         &[hidden] {
             display: none;
         }
 
         .bin-packing-panel-title {
-            font-size: var(--font-med);
+            font-size: var(--font-size-s);
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.06em;
@@ -493,7 +493,7 @@
         .bin-packing-comparison-item {
             background: var(--bin-packing-bg-stat);
             border: 1px solid var(--plugin-wrapper-border);
-            border-radius: var(--border-radius-small);
+            border-radius: var(--border-radius-xs);
             padding: var(--bin-packing-padding-small) var(--bin-packing-padding);
             display: flex;
             flex-direction: column;
@@ -507,14 +507,14 @@
         }
 
         .bin-packing-comparison-label {
-            font-size: var(--font-small);
+            font-size: var(--font-size-xs);
             color: var(--bin-packing-muted);
             text-transform: uppercase;
             letter-spacing: 0.05em;
         }
 
         .bin-packing-comparison-value {
-            font-size: var(--font-large);
+            font-size: var(--font-size-l);
             font-weight: 650;
             color: var(--bin-packing-value-color);
 
@@ -528,7 +528,7 @@
         }
 
         .bin-packing-comparison-meta {
-            font-size: var(--font-small);
+            font-size: var(--font-size-xs);
             color: var(--bin-packing-label-color);
             font-style: italic;
         }

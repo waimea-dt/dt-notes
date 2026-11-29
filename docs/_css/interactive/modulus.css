@@ -34,8 +34,8 @@
     --mod-clock-marker:     var(--theme-color-5);
     --mod-clock-high:       var(--highlight-color);
 
-    --mod-padding:          var(--padding);
-    --mod-padding-small:    var(--padding-small);
+    --mod-padding:          var(--space-m);
+    --mod-padding-small:    var(--space-xs);
 
 
     /* ---- Base element ---- */
@@ -235,7 +235,7 @@
         --message-gap: 0;
 
         @container (min-width: 700px) {
-            --message-gap: var(--gap-xlarge);
+            --message-gap: var(--space-xl);
         }
     }
 

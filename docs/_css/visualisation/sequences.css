@@ -6,7 +6,7 @@
     --sequence-block-border-color: var(--color-mono-3);
     --sequence-block-border-color--focus: var(--theme-color);
     --sequence-arrow-color: var(--theme-color);
-    --sequence-gap: var(--gap-large);
+    --sequence-gap: var(--space-l);
 
     /* Base layout */
     display: flex !important;
@@ -36,13 +36,13 @@
 .markdown-section .sequence > li.sequence-item {
     margin: 0;
     flex: 1;
-    padding: var(--padding-med) var(--padding);
+    padding: var(--space-s) var(--space-m);
     background-color: var(--sequence-block-back-color);
     border: 1px solid var(--sequence-block-border-color);
-    border-radius: var(--border-radius-small);
+    border-radius: var(--border-radius-xs);
     display: flex;
     flex-direction: column;
-    gap: var(--gap);
+    gap: var(--space-m);
     justify-content: flex-start;
     position: relative;
     transition: all 250ms;

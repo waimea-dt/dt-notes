@@ -14,10 +14,10 @@
     --recommendations-icon-col: var(--secondary-color-4);
     --recommendations-icon-col-hover: var(--secondary-color-6);
     --recommendations-icon-direction: column;
-    --recommendations-icon-gap: var(--gap-tiny);
-    --recommendations-icon-margin: calc(var(--recommendations-img-width) + var(--padding));
+    --recommendations-icon-gap: var(--space-xxs);
+    --recommendations-icon-margin: calc(var(--recommendations-img-width) + var(--space-m));
     --recommendations-icon-top: auto;
-    --recommendations-icon-bottom: var(--padding);
+    --recommendations-icon-bottom: var(--space-m);
     --recommendations-icon-width: var(--recommendations-icon-size);
 
     --recommendations-panel-width: 19rem;
@@ -33,7 +33,7 @@
     list-style: none;
     padding-left: 0;
     columns: 1;
-    column-gap: var(--gap-large);
+    column-gap: var(--space-l);
     width: fit-content;
     max-width: 100%;
 
@@ -48,16 +48,16 @@
     &.media,
     &.websites {
         --recommendations-panel-width: 28rem;
-        --recommendations-panel-height: calc((1 * var(--recommendations-icon-size)) + (3 * var(--padding)) + var(--recommendations-img-height) + 2px);
+        --recommendations-panel-height: calc((1 * var(--recommendations-icon-size)) + (3 * var(--space-m)) + var(--recommendations-img-height) + 2px);
 
         --recommendations-img-height: 12rem;
         --recommendations-img-width: 8rem;
-        --recommendations-img-radius: var(--border-radius-small);
+        --recommendations-img-radius: var(--border-radius-xs);
         --recommendations-img-border: 1px solid var(--recommendations-border);
         --recommendations-img-pos: static;
 
         --recommendations-icon-margin: 0;
-        --recommendations-icon-top: var(--padding);
+        --recommendations-icon-top: var(--space-m);
         --recommendations-icon-bottom: auto;
 
         columns: 1;
@@ -69,9 +69,9 @@
         @container (min-width: 26rem) {
             --recommendations-img-pos: absolute;
             --recommendations-icon-direction: row;
-            --recommendations-icon-gap: var(--gap-small);
-            --recommendations-icon-top: calc((1.5 * var(--padding) + var(--recommendations-img-height)));
-            --recommendations-icon-margin: calc(var(--recommendations-img-width) + var(--padding));
+            --recommendations-icon-gap: var(--space-xs);
+            --recommendations-icon-top: calc((1.5 * var(--space-m) + var(--recommendations-img-height)));
+            --recommendations-icon-margin: calc(var(--recommendations-img-width) + var(--space-m));
             --recommendations-icon-width: var(--recommendations-img-width);
         }
     }
@@ -87,13 +87,13 @@
         border-radius: var(--border-radius);
         background-color: var(--recommendations-item-bg);
         box-shadow: var(--box-shadow-small);
-        padding: var(--padding);
+        padding: var(--space-m);
         width: var(--recommendations-panel-width);
         max-width: 100%;
         min-height: var(--recommendations-panel-height);
         margin: 0;
         break-inside: avoid;
-        margin-bottom: var(--gap-large);
+        margin-bottom: var(--space-l);
         position: relative;
         transition: border-color 250ms;
 
@@ -118,14 +118,14 @@
         /* Heading / link styling in recommendation lists */
         >p,
         >a {
-            margin-block: var(--gap-small);
+            margin-block: var(--space-xs);
 
             &:first-of-type {
                 font-weight: 500;
                 line-height: 1.2;
-                font-size: var(--font-xlarge);
+                font-size: var(--font-size-l);
                 margin-top: 0;
-                margin-bottom: var(--gap-tiny);
+                margin-bottom: var(--space-xxs);
             }
         }
 
@@ -153,9 +153,9 @@
             border-radius: var(--recommendations-img-radius);
             border: var(--recommendations-img-border);
             position: var(--recommendations-img-pos);
-            top: var(--padding);
-            right: var(--padding);
-            margin: 0 auto var(--gap);
+            top: var(--space-m);
+            right: var(--space-m);
+            margin: 0 auto var(--space-m);
         }
 
         /* Metadata icons (free, paid, online, desktop) */
@@ -167,7 +167,7 @@
             justify-content: center;
 
             position: absolute;
-            right: var(--padding);
+            right: var(--space-m);
             top: var(--recommendations-icon-top);
             bottom: var(--recommendations-icon-bottom);
 
@@ -211,7 +211,7 @@
         /* Sub-lists within tool items */
         >ul,
         >ol {
-            margin-block: var(--gap-small);
+            margin-block: var(--space-xs);
             display: flex;
             flex-direction: column;
 
@@ -224,7 +224,7 @@
             }
 
             >li {
-                font-size: var(--font-med);
+                font-size: var(--font-size-s);
                 color: var(--recommendations-muted);
                 margin: 0;
             }
@@ -236,7 +236,7 @@
 
 .markdown-section .recommendations-filter {
     --recommendations-filter-width: 8rem;
-    --recommendations-filter-size:  var(--font-med);
+    --recommendations-filter-size:  var(--font-size-s);
     --recommendations-filter-icon:  var(--secondary-color);
     --recommendations-filter-count: var(--color-mono-5);
     --recommendations-filter-off:   var(--color-mono-5);
@@ -244,9 +244,9 @@
     --recommendations-filter-on:    var(--color-text);
 
     position: sticky;
-    top: calc(-1 * var(--gap-small));
+    top: calc(-1 * var(--space-xs));
     z-index: 1;
-    padding: var(--padding-med) var(--padding);
+    padding: var(--space-s) var(--space-m);
     font-size: var(--recommendations-filter-size);
     margin-inline: clamp(0px, 5vw, 5vw);
     box-shadow: var(--box-shadow-small);
@@ -257,7 +257,7 @@
 
     summary {
         background-color: inherit;
-        padding: var(--padding-med) var(--padding);
+        padding: var(--space-s) var(--space-m);
         color: var(--recommendations-filter-off);
 
         &::marker {
@@ -284,9 +284,9 @@
     }
 
     .recommendations-filter-list {
-        margin-top: var(--gap);
+        margin-top: var(--space-m);
         display: inline-flex;
-        gap: var(--gap-tiny) var(--gap-large);
+        gap: var(--space-xxs) var(--space-l);
         flex-wrap: wrap;
 
         label {
@@ -294,7 +294,7 @@
             min-width: var(--recommendations-filter-width);
             display: inline-flex;
             align-items: center;
-            gap: var(--gap-tiny);
+            gap: var(--space-xxs);
             cursor: pointer;
 
             svg {

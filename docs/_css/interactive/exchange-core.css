@@ -50,21 +50,21 @@
     --exchange-eve-border:          color-mix(in srgb, var(--color-attention), transparent 10%);
 
     --exchange-font-mono:           var(--font-family-mono);
-    --exchange-font-caption:        var(--font-small);
-    --exchange-font-body:           var(--font-med);
-    --exchange-font-code:           var(--font-base);
+    --exchange-font-caption:        var(--font-size-xs);
+    --exchange-font-body:           var(--font-size-s);
+    --exchange-font-code:           var(--font-size-m);
     --exchange-font-title:          1.3rem;
     --exchange-font-heading:        1.4rem;
-    --exchange-font-emphasis:       var(--font-large);
-    --exchange-font-display:        var(--font-xlarge);
-    --exchange-gap-big:             var(--gap-xlarge);
-    --exchange-gap-tiny:            var(--gap-tiny);
-    --exchange-gap:                 var(--gap);
-    --exchange-gap-small:           var(--gap-small);
-    --exchange-padding:             var(--padding);
-    --exchange-padding-med:         var(--padding-med);
-    --exchange-padding-small:       var(--padding-small);
-    --exchange-padding-tiny:        var(--padding-tiny);
+    --exchange-font-emphasis:       var(--font-size-l);
+    --exchange-font-display:        var(--font-size-l);
+    --exchange-gap-big:             var(--space-xl);
+    --exchange-gap-tiny:            var(--space-xxs);
+    --exchange-gap:                 var(--space-m);
+    --exchange-gap-small:           var(--space-xs);
+    --exchange-padding:             var(--space-m);
+    --exchange-padding-med:         var(--space-s);
+    --exchange-padding-small:       var(--space-xs);
+    --exchange-padding-tiny:        var(--space-xxs);
 
 
     /* ==================== Main Wrapper ==================== */
@@ -104,7 +104,7 @@
         }
 
         .exchange-subtitle {
-            font-size: var(--font-med);
+            font-size: var(--font-size-s);
             color: var(--exchange-text-secondary);
             line-height: 1.5;
         }
@@ -140,7 +140,7 @@
     /* ==================== General Labels ==================== */
 
     .exchange-label {
-        font-size: var(--font-small);
+        font-size: var(--font-size-xs);
         font-weight: 600;
         color: var(--exchange-text-secondary);
         text-transform: uppercase;
@@ -204,7 +204,7 @@
         width: 100%;
         background: var(--exchange-step-bg);
         border: 2px solid var(--exchange-step-border);
-        border-radius: var(--border-radius-med);
+        border-radius: var(--border-radius-s);
         padding: var(--exchange-padding-small);
         transition: all 300ms;
         opacity: 1;
@@ -336,7 +336,7 @@
     .exchange-eve {
         background: var(--exchange-eve-bg);
         border: 2px solid var(--exchange-eve-border);
-        border-radius: var(--border-radius-med);
+        border-radius: var(--border-radius-s);
         opacity: 0;
         max-height: 0;
         overflow: hidden;
@@ -383,7 +383,7 @@
             padding: var(--exchange-padding-tiny) var(--exchange-padding-small);
             background-color: var(--exchange-eve-bg);
             border: 1px solid var(--color-attention);
-            border-radius: var(--border-radius-small);
+            border-radius: var(--border-radius-xs);
             color: var(--exchange-text-primary);
         }
 
@@ -401,7 +401,7 @@
         padding: var(--exchange-padding-tiny) var(--exchange-padding-med);
         background: var(--exchange-value-bg);
         border: 2px solid var(--exchange-value-border);
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
         font-family: var(--exchange-font-mono);
         font-size: var(--exchange-font-display);
 
@@ -591,7 +591,7 @@
     /* ==================== Error States ==================== */
 
     .exchange-error {
-        padding: var(--padding-xlarge);
+        padding: var(--space-xl);
         text-align: center;
         color: var(--error-color);
         font-weight: 600;

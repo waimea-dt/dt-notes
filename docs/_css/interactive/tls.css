@@ -10,7 +10,7 @@
     --tls-chip-bg: color-mix(in srgb, var(--exchange-accent-shared), var(--exchange-step-bg) 90%);
     --tls-chip-border: var(--exchange-accent-shared);
     --tls-meta-gap: 0.35rem;
-    --tls-toggle-gap: var(--gap-tiny);
+    --tls-toggle-gap: var(--space-xxs);
     --tls-toggle-padding: 0.15rem;
     --tls-toggle-btn-padding: 0.18rem 0.55rem;
     --tls-chip-padding: 0.2rem 0.55rem;
@@ -20,7 +20,7 @@
     .tls-meta {
         display: flex;
         flex-wrap: wrap;
-        gap: var(--gap-small);
+        gap: var(--space-xs);
         justify-content: flex-end;
     }
 
@@ -83,7 +83,7 @@
         letter-spacing: 0.05em;
         background: var(--tls-code-bg);
         padding: 0.1em 0.32em;
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
         line-height: 1.3;
     }
 }

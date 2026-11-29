@@ -41,7 +41,7 @@ abbr.glossary-term {
 @media print {
     abbr.glossary-term::after {
         content: " (" attr(data-tooltip) ")";
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
         font-style: italic;
         color: var(--color-mono-5);
     }

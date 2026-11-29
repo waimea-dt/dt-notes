@@ -9,8 +9,8 @@
     --theme-toggle-color-moon:      #eee;
 
     position: absolute;
-    top: var(--space-med);
-    right: var(--space-med);
+    top: var(--space-s);
+    right: var(--space-s);
     z-index: 1;
 
     display: inline-flex;

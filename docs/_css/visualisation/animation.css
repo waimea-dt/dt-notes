@@ -48,8 +48,8 @@
     /* Title (the step 1 `#`) */
 
     .anim-title {
-        padding: var(--padding) var(--padding-large) 0;
-        font-size: var(--font-size-display);
+        padding: var(--space-m) var(--space-l) 0;
+        font-size: var(--font-size-xl);
         font-weight: var(--font-weight-heading);
         line-height: 1.2;
         color: var(--theme-color-5, var(--theme-color));
@@ -61,7 +61,7 @@
         min-height: 0;
         /* Frames the drawing away from the panel's edges, the title and the caption's line (the
            drawing's own margin only makes room for strokes on its edge, and is none when cropped) */
-        padding: var(--padding-small);
+        padding: var(--space-xs);
 
         svg {
             display: block;
@@ -178,7 +178,7 @@
 
     .anim-caption {
         display: grid;
-        padding: var(--padding-small) var(--padding-large) var(--padding);
+        padding: var(--space-xs) var(--space-l) var(--space-m);
         border-top: 1px solid var(--anim-line);
         overflow: hidden;
 
@@ -196,7 +196,7 @@
                 margin: 0;
                 padding: 0;
                 border: none;
-                font-size: var(--font-size-xlarge);
+                font-size: var(--font-size-l);
             }
 
             .anim-body > .anim-part {
@@ -204,7 +204,7 @@
                     visibility: hidden;
                 }
 
-                > :first-child { margin-top: var(--space-tiny); }
+                > :first-child { margin-top: var(--space-xxs); }
                 > :last-child { margin-bottom: 0; }
             }
 
@@ -221,12 +221,12 @@
         --anim-ctrl-color: var(--link-color);
 
         position: absolute;
-        right: var(--space-small);
-        bottom: var(--space-small);
+        right: var(--space-xs);
+        bottom: var(--space-xs);
         z-index: 3;
         display: flex;
         align-items: center;
-        gap: var(--space-small);
+        gap: var(--space-xs);
         pointer-events: none;
 
         button { pointer-events: auto; }
@@ -363,22 +363,22 @@
         inset: 0;
         z-index: 4; /* over the controls */
         overflow: auto;
-        padding: var(--padding-large) var(--padding);
+        padding: var(--space-l) var(--space-m);
         background: color-mix(in srgb, var(--color-min, #000) 92%, transparent);
         color: var(--anim-fg);
 
         .anim-help-close {
             position: absolute;
-            top: var(--space-small);
-            right: var(--space-small);
+            top: var(--space-xs);
+            right: var(--space-xs);
             display: inline-flex;
             align-items: center;
             gap: 0.4em;
-            padding: var(--space-tiny) var(--space-small);
+            padding: var(--space-xxs) var(--space-xs);
             border: 0;
             background: transparent;
             color: var(--anim-fg);
-            font-size: var(--font-size-med);
+            font-size: var(--font-size-s);
             cursor: pointer;
 
             &::after {
@@ -396,11 +396,11 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: var(--gap);
+            gap: var(--space-m);
         }
 
         .anim-help-title {
-            font-size: var(--font-size-xlarge);
+            font-size: var(--font-size-l);
         }
 
         table {
@@ -408,12 +408,12 @@
             width: auto;
             margin: 0;
             border-collapse: collapse;
-            font-size: var(--font-size-med);
+            font-size: var(--font-size-s);
         }
 
         th,
         td {
-            padding: var(--space-small) var(--space);
+            padding: var(--space-xs) var(--space-m);
             border: 1px solid var(--anim-line);
             text-align: left;
             background: color-mix(in srgb, var(--anim-bg) 70%, transparent);
@@ -452,9 +452,9 @@
     /* Teacher notes */
 
     .anim-notes {
-        padding: var(--padding-small) var(--padding-large);
+        padding: var(--space-xs) var(--space-l);
         border-top: 1px dashed var(--anim-line);
-        font-size: var(--font-size-med);
+        font-size: var(--font-size-s);
 
         /* a step's page (animation.js) */
         > div {
@@ -472,9 +472,9 @@
 
     .anim-messages {
         margin: 0;
-        padding: var(--padding-small) var(--padding-large) var(--padding-small) calc(var(--padding-large) + 1em);
+        padding: var(--space-xs) var(--space-l) var(--space-xs) calc(var(--space-l) + 1em);
         border-top: 1px solid var(--anim-line);
-        font-size: var(--font-size-small);
+        font-size: var(--font-size-xs);
         font-family: var(--font-family-mono);
 
         .anim-error { color: var(--error-color); }

@@ -9,8 +9,8 @@
     --topic-menu-icon-color:         var(--color-text);
     --topic-menu-min-width:          15rem;
     --topic-menu-icon-size:          3rem;
-    --topic-menu-spacing:            var(--gap);
-    --topic-menu-gap:                var(--gap);
+    --topic-menu-spacing:            var(--space-m);
+    --topic-menu-gap:                var(--space-m);
 
     --topic-menu-easing: linear(
         0, 1.114 8.5%, 1.296, 1.37 12.9%, 1.364, 1.315 16.2%, 0.941 24%, 0.891,
@@ -123,7 +123,7 @@
 
         > :first-child {
             color: var(--color-text);
-            font-size: var(--font-xlarge);
+            font-size: var(--font-size-l);
             font-weight: 500;
             text-align: left;
             line-height: 1.2;
@@ -152,13 +152,13 @@
         > p:not(:has(svg.icon, i.si)) {
             grid-area: description;
             color: var(--topic-menu-text-color);
-            font-size: var(--font-small);
+            font-size: var(--font-size-xs);
         }
 
         > :is(ul, ol):has(a) {
             grid-area: links;
             padding-left: 1.2em;
-            font-size: var(--font-small);
+            font-size: var(--font-size-xs);
 
             a {
                 color: var(--topic-menu-text-color);
@@ -168,7 +168,7 @@
 
         &:hover {
             box-shadow: var(--box-shadow);
-            transform: translateY(calc(-1 * var(--gap-small)));
+            transform: translateY(calc(-1 * var(--space-xs)));
             --topic-menu-text-color: var(--color-text);
             filter: brightness(1.2);
 

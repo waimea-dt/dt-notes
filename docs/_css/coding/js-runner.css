@@ -18,7 +18,7 @@
 
         pre.CodeMirror-line,
         pre.CodeMirror-line-like {
-            padding-inline: var(--padding);
+            padding-inline: var(--space-m);
         }
     }
 
@@ -72,7 +72,7 @@
 
             code {
                 display: block;
-                padding: var(--padding);
+                padding: var(--space-m);
                 border: none !important;
                 overflow-x: auto;
             }

@@ -31,7 +31,7 @@
         padding: var(--exchange-padding-small) var(--exchange-padding);
         background: color-mix(in srgb, var(--exchange-accent-public), var(--exchange-step-bg) 95%);
         border: 2px solid var(--exchange-step-border);
-        border-radius: var(--border-radius-med);
+        border-radius: var(--border-radius-s);
         text-align: center;
 
         .dh-param-label {
@@ -93,7 +93,7 @@
         font-size: var(--exchange-font-caption);
         font-family: var(--font-family-mono);
         font-weight: 500;
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
         border: 1px solid var(--dh-swatch-color-border);
         display: inline-block;
         vertical-align: middle;
@@ -104,7 +104,7 @@
     .dh-calculation {
         padding: var(--exchange-padding-small);
         background: var(--dh-formula-bg);
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
         border: 1px solid var(--exchange-step-border);
     }
 

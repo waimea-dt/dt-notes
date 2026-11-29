@@ -54,8 +54,8 @@
 
     /* Spacing */
     --sim-gap:              0.75em;
-    --sim-gap-lg:           var(--gap-med);
-    --sim-padding:          var(--padding-med);
+    --sim-gap-lg:           var(--space-s);
+    --sim-padding:          var(--space-s);
     --sim-padding-cell:     0.25em 0.5em;
 
     /* Typography */
@@ -72,14 +72,14 @@
     border-radius: var(--border-radius);
     box-shadow: var(--box-shadow);
     font-family: var(--font-family-mono);
-    font-size: var(--font-med);
+    font-size: var(--font-size-s);
 
     @container (min-width: 600px) {
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
     }
 
     @media (max-width: 768px) {
-        font-size: var(--font-small);
+        font-size: var(--font-size-xs);
         padding: calc(var(--sim-padding) * 0.75);
     }
 
@@ -96,7 +96,7 @@
     .sim-panel {
         background: var(--plugin-panel-bg);
         border: 1px solid var(--border-color);
-        border-radius: var(--border-radius-med);
+        border-radius: var(--border-radius-s);
         padding: var(--sim-padding);
 
         h4 {
@@ -128,7 +128,7 @@
     .code-listing {
         margin: 0;
         background: var(--code-bg-color, var(--color-mono-1));
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
         border: 1px solid var(--plugin-wrapper-border);
         font-family: var(--font-family-mono);
         font-size: var(--sim-font-sm);

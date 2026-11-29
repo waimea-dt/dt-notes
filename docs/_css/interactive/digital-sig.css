@@ -73,7 +73,7 @@
         padding: 0.2em 0.4em;
         background: color-mix(in srgb, var(--ds-func-color), transparent 93%);
         border-left: 2px solid var(--ds-func-color);
-        border-radius: 0 var(--border-radius-small) var(--border-radius-small) 0;
+        border-radius: 0 var(--border-radius-xs) var(--border-radius-xs) 0;
         margin: 0.3em 0 0.15em;
         line-height: 1.5;
     }
@@ -91,7 +91,7 @@
         letter-spacing: 0.06em;
         background: var(--ds-hash-bg);
         padding: 0.1em 0.35em;
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
     }
 
     .ds-key {
@@ -100,7 +100,7 @@
         letter-spacing: 0.06em;
         background: var(--ds-key-bg);
         padding: 0.1em 0.35em;
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
     }
 
     .ds-content {
@@ -108,7 +108,7 @@
         font-size: var(--exchange-font-body);
         background: var(--ds-content-bg);
         padding: 0.1em 0.35em;
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
     }
 
     .ds-tampered {
@@ -129,7 +129,7 @@
         font-family: var(--exchange-font-mono);
         font-size: var(--exchange-font-caption);
         padding: 0.25em 0.5em;
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
         margin-bottom: 0.4em;
         line-height: 1.5;
 

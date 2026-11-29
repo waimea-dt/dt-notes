@@ -151,15 +151,15 @@
 
             &::after {
                 position: absolute;
-                left: var(--gap);
-                bottom: var(--gap-small);
+                left: var(--space-m);
+                bottom: var(--space-xs);
                 content: url('../../_assets/eggs/w3c.gif');
             }
 
             &::before {
                 position: absolute;
-                left: calc(var(--gap) + 100px);
-                bottom: var(--gap-small);
+                left: calc(var(--space-m) + 100px);
+                bottom: var(--space-xs);
                 content: url('../../_assets/eggs/iexplorer.gif');
             }
         }
@@ -184,7 +184,7 @@
 
         &> :is(h1, h2) {
             display: grid;
-            gap: var(--gap);
+            gap: var(--space-m);
             align-items: center;
 
             &::before,
@@ -197,7 +197,7 @@
             &:is(h1) {
                 border: 5px outset #888;
                 background-color: #8ff;
-                padding: var(--padding);
+                padding: var(--space-m);
                 grid-template-columns: auto 1fr auto;
                 text-align: center;
 
@@ -320,11 +320,11 @@
         content: 'You are visitor number 000042 · SIGN THE GUESTBOOK';
         display: block;
         margin-top: 2rem;
-        padding: var(--padding);
+        padding: var(--space-m);
         background: #000;
         color: #ff0;
         font-family: var(--font-family-mono);
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
         text-align: center;
     }
 }
@@ -411,12 +411,12 @@
 
         .recommendations {
             --recommendations-panel-height: auto !important;
-            --recommendations-icon-margin: calc(var(--recommendations-icon-size) + var(--padding)) !important;
+            --recommendations-icon-margin: calc(var(--recommendations-icon-size) + var(--space-m)) !important;
             --recommendations-icon-width: var(--recommendations-icon-size) !important;
             --recommendations-icon-direction: column !important;
-            --recommendations-icon-gap: var(--gap-tiny) !important;
+            --recommendations-icon-gap: var(--space-xxs) !important;
             --recommendations-icon-top: auto !important;
-            --recommendations-icon-bottom: var(--padding) !important;
+            --recommendations-icon-bottom: var(--space-m) !important;
         }
     }
 }
@@ -538,7 +538,7 @@ body.effect-antigravity :is(.markdown-section>h1,
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: var(--padding);
+    padding: var(--space-m);
 
     img {
         max-width: 100%;
@@ -559,8 +559,8 @@ body.effect-antigravity :is(.markdown-section>h1,
 }
 
 .rm-message {
-    padding: var(--padding);
-    font-size: var(--font-xlarge);
+    padding: var(--space-m);
+    font-size: var(--font-size-l);
     font-family: var(--font-family-mono);
 
     &:focus-visible {
@@ -589,14 +589,14 @@ body.effect-antigravity :is(.markdown-section>h1,
 
 #achievements {
     position: absolute;
-    top: var(--gap);
-    right: var(--gap);
+    top: var(--space-m);
+    right: var(--space-m);
     display: flex;
     flex-direction: column;
-    gap: var(--gap-med);
+    gap: var(--space-s);
     align-items: flex-end;
     opacity: 0.2;
-    font-size: var(--font-small);
+    font-size: var(--font-size-xs);
     transition: all 250ms;
     z-index: 99;
 
@@ -658,7 +658,7 @@ body.effect-antigravity :is(.markdown-section>h1,
     }
 
     .secret-console {
-        margin-top: var(--gap-med);
+        margin-top: var(--space-s);
         position: relative;
         font-family: var(--font-family-mono);
 
@@ -685,7 +685,7 @@ body.effect-antigravity :is(.markdown-section>h1,
 
     .achieve-list {
         display: none;
-        padding: var(--padding-med);
+        padding: var(--space-s);
         border-radius: var(--border-radius);
         background-color: var(--color-mono-0);
         box-shadow: var(--box-shadow);
@@ -693,7 +693,7 @@ body.effect-antigravity :is(.markdown-section>h1,
 
         h4 {
             color: var(--theme-color);
-            font-size: var(--font-med);
+            font-size: var(--font-size-s);
             text-align: center;
             line-height: 1;
 
@@ -705,20 +705,20 @@ body.effect-antigravity :is(.markdown-section>h1,
         ul {
             display: grid;
             grid-template-columns: 1fr;
-            gap: var(--gap-small);
-            margin: var(--gap-med) 0 0;
+            gap: var(--space-xs);
+            margin: var(--space-s) 0 0;
             padding: 0;
             list-style: none;
 
             li {
                 border: 2px solid var(--border-color);
-                padding: var(--padding-tiny) var(--padding-small) var(--padding-tiny) var(--padding-tiny);
-                border-radius: var(--border-radius-small);
+                padding: var(--space-xxs) var(--space-xs) var(--space-xxs) var(--space-xxs);
+                border-radius: var(--border-radius-xs);
                 background-color: var(--color-bg);
                 text-align: center;
                 display: flex;
                 align-items: center;
-                gap: var(--gap-med);
+                gap: var(--space-s);
                 line-height: 1;
                 opacity: 0.5;
                 transition: all 250ms;
@@ -756,7 +756,7 @@ body.effect-antigravity :is(.markdown-section>h1,
 
     &:hover {
         opacity: 1;
-        font-size: var(--font-size-med);
+        font-size: var(--font-size-s);
 
         .achieve-toggle {
             transform: scale(1.1) rotate(5deg);

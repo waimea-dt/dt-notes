@@ -9,12 +9,12 @@
 
 .markdown-section .site-search {
     display: flex;
-    gap: var(--gap-small);
+    gap: var(--space-xs);
 
     input {
         flex: 1;
         min-width: 0;
-        padding: var(--butt-padding-block) var(--padding-med);
+        padding: var(--butt-padding-block) var(--space-s);
         border: 1px solid var(--border-color);
         border-radius: var(--border-radius);
         background: var(--form-element-bg);
@@ -26,7 +26,7 @@
 /* 404 page */
 .markdown-section .not-found {
     text-align: center;
-    padding-block: var(--padding-xlarge);
+    padding-block: var(--space-xl);
 
     & > p:first-child .icon,
     & > .icon {

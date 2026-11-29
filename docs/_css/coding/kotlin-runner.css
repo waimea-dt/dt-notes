@@ -37,12 +37,12 @@
             flex-direction: column;
 
             .code-area {
-                /* padding: var(--padding-small) var(--padding-tiny); */
+                /* padding: var(--space-xs) var(--space-xxs); */
                 border-radius: var(--border-radius) var(--border-radius) 0 0;
             }
 
             .code-output {
-                padding: var(--padding) var(--padding-large) !important;
+                padding: var(--space-m) var(--space-l) !important;
                 line-height: var(--code-output-line-height);
             }
 

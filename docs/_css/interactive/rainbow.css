@@ -60,7 +60,7 @@
     }
 
     .rt-label {
-        font-size: var(--font-small);
+        font-size: var(--font-size-xs);
         font-weight: 600;
         letter-spacing: 0.07em;
         text-transform: uppercase;
@@ -82,7 +82,7 @@
         padding: 0.5em 0.75em;
         color: var(--color-text);
         font-family: var(--rt-font-mono);
-        font-size: var(--font-small);
+        font-size: var(--font-size-xs);
         transition: border-color 150ms, box-shadow 150ms;
 
         &:hover {
@@ -123,7 +123,7 @@
     }
 
     .rt-section-note {
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
         font-weight: 400;
         letter-spacing: 0.03em;
         text-transform: none;
@@ -217,13 +217,13 @@
 
     .rt-cell-num {
         color: var(--rt-note-color);
-        font-size: var(--font-small);
+        font-size: var(--font-size-xs);
         text-align: right;
     }
 
     .rt-cell-hash {
         font-family: var(--rt-font-mono);
-        font-size: var(--font-small);
+        font-size: var(--font-size-xs);
     }
 
     /* Copy button in SHA-256 column header */
@@ -249,7 +249,7 @@
         margin: 0.4em 1.5em 1.25em;
         padding: 0.65em 1em;
         border-radius: calc(var(--border-radius) * 0.75);
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
         display: none;
         align-items: center;
         flex-wrap: wrap;
@@ -277,7 +277,7 @@
         }
     }
 
-    .rt-result-icon   { font-size: var(--font-large); }
+    .rt-result-icon   { font-size: var(--font-size-m); }
     .rt-result-label  { font-weight: 600; }
 
     .rt-result-value {
@@ -287,7 +287,7 @@
     }
 
     .rt-result-note {
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
         color: var(--rt-hint-color);
         width: 100%;
     }

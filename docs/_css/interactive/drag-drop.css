@@ -15,14 +15,14 @@
     --drag-drop-item-correct-border: color-mix(in srgb, var(--color-good), transparent 0%);
     --drag-drop-item-wrong-border: color-mix(in srgb, var(--color-attention), transparent 0%);
 
-    --drag-drop-gap: var(--gap);
-    --drag-drop-gap-med: var(--gap-med);
-    --drag-drop-gap-small: var(--gap-small);
-    --drag-drop-gap-tiny: var(--gap-tiny);
-    --drag-drop-padding: var(--padding);
-    --drag-drop-padding-med: var(--padding-med);
-    --drag-drop-padding-small: var(--padding-small);
-    --drag-drop-padding-tiny: var(--padding-tiny);
+    --drag-drop-gap: var(--space-m);
+    --drag-drop-gap-med: var(--space-s);
+    --drag-drop-gap-small: var(--space-xs);
+    --drag-drop-gap-tiny: var(--space-xxs);
+    --drag-drop-padding: var(--space-m);
+    --drag-drop-padding-med: var(--space-s);
+    --drag-drop-padding-small: var(--space-xs);
+    --drag-drop-padding-tiny: var(--space-xxs);
 
     --drag-drop-list-gap: var(--drag-drop-gap-tiny);
     --drag-drop-list-padding: var(--drag-drop-padding-med);
@@ -86,7 +86,7 @@
 
             .drag-drop-subtitle {
                 margin: 0;
-                font-size: var(--font-med);
+                font-size: var(--font-size-s);
                 color: var(--plugin-header-subtitle);
             }
         }
@@ -292,7 +292,7 @@
                             width: 1.5rem;
                             height: 1.5rem;
                             border: 1px solid var(--plugin-wrapper-border);
-                            border-radius: var(--border-radius-small);
+                            border-radius: var(--border-radius-xs);
                             background-color: var(--color-mono-2);
                             color: var(--drag-drop-border-high);
                             padding: 0;

@@ -27,14 +27,14 @@
     margin: var(--margin-block) 0;
 
     .hasher-label {
-        font-size: var(--font-small);
+        font-size: var(--font-size-xs);
         font-weight: 600;
         letter-spacing: 0.07em;
         text-transform: uppercase;
         color: var(--hasher-label-color);
         display: flex;
         align-items: center;
-        gap: var(--gap-tiny);
+        gap: var(--space-xxs);
         flex-wrap: wrap;
     }
 
@@ -42,11 +42,11 @@
         background: var(--plugin-wrapper-bg);
         border: 2px solid var(--plugin-wrapper-border);
         border-radius: var(--border-radius);
-        padding: var(--padding);
+        padding: var(--space-m);
         box-shadow: var(--box-shadow);
         display: flex;
         flex-direction: column;
-        gap: var(--gap-med);
+        gap: var(--space-s);
         align-items: stretch;
 
         @container (min-width: 700px) {
@@ -56,7 +56,7 @@
             &:has(.hasher-salted-input-display:not([hidden])) {
                 .hasher-arrow {
                     align-self: flex-end;
-                    margin-bottom: var(--gap);
+                    margin-bottom: var(--space-m);
                 }
             }
         }
@@ -65,7 +65,7 @@
         .hasher-output-section {
             display: flex;
             flex-direction: column;
-            gap: var(--gap-small);
+            gap: var(--space-xs);
         }
 
         .hasher-input-section {
@@ -79,9 +79,9 @@
                 background: var(--hasher-input-bg);
                 border: 2px solid var(--hasher-input-border);
                 border-radius: calc(var(--border-radius) * 0.75);
-                padding: var(--padding-small) var(--padding);
+                padding: var(--space-xs) var(--space-m);
                 color: var(--color-text);
-                font-size: var(--font-base);
+                font-size: var(--font-size-m);
                 font-family: var(--font-family);
                 transition: border-color 150ms, box-shadow 150ms;
 
@@ -99,17 +99,17 @@
             .hasher-salt-row {
                 display: flex;
                 align-items: center;
-                gap: var(--gap-small);
+                gap: var(--space-xs);
                 flex-wrap: wrap;
-                margin-top: var(--gap-tiny);
+                margin-top: var(--space-xxs);
 
                 &[hidden] { display: none; }
 
                 .hasher-salt-toggle {
                     display: flex;
                     align-items: center;
-                    gap: var(--gap-small);
-                    font-size: var(--font-med);
+                    gap: var(--space-xs);
+                    font-size: var(--font-size-s);
                     color: var(--hasher-label-color);
                     cursor: pointer;
                     user-select: none;
@@ -123,7 +123,7 @@
                 .hasher-salt-display {
                     display: flex;
                     align-items: center;
-                    gap: var(--gap-small);
+                    gap: var(--space-xs);
                     flex-wrap: wrap;
 
                     &[hidden] {
@@ -133,12 +133,12 @@
                     .hasher-salt-value {
                         color: var(--hasher-salt-color);
                         letter-spacing: 0.05em;
-                        padding: var(--padding-small);
+                        padding: var(--space-xs);
                     }
 
                     .hasher-salt-refresh-btn {
                         --butt-action-color: var(--hasher-salt-color);
-                        font-size: var(--font-tiny);
+                        font-size: var(--font-size-xxs);
                     }
                 }
 
@@ -146,8 +146,8 @@
                     width: 100%;
                     display: flex;
                     flex-direction: column;
-                    gap: var(--gap-tiny);
-                    margin-top: var(--gap-tiny);
+                    gap: var(--space-xxs);
+                    margin-top: var(--space-xxs);
                     background: transparent;
                     border: none;
                     border-radius: 0;
@@ -162,7 +162,7 @@
                         flex-wrap: wrap;
                         align-items: center;
                         gap: 0;
-                        padding: var(--padding-med);
+                        padding: var(--space-s);
                         letter-spacing: 0.05em;
                         margin: 0;
                         border: 1px solid var(--hasher-input-border);
@@ -199,7 +199,7 @@
 
             @container (min-width: 700px) {
                 align-self: flex-start;
-                margin-top: var(--gap-large);
+                margin-top: var(--space-l);
 
                 &::after {
                     content: '→';
@@ -212,7 +212,7 @@
             background: var(--plugin-panel-bg);
             border: 1px solid var(--hasher-output-accent);
             border-radius: var(--border-radius);
-            padding: var(--padding-med) var(--padding);
+            padding: var(--space-s) var(--space-m);
 
             @container (min-width: 700px) {
                 flex: 1;
@@ -220,11 +220,11 @@
 
             .hasher-copy-btn {
                 margin-left: auto;
-                font-size: var(--font-tiny);
+                font-size: var(--font-size-xxs);
             }
 
             .hasher-label-note {
-                font-size: var(--font-med);
+                font-size: var(--font-size-s);
                 font-weight: 400;
                 letter-spacing: 0.03em;
                 text-transform: none;
@@ -235,7 +235,7 @@
                 min-height: 1.75em;
                 display: flex;
                 flex-direction: column;
-                gap: var(--gap-small);
+                gap: var(--space-xs);
                 align-items: flex-start;
             }
 
@@ -244,8 +244,8 @@
                 color: var(--hasher-hash-color);
                 display: flex;
                 flex-wrap: wrap;
-                gap: var(--gap-small) var(--gap) !important;
-                padding: var(--padding-small) !important;
+                gap: var(--space-xs) var(--space-m) !important;
+                padding: var(--space-xs) !important;
                 justify-content: center;
                 align-items: center;
                 min-height: 5em;
@@ -271,7 +271,7 @@
         .hasher-history {
             display: flex;
             flex-direction: column;
-            gap: var(--gap-tiny);
+            gap: var(--space-xxs);
 
             @container (min-width: 700px) {
                 width: 100%;
@@ -286,7 +286,7 @@
             }
 
             .hasher-history-note {
-                font-size: var(--font-med);
+                font-size: var(--font-size-s);
                 font-weight: 400;
                 letter-spacing: 0.03em;
                 text-transform: none;
@@ -306,7 +306,7 @@
                     display: block;
                     font-family: var(--hasher-font-mono);
                     font-size: 1rem;
-                    padding: var(--padding-small);
+                    padding: var(--space-xs);
                     border: none;
                     height: 15em;
                     white-space: pre;

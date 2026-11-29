@@ -35,11 +35,11 @@
 
     --sub-cipher-chart-bg: var(--color-mono-0);
 
-    --sub-cipher-padding: var(--padding);
-    --sub-cipher-padding-small: var(--padding-small);
-    --sub-cipher-padding-tiny: var(--padding-tiny);
-    --sub-cipher-gap: var(--gap);
-    --sub-cipher-gap-small: var(--gap-small);
+    --sub-cipher-padding: var(--space-m);
+    --sub-cipher-padding-small: var(--space-xs);
+    --sub-cipher-padding-tiny: var(--space-xxs);
+    --sub-cipher-gap: var(--space-m);
+    --sub-cipher-gap-small: var(--space-xs);
 
     display: block;
     margin: var(--margin-block) 0;
@@ -71,11 +71,11 @@
         .sub-cipher-header-text {
             display: flex;
             flex-direction: column;
-            gap: var(--gap-tiny);
+            gap: var(--space-xxs);
 
             .sub-cipher-title {
                 margin: 0;
-                font-size: var(--font-xlarge);
+                font-size: var(--font-size-l);
                 font-weight: 600;
                 color: var(--sub-cipher-title-color);
 
@@ -86,7 +86,7 @@
 
             .sub-cipher-subtitle {
                 margin: 0 !important;
-                font-size: var(--font-med);
+                font-size: var(--font-size-s);
                 color: var(--sub-cipher-subtitle-color);
             }
         }
@@ -107,7 +107,7 @@
                 gap: var(--sub-cipher-gap-small);
 
                 .sub-cipher-label {
-                    font-size: var(--font-med);
+                    font-size: var(--font-size-s);
                     font-weight: 600;
                     color: var(--sub-cipher-label-color);
                 }
@@ -115,10 +115,10 @@
                 .sub-cipher-key-input {
                     padding: var(--sub-cipher-padding-tiny);
                     font-family: var(--font-family-mono);
-                    font-size: var(--font-base);
+                    font-size: var(--font-size-m);
                     background: var(--sub-cipher-bg-textarea);
                     border: 1px solid var(--sub-cipher-input-border);
-                    border-radius: var(--border-radius-small);
+                    border-radius: var(--border-radius-xs);
                     color: var(--color-text);
                     transition: border-color 0.2s;
 
@@ -154,7 +154,7 @@
 
         .sub-cipher-section-title {
             margin: 0;
-            font-size: var(--font-base);
+            font-size: var(--font-size-m);
             font-weight: 600;
             color: var(--sub-cipher-label-color);
         }
@@ -178,7 +178,7 @@
                 gap: var(--sub-cipher-gap-small);
 
                 .sub-cipher-io-label {
-                    font-size: var(--font-med);
+                    font-size: var(--font-size-s);
                     font-weight: 600;
                     text-transform: uppercase;
                     letter-spacing: 0.5px;
@@ -189,11 +189,11 @@
                     width: 100%;
                     padding: var(--sub-cipher-padding-small) var(--sub-cipher-padding);
                     font-family: var(--font-family-mono);
-                    font-size: var(--font-base);
+                    font-size: var(--font-size-m);
                     line-height: 1.3;
                     background: var(--sub-cipher-bg-textarea);
                     border: 1px solid var(--sub-cipher-border);
-                    border-radius: var(--border-radius-small);
+                    border-radius: var(--border-radius-xs);
                     color: var(--color-text);
                     resize: vertical;
                     min-height: 3rem;
@@ -256,7 +256,7 @@
                 gap: var(--sub-cipher-gap-small);
                 padding: var(--sub-cipher-gap-small) var(--sub-cipher-gap);
                 border: 1px solid var(--sub-cipher-border);
-                border-radius: var(--border-radius-small);
+                border-radius: var(--border-radius-xs);
                 background-color: var(--sub-cipher-chart-bg);
 
                 @container (min-width: 768px) {
@@ -265,7 +265,7 @@
 
                 .sub-cipher-frequency-title {
                     margin: 0;
-                    font-size: var(--font-med);
+                    font-size: var(--font-size-s);
                     font-weight: 600;
                     color: var(--sub-cipher-label-color);
                 }
@@ -322,7 +322,7 @@
                     background: var(--sub-cipher-grid-bg);
                     border-radius: var(--border-radius);
                     padding: var(--sub-cipher-padding-small);
-                    gap: var(--gap-tiny);
+                    gap: var(--space-xxs);
                     min-width: fit-content;
                     width: 100%;
 
@@ -334,23 +334,23 @@
                             display: flex;
                             align-items: center;
                             /* justify-content: center; */
-                            gap: var(--gap-tiny);
+                            gap: var(--space-xxs);
                             flex-wrap: wrap;
 
                             .sub-cipher-grid-keystream-label {
-                                font-size: var(--font-med);
+                                font-size: var(--font-size-s);
                                 font-weight: 600;
                                 color: var(--sub-cipher-label-color);
-                                margin-right: var(--space-tiny);
+                                margin-right: var(--space-xxs);
                             }
 
                             .sub-cipher-grid-keystream-char {
                                 display: inline-block;
-                                padding: 0.2rem var(--padding-small);
+                                padding: 0.2rem var(--space-xs);
                                 background: var(--color-mono-0);
-                                border-radius: var(--border-radius-small);
+                                border-radius: var(--border-radius-xs);
                                 font-family: var(--font-family-mono);
-                                font-size: var(--font-med);
+                                font-size: var(--font-size-s);
                                 font-weight: 600;
                                 color: var(--sub-cipher-label-color);
                                 transition: all 0.2s;
@@ -365,9 +365,9 @@
                             }
 
                             .sub-cipher-grid-keystream-shift {
-                                font-size: var(--font-med);
+                                font-size: var(--font-size-s);
                                 /* color: var(--sub-cipher-muted); */
-                                margin-left: var(--space-med);
+                                margin-left: var(--space-s);
                                 font-weight: 500;
                             }
                         }
@@ -402,16 +402,16 @@
                         }
 
                         .sub-cipher-grid-label {
-                            font-size: var(--font-med);
+                            font-size: var(--font-size-s);
                             font-weight: 600;
                             color: var(--sub-cipher-muted);
                             min-width: 4rem;
                             text-align: right;
-                            padding-right: var(--padding-small);
+                            padding-right: var(--space-xs);
 
                             @container (max-width: 600px) {
                                 min-width: 3rem;
-                                font-size: var(--font-tiny);
+                                font-size: var(--font-size-xxs);
                             }
                         }
 
@@ -423,9 +423,9 @@
                             align-items: center;
                             justify-content: center;
                             background: var(--sub-cipher-grid-cell-bg);
-                            border-radius: var(--border-radius-small);
+                            border-radius: var(--border-radius-xs);
                             font-family: var(--font-family-mono);
-                            font-size: var(--font-med);
+                            font-size: var(--font-size-s);
                             font-weight: 600;
                             transition: background-color 0.2s, transform 0.2s;
                             cursor: default;
@@ -453,7 +453,7 @@
                             @container (max-width: 600px) {
                                 width: 1.5rem;
                                 height: 1.5rem;
-                                font-size: var(--font-small);
+                                font-size: var(--font-size-xs);
                             }
                         }
                     }

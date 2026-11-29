@@ -23,7 +23,7 @@
     /* Card dimensions */
     --flash-card-width:             40rem;
     --flash-card-aspect:            16/9;
-    --flash-card-padding:           var(--padding);
+    --flash-card-padding:           var(--space-m);
 
     /* Animation */
     --flash-flip-time:              300ms;

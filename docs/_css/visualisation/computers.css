@@ -8,7 +8,7 @@
     min-height: 100%;
     width: 100%;
     margin-top: 0;
-    padding-block: var(--gap-large);
+    padding-block: var(--space-l);
     align-items: center;
     justify-content: center;
 }
@@ -104,14 +104,14 @@
         input {
             background-color: color-mix(in srgb, var(--computer-text-inv-color), transparent 80%) !important;
             border: 1px solid currentColor !important;
-            border-radius: var(--border-radius-small);
+            border-radius: var(--border-radius-xs);
             margin-block: 0.25em;
         }
 
         button {
             background-color: color-mix(in srgb, var(--computer-text-color), transparent 80%) !important;
             border: 1px solid currentColor !important;
-            border-radius: var(--border-radius-small);
+            border-radius: var(--border-radius-xs);
             padding-block: 0.25em;
             width: fit-content;
 
@@ -121,7 +121,7 @@
         }
 
         ol {
-            margin-left: var(--gap);
+            margin-left: var(--space-m);
         }
     }
 

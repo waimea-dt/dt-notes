@@ -45,21 +45,21 @@
     --directive-header-color:   var(--secondary-color-6);
 
     /* Font sizes (em units relative to base) */
-    --font-size-xs: 0.88em;   /* Extra small - labels, line numbers */
-    --font-size-sm: 0.94em;   /* Small - flags, stats, phase labels */
-    --font-size-base: 1em;    /* Base - buttons, controls, headers */
-    --font-size-lg: 1.18em;   /* Large - icons */
+    --cpu-sim-font-size-xs: 0.88em;   /* Extra small - labels, line numbers */
+    --cpu-sim-font-size-sm: 0.94em;   /* Small - flags, stats, phase labels */
+    --cpu-sim-font-size-base: 1em;    /* Base - buttons, controls, headers */
+    --cpu-sim-font-size-lg: 1.18em;   /* Large - icons */
 
     /* Padding (em units - scale with font size) */
-    --padding-cell: 0.25em 0.5em;        /* Cells: memory, registers, flags, control registers */
-    --padding-button: 0.3em 0.6em 0.5em; /* Buttons, controls, dropdowns */
-    --padding-code-line: 0.1em 0.5em;    /* Code display lines */
-    --padding-panel: 0.8em;              /* Panel containers */
+    --cpu-sim-padding-cell: 0.25em 0.5em;        /* Cells: memory, registers, flags, control registers */
+    --cpu-sim-padding-button: 0.3em 0.6em 0.5em; /* Buttons, controls, dropdowns */
+    --cpu-sim-padding-code-line: 0.1em 0.5em;    /* Code display lines */
+    --cpu-sim-padding-panel: 0.8em;              /* Panel containers */
 
     /* Gap (rem units - consistent spacing) */
-    --gap-tight: 0.3em;      /* Between cells in lists */
-    --gap-normal: 0.5em;     /* Standard inline spacing */
-    --gap-large: 0.5em;      /* Between major sections */
+    --cpu-sim-gap-tight: 0.3em;      /* Between cells in lists */
+    --cpu-sim-gap-normal: 0.5em;     /* Standard inline spacing */
+    --cpu-sim-gap-large: 0.5em;      /* Between major sections */
 
     /* Margin (rare cases where gap cannot be used) */
     --margin-header: 0.75em; /* Panel headers */
@@ -71,14 +71,14 @@
     background: color-mix(in srgb, var(--error-color), var(--color-bg) 85%);
     border: 2px solid var(--error-color);
     border-radius: var(--border-radius);
-    padding: var(--padding);
+    padding: var(--space-m);
     margin: var(--margin-block) 0;
     font-family: var(--font-family-mono);
 
     .error-title {
         color: var(--error-color);
         display: block;
-        margin-bottom: var(--space-small);
+        margin-bottom: var(--space-xs);
         font-size: 1.1em;
         font-weight: 700;
     }
@@ -95,18 +95,18 @@
 .markdown-section .cpu-simulator {
     container-type: inline-size;
     margin: var(--margin-block) 0;
-    padding: var(--gap-large);
+    padding: var(--cpu-sim-gap-large);
     background: var(--plugin-wrapper-bg);
     border: 1px solid var(--plugin-wrapper-border);
     border-radius: var(--border-radius);
     box-shadow: var(--box-shadow);
     font-family: var(--font-family-mono);
-    font-size: var(--font-small);
+    font-size: var(--font-size-xs);
 
     @container (min-width: 600px) {
-        --padding-panel: 1em;
-        --gap-large: 1em;
-        font-size: var(--font-med);
+        --cpu-sim-padding-panel: 1em;
+        --cpu-sim-gap-large: 1em;
+        font-size: var(--font-size-s);
     }
 
     .cpu-sim-grid {
@@ -117,7 +117,7 @@
             "state memory"
             "controls controls"
             "status status";
-        gap: var(--gap-large);
+        gap: var(--cpu-sim-gap-large);
 
         .cpu-register .reg-alt-value,
         .cpu-btn .btn-text {
@@ -165,30 +165,30 @@
         background: var(--plugin-panel-bg);
         border: 1px solid var(--border-color);
         border-radius: calc(var(--border-radius) / 2);
-        padding: var(--padding-panel);
+        padding: var(--cpu-sim-padding-panel);
         overflow: auto;
 
         h4 {
             margin: 0 0 var(--margin-header) 0;
-            font-size: var(--font-size-base);
+            font-size: var(--cpu-sim-font-size-base);
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             color: var(--section-header-color);
-            /* padding-bottom: var(--gap-normal); */
+            /* padding-bottom: var(--cpu-sim-gap-normal); */
         }
     }
 
     .cpu-sim-section {
-        margin-bottom: var(--gap-large);
+        margin-bottom: var(--cpu-sim-gap-large);
 
         &:last-child {
             margin-bottom: 0;
         }
 
         h4 {
-            font-size: var(--font-size-xs);
-            /* margin-bottom: var(--gap-normal); */
+            font-size: var(--cpu-sim-font-size-xs);
+            /* margin-bottom: var(--cpu-sim-gap-normal); */
         }
     }
 
@@ -197,14 +197,14 @@
     .cpu-control {
         display: flex;
         flex-direction: column;
-        gap: var(--gap-normal);
+        gap: var(--cpu-sim-gap-normal);
     }
 
     .control-register {
         display: grid;
         grid-template-columns: 2em 1fr;
-        gap: var(--gap-normal);
-        padding: var(--padding-cell);
+        gap: var(--cpu-sim-gap-normal);
+        padding: var(--cpu-sim-padding-cell);
         background: var(--color-mono-1);
         border: 1px solid var(--border-color);
         border-radius: calc(var(--border-radius) / 2);
@@ -219,7 +219,7 @@
         .reg-label {
             font-weight: 700;
             color: var(--register-label-color);
-            font-size: var(--font-size-xs);
+            font-size: var(--cpu-sim-font-size-xs);
         }
 
         .reg-value {
@@ -235,14 +235,14 @@
     .cpu-registers {
         display: flex;
         flex-direction: column;
-        gap: var(--gap-tight);
+        gap: var(--cpu-sim-gap-tight);
     }
 
     .cpu-register {
         display: grid;
         grid-template-columns: 2em 2.5em 1fr;
-        gap: var(--gap-normal);
-        padding: var(--padding-cell);
+        gap: var(--cpu-sim-gap-normal);
+        padding: var(--cpu-sim-padding-cell);
         background: var(--color-mono-1);
         border: 1px solid var(--border-color);
         border-radius: calc(var(--border-radius) / 2);
@@ -259,7 +259,7 @@
         .reg-label {
             font-weight: 700;
             color: var(--register-label-color);
-            font-size: var(--font-size-xs);
+            font-size: var(--cpu-sim-font-size-xs);
         }
 
         .reg-value {
@@ -269,7 +269,7 @@
         }
 
         .reg-alt-value {
-            font-size: var(--font-size-xs);
+            font-size: var(--cpu-sim-font-size-xs);
             color: var(--color-mono-6);
             font-family: var(--font-family-mono);
 
@@ -284,16 +284,16 @@
     .cpu-flags {
         display: flex;
         flex-wrap: wrap;
-        gap: var(--gap-normal);
+        gap: var(--cpu-sim-gap-normal);
     }
 
     .cpu-flag {
-        padding: var(--padding-button);
+        padding: var(--cpu-sim-padding-button);
         background: var(--flag-inactive-bg);
         border: 1px solid var(--border-color);
         border-radius: calc(var(--border-radius) / 2);
         font-family: var(--font-family-mono);
-        font-size: var(--font-size-sm);
+        font-size: var(--cpu-sim-font-size-sm);
         transition: all 0.3s ease;
 
         &.active {
@@ -312,7 +312,7 @@
     .memory-display {
         display: flex;
         flex-direction: column;
-        gap: var(--gap-tight);
+        gap: var(--cpu-sim-gap-tight);
         max-height: 300px;
         overflow-y: auto;
 
@@ -325,8 +325,8 @@
         display: grid;
         grid-template-columns: 2.5em 2.5em 1fr;
         align-items: center;
-        gap: var(--gap-normal);
-        padding: var(--padding-cell);
+        gap: var(--cpu-sim-gap-normal);
+        padding: var(--cpu-sim-padding-cell);
         background: var(--color-mono-1);
         border: 1px solid var(--border-color);
         border-radius: calc(var(--border-radius) / 2);
@@ -339,14 +339,14 @@
         }
 
         .mem-addr {
-            font-size: var(--font-size-xs);
+            font-size: var(--cpu-sim-font-size-xs);
             color: var(--memory-addr-color);
             font-weight: 600;
             text-align: left;
         }
 
         .mem-label {
-            font-size: var(--font-size-xs);
+            font-size: var(--cpu-sim-font-size-xs);
             color: var(--color-mono-6);
             font-weight: 600;
             font-style: italic;
@@ -359,7 +359,7 @@
             font-family: var(--font-family-mono);
             font-weight: 600;
             color: var(--memory-value-color);
-            font-size: var(--font-size-base);
+            font-size: var(--cpu-sim-font-size-base);
             text-align: left;
         }
     }
@@ -371,21 +371,21 @@
         border-radius: calc(var(--border-radius) / 2);
         padding-block: 0.4em;
         font-family: var(--font-family-mono);
-        font-size: var(--font-size-xs);
+        font-size: var(--cpu-sim-font-size-xs);
         max-height: 400px;
         overflow-y: auto;
 
         @container (min-width: 600px) {
-            font-size: var(--font-size-base);
+            font-size: var(--cpu-sim-font-size-base);
         }
     }
 
     .code-line {
         display: grid;
         grid-template-columns: 0.75em 2em 4em 1fr;
-        gap: var(--gap-normal);
+        gap: var(--cpu-sim-gap-normal);
         align-items: center;
-        padding: var(--padding-code-line);
+        padding: var(--cpu-sim-padding-code-line);
         border-left: 3px solid transparent;
         transition: all 0.2s ease;
         color: var(--code-instruction-color);
@@ -434,7 +434,7 @@
             margin-bottom: 0.5em;
 
             &:not(:first-of-type) {
-                margin-top: var(--space);
+                margin-top: var(--space-m);
             }
 
             .line-code {
@@ -462,7 +462,7 @@
 
         .line-num {
             color: var(--code-linenum-color);
-            font-size: var(--font-size-xs);
+            font-size: var(--cpu-sim-font-size-xs);
             text-align: left;
         }
 
@@ -532,8 +532,8 @@
     .cpu-sim-status {
         display: flex;
         flex-direction: column;
-        gap: var(--gap-normal);
-        padding: var(--padding-panel);
+        gap: var(--cpu-sim-gap-normal);
+        padding: var(--cpu-sim-padding-panel);
         background: var(--color-mono-min);
         border: 1px solid var(--border-color);
         border-radius: calc(var(--border-radius) / 2);
@@ -544,7 +544,7 @@
         align-items: center;
         justify-content: space-between;
         flex-wrap: wrap;
-        gap: var(--gap-normal);
+        gap: var(--cpu-sim-gap-normal);
     }
 
     .status-phase {
@@ -555,12 +555,12 @@
         .phase-label {
             font-weight: 600;
             color: var(--status-secondary-color);
-            font-size: var(--font-size-sm);
+            font-size: var(--cpu-sim-font-size-sm);
         }
     }
 
     .status-cycle {
-        font-size: var(--font-size-sm);
+        font-size: var(--cpu-sim-font-size-sm);
         color: var(--status-secondary-color);
         white-space: nowrap;
 
@@ -573,15 +573,15 @@
     .phase-indicator {
         display: flex;
         align-items: center;
-        gap: var(--gap-normal);
+        gap: var(--cpu-sim-gap-normal);
     }
 
     .phase-step {
-        padding: var(--padding-button);
+        padding: var(--cpu-sim-padding-button);
         background: var(--color-mono-1);
         border: 1px solid var(--border-color);
         border-radius: calc(var(--border-radius) / 2);
-        font-size: var(--font-size-xs);
+        font-size: var(--cpu-sim-font-size-xs);
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.03em;
@@ -618,10 +618,10 @@
     }
 
     .status-message {
-        padding: var(--padding-cell);
+        padding: var(--cpu-sim-padding-cell);
         background: var(--color-mono-1);
         border-radius: calc(var(--border-radius) / 2);
-        font-size: var(--font-size-base);
+        font-size: var(--cpu-sim-font-size-base);
         color: var(--status-text-color);
     }
 
@@ -629,12 +629,12 @@
 
     .cpu-sim-controls {
         display: flex;
-        gap: var(--gap-normal);
+        gap: var(--cpu-sim-gap-normal);
         flex-direction: row;
         flex-wrap: wrap;
         align-items: center;
         justify-content: flex-start;
-        padding: var(--padding-panel);
+        padding: var(--cpu-sim-padding-panel);
         background: var(--color-mono-min);
         border: 1px solid var(--border-color);
         border-radius: calc(var(--border-radius) / 2);
@@ -642,10 +642,10 @@
 
     .cpu-btn {
         min-width: 3em;
-        gap: var(--gap-normal);
+        gap: var(--cpu-sim-gap-normal);
 
         .btn-icon {
-            font-size: var(--font-size-lg);
+            font-size: var(--cpu-sim-font-size-lg);
             line-height: 1;
         }
     }
@@ -653,8 +653,8 @@
     .cpu-speed-control {
         display: flex;
         align-items: center;
-        gap: var(--gap-normal);
-        font-size: var(--font-size-base);
+        gap: var(--cpu-sim-gap-normal);
+        font-size: var(--cpu-sim-font-size-base);
         margin-left: auto;
 
         label {
@@ -668,13 +668,13 @@
     }
 
     .cpu-speed-select {
-        padding: var(--padding-button);
+        padding: var(--cpu-sim-padding-button);
         background: var(--color-mono-min);
         border: 1px solid var(--border-color);
         border-radius: calc(var(--border-radius) / 2);
         color: var(--color-text);
         font-family: inherit;
-        font-size: var(--font-size-base);
+        font-size: var(--cpu-sim-font-size-base);
         cursor: pointer;
 
         &:hover {

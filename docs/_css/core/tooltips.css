@@ -11,11 +11,11 @@
     position: fixed;
     top: 0;
     left: 0;
-    padding: var(--padding-small) 0.7rem var(--padding-small) 2.2rem;
+    padding: var(--space-xs) 0.7rem var(--space-xs) 2.2rem;
 
     background: var(--tooltip-back-color);
     color: var(--tooltip-text-color);
-    font-size: var(--font-med);
+    font-size: var(--font-size-s);
     font-weight: normal;
     line-height: 1.4;
     border: 2px solid var(--tooltip-border-color);
@@ -23,7 +23,7 @@
     box-shadow: var(--box-shadow);
 
     /* Text wrapping with viewport constraint */
-    max-width: min(25ch, calc(100vw - var(--space-xlarge)));
+    max-width: min(25ch, calc(100vw - var(--space-xl)));
     width: max-content;
     white-space: normal;
     text-align: left;
@@ -41,7 +41,7 @@
         content: "";
         position: absolute;
         top: 0.6em;
-        left: var(--space-small);
+        left: var(--space-xs);
         height: 1.2rem;
         width: 1.2rem;
         mask-image: var(--butt-icon-info);

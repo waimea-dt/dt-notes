@@ -17,7 +17,8 @@ For files in `docs/_plugins` and `docs/_css`, plus their `docs/_tests` pages and
     - Don't override other plugins' behaviour. Use unique namespaces/prefixes for plugin-specific logic.
 - CSS:
     - Use the global vars in `docs/_css/core/theme.css` (colours, spacing, buttons, etc.) before plugin-specific styles.
-    - If needed, scope local CSS vars to the plugin's root container, e.g. `.markdown-section diffie-hellman { ... }`.
+    - Use the tokens directly: `--space-xxxs/xxs/xs/s/m/l/xl` for any gap, padding or margin, `--font-size-xxs/xs/s/m/l/xl/xxl` (Docsify's names plus `xxs`), `--border-radius-xs/s` / `--border-radius`. No plugin-prefixed copies of them (`--x-gap-small: var(--space-xs)`), and never redefine a global token locally.
+    - If needed, scope local CSS vars to the plugin's root container, e.g. `.markdown-section diffie-hellman { ... }`. Local vars are for values the plugin genuinely owns (state colours, sizes of its own parts).
 - Content: complexity notation in HTML with uppercase N, not LaTeX - **O(N)**, **O(N<sup>2</sup>)**, **O(log N)**, **O(N log N)**, **O(2<sup>N</sup>)**, **O(N!)**.
 
 ### Checklist for new plugins

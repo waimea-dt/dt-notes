@@ -23,7 +23,7 @@
     --structure-border-width: 2px;
     --structure-focus-width:  4px;
 
-    --structure-gap: var(--gap);
+    --structure-gap: var(--space-m);
     --structure-item-min-width: 30ch;
 
     margin: var(--margin-block) auto !important;
@@ -105,36 +105,36 @@
 
     /* Notes (non-first paragraphs) */
     > p:not(:first-child) {
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
     }
 }
 
 /* Top-level items */
 .markdown-section .structure > .structure-item {
-    border-radius: var(--border-radius-small);
+    border-radius: var(--border-radius-xs);
 }
 
 /* Level 2 items */
 .markdown-section .structure > .structure-item > .structure-container > .structure-item {
-    border-radius: var(--border-radius-small);
+    border-radius: var(--border-radius-xs);
     min-width: calc(var(--structure-item-min-width) - calc(2 * var(--structure-gap)));
 }
 
 /* Level 3 items */
 .markdown-section .structure > .structure-item > .structure-container > .structure-item > .structure-container > .structure-item {
-    border-radius: var(--border-radius-small);
+    border-radius: var(--border-radius-xs);
     min-width: calc(var(--structure-item-min-width) - calc(4.2 * var(--structure-gap)));
 }
 
 /* Level 4 items */
 .markdown-section .structure > .structure-item > .structure-container > .structure-item > .structure-container > .structure-item > .structure-container > .structure-item {
-    border-radius: calc(var(--border-radius-small) * 0.8);
+    border-radius: calc(var(--border-radius-xs) * 0.8);
     min-width: calc(var(--structure-item-min-width) - calc(6.4 * var(--structure-gap)));
 }
 
 /* Level 5 items */
 .markdown-section .structure > .structure-item > .structure-container > .structure-item > .structure-container > .structure-item > .structure-container > .structure-item > .structure-container > .structure-item {
-    border-radius: calc(var(--border-radius-small) * 0.4);
+    border-radius: calc(var(--border-radius-xs) * 0.4);
     min-width: calc(var(--structure-item-min-width) - calc(8.6 * var(--structure-gap)));
 }
 

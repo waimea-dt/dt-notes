@@ -15,12 +15,12 @@
     --primm-prediction-text-color: var(--color-mono-7);
 
 
-    --primm-gap: var(--gap);
-    --primm-gap-med: var(--gap-med);
-    --primm-gap-small: var(--gap-small);
-    --primm-padding: var(--padding);
-    --primm-padding-med: var(--padding-med);
-    --primm-padding-small: var(--padding-small);
+    --primm-gap: var(--space-m);
+    --primm-gap-med: var(--space-s);
+    --primm-gap-small: var(--space-xs);
+    --primm-padding: var(--space-m);
+    --primm-padding-med: var(--space-s);
+    --primm-padding-small: var(--space-xs);
     display: block;
     margin: var(--margin-block) 0;
 
@@ -40,7 +40,7 @@
 
         .primm-title {
             margin: 0;
-            font-size: var(--font-xlarge);
+            font-size: var(--font-size-l);
             font-weight: 600;
             color: var(--plugin-header-title);
         }
@@ -127,7 +127,7 @@
         background-color: var(--primm-prediction-bg);
         color: var(--primm-text);
         font-family: var(--font-family-mono);
-        font-size: var(--font-base);
+        font-size: var(--font-size-m);
         line-height: 1.5;
         resize: vertical;
         transition: border-color 0.2s ease;
@@ -158,7 +158,7 @@
 
         .primm-label {
             display: block;
-            font-size: var(--font-base);
+            font-size: var(--font-size-m);
             font-weight: 500;
             color: var(--plugin-header-subtitle);
             margin-bottom: var(--primm-gap-small);
@@ -171,7 +171,7 @@
             border: 1px solid var(--primm-code-border);
             border-radius: var(--plugin-wrapper-radius);
             font-family: var(--font-family-mono);
-            font-size: var(--font-base);
+            font-size: var(--font-size-m);
             line-height: 1.5;
             color: var(--code-fg-color);
             white-space: pre-wrap;
@@ -221,7 +221,7 @@
     .primm-status {
         grid-area: status;
         margin: 0;
-        font-size: var(--font-med);
+        font-size: var(--font-size-s);
         font-weight: 600;
         line-height: 1.2;
         width: 100%;

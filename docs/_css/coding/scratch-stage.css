@@ -40,7 +40,7 @@
     }
 
     > code {
-        padding: 0 0 var(--padding) !important;
+        padding: 0 0 var(--space-m) !important;
         background: none;
         border: none;
         white-space: normal;

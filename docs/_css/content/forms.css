@@ -11,8 +11,8 @@
     --demo-form-border-color:       var(--palette-color-5-dark);
     --demo-form-input-back-color:   color-mix(in srgb, var(--demo-form-accent-color), var(--color-mono-max) 90%);
 
-    --demo-form-padding:            var(--padding-small);
-    --demo-form-gap:                var(--gap);
+    --demo-form-padding:            var(--space-xs);
+    --demo-form-gap:                var(--space-m);
 
     color: var(--demo-form-text-color);
     background-color: var(--demo-form-back-color);
@@ -43,15 +43,15 @@
         font-weight: 700;
         background-color: var(--demo-form-input-back-color);
         border: 2px solid var(--demo-form-border-color);
-        border-radius: var(--border-radius-small);
+        border-radius: var(--border-radius-xs);
     }
 
     button {
         --butt-bg: var(--demo-form-accent-color);
         color: var(--demo-form-back-color);
         align-self: flex-end;
-        border-radius: var(--border-radius-small);
-        padding: var(--padding-tiny) var(--padding);
+        border-radius: var(--border-radius-xs);
+        padding: var(--space-xxs) var(--space-m);
     }
 }
 

@@ -37,37 +37,37 @@
     --gutter-bg: color-mix(in srgb, var(--color-mono-0) 80%, transparent);
 
     /* Typography */
-    --font-family: var(--font-family-mono);
-    --font-size-base: var(--font-med);
-    --font-size-sm: var(--font-med);
-    --font-size-xs: var(--font-small);
+    --python-test-font-family: var(--font-family-mono);
+    --python-test-font-size-base: var(--font-size-s);
+    --python-test-font-size-sm: var(--font-size-s);
+    --python-test-font-size-xs: var(--font-size-xs);
 
     /* Spacing */
-    --padding-container: var(--padding);
-    --padding-section: var(--padding-med);
-    --padding-message: var(--padding-tiny) var(--padding-small);
-    --padding-button: var(--butt-padding-block) var(--butt-padding-inline);
-    --padding-code: var(--padding-small);
-    --padding-gutter: 0.25rem 0.5rem;
-    --gap-controls: var(--gap-small);
-    --gap-stats: var(--gap);
+    --python-test-padding-container: var(--space-m);
+    --python-test-padding-section: var(--space-s);
+    --python-test-padding-message: var(--space-xxs) var(--space-xs);
+    --python-test-padding-button: var(--butt-padding-block) var(--butt-padding-inline);
+    --python-test-padding-code: var(--space-xs);
+    --python-test-padding-gutter: 0.25rem 0.5rem;
+    --python-test-gap-controls: var(--space-xs);
+    --python-test-gap-stats: var(--space-m);
 
     /* Effects */
-    --border-radius-sm: calc(var(--border-radius) * 0.75);
-    --border-radius-md: var(--border-radius);
+    --python-test-border-radius-sm: calc(var(--border-radius) * 0.75);
+    --python-test-border-radius-md: var(--border-radius);
     --transition-duration: 200ms;
 
     /* Container layout */
     container-type: inline-size;
     position: relative;
     margin: var(--margin-block) 0;
-    padding: var(--padding-container);
+    padding: var(--python-test-padding-container);
     background: var(--plugin-wrapper-bg);
     border: 1px solid var(--plugin-wrapper-border);
-    border-radius: var(--border-radius-md);
+    border-radius: var(--python-test-border-radius-md);
     box-shadow: var(--box-shadow);
-    font-family: var(--font-family);
-    font-size: var(--font-size-base);
+    font-family: var(--python-test-font-family);
+    font-size: var(--python-test-font-size-base);
 
 
     display: grid;
@@ -80,7 +80,7 @@
         "summary"
         "results"
         "coverage";
-    gap: var(--padding-container);
+    gap: var(--python-test-padding-container);
 
     @container (min-width: 850px) {
         grid-template-columns: 3fr 2fr;
@@ -119,14 +119,14 @@
 
             pre.python-test-source-code {
                 margin: 0;
-                border-radius: var(--border-radius-sm);
+                border-radius: var(--python-test-border-radius-sm);
                 border: 1px solid var(--plugin-panel-border);
                 overflow-x: auto;
                 max-width: 100% !important;
                 background-color: var(--code-bg-color);
 
                 code {
-                    border-radius: var(--border-radius-sm);
+                    border-radius: var(--python-test-border-radius-sm);
                     display: inline-block;
                     min-width: 100%;
                     background-color: transparent;
@@ -135,7 +135,7 @@
 
             /* Coverage highlighting for source code */
             .python-test-highlighted {
-                padding: var(--padding-code) 0;
+                padding: var(--python-test-padding-code) 0;
                 margin: 0;
 
                 .python-test-line {
@@ -169,17 +169,17 @@
 
                     &:first-child {
                         .python-test-gutter {
-                            margin-top: calc(-1 * var(--padding-code));
-                            padding-top: var(--padding-code);
-                            border-top-left-radius: var(--border-radius-sm);
+                            margin-top: calc(-1 * var(--python-test-padding-code));
+                            padding-top: var(--python-test-padding-code);
+                            border-top-left-radius: var(--python-test-border-radius-sm);
                         }
                     }
 
                     &:last-child {
                         .python-test-gutter {
-                            margin-bottom: calc(-1 * var(--padding-code));
-                            padding-bottom: var(--padding-code);
-                            border-bottom-left-radius: var(--border-radius-sm);
+                            margin-bottom: calc(-1 * var(--python-test-padding-code));
+                            padding-bottom: var(--python-test-padding-code);
+                            border-bottom-left-radius: var(--python-test-border-radius-sm);
                         }
                     }
 
@@ -200,13 +200,13 @@
                     .python-test-hit-count {
                         color: var(--gutter-hit-color);
                         font-weight: bold;
-                        font-size: var(--font-size-xs);
+                        font-size: var(--python-test-font-size-xs);
                     }
 
                     .python-test-miss-marker {
                         color: var(--gutter-miss-color);
                         font-weight: bold;
-                        font-size: var(--font-size-sm);
+                        font-size: var(--python-test-font-size-sm);
                     }
 
                     .python-test-boundary-indicator {
@@ -236,9 +236,9 @@
             flex: 1;
             display: flex;
             align-items: stretch;
-            padding: 0 var(--padding-med);
+            padding: 0 var(--space-s);
             background-color: var(--code-bg-color);
-            border-radius: var(--border-radius-sm);
+            border-radius: var(--python-test-border-radius-sm);
             border: 1px solid var(--plugin-panel-border);
 
             .CodeMirror {
@@ -256,7 +256,7 @@
         grid-area: controls;
         align-self: end;
         display: flex;
-        gap: var(--gap-controls);
+        gap: var(--python-test-gap-controls);
     }
 
     /* Stats grid layout */
@@ -265,11 +265,11 @@
         align-self: end;
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(5em, 1fr));
-        gap: var(--gap-stats);
+        gap: var(--python-test-gap-stats);
         background-color: var(--stats-bg);
         border: 1px solid var(--stats-border);
-        border-radius: var(--border-radius-sm);
-        padding: var(--padding-section);
+        border-radius: var(--python-test-border-radius-sm);
+        padding: var(--python-test-padding-section);
 
         .python-test-stat {
             display: flex;
@@ -278,7 +278,7 @@
             gap: 0.25em;
 
             .python-test-stat-label {
-                font-size: var(--font-size-xs);
+                font-size: var(--python-test-font-size-xs);
                 text-transform: uppercase;
                 opacity: 0.7;
                 letter-spacing: 0.05em;
@@ -321,19 +321,19 @@
         list-style: none;
         padding: 0;
         margin: 0;
-        padding: var(--padding-section);
+        padding: var(--python-test-padding-section);
         background: var(--results-bg);
-        border-radius: var(--border-radius-sm);
+        border-radius: var(--python-test-border-radius-sm);
         border: 1px solid var(--results-border);
 
         li {
-            padding: var(--padding-message);
+            padding: var(--python-test-padding-message);
             display: flex;
             align-items: flex-start;
-            gap: var(--gap-small);
+            gap: var(--space-xs);
 
             &:not(:last-child) {
-                margin-bottom: var(--space-tiny);
+                margin-bottom: var(--space-xxs);
             }
 
             &.test-pass,
@@ -363,7 +363,7 @@
     /* Test results display */
     .python-test-results {
         grid-area: results;
-        font-size: var(--font-size-sm);
+        font-size: var(--python-test-font-size-sm);
 
         .python-test-list {
             li {
@@ -386,7 +386,7 @@
     /* Coverage feedback display */
     .python-test-coverage {
         grid-area: coverage;
-        font-size: var(--font-size-sm);
+        font-size: var(--python-test-font-size-sm);
 
         .python-test-list {
             li {
@@ -401,20 +401,20 @@
     .python-test-output {
         grid-area: output;
         align-self: stretch;
-        font-size: var(--font-size-sm);
+        font-size: var(--python-test-font-size-sm);
 
         strong {
             display: block;
-            margin-bottom: var(--space-small);
+            margin-bottom: var(--space-xs);
             color: var(--theme-color-6);
         }
 
         pre {
             margin: 0;
             padding: 0;
-            padding: var(--padding-section);
+            padding: var(--python-test-padding-section);
             background: var(--code-color-back);
-            border-radius: var(--border-radius-sm);
+            border-radius: var(--python-test-border-radius-sm);
             border: 1px solid var(--plugin-panel-border);
             font-family: var(--font-family-mono);
             font-size: inherit;
@@ -431,8 +431,8 @@
     .python-test-output-label,
     .python-test-results-label,
     .python-test-coverage-label {
-        margin-bottom: var(--space-small);
-        font-size: var(--font-size-sm);
+        margin-bottom: var(--space-xs);
+        font-size: var(--python-test-font-size-sm);
         font-weight: 600;
         color: var(--theme-color-6);
         text-transform: uppercase;
@@ -449,7 +449,7 @@
     /* Direct feedback blocks (no wrapper) */
     .python-test-loading {
         grid-area: output;
-        padding: var(--padding-section);
+        padding: var(--python-test-padding-section);
         text-align: center;
         color: var(--color-mono-6);
         font-style: italic;
@@ -457,36 +457,36 @@
         animation: pyTestPulse 1.5s ease-in-out infinite;
         background: var(--plugin-panel-bg);
         border: 1px solid var(--stats-border);
-        border-radius: var(--border-radius-sm);
-        font-size: var(--font-size-sm);
+        border-radius: var(--python-test-border-radius-sm);
+        font-size: var(--python-test-font-size-sm);
         line-height: 1.5;
     }
 
     .python-test-error {
         grid-area: output;
-        padding: var(--padding-section);
+        padding: var(--python-test-padding-section);
         color: var(--color-text);
         background: var(--coverage-miss-bg);
         border: 1px solid var(--coverage-miss-color);
-        border-radius: var(--border-radius-sm);
-        font-size: var(--font-size-sm);
+        border-radius: var(--python-test-border-radius-sm);
+        font-size: var(--python-test-font-size-sm);
         font-weight: 400;
         line-height: 1.5;
 
         strong {
             display: block;
-            margin-bottom: var(--space-small);
+            margin-bottom: var(--space-xs);
             font-weight: 600;
             color: var(--coverage-miss-color);
         }
 
         .error-message {
-            margin-top: var(--space-small);
+            margin-top: var(--space-xs);
 
             code {
                 background: rgba(0, 0, 0, 0.3);
-                padding: var(--padding-message);
-                border-radius: var(--border-radius-sm);
+                padding: var(--python-test-padding-message);
+                border-radius: var(--python-test-border-radius-sm);
                 font-family: var(--font-family-mono);
                 font-size: 0.95em;
                 color: var(--color-text);

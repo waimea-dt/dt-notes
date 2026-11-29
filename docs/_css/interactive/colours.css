@@ -35,24 +35,24 @@
     /* ---- Header ---- */
 
     .cp-header {
-        padding: var(--padding);
+        padding: var(--space-m);
         background: var(--plugin-header-bg);
         border-bottom: 1px solid var(--plugin-wrapper-border);
 
         .cp-header-text {
             display: flex;
             flex-direction: column;
-            gap: var(--gap-small);
+            gap: var(--space-xs);
         }
 
         .cp-title {
             margin: 0;
-            font-size: var(--font-display);
+            font-size: var(--font-size-xl);
             font-weight: 600;
             color: var(--plugin-header-title);
             display: flex;
             align-items: center;
-            gap: var(--gap-small);
+            gap: var(--space-xs);
 
             svg {
                 flex-shrink: 0;
@@ -61,7 +61,7 @@
 
         .cp-subtitle {
             margin: 0;
-            font-size: var(--font-med);
+            font-size: var(--font-size-s);
             color: var(--plugin-header-subtitle);
         }
     }
@@ -69,17 +69,17 @@
     /* ---- Content ---- */
 
     .cp-content {
-        padding: var(--padding);
+        padding: var(--space-m);
         display: flex;
         flex-direction: column;
-        gap: var(--gap-xlarge);
+        gap: var(--space-xl);
     }
 
     /* ---- Section title (shared) ---- */
 
     .cp-section-title {
-        margin: 0 0 var(--gap);
-        font-size: var(--font-xlarge);
+        margin: 0 0 var(--space-m);
+        font-size: var(--font-size-l);
         font-weight: 600;
         color: var(--cp-label-color);
     }
@@ -89,11 +89,11 @@
     .cp-picker-section {
         display: flex;
         flex-direction: column;
-        gap: var(--gap-xlarge);
+        gap: var(--space-xl);
 
         .cp-colour-controls {
             display: grid;
-            gap: var(--gap);
+            gap: var(--space-m);
 
             @container (min-width: 600px) {
                 grid-template-columns: 1fr 1fr;
@@ -103,10 +103,10 @@
         .cp-colour-group {
             display: flex;
             flex-direction: column;
-            gap: var(--gap-small);
+            gap: var(--space-xs);
 
             .cp-label {
-                font-size: var(--font-xlarge);
+                font-size: var(--font-size-l);
                 font-weight: 600;
                 color: var(--cp-label-color);
                 display: block;
@@ -120,7 +120,7 @@
                 background: var(--plugin-panel-bg);
                 border: 1px solid var(--cp-input-border);
                 border-radius: var(--border-radius);
-                padding: var(--padding-tiny);
+                padding: var(--space-xxs);
                 transition: border-color 0.2s ease;
 
                 &:focus-within {
@@ -167,12 +167,12 @@
                     min-width: 0;
                     max-width: 10ch;
                     margin-right: auto;
-                    padding: var(--padding-small) var(--padding-small);
+                    padding: var(--space-xs) var(--space-xs);
                     border: none;
                     background: transparent;
                     color: var(--cp-label-color);
                     font-family: var(--font-family-mono);
-                    font-size: var(--font-med);
+                    font-size: var(--font-size-s);
                     text-transform: uppercase;
 
                     &:focus {
@@ -189,7 +189,7 @@
 
         .cp-accent-controls {
             display: flex;
-            gap: var(--gap-small);
+            gap: var(--space-xs);
             align-items: center;
 
             .cp-toggle-btn {
@@ -203,7 +203,7 @@
     /* ---- Shared button styles ---- */
 
     .cp-btn {
-        gap: var(--gap-small);
+        gap: var(--space-xs);
 
         &:hover {
             border-color: var(--cp-border-hover);
@@ -221,7 +221,7 @@
         &.cp-btn-icon {
             width: 40px;
             height: 40px;
-            padding: var(--padding-small);
+            padding: var(--space-xs);
             border: none;
             background: transparent;
             flex-shrink: 0;
@@ -238,7 +238,7 @@
     }
 
     .cp-toggle-btn {
-        gap: var(--gap-small);
+        gap: var(--space-xs);
 
         &:hover {
             border-color: var(--cp-border-hover);
@@ -276,16 +276,16 @@
     .cp-shades-section {
         display: flex;
         flex-direction: column;
-        gap: var(--gap);
+        gap: var(--space-m);
 
         @container (min-width: 1000px) {
             position: sticky;
             top: -5rem;
             z-index: 10;
             background: var(--plugin-wrapper-bg);
-            padding: var(--padding);
-            margin: calc(var(--padding) * -1);
-            margin-bottom: var(--gap-small);
+            padding: var(--space-m);
+            margin: calc(var(--space-m) * -1);
+            margin-bottom: var(--space-xs);
             border-bottom: 1px solid var(--plugin-wrapper-border);
             box-shadow: 0 0.5rem 1rem var(--plugin-wrapper-bg);
         }
@@ -293,7 +293,7 @@
         .cp-shades-grid {
             display: flex;
             flex-direction: column;
-            gap: var(--gap-xlarge);
+            gap: var(--space-xl);
 
             @container (min-width: 1000px) {
                 flex-direction: row;
@@ -303,18 +303,18 @@
         .cp-shade-column {
             display: flex;
             flex-direction: column;
-            gap: var(--gap-small);
+            gap: var(--space-xs);
 
             .cp-shade-column-label {
-                font-size: var(--font-base);
+                font-size: var(--font-size-m);
                 font-weight: 600;
                 color: var(--cp-label-color);
-                margin-bottom: var(--padding-tiny);
+                margin-bottom: var(--space-xxs);
             }
 
             .cp-shade-strip {
                 display: flex;
-                gap: var(--gap-small);
+                gap: var(--space-xs);
                 flex-wrap: wrap;
             }
 
@@ -327,7 +327,7 @@
                 flex-direction: column;
                 align-items: center;
                 justify-content: flex-end;
-                padding-bottom: var(--padding-tiny);
+                padding-bottom: var(--space-xxs);
                 gap: 0;
                 transition: transform 0.2s ease, box-shadow 0.2s ease;
                 box-shadow: var(--cp-shadow-md);
@@ -363,7 +363,7 @@
                 }
 
                 .cp-shade-label {
-                    font-size: var(--font-tiny);
+                    font-size: var(--font-size-xxs);
                     font-weight: 600;
                     text-transform: uppercase;
                     letter-spacing: 0.05em;
@@ -374,7 +374,7 @@
 
                 .cp-shade-hex {
                     font-family: var(--font-family-mono);
-                    font-size: var(--font-small);
+                    font-size: var(--font-size-xs);
                     opacity: 0;
                     transition: opacity 0.2s ease;
                 }
@@ -382,7 +382,7 @@
                 .cp-copy-icon,
                 .cp-set-primary-icon {
                     position: absolute;
-                    top: var(--padding-tiny);
+                    top: var(--space-xxs);
                     width: 16px;
                     height: 16px;
                     opacity: 0;
@@ -405,11 +405,11 @@
                 }
 
                 .cp-copy-icon {
-                    right: var(--padding-tiny);
+                    right: var(--space-xxs);
                 }
 
                 .cp-set-primary-icon {
-                    left: var(--padding-tiny);
+                    left: var(--space-xxs);
                 }
             }
         }
@@ -420,26 +420,26 @@
     .cp-preview-section {
         display: flex;
         flex-direction: column;
-        gap: var(--gap);
+        gap: var(--space-m);
 
         .cp-section-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: var(--gap);
+            gap: var(--space-m);
         }
 
         .cp-preview-container {
             background: var(--plugin-panel-bg);
             border: 1px solid var(--plugin-wrapper-border);
-            padding: var(--padding);
+            padding: var(--space-m);
             overflow: hidden;
         }
 
         .cp-website-mockup {
             overflow: hidden;
             box-shadow: var(--cp-shadow-lg);
-            font-size: var(--font-med);
+            font-size: var(--font-size-s);
 
             .cp-color-preview {
                 position: relative;
@@ -453,10 +453,10 @@
             }
 
             .cp-mockup-header {
-                padding: var(--padding);
+                padding: var(--space-m);
                 display: flex;
                 flex-direction: column;
-                gap: var(--gap-small);
+                gap: var(--space-xs);
 
                 @container (min-width: 500px) {
                     flex-direction: row;
@@ -465,18 +465,18 @@
                 }
 
                 .cp-mockup-logo {
-                    font-size: var(--font-xlarge);
+                    font-size: var(--font-size-l);
                     font-weight: 700;
                 }
 
                 .cp-mockup-nav {
                     display: flex;
-                    gap: var(--gap);
-                    padding: var(--padding-small) var(--padding);
+                    gap: var(--space-m);
+                    padding: var(--space-xs) var(--space-m);
                     border-radius: var(--border-radius);
 
                     span {
-                        font-size: var(--font-med);
+                        font-size: var(--font-size-s);
                         font-weight: 500;
                         cursor: pointer;
                         transition: opacity 0.2s ease;
@@ -489,16 +489,16 @@
             }
 
             .cp-mockup-hero {
-                padding: var(--padding-xlarge) var(--padding-large);
+                padding: var(--space-xl) var(--space-l);
                 text-align: center;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
-                gap: var(--gap);
+                gap: var(--space-m);
 
                 h1 {
                     margin: 0;
-                    font-size: var(--font-hero);
+                    font-size: var(--font-size-xxl);
                     font-weight: 800;
 
                     @container (min-width: 500px) {
@@ -508,17 +508,17 @@
 
                 p {
                     margin: 0;
-                    font-size: var(--font-large);
+                    font-size: var(--font-size-m);
                     max-width: 600px;
                     opacity: 0.9;
                 }
             }
 
             .cp-mockup-btn {
-                padding: var(--padding-small) var(--padding-xlarge);
+                padding: var(--space-xs) var(--space-xl);
                 border: none;
                 border-radius: var(--border-radius);
-                font-size: var(--font-base);
+                font-size: var(--font-size-m);
                 font-weight: 600;
                 transition: all 0.2s ease;
                 box-shadow: var(--cp-shadow-md);
@@ -534,9 +534,9 @@
             }
 
             .cp-mockup-content {
-                padding: var(--padding-xlarge) var(--padding);
+                padding: var(--space-xl) var(--space-m);
                 display: grid;
-                gap: var(--gap);
+                gap: var(--space-m);
 
                 @container (min-width: 600px) {
                     grid-template-columns: repeat(2, 1fr);
@@ -549,13 +549,13 @@
 
             .cp-mockup-card {
                 position: relative;
-                padding: var(--padding-large);
+                padding: var(--space-l);
                 border-radius: var(--border-radius);
                 border: 1px solid;
                 box-shadow: var(--cp-shadow-sm);
                 display: flex;
                 flex-direction: column;
-                gap: var(--gap-small);
+                gap: var(--space-xs);
                 transition: all 0.2s ease;
 
                 &:hover {
@@ -565,20 +565,20 @@
 
                 h3 {
                     margin: 0;
-                    font-size: var(--font-large);
+                    font-size: var(--font-size-l);
                     font-weight: 700;
                 }
 
                 p {
                     margin: 0;
-                    font-size: var(--font-med);
+                    font-size: var(--font-size-s);
                     line-height: 1.5;
                     flex: 1;
                     opacity: 0.8;
                 }
 
                 a {
-                    font-size: var(--font-med);
+                    font-size: var(--font-size-s);
                     font-weight: 600;
                     text-decoration: none;
                     transition: opacity 0.2s ease;
@@ -590,21 +590,21 @@
 
                 .cp-mockup-card-badge {
                     position: absolute;
-                    top: var(--gap-small);
-                    right: var(--gap-small);
-                    padding: var(--padding-tiny) var(--padding-small);
+                    top: var(--space-xs);
+                    right: var(--space-xs);
+                    padding: var(--space-xxs) var(--space-xs);
                     border-radius: calc(var(--border-radius) / 2);
-                    font-size: var(--font-small);
+                    font-size: var(--font-size-xs);
                     font-weight: 700;
                     letter-spacing: 0.05em;
                 }
             }
 
             .cp-mockup-footer {
-                padding: var(--padding-xlarge) var(--padding);
+                padding: var(--space-xl) var(--space-m);
                 display: grid;
-                gap: var(--gap-large);
-                font-size: var(--font-med);
+                gap: var(--space-l);
+                font-size: var(--font-size-s);
 
                 @container (min-width: 600px) {
                     grid-template-columns: repeat(3, 1fr);
@@ -613,11 +613,11 @@
                 .cp-mockup-footer-section {
                     display: flex;
                     flex-direction: column;
-                    gap: var(--gap-small);
+                    gap: var(--space-xs);
 
                     strong {
-                        font-size: var(--font-med);
-                        margin-bottom: var(--padding-tiny);
+                        font-size: var(--font-size-s);
+                        margin-bottom: var(--space-xxs);
                         color: inherit !important;
                     }
 

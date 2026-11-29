@@ -19,13 +19,13 @@
     --timeline-title-fg-color: var(--theme-color-5);
 
     max-width: var(--timeline-max-width);
-    margin: var(--margin-block) var(--gap);
+    margin: var(--margin-block) var(--space-m);
 
     /* Date and title row */
 
     dt {
         display: flex;
-        gap: var(--gap-med);
+        gap: var(--space-s);
         align-items: center;
         height: 1.5em;
 
@@ -89,7 +89,7 @@
         &[data-media] {
             display: flex;
             flex-wrap: wrap;
-            gap: var(--gap);
+            gap: var(--space-m);
             align-items: flex-start;
 
             > * {
@@ -102,7 +102,7 @@
 
             /* > :last-child {
                 display: flex;
-                gap: var(--gap);
+                gap: var(--space-m);
 
                 > * {
                     margin-block: 0;
