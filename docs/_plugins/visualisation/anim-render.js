@@ -1949,6 +1949,33 @@
       }
     }
 
+    // The axis a side (SIDES) is on; and a point past bounds b's edge on that side by each of `outs`
+    // in turn (ANCHORS: -1 or 1, the way out), level with its middle
+    const axisOf = (side) => (ANCHORS[side].x ? 'x' : 'y')
+    function beyondEdge(b, side, ...outs) {
+      const axis = axisOf(side)
+      const way = ANCHORS[side][axis]
+      const edge = axis === 'x' ? (way < 0 ? b.x0 : b.x1) : (way < 0 ? b.y0 : b.y1)
+      return { x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2, [axis]: outs.reduce((at, out) => at + way * out, edge) }
+    }
+
+    // The side a w × h bubble goes beside bounds b: its own, unless it has no room there (a shape
+    // at the drawing's edge): then the opposite side, then the other two; with no room anywhere, its own
+    function bubbleSide(own, b, w, h) {
+      const { tail, margin: m } = BUBBLE
+      const extent = { x: w, y: h }
+      const view = { x: [viewBox.x + m, viewBox.x + viewBox.w - m], y: [viewBox.y + m, viewBox.y + viewBox.h - m] }
+      const room = (side) => {
+        const axis = axisOf(side)
+        const far = beyondEdge(b, side, tail, extent[axis])[axis]
+        return ANCHORS[side][axis] < 0 ? far >= view[axis][0] : far <= view[axis][1]
+      }
+      const { x, y } = ANCHORS[own]
+      const opposite = SIDES.find((side) => ANCHORS[side].x === -x && ANCHORS[side].y === -y)
+      const across = SIDES.filter((side) => axisOf(side) !== axisOf(own))
+      return [own, opposite, ...across].find(room) || own
+    }
+
     // A speech bubble (o: the callout overlay's elements) beside bounds `b`, with a tail pointing at it.
     function drawBubble(o, callout, b) {
       const size = FONT * BUBBLE.font
@@ -1957,30 +1984,9 @@
       const w = Math.max(CELL, ...lines.map((line) => textWidth(line, size))) + size * BUBBLE.padW
       const h = lines.length * lineH + size * BUBBLE.padH
       const { tail, margin: m, tip: gap } = BUBBLE
-      const extent = { x: w, y: h }
-      // The axis a side (SIDES) is on; and a point past the shape's edge on that side by each of
-      // `outs` in turn (ANCHORS: -1 or 1, the way out), level with its middle
-      const axisOf = (side) => (ANCHORS[side].x ? 'x' : 'y')
-      const beyond = (side, ...outs) => {
-        const axis = axisOf(side)
-        const way = ANCHORS[side][axis]
-        const edge = axis === 'x' ? (way < 0 ? b.x0 : b.x1) : (way < 0 ? b.y0 : b.y1)
-        return { x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2, [axis]: outs.reduce((at, out) => at + way * out, edge) }
-      }
-      // A side with no room for the bubble (a shape at the drawing's edge) flips to the opposite
-      // side, then tries the other two; with no room anywhere it keeps its side.
-      const view = { x: [viewBox.x + m, viewBox.x + viewBox.w - m], y: [viewBox.y + m, viewBox.y + viewBox.h - m] }
-      const room = (side) => {
-        const axis = axisOf(side)
-        const far = beyond(side, tail, extent[axis])[axis]
-        return ANCHORS[side][axis] < 0 ? far >= view[axis][0] : far <= view[axis][1]
-      }
-      const { x: sx, y: sy } = ANCHORS[callout.side]
-      const opposite = SIDES.find((s) => ANCHORS[s].x === -sx && ANCHORS[s].y === -sy)
-      const across = SIDES.filter((s) => axisOf(s) !== axisOf(callout.side))
-      const side = [callout.side, opposite, ...across].find(room) || callout.side
-      const tip = beyond(side, gap)
-      const middle = beyond(side, tail, extent[axisOf(side)] / 2)
+      const side = bubbleSide(callout.side, b, w, h)
+      const tip = beyondEdge(b, side, gap)
+      const middle = beyondEdge(b, side, tail, (axisOf(side) === 'x' ? w : h) / 2)
       // Keep the bubble inside the drawing (the tail still points at the shape)
       const cx = Math.min(viewBox.x + viewBox.w - w / 2 - m, Math.max(viewBox.x + w / 2 + m, middle.x))
       const cy = Math.min(viewBox.y + viewBox.h - h / 2 - m, Math.max(viewBox.y + h / 2 + m, middle.y))
