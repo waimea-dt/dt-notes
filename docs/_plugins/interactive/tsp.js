@@ -33,6 +33,7 @@
  */
 
 ;(function () {
+    const { sleep, clamp } = window.DocsifyUtils
 
     // -------------------------------------------------------------------------
     // Configuration
@@ -874,7 +875,7 @@
             this.speed = speedConfig[speedAttr] || { delay: 0, updateEvery: 'auto' };
 
             // Build UI
-            this.wrapper = buildUI(Math.max(MIN_CITIES, Math.min(MAX_CITIES, this.initialCities)), this.showHistory, this.solverMode);
+            this.wrapper = buildUI(clamp(this.initialCities, MIN_CITIES, MAX_CITIES), this.showHistory, this.solverMode);
             el.innerHTML = '';
             el.appendChild(this.wrapper);
 
@@ -1013,7 +1014,7 @@
                     });
                 }
 
-                await new Promise(resolve => setTimeout(resolve, NN_DELAY_MS(this.cities.length)));
+                await sleep(NN_DELAY_MS(this.cities.length));
             };
         }
 
@@ -1041,7 +1042,7 @@
 
             return async (progress) => {
                 if (isInstant) {
-                    await new Promise(resolve => setTimeout(resolve, 0));
+                    await sleep(0);
                     return;
                 }
 
@@ -1064,9 +1065,9 @@
                 });
 
                 if (this.speed.delay > 0) {
-                    await new Promise(resolve => setTimeout(resolve, this.speed.delay));
+                    await sleep(this.speed.delay);
                 } else {
-                    await new Promise(resolve => setTimeout(resolve, 0));
+                    await sleep(0);
                 }
             };
         }
@@ -1225,7 +1226,7 @@
             this.elapsedValue.textContent = '0 s';
             this.remainingValue.textContent = '-';
 
-            await new Promise(resolve => setTimeout(resolve, 0));
+            await sleep(0);
             await this.solver.start();
         }
 
@@ -1259,7 +1260,7 @@
             this.elapsedValue.textContent = '0 s';
             this.remainingValue.textContent = '...';
 
-            await new Promise(resolve => setTimeout(resolve, 0));
+            await sleep(0);
             await this.solver.start();
         }
 
@@ -1287,11 +1288,11 @@
             const nnResult = this.solver;
 
             this.statusEl.textContent = 'NN complete!';
-            await new Promise(resolve => setTimeout(resolve, 1500));
+            await sleep(1500);
 
             this.statusEl.textContent = 'Starting Brute Force search...';
             this.addHistoryMessage('Starting Brute Force search...');
-            await new Promise(resolve => setTimeout(resolve, 1000));
+            await sleep(1000);
 
             this.statusEl.textContent = 'Running Brute Force...';
 
@@ -1380,7 +1381,7 @@
             this.elapsedValue.textContent = '0 s';
             this.remainingValue.textContent = '...';
 
-            await new Promise(resolve => setTimeout(resolve, 0));
+            await sleep(0);
             await this.solver.start();
         }
 
@@ -1394,7 +1395,7 @@
             const nnDistance = nnSolver.totalDistance;
 
             this.addHistoryMessage('Starting 2-Opt refinement...');
-            await new Promise(resolve => setTimeout(resolve, 1000));
+            await sleep(1000);
 
             this.statusEl.textContent = 'Refining with 2-Opt...';
             let lastDistance = nnDistance;
@@ -1419,7 +1420,7 @@
                         isComplete: false
                     });
 
-                    await new Promise(resolve => setTimeout(resolve, TWO_OPT_DELAY_MS(this.cities.length)));
+                    await sleep(TWO_OPT_DELAY_MS(this.cities.length));
                 },
                 (result) => {
                     this.progressValue.textContent = `Complete: ${result.swapsPerformed} swaps`;
@@ -1453,7 +1454,7 @@
             const nnDistanceValue = nnSolver.totalDistance;
 
             this.addHistoryMessage('Starting 2-Opt refinement...');
-            await new Promise(resolve => setTimeout(resolve, 1000));
+            await sleep(1000);
 
             let twoOptResult = null;
             let lastDistance = nnDistanceValue;
@@ -1487,7 +1488,7 @@
                         highlightRoute: hoverState.getHighlightedRoute()
                     });
 
-                    await new Promise(resolve => setTimeout(resolve, TWO_OPT_DELAY_MS(this.cities.length)));
+                    await sleep(TWO_OPT_DELAY_MS(this.cities.length));
                 },
                 (result) => {
                     twoOptResult = result;
@@ -1500,11 +1501,11 @@
             await this.solver.start();
 
             this.statusEl.textContent = '2-Opt complete!';
-            await new Promise(resolve => setTimeout(resolve, 1500));
+            await sleep(1500);
 
             this.statusEl.textContent = 'Starting Brute Force search...';
             this.addHistoryMessage('Starting Brute Force search...');
-            await new Promise(resolve => setTimeout(resolve, 1000));
+            await sleep(1000);
 
             this.statusEl.textContent = 'Running Brute Force...';
 
@@ -1581,7 +1582,7 @@
             this.elapsedValue.textContent = '0 s';
             this.remainingValue.textContent = '...';
 
-            await new Promise(resolve => setTimeout(resolve, 0));
+            await sleep(0);
             await this.solver.start();
         }
     }

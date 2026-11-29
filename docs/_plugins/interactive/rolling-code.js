@@ -17,7 +17,7 @@
 
 ;(function () {
 
-    const { randomHex } = window.DocsifyUtils
+    const { randomHex, clamp } = window.DocsifyUtils
 
     // -------------------------------------------------------------------------
     // Helpers
@@ -26,7 +26,7 @@
     function clampInt(value, fallback, min, max) {
         const n = Number.parseInt(value, 10)
         if (Number.isNaN(n)) return fallback
-        return Math.max(min, Math.min(max, n))
+        return clamp(n, min, max)
     }
 
     /**

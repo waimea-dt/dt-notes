@@ -18,7 +18,7 @@
 
 ;(function () {
 
-    const { sleep, parsePositiveInt } = window.DocsifyUtils
+    const { sleep, parsePositiveInt, clamp } = window.DocsifyUtils
 
     // =========================================================================
     // Configuration & Constants
@@ -651,7 +651,7 @@
         constructor(element) {
             this.element = element
             this.capacity = parsePositiveInt(element.getAttribute('capacity'), CONFIG.DEFAULT_CAPACITY)
-            this.capacity = Math.max(CONFIG.MIN_CAPACITY, Math.min(CONFIG.MAX_CAPACITY, this.capacity))
+            this.capacity = clamp(this.capacity, CONFIG.MIN_CAPACITY, CONFIG.MAX_CAPACITY)
 
             const itemsAttr = element.getAttribute('items')
             const parsedItems = parseItems(itemsAttr)
@@ -757,7 +757,7 @@
         }
 
         syncCapacityControls(value) {
-            const clamped = Math.max(CONFIG.MIN_CAPACITY, Math.min(CONFIG.MAX_CAPACITY, value))
+            const clamped = clamp(value, CONFIG.MIN_CAPACITY, CONFIG.MAX_CAPACITY)
             this.capacity = clamped
             this.capacityRange.value = clamped
             this.capacityNumber.value = clamped
@@ -766,7 +766,7 @@
         }
 
         syncItemControls(value) {
-            const clamped = Math.max(CONFIG.MIN_GENERATED_ITEMS, Math.min(CONFIG.MAX_GENERATED_ITEMS, value))
+            const clamped = clamp(value, CONFIG.MIN_GENERATED_ITEMS, CONFIG.MAX_GENERATED_ITEMS)
             this.itemCount = clamped
             this.itemsRange.value = clamped
             this.itemsNumber.value = clamped

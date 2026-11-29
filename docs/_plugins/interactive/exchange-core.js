@@ -375,7 +375,7 @@
          */
         sleep(ms) {
             if (this.skipAnimations) return Promise.resolve()
-            return new Promise(resolve => setTimeout(resolve, ms))
+            return window.DocsifyUtils.sleep(ms)
         }
 
         /**

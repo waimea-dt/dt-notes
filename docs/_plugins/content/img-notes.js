@@ -16,7 +16,7 @@
 ;(function () {
     const { escapeHtml } = window.DocsifyUtils
 
-    const { resolveScope } = window.DocsifyUtils
+    const { resolveScope, clamp } = window.DocsifyUtils
 
     const DEFAULT_ALT = 'Annotated image'
     const HOTSPOT_EVENTS_ACTIVATE = ['mouseenter', 'focus', 'click']
@@ -34,7 +34,7 @@
     function clampPercentage(value) {
         const numeric = Number(value)
         if (!Number.isFinite(numeric)) return 0
-        return Math.max(0, Math.min(100, numeric))
+        return clamp(numeric, 0, 100)
     }
 
     function renderRawBodyWarning(rawText) {

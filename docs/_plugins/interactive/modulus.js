@@ -20,6 +20,7 @@
  */
 
 ;(function () {
+    const { sleep } = window.DocsifyUtils
 
     // -------------------------------------------------------------------------
     // Animation Configuration
@@ -289,7 +290,7 @@
                 // Pause at this tick
                 const pause = stepPauses[i]
                 if (pause > 0) {
-                    await new Promise(resolve => setTimeout(resolve, pause))
+                    await sleep(pause)
                 }
 
                 // Check again after pause

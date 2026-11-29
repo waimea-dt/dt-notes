@@ -15,6 +15,7 @@
  */
 
 ;(function () {
+    const { escapeHtml } = window.DocsifyUtils
 
     // -------------------------------------------------------------------------
     // Crypto
@@ -38,14 +39,6 @@
     // -------------------------------------------------------------------------
     // HTML Helpers
     // -------------------------------------------------------------------------
-
-    function escapeAttr(str) {
-        return str
-            .replace(/&/g, '&amp;')
-            .replace(/"/g, '&quot;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-    }
 
     function renderHashGroups(hash) {
         // Split into 8 groups of 8 hex chars (each group = one 32-bit word)
@@ -82,7 +75,7 @@
                 <input
                     type="text"
                     class="hasher-input"
-                    value="${escapeAttr(initialValue)}"
+                    value="${escapeHtml(initialValue)}"
                     placeholder="Type anything…"
                     autocomplete="off"
                     spellcheck="false"

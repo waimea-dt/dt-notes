@@ -81,6 +81,7 @@
 
 (function () {
 
+    const { clamp } = window.DocsifyUtils
     const UPDATE_DEBOUNCE_MS = 1500
     const WIDE_LAYOUT_BREAKPOINT_PX = 900
     const DEFAULT_HTML_CONTENT = '<h1>Hello, World!</h1>\n<p>This is a test page</p>'
@@ -98,17 +99,17 @@
         }
         if (trimmed.endsWith('px')) {
             const px = parseFloat(trimmed)
-            return Math.min(Math.max((px / containerWidth) * 100, 10), 90)
+            return clamp((px / containerWidth) * 100, 10, 90)
         }
         if (trimmed.endsWith('rem')) {
             const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize)
             const px = parseFloat(trimmed) * rootFontSize
-            return Math.min(Math.max((px / containerWidth) * 100, 10), 90)
+            return clamp((px / containerWidth) * 100, 10, 90)
         }
         if (trimmed.endsWith('em')) {
             const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize)
             const px = parseFloat(trimmed) * rootFontSize
-            return Math.min(Math.max((px / containerWidth) * 100, 10), 90)
+            return clamp((px / containerWidth) * 100, 10, 90)
         }
 
         return 50

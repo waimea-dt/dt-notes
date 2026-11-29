@@ -17,7 +17,7 @@
 
 ;(function () {
 
-    const { sleep, parsePositiveInt } = window.DocsifyUtils
+    const { sleep, parsePositiveInt, clamp } = window.DocsifyUtils
 
     // =========================================================================
     // Configuration & Constants
@@ -670,7 +670,7 @@
     class KnapsackWidget {
         constructor(el) {
             this.el = el
-            this.capacity = Math.max(CONFIG.MIN_CAPACITY, Math.min(CONFIG.MAX_CAPACITY, parsePositiveInt(el.getAttribute('capacity'), CONFIG.DEFAULT_CAPACITY)))
+            this.capacity = clamp(parsePositiveInt(el.getAttribute('capacity'), CONFIG.DEFAULT_CAPACITY), CONFIG.MIN_CAPACITY, CONFIG.MAX_CAPACITY)
             this.solveMode = normaliseSolve(el.getAttribute('solve') || 'brute')
             this.speed = normaliseSpeed(el.getAttribute('speed') || 'normal')
             this.speedProfile = getSpeedProfile(this.speed)
@@ -827,7 +827,7 @@
         }
 
         syncCapacityControls(value) {
-            const safe = Math.max(CONFIG.MIN_CAPACITY, Math.min(CONFIG.MAX_CAPACITY, parsePositiveInt(value, this.capacity)))
+            const safe = clamp(parsePositiveInt(value, this.capacity), CONFIG.MIN_CAPACITY, CONFIG.MAX_CAPACITY)
             this.capacityRange.value = `${safe}`
             this.capacityNumber.value = `${safe}`
 
@@ -842,12 +842,12 @@
         }
 
         readCapacityFromControls() {
-            return Math.max(CONFIG.MIN_CAPACITY, Math.min(CONFIG.MAX_CAPACITY, parsePositiveInt(this.capacityNumber.value, this.capacity)))
+            return clamp(parsePositiveInt(this.capacityNumber.value, this.capacity), CONFIG.MIN_CAPACITY, CONFIG.MAX_CAPACITY)
         }
 
         syncItemControls(value) {
             if (!this.itemsRange || !this.itemsNumber) return
-            const safe = Math.max(CONFIG.MIN_GENERATED_ITEMS, Math.min(CONFIG.MAX_GENERATED_ITEMS, parsePositiveInt(value, this.itemCount)))
+            const safe = clamp(parsePositiveInt(value, this.itemCount), CONFIG.MIN_GENERATED_ITEMS, CONFIG.MAX_GENERATED_ITEMS)
             // --- ResizeObserver to refresh inventory tile widths on track resize ---
             if (window.ResizeObserver && this.bestTrack) {
                 this._trackResizeObserver = new ResizeObserver(() => {
@@ -862,7 +862,7 @@
 
         readItemCountFromControls() {
             if (!this.itemsNumber) return this.itemCount
-            return Math.max(CONFIG.MIN_GENERATED_ITEMS, Math.min(CONFIG.MAX_GENERATED_ITEMS, parsePositiveInt(this.itemsNumber.value, this.itemCount)))
+            return clamp(parsePositiveInt(this.itemsNumber.value, this.itemCount), CONFIG.MIN_GENERATED_ITEMS, CONFIG.MAX_GENERATED_ITEMS)
         }
 
         updateCombinationsDisplay(n) {

@@ -15,7 +15,7 @@
 
 ;(function () {
 
-    const { escapeHtml } = window.DocsifyUtils
+    const { escapeHtml, sleep } = window.DocsifyUtils
 
     // -------------------------------------------------------------------------
     // Data - hashes pre-computed so the plugin renders synchronously
@@ -119,7 +119,7 @@
             row.classList.add('is-checking')
             row.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
 
-            await new Promise(r => setTimeout(r, stepDelay))
+            await sleep(stepDelay)
 
             if (entries[i].hash === targetHash) {
                 row.classList.remove('is-checking')
