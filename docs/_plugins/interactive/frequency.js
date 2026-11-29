@@ -38,8 +38,8 @@
     // Configuration
     // -------------------------------------------------------------------------
 
-    const DEFAULT_SORT = 'az';
-    const LETTER_REGEX = /[a-z]/gi;
+    const DEFAULT_SORT = 'az'
+    const LETTER_REGEX = /[a-z]/gi
 
     // -------------------------------------------------------------------------
     // Frequency analyser
@@ -47,33 +47,33 @@
 
     class FrequencyAnalyser {
         constructor(text) {
-            this.text = text;
-            this.frequencies = {};
-            this.total = 0;
-            this.analyse();
+            this.text = text
+            this.frequencies = {}
+            this.total = 0
+            this.analyse()
         }
 
         analyse() {
             // Reset
-            this.frequencies = {};
-            this.total = 0;
+            this.frequencies = {}
+            this.total = 0
 
             // Count letters (case-insensitive)
-            const letters = this.text.match(LETTER_REGEX) || [];
+            const letters = this.text.match(LETTER_REGEX) || []
             letters.forEach(letter => {
-                const lowerLetter = letter.toLowerCase();
-                this.frequencies[lowerLetter] = (this.frequencies[lowerLetter] || 0) + 1;
-                this.total++;
-            });
+                const lowerLetter = letter.toLowerCase()
+                this.frequencies[lowerLetter] = (this.frequencies[lowerLetter] || 0) + 1
+                this.total++
+            })
         }
 
         getSortedData(sortMode) {
             // Create array of all letters a-z with counts
-            const data = [];
+            const data = []
             for (let i = 0; i < 26; i++) {
-                const letter = String.fromCharCode(97 + i); // 'a' = 97
-                const count = this.frequencies[letter] || 0;
-                data.push({ letter: letter.toUpperCase(), count: count });
+                const letter = String.fromCharCode(97 + i) // 'a' = 97
+                const count = this.frequencies[letter] || 0
+                data.push({ letter: letter.toUpperCase(), count: count })
             }
 
             // Sort based on mode
@@ -81,18 +81,18 @@
                 // Sort by frequency (high to low), then alphabetically as tiebreaker
                 data.sort((a, b) => {
                     if (b.count !== a.count) {
-                        return b.count - a.count;
+                        return b.count - a.count
                     }
-                    return a.letter.localeCompare(b.letter);
-                });
+                    return a.letter.localeCompare(b.letter)
+                })
             }
             // 'az' mode is already sorted
 
-            return data;
+            return data
         }
 
         getMaxCount() {
-            return Math.max(...Object.values(this.frequencies), 1);
+            return Math.max(...Object.values(this.frequencies), 1)
         }
     }
 
@@ -108,14 +108,14 @@
      * @returns {string} HTML string for the chart (wrapped in frequency-bars div)
      */
     function generateChartHTML(text, sortMode = 'az', height = null) {
-        const analyser = new FrequencyAnalyser(text);
-        const data = analyser.getSortedData(sortMode);
-        const maxCount = analyser.getMaxCount();
+        const analyser = new FrequencyAnalyser(text)
+        const data = analyser.getSortedData(sortMode)
+        const maxCount = analyser.getMaxCount()
 
-        let barsHTML = '';
+        let barsHTML = ''
         data.forEach(item => {
-            const percentage = maxCount > 0 ? (item.count / maxCount) * 100 : 0;
-            const hasCount = item.count > 0;
+            const percentage = maxCount > 0 ? (item.count / maxCount) * 100 : 0
+            const hasCount = item.count > 0
 
             barsHTML += `
                 <div class="frequency-bar-container ${hasCount ? 'has-count' : ''}">
@@ -125,11 +125,11 @@
                     </div>
                     <div class="frequency-bar-label">${item.letter}</div>
                 </div>
-            `;
-        });
+            `
+        })
 
         // Wrap in frequency-bars container with optional height style
-        const styleAttr = height ? ` style="--frequency-chart-height: ${height}px"` : '';
+        const styleAttr = height ? ` style="--frequency-chart-height: ${height}px"` : ''
         return `
             <div class="frequency-chart"${styleAttr}>
                 <div class="frequency-bars">${barsHTML}</div>
@@ -141,7 +141,7 @@
                     </label>
                 </div>
             </div>
-        `;
+        `
     }
 
     /**
@@ -150,17 +150,17 @@
      * @param {Function} onSortChange - Callback when sort changes, receives (newSort, button)
      */
     function attachSortListeners(chartElement, onSortChange) {
-        const sortButtons = chartElement.querySelectorAll('.frequency-toggle-btn');
+        const sortButtons = chartElement.querySelectorAll('.frequency-toggle-btn')
         sortButtons.forEach(btn => {
             btn.addEventListener('click', (e) => {
-                const newSort = e.target.dataset.sort;
-                sortButtons.forEach(b => b.classList.remove('active'));
-                e.target.classList.add('active');
+                const newSort = e.target.dataset.sort
+                sortButtons.forEach(b => b.classList.remove('active'))
+                e.target.classList.add('active')
                 if (onSortChange) {
-                    onSortChange(newSort, e.target);
+                    onSortChange(newSort, e.target)
                 }
-            });
-        });
+            })
+        })
     }
 
     /**
@@ -172,13 +172,13 @@
      * @param {Function} onSortChange - Optional callback when sort changes, receives (newSort)
      */
     function renderChart(container, text, sortMode = 'az', height = null, onSortChange = null) {
-        const chartHTML = generateChartHTML(text, sortMode, height);
-        container.innerHTML = chartHTML;
+        const chartHTML = generateChartHTML(text, sortMode, height)
+        container.innerHTML = chartHTML
 
         if (onSortChange) {
-            const chartElement = container.querySelector('.frequency-chart');
+            const chartElement = container.querySelector('.frequency-chart')
             if (chartElement) {
-                attachSortListeners(chartElement, onSortChange);
+                attachSortListeners(chartElement, onSortChange)
             }
         }
     }
@@ -189,13 +189,13 @@
      * @returns {object} Analysis results { frequencies, total, unique, maxCount }
      */
     function analyseText(text) {
-        const analyser = new FrequencyAnalyser(text);
+        const analyser = new FrequencyAnalyser(text)
         return {
             frequencies: analyser.frequencies,
             total: analyser.total,
             unique: Object.keys(analyser.frequencies).length,
             maxCount: analyser.getMaxCount()
-        };
+        }
     }
 
     // -------------------------------------------------------------------------
@@ -208,7 +208,7 @@
         renderChart: renderChart,
         attachSortListeners: attachSortListeners,
         FrequencyAnalyser: FrequencyAnalyser
-    };
+    }
 
     // -------------------------------------------------------------------------
     // Frequency Visualizer
@@ -216,32 +216,32 @@
 
     class FrequencyVisualizer {
         constructor(container, initialText, initialSort, headerConfig) {
-            this.container = container;
-            this.currentSort = initialSort || DEFAULT_SORT;
-            this.analyser = new FrequencyAnalyser(initialText);
-            this.headerConfig = headerConfig || { show: true, title: null, subtitle: null };
+            this.container = container
+            this.currentSort = initialSort || DEFAULT_SORT
+            this.analyser = new FrequencyAnalyser(initialText)
+            this.headerConfig = headerConfig || { show: true, title: null, subtitle: null }
 
-            this.render();
-            this.attachEventListeners();
-            this.updateChart();
+            this.render()
+            this.attachEventListeners()
+            this.updateChart()
         }
 
         render() {
             // Clear the container first
-            this.container.innerHTML = '';
+            this.container.innerHTML = ''
 
-            const defaultTitle = 'Letter Frequency Analysis';
-            const defaultSubtitle = 'Counting the number of times each letter appears in a block of text.';
-            const titleText = this.headerConfig.title ?? defaultTitle;
-            const subtitleText = this.headerConfig.subtitle !== null ? this.headerConfig.subtitle : (this.headerConfig.title !== null ? '' : defaultSubtitle);
-            const subtitleHtml = subtitleText ? `<p class="frequency-subtitle">${subtitleText}</p>` : '';
+            const defaultTitle = 'Letter Frequency Analysis'
+            const defaultSubtitle = 'Counting the number of times each letter appears in a block of text.'
+            const titleText = this.headerConfig.title ?? defaultTitle
+            const subtitleText = this.headerConfig.subtitle !== null ? this.headerConfig.subtitle : (this.headerConfig.title !== null ? '' : defaultSubtitle)
+            const subtitleHtml = subtitleText ? `<p class="frequency-subtitle">${subtitleText}</p>` : ''
             const headerHtml = this.headerConfig.show
                 ? `<div class="frequency-header"><h3 class="frequency-title">${titleText}</h3>${subtitleHtml}</div>`
-                : '';
+                : ''
 
             // Create wrapper
-            const wrapper = document.createElement('div');
-            wrapper.className = 'frequency-wrapper';
+            const wrapper = document.createElement('div')
+            wrapper.className = 'frequency-wrapper'
             wrapper.innerHTML = `
                 ${headerHtml}
                 <div class="frequency-content">
@@ -259,64 +259,64 @@
                         </div>
                     </div>
                 </div>
-            `;
+            `
 
             // Append wrapper to container
-            this.container.appendChild(wrapper);
+            this.container.appendChild(wrapper)
         }
 
         attachEventListeners() {
             // Text input
-            const textarea = this.container.querySelector('.frequency-textarea');
+            const textarea = this.container.querySelector('.frequency-textarea')
             textarea.addEventListener('input', (e) => {
-                this.analyser = new FrequencyAnalyser(e.target.value);
-                this.updateChart();
-            });
+                this.analyser = new FrequencyAnalyser(e.target.value)
+                this.updateChart()
+            })
 
             // Sort buttons
-            const sortButtons = this.container.querySelectorAll('.frequency-toggle-btn');
+            const sortButtons = this.container.querySelectorAll('.frequency-toggle-btn')
             sortButtons.forEach(btn => {
                 btn.addEventListener('click', (e) => {
-                    const newSort = e.target.dataset.sort;
+                    const newSort = e.target.dataset.sort
                     if (newSort !== this.currentSort) {
-                        this.currentSort = newSort;
-                        sortButtons.forEach(b => b.classList.remove('active'));
-                        e.target.classList.add('active');
-                        this.updateChart();
+                        this.currentSort = newSort
+                        sortButtons.forEach(b => b.classList.remove('active'))
+                        e.target.classList.add('active')
+                        this.updateChart()
                     }
-                });
-            });
+                })
+            })
         }
 
         updateChart() {
-            const chartContainer = this.container.querySelector('.frequency-content');
-            const existingChart = chartContainer.querySelector('.frequency-chart');
+            const chartContainer = this.container.querySelector('.frequency-content')
+            const existingChart = chartContainer.querySelector('.frequency-chart')
 
             // Update stats
-            this.container.querySelector('.frequency-total').textContent = this.analyser.total;
+            this.container.querySelector('.frequency-total').textContent = this.analyser.total
             this.container.querySelector('.frequency-unique').textContent =
-                Object.keys(this.analyser.frequencies).length;
+                Object.keys(this.analyser.frequencies).length
 
             // Generate the chart HTML (includes frequency-bars wrapper)
-            const chartHTML = generateChartHTML(this.analyser.text, this.currentSort);
+            const chartHTML = generateChartHTML(this.analyser.text, this.currentSort)
 
             // Remove existing chart if present
             if (existingChart) {
-                existingChart.remove();
+                existingChart.remove()
             }
 
             // Insert new chart after input section
-            const inputs = chartContainer.querySelector('.frequency-input-section');
-            inputs.insertAdjacentHTML('afterend', chartHTML);
+            const inputs = chartContainer.querySelector('.frequency-input-section')
+            inputs.insertAdjacentHTML('afterend', chartHTML)
 
             // Attach event listeners to the new toggle buttons
-            const newChart = chartContainer.querySelector('.frequency-chart');
+            const newChart = chartContainer.querySelector('.frequency-chart')
             attachSortListeners(newChart, (newSort) => {
                 if (newSort !== this.currentSort) {
-                    this.currentSort = newSort;
-                    this.updateChart();
+                    this.currentSort = newSort
+                    this.updateChart()
                 }
-            });
+            })
         }
     }
 
@@ -325,38 +325,38 @@
     // -------------------------------------------------------------------------
 
     // Store frequency element data before markdown processing
-    const frequencyData = new Map();
-    let elementCounter = 0;
+    const frequencyData = new Map()
+    let elementCounter = 0
 
     function preprocessMarkdown(content) {
         // Match <frequency> elements and extract their content
         return content.replace(/<frequency([^>]*)>([\s\S]*?)<\/frequency>/g, (match, attrs, text) => {
-            const id = `frequency-placeholder-${elementCounter++}`;
+            const id = `frequency-placeholder-${elementCounter++}`
             frequencyData.set(id, {
                 text: text.trim(),
                 attrs: attrs.trim()
-            });
+            })
             // Replace with a placeholder that won't be affected by markdown parsing
-            return `<frequency data-id="${id}"${attrs}></frequency>`;
-        });
+            return `<frequency data-id="${id}"${attrs}></frequency>`
+        })
     }
 
     function processFrequency() {
         window.DocsifyUtils.processBlocks('frequency', el => {
             // Get text from stored data if available, otherwise from element
-            const dataId = el.getAttribute('data-id');
-            let text = '';
+            const dataId = el.getAttribute('data-id')
+            let text = ''
             if (dataId && frequencyData.has(dataId)) {
-                text = frequencyData.get(dataId).text;
-                frequencyData.delete(dataId); // Clean up
+                text = frequencyData.get(dataId).text
+                frequencyData.delete(dataId) // Clean up
             } else {
-                text = el.textContent.trim();
+                text = el.textContent.trim()
             }
 
-            const sort = el.getAttribute('sort') || DEFAULT_SORT;
-            const headerConfig = window.DocsifyUtils.parseHeaderConfig(el);
-            new FrequencyVisualizer(el, text, sort, headerConfig);
-        }, { selector: '.markdown-section frequency' });
+            const sort = el.getAttribute('sort') || DEFAULT_SORT
+            const headerConfig = window.DocsifyUtils.parseHeaderConfig(el)
+            new FrequencyVisualizer(el, text, sort, headerConfig)
+        }, { selector: '.markdown-section frequency' })
     }
 
     // -------------------------------------------------------------------------
@@ -364,10 +364,10 @@
     // -------------------------------------------------------------------------
 
     var docsifyFrequency = function (hook) {
-        hook.beforeEach(preprocessMarkdown);
-        hook.doneEach(processFrequency);
-    };
+        hook.beforeEach(preprocessMarkdown)
+        hook.doneEach(processFrequency)
+    }
 
     window.DocsifyUtils.registerPlugin(docsifyFrequency)
 
-})();
+})()

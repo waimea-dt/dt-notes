@@ -262,10 +262,10 @@
     function removeLinks(card) {
         card.querySelectorAll('a').forEach(function (link) {
             while (link.firstChild) {
-                link.parentNode.insertBefore(link.firstChild, link);
+                link.parentNode.insertBefore(link.firstChild, link)
             }
-            link.remove();
-        });
+            link.remove()
+        })
     }
 
     function convertImagesToParaBacks(card) {

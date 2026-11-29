@@ -821,4 +821,4 @@
     // Register plugin
     window.DocsifyUtils.registerPlugin(docsifyERD)
 
-})();
+})()

@@ -141,5 +141,5 @@
     window.docsifyKotlinRunner.preprocess = preprocessKotlinRunnableCode
 
     window.DocsifyUtils.registerPlugin(docsifyKotlinRunner)
-})();
+})()
 

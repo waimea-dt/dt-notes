@@ -5,259 +5,259 @@
 
 .markdown-section big-o-chart {
 
-	/* ---- Design tokens ---- */
-	--bigo-chart-bg:              var(--color-mono-0);
-	--bigo-chart-border:          var(--color-mono-3);
-	--bigo-chart-section-bg:      var(--color-mono-1);
+    /* ---- Design tokens ---- */
+    --bigo-chart-bg:              var(--color-mono-0);
+    --bigo-chart-border:          var(--color-mono-3);
+    --bigo-chart-section-bg:      var(--color-mono-1);
 
-	/* Big-O line colors */
-	--bigo-chart-line-color-1:    var(--palette-color-2);
-	--bigo-chart-line-color-2:    var(--palette-color-5);
-	--bigo-chart-line-color-3:    var(--palette-color-8);
-	--bigo-chart-line-color-4:    var(--palette-color-1);
-	--bigo-chart-line-color-5:    var(--palette-color-4);
-	--bigo-chart-line-color-6:    var(--palette-color-7);
-	--bigo-chart-line-color-7:    var(--palette-color-3);
-	--bigo-chart-line-color-8:    var(--palette-color-6);
+    /* Big-O line colors */
+    --bigo-chart-line-color-1:    var(--palette-color-2);
+    --bigo-chart-line-color-2:    var(--palette-color-5);
+    --bigo-chart-line-color-3:    var(--palette-color-8);
+    --bigo-chart-line-color-4:    var(--palette-color-1);
+    --bigo-chart-line-color-5:    var(--palette-color-4);
+    --bigo-chart-line-color-6:    var(--palette-color-7);
+    --bigo-chart-line-color-7:    var(--palette-color-3);
+    --bigo-chart-line-color-8:    var(--palette-color-6);
 
-	--bigo-chart-title-color:     var(--theme-color);
-	--bigo-chart-title-font-size: var(--font-med);
-	--bigo-chart-label-color:     var(--theme-color-6);
-	--bigo-chart-note-color:      var(--color-mono-6);
-	--bigo-chart-muted:           var(--color-mono-4);
+    --bigo-chart-title-color:     var(--theme-color);
+    --bigo-chart-title-font-size: var(--font-med);
+    --bigo-chart-label-color:     var(--theme-color-6);
+    --bigo-chart-note-color:      var(--color-mono-6);
+    --bigo-chart-muted:           var(--color-mono-4);
 
-	--bigo-chart-axis-color:      var(--color-mono-5);
-	--bigo-chart-axis-font-size:  var(--font-small);
-	--bigo-chart-grid-color:      var(--color-mono-2);
-	--bigo-chart-marker-color:    var(--color-mono-5);
+    --bigo-chart-axis-color:      var(--color-mono-5);
+    --bigo-chart-axis-font-size:  var(--font-small);
+    --bigo-chart-grid-color:      var(--color-mono-2);
+    --bigo-chart-marker-color:    var(--color-mono-5);
 
-	--bigo-chart-tick-color:      var(--color-mono-6);
-	--bigo-chart-tick-font-size:  var(--font-tiny);
+    --bigo-chart-tick-color:      var(--color-mono-6);
+    --bigo-chart-tick-font-size:  var(--font-tiny);
 
     --bigo-chart-info-font-size:  var(--font-med);
-	--bigo-chart-slider-accent:   var(--theme-color);
-	--bigo-chart-font-mono:       var(--font-family-mono);
+    --bigo-chart-slider-accent:   var(--theme-color);
+    --bigo-chart-font-mono:       var(--font-family-mono);
 
     --bigo-chart-legend-font-size: var(--font-med);
     --bigo-chart-legend-color:     var(--color-text);
 
     display: block;
-	margin: var(--margin-block) 0;
+    margin: var(--margin-block) 0;
 
-	/* ---- Outer wrapper ---- */
+    /* ---- Outer wrapper ---- */
 
-	.bigo-wrapper {
-		background:    var(--bigo-chart-bg);
-		border:        2px solid var(--bigo-chart-border);
-		border-radius: var(--border-radius);
-		padding:       var(--padding);
-		box-shadow:    var(--box-shadow);
-		display:       flex;
-		flex-direction: column;
-		gap:           var(--gap-med);
+    .bigo-wrapper {
+        background:    var(--bigo-chart-bg);
+        border:        2px solid var(--bigo-chart-border);
+        border-radius: var(--border-radius);
+        padding:       var(--padding);
+        box-shadow:    var(--box-shadow);
+        display:       flex;
+        flex-direction: column;
+        gap:           var(--gap-med);
 
-		.bigo-legend {
-			display:   flex;
-			flex-wrap: wrap;
+        .bigo-legend {
+            display:   flex;
+            flex-wrap: wrap;
 
-			.bigo-legend-item {
-				display:     flex;
+            .bigo-legend-item {
+                display:     flex;
                 width: 100%;
-				align-items: center;
-				gap:         var(--gap-small);
-				cursor:      pointer;
-				user-select: none;
-				padding:     var(--padding-tiny) var(--padding-small);
-				border-radius: var(--border-radius-small);
-				border:      1px solid transparent;
-				transition:  border-color 120ms, opacity 120ms;
+                align-items: center;
+                gap:         var(--gap-small);
+                cursor:      pointer;
+                user-select: none;
+                padding:     var(--padding-tiny) var(--padding-small);
+                border-radius: var(--border-radius-small);
+                border:      1px solid transparent;
+                transition:  border-color 120ms, opacity 120ms;
 
-				&:hover {
-					border-color: var(--bigo-chart-border);
-				}
+                &:hover {
+                    border-color: var(--bigo-chart-border);
+                }
 
-				&.is-disabled {
-					opacity: 0.4;
-				}
+                &.is-disabled {
+                    opacity: 0.4;
+                }
 
-				input[type="checkbox"] {
-					display: none;  /* hidden - the swatch acts as visual indicator */
-				}
+                input[type="checkbox"] {
+                    display: none;  /* hidden - the swatch acts as visual indicator */
+                }
 
-				.bigo-legend-swatch {
-					width:         10px;
-					height:        10px;
-					border-radius: 50%;
-					flex-shrink:   0;
-					transition:    opacity 150ms;
-				}
+                .bigo-legend-swatch {
+                    width:         10px;
+                    height:        10px;
+                    border-radius: 50%;
+                    flex-shrink:   0;
+                    transition:    opacity 150ms;
+                }
 
-				&.is-disabled .bigo-legend-swatch {
-					background: var(--bigo-chart-muted) !important;
-				}
+                &.is-disabled .bigo-legend-swatch {
+                    background: var(--bigo-chart-muted) !important;
+                }
 
-				.bigo-legend-label {
-					font-family:  var(--bigo-chart-font-mono);
-					font-size:    var(--bigo-chart-legend-font-size);
-					font-weight:  600;
-					color:        var(--bigo-chart-legend-color);
-					white-space:  nowrap;
-				}
+                .bigo-legend-label {
+                    font-family:  var(--bigo-chart-font-mono);
+                    font-size:    var(--bigo-chart-legend-font-size);
+                    font-weight:  600;
+                    color:        var(--bigo-chart-legend-color);
+                    white-space:  nowrap;
+                }
 
-				.bigo-legend-title {
-					font-size:  var(--bigo-chart-legend-font-size);
-					color:      var(--bigo-chart-note-color);
-					white-space: nowrap;
-				}
+                .bigo-legend-title {
+                    font-size:  var(--bigo-chart-legend-font-size);
+                    color:      var(--bigo-chart-note-color);
+                    white-space: nowrap;
+                }
 
-				.bigo-legend-value {
-					font-family:  var(--bigo-chart-font-mono);
-					font-size:    var(--bigo-chart-legend-font-size);
-					color:        var(--bigo-chart-label-color);
-					margin-left:  0.25em;
-					min-width:    3.5ch;
-					text-align:   right;
-					flex: 1;
-				}
-			}
-		}
+                .bigo-legend-value {
+                    font-family:  var(--bigo-chart-font-mono);
+                    font-size:    var(--bigo-chart-legend-font-size);
+                    color:        var(--bigo-chart-label-color);
+                    margin-left:  0.25em;
+                    min-width:    3.5ch;
+                    text-align:   right;
+                    flex: 1;
+                }
+            }
+        }
 
-		.bigo-controls {
-			display:     flex;
-			align-items: center;
-			gap:         0.6em;
+        .bigo-controls {
+            display:     flex;
+            align-items: center;
+            gap:         0.6em;
 
-			.bigo-ctrl-label {
-				font-size:    var(--bigo-chart-info-font-size);
-				font-weight:  600;
-				letter-spacing: 0.05em;
-				text-transform: uppercase;
-				color:        var(--bigo-chart-label-color);
-				white-space:  nowrap;
-			}
+            .bigo-ctrl-label {
+                font-size:    var(--bigo-chart-info-font-size);
+                font-weight:  600;
+                letter-spacing: 0.05em;
+                text-transform: uppercase;
+                color:        var(--bigo-chart-label-color);
+                white-space:  nowrap;
+            }
 
-			.bigo-slider {
-				flex:          1;
-				accent-color:  var(--bigo-chart-slider-accent);
-				cursor:        pointer;
-				height:        4px;
-			}
+            .bigo-slider {
+                flex:          1;
+                accent-color:  var(--bigo-chart-slider-accent);
+                cursor:        pointer;
+                height:        4px;
+            }
 
-			.bigo-n-display {
-				font-family:  var(--bigo-chart-font-mono);
-				font-size:    var(--bigo-chart-info-font-size);
-				font-weight:  600;
-				color:        var(--color-text);
-				min-width:    2.5ch;
-				text-align:   right;
-			}
-		}
-	}
+            .bigo-n-display {
+                font-family:  var(--bigo-chart-font-mono);
+                font-size:    var(--bigo-chart-info-font-size);
+                font-weight:  600;
+                color:        var(--color-text);
+                min-width:    2.5ch;
+                text-align:   right;
+            }
+        }
+    }
 
-	/* Grid & axes */
+    /* Grid & axes */
 
-	.bigo-gridline {
-		stroke:           var(--bigo-chart-grid-color);
-		stroke-width:     1;
-		stroke-dasharray: 3 4;
-	}
+    .bigo-gridline {
+        stroke:           var(--bigo-chart-grid-color);
+        stroke-width:     1;
+        stroke-dasharray: 3 4;
+    }
 
-	.bigo-axis {
-		stroke:       var(--bigo-chart-axis-color);
-		stroke-width: 1.5;
-		stroke-linecap: round;
-	}
+    .bigo-axis {
+        stroke:       var(--bigo-chart-axis-color);
+        stroke-width: 1.5;
+        stroke-linecap: round;
+    }
 
-	/* Tick labels */
+    /* Tick labels */
 
-	.bigo-tick-y {
-		font-family:  var(--bigo-chart-font-mono);
-		font-size:    var(--bigo-chart-tick-font-size);
-		fill:         var(--bigo-chart-tick-color);
-		text-anchor:  end;
-		dominant-baseline: middle;
-	}
+    .bigo-tick-y {
+        font-family:  var(--bigo-chart-font-mono);
+        font-size:    var(--bigo-chart-tick-font-size);
+        fill:         var(--bigo-chart-tick-color);
+        text-anchor:  end;
+        dominant-baseline: middle;
+    }
 
-	.bigo-tick-x {
-		font-family:  var(--bigo-chart-font-mono);
-		font-size:    var(--bigo-chart-tick-font-size);
-		fill:         var(--bigo-chart-tick-color);
-		text-anchor:  middle;
-	}
+    .bigo-tick-x {
+        font-family:  var(--bigo-chart-font-mono);
+        font-size:    var(--bigo-chart-tick-font-size);
+        fill:         var(--bigo-chart-tick-color);
+        text-anchor:  middle;
+    }
 
-	/* Marker line */
+    /* Marker line */
 
-	.bigo-marker-line {
-		stroke:           var(--bigo-chart-marker-color);
-		stroke-width:     1.5;
-		stroke-dasharray: 4 3;
-		opacity:          0.7;
-	}
+    .bigo-marker-line {
+        stroke:           var(--bigo-chart-marker-color);
+        stroke-width:     1.5;
+        stroke-dasharray: 4 3;
+        opacity:          0.7;
+    }
 
-	/* Curve hover highlight */
+    /* Curve hover highlight */
 
-	.bigo-curve {
-		transition: opacity 150ms, stroke-width 150ms;
-		opacity: 0.8;
-	}
+    .bigo-curve {
+        transition: opacity 150ms, stroke-width 150ms;
+        opacity: 0.8;
+    }
 
-	.bigo-svg:hover {
-		.bigo-curve {
-			stroke-width: 3 !important;
+    .bigo-svg:hover {
+        .bigo-curve {
+            stroke-width: 3 !important;
 
-			&:hover {
-				stroke-width: 5 !important;
-				opacity: 1 !important;
-			}
-		}
-	}
+            &:hover {
+                stroke-width: 5 !important;
+                opacity: 1 !important;
+            }
+        }
+    }
 
-	/* ---- Responsive ---- */
+    /* ---- Responsive ---- */
 
-	@container (min-width: 580px) {
+    @container (min-width: 580px) {
 
-		.bigo-wrapper {
-			flex-direction: row;
-			flex-wrap:      wrap;
-			align-items:    flex-start;
-		}
+        .bigo-wrapper {
+            flex-direction: row;
+            flex-wrap:      wrap;
+            align-items:    flex-start;
+        }
 
-		.bigo-chart-wrap {
-			flex: 1 1 340px;
-		}
+        .bigo-chart-wrap {
+            flex: 1 1 340px;
+        }
 
-		.bigo-legend {
-			flex:           0 0 auto;
-			flex-direction: column;
-			align-self:     center;
-		}
+        .bigo-legend {
+            flex:           0 0 auto;
+            flex-direction: column;
+            align-self:     center;
+        }
 
-		.bigo-controls {
-			width: 100%;
-		}
-	}
+        .bigo-controls {
+            width: 100%;
+        }
+    }
 
-	/* Chart title */
-	.bigo-title {
-		font-family: var(--font-family);
-		font-size: var(--bigo-chart-title-font-size);
-		letter-spacing: 0.01em;
-		font-weight: 400;
-		fill: var(--bigo-chart-title-color);
-		dominant-baseline: middle;
-		pointer-events: none;
-	}
+    /* Chart title */
+    .bigo-title {
+        font-family: var(--font-family);
+        font-size: var(--bigo-chart-title-font-size);
+        letter-spacing: 0.01em;
+        font-weight: 400;
+        fill: var(--bigo-chart-title-color);
+        dominant-baseline: middle;
+        pointer-events: none;
+    }
 
-	/* Axis labels */
-	.bigo-axis-label {
-		font-family: var(--font-family);
-		font-size: var(--bigo-chart-axis-font-size);
-		letter-spacing: 0.05em;
-		font-weight: 400;
-		fill: var(--bigo-chart-label-color);
-		text-shadow: 0 0 3px 2px #0008;
-		opacity: 0.92;
-		dominant-baseline: middle;
-		pointer-events: none;
-	}
+    /* Axis labels */
+    .bigo-axis-label {
+        font-family: var(--font-family);
+        font-size: var(--bigo-chart-axis-font-size);
+        letter-spacing: 0.05em;
+        font-weight: 400;
+        fill: var(--bigo-chart-label-color);
+        text-shadow: 0 0 3px 2px #0008;
+        opacity: 0.92;
+        dominant-baseline: middle;
+        pointer-events: none;
+    }
 }

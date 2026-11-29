@@ -17,5 +17,5 @@
     }
 
     window.DocsifyUtils.registerPlugin(docsifyLucideIcons)
-})();
+})()
 

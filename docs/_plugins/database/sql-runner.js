@@ -274,5 +274,5 @@
 
     window.DocsifyUtils.registerPlugin(docsifySqlRunner)
 
-})();
+})()
 

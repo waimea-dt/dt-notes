@@ -23,52 +23,52 @@
  */
 
 (function () {
-  let tooltipEl = null;
+  let tooltipEl = null
 
   function getTooltipElement() {
-    if (tooltipEl) return tooltipEl;
+    if (tooltipEl) return tooltipEl
 
-    tooltipEl = document.createElement('div');
-    tooltipEl.className = 'dt-tooltip';
-    document.body.appendChild(tooltipEl);
-    return tooltipEl;
+    tooltipEl = document.createElement('div')
+    tooltipEl.className = 'dt-tooltip'
+    document.body.appendChild(tooltipEl)
+    return tooltipEl
   }
 
   function showTooltip(element) {
-    const tooltipText = element.getAttribute('data-tooltip');
-    if (!tooltipText) return;
+    const tooltipText = element.getAttribute('data-tooltip')
+    if (!tooltipText) return
 
-    const contentContainer = document.querySelector('section.content');
-    if (!contentContainer) return;
+    const contentContainer = document.querySelector('section.content')
+    if (!contentContainer) return
 
-    const tooltip = getTooltipElement();
-    tooltip.textContent = tooltipText;
+    const tooltip = getTooltipElement()
+    tooltip.textContent = tooltipText
 
     // Render (invisibly) first so we can measure its real size
-    tooltip.classList.remove('is-visible');
-    const tooltipRect = tooltip.getBoundingClientRect();
-    const elementRect = element.getBoundingClientRect();
-    const containerRect = contentContainer.getBoundingClientRect();
-    const baseFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    const safetyMargin = baseFontSize * 0.5;
-    const gap = baseFontSize; // matches --space (1rem) used as the trigger-to-tooltip gap
+    tooltip.classList.remove('is-visible')
+    const tooltipRect = tooltip.getBoundingClientRect()
+    const elementRect = element.getBoundingClientRect()
+    const containerRect = contentContainer.getBoundingClientRect()
+    const baseFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize)
+    const safetyMargin = baseFontSize * 0.5
+    const gap = baseFontSize // matches --space (1rem) used as the trigger-to-tooltip gap
 
     // Centre under the trigger by default, then clamp to the content bounds
-    let left = elementRect.left + elementRect.width / 2 - tooltipRect.width / 2;
-    const minLeft = containerRect.left + safetyMargin;
-    const maxLeft = containerRect.right - safetyMargin - tooltipRect.width;
-    left = Math.min(Math.max(left, minLeft), maxLeft);
+    let left = elementRect.left + elementRect.width / 2 - tooltipRect.width / 2
+    const minLeft = containerRect.left + safetyMargin
+    const maxLeft = containerRect.right - safetyMargin - tooltipRect.width
+    left = Math.min(Math.max(left, minLeft), maxLeft)
 
-    let top = elementRect.bottom + gap;
+    let top = elementRect.bottom + gap
 
-    tooltip.style.left = `${left}px`;
-    tooltip.style.top = `${top}px`;
-    tooltip.classList.add('is-visible');
+    tooltip.style.left = `${left}px`
+    tooltip.style.top = `${top}px`
+    tooltip.classList.add('is-visible')
   }
 
   function hideTooltip() {
     if (tooltipEl) {
-      tooltipEl.classList.remove('is-visible');
+      tooltipEl.classList.remove('is-visible')
     }
   }
 
@@ -78,53 +78,53 @@
     hook.doneEach(function () {
       // Use event delegation to handle all [data-tooltip] elements
       // This works for both existing and dynamically added elements
-      const contentContainer = document.querySelector('section.content');
+      const contentContainer = document.querySelector('section.content')
 
-      if (!contentContainer) return;
+      if (!contentContainer) return
 
       // Remove any existing listeners to avoid duplicates
       if (contentContainer._tooltipEnterHandler) {
-        contentContainer.removeEventListener('mouseenter', contentContainer._tooltipEnterHandler, true);
-        contentContainer.removeEventListener('mouseleave', contentContainer._tooltipLeaveHandler, true);
+        contentContainer.removeEventListener('mouseenter', contentContainer._tooltipEnterHandler, true)
+        contentContainer.removeEventListener('mouseleave', contentContainer._tooltipLeaveHandler, true)
       }
 
       const tooltipEnterHandler = function (event) {
-        const target = event.target;
-        const tooltipElement = target.closest('[data-tooltip]');
+        const target = event.target
+        const tooltipElement = target.closest('[data-tooltip]')
         if (tooltipElement) {
-          showTooltip(tooltipElement);
+          showTooltip(tooltipElement)
         }
-      };
+      }
 
       const tooltipLeaveHandler = function (event) {
-        const target = event.target;
+        const target = event.target
         if (target.closest('[data-tooltip]')) {
-          hideTooltip();
+          hideTooltip()
         }
-      };
+      }
 
-      contentContainer._tooltipEnterHandler = tooltipEnterHandler;
-      contentContainer._tooltipLeaveHandler = tooltipLeaveHandler;
+      contentContainer._tooltipEnterHandler = tooltipEnterHandler
+      contentContainer._tooltipLeaveHandler = tooltipLeaveHandler
 
       // Use capture phase to ensure we catch the event early
-      contentContainer.addEventListener('mouseenter', tooltipEnterHandler, true);
-      contentContainer.addEventListener('mouseleave', tooltipLeaveHandler, true);
-    });
+      contentContainer.addEventListener('mouseenter', tooltipEnterHandler, true)
+      contentContainer.addEventListener('mouseleave', tooltipLeaveHandler, true)
+    })
 
     // Clean up on route changes
     hook.beforeEach(function (content, next) {
-      const contentContainer = document.querySelector('section.content');
+      const contentContainer = document.querySelector('section.content')
       if (contentContainer && contentContainer._tooltipEnterHandler) {
-        contentContainer.removeEventListener('mouseenter', contentContainer._tooltipEnterHandler, true);
-        contentContainer.removeEventListener('mouseleave', contentContainer._tooltipLeaveHandler, true);
-        contentContainer._tooltipEnterHandler = null;
-        contentContainer._tooltipLeaveHandler = null;
+        contentContainer.removeEventListener('mouseenter', contentContainer._tooltipEnterHandler, true)
+        contentContainer.removeEventListener('mouseleave', contentContainer._tooltipLeaveHandler, true)
+        contentContainer._tooltipEnterHandler = null
+        contentContainer._tooltipLeaveHandler = null
       }
-      hideTooltip();
-      next(content);
-    });
+      hideTooltip()
+      next(content)
+    })
   }
 
   // Add plugin to docsify
   window.DocsifyUtils.registerPlugin(install)
-})();
+})()

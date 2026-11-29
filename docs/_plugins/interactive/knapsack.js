@@ -883,7 +883,7 @@
         }
 
         addHistory(message) {
-            if (!this.showHistory) return;
+            if (!this.showHistory) return
             this.history.unshift(message)
             this.history = this.history.slice(0, 24)
             this.historyList.innerHTML = this.history
@@ -1142,7 +1142,7 @@
                         this.bestResult = cloneResult(progress.best)
                         const lastItem = progress.current.selected.length > 0
                             ? progress.current.selected[progress.current.selected.length - 1]
-                            : null;
+                            : null
                         this.renderTracks(lastItem ? lastItem.id : null, !progress.feasible)
                         this.renderInventory({
                             candidateIds: new Set(progress.current.selected.map(item => item.id)),

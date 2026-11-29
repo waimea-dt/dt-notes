@@ -320,14 +320,14 @@
     // -------------------------------------------------------------------------
 
     function buildUI(initialValue, initialMod, headerConfig = { show: true, title: null, subtitle: null }) {
-        const defaultTitle = 'Modulo Arithmetic Visualizer';
-        const defaultSubtitle = 'Watch how numbers wrap around like a clock';
-        const titleText = headerConfig.title ?? defaultTitle;
-        const subtitleText = headerConfig.subtitle !== null ? headerConfig.subtitle : (headerConfig.title !== null ? '' : defaultSubtitle);
-        const subtitleHtml = subtitleText ? `<div class="mod-subtitle">${subtitleText}</div>` : '';
+        const defaultTitle = 'Modulo Arithmetic Visualizer'
+        const defaultSubtitle = 'Watch how numbers wrap around like a clock'
+        const titleText = headerConfig.title ?? defaultTitle
+        const subtitleText = headerConfig.subtitle !== null ? headerConfig.subtitle : (headerConfig.title !== null ? '' : defaultSubtitle)
+        const subtitleHtml = subtitleText ? `<div class="mod-subtitle">${subtitleText}</div>` : ''
         const headerHtml = headerConfig.show
             ? `<div class="mod-header"><div class="mod-title">${titleText}</div>${subtitleHtml}</div>`
-            : '';
+            : ''
 
         const wrapper = document.createElement('div')
         wrapper.className = 'mod-wrapper'

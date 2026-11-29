@@ -1537,9 +1537,9 @@
     function parseFenceHeaderConfig(preEl) {
         const dataLang = preEl.getAttribute('data-lang') || ''
         const show = !/\bheader=["']?false["']?\b/.test(dataLang)
-        const titleMatch = dataLang.match(/\btitle="([^"]*)"/) || dataLang.match(/\btitle='([^']*)'/);
+        const titleMatch = dataLang.match(/\btitle="([^"]*)"/) || dataLang.match(/\btitle='([^']*)'/)
         const subtitleMatch = dataLang.match(/\bsub-title="([^"]*)"/) || dataLang.match(/\bsub-title='([^']*)'/) ||
-                              dataLang.match(/\bsubtitle="([^"]*)"/) || dataLang.match(/\bsubtitle='([^']*)'/);
+                              dataLang.match(/\bsubtitle="([^"]*)"/) || dataLang.match(/\bsubtitle='([^']*)'/)
         return {
             show,
             title: titleMatch ? titleMatch[1] : null,

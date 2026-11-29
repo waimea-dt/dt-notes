@@ -88,7 +88,7 @@
             complexity: 'O(N!)',
             fn: n => {
                 // Stirling's approximation for factorial
-                return Math.sqrt(2 * Math.PI * n) * Math.pow(n / Math.E, n);
+                return Math.sqrt(2 * Math.PI * n) * Math.pow(n / Math.E, n)
             },
         },
 
@@ -236,7 +236,7 @@
             complexity: 'O(N!)',
             fn: n => {
                 // Stirling's approximation for factorial
-                return Math.sqrt(2 * Math.PI * n) * Math.pow(n / Math.E, n);
+                return Math.sqrt(2 * Math.PI * n) * Math.pow(n / Math.E, n)
             },
         },
         {
@@ -417,7 +417,7 @@
             fn: n => Math.pow(2, n),
             note: 'N = key size in bits',
         },
-    ];
+    ]
 
     // Categories mapping (short ID to full name)
     const CATEGORIES = [
@@ -431,7 +431,7 @@
         { id: 'knap',   name: 'Knapsack' },
         { id: 'pack',   name: 'Bin Packing' },
         { id: 'crypt',  name: 'Cryptography' },
-    ];
+    ]
 
     const MAX_N = 1e9
     const TRACTABLE_LIMIT = 1e20
@@ -439,21 +439,21 @@
 
     // Helper: get category name from ID
     function getCategoryName(categoryId) {
-        const category = CATEGORIES.find(c => c.id === categoryId);
-        return category ? category.name : categoryId;
+        const category = CATEGORIES.find(c => c.id === categoryId)
+        return category ? category.name : categoryId
     }
 
     // Group algorithms by category (preserve order)
     function getCategoriesForAlgos(algos) {
-        const seen = new Set();
-        const categories = [];
+        const seen = new Set()
+        const categories = []
         for (const algo of algos) {
             if (!seen.has(algo.category)) {
-                categories.push(algo.category);
-                seen.add(algo.category);
+                categories.push(algo.category)
+                seen.add(algo.category)
             }
         }
-        return categories;
+        return categories
     }
 
     // -------------------------------------------------------------------------
@@ -461,45 +461,45 @@
     // -------------------------------------------------------------------------
 
     function generateNValues(maxN, stepMode) {
-        const values = [];
+        const values = []
 
         // Check for multiplication mode (x2, x5, x10, etc.)
         if (stepMode.startsWith('x')) {
-            const multiplier = parseInt(stepMode.substring(1), 10);
+            const multiplier = parseInt(stepMode.substring(1), 10)
             if (!isNaN(multiplier) && multiplier > 1) {
                 // Multiplication: 1, multiplier, multiplier^2, ...
                 for (let n = 1; n <= maxN; n *= multiplier) {
-                    values.push(n);
+                    values.push(n)
                 }
             } else {
                 // Invalid multiplier, default to 1
                 for (let n = 1; n <= maxN; n++) {
-                    values.push(n);
+                    values.push(n)
                 }
             }
         } else {
             // Numeric step: 1, step, 2*step, 3*step, ...
-            const step = parseInt(stepMode, 10);
+            const step = parseInt(stepMode, 10)
             if (isNaN(step) || step < 1) {
                 // Default to 1 if invalid
                 for (let n = 1; n <= maxN; n++) {
-                    values.push(n);
+                    values.push(n)
                 }
             } else if (step === 1) {
                 // Special case: step=1 means standard sequence 1, 2, 3, 4...
                 for (let n = 1; n <= maxN; n++) {
-                    values.push(n);
+                    values.push(n)
                 }
             } else {
                 // step > 1: 1, step, 2*step, 3*step...
-                values.push(1);
+                values.push(1)
                 for (let n = step; n <= maxN; n += step) {
-                    values.push(n);
+                    values.push(n)
                 }
             }
         }
 
-        return values;
+        return values
     }
 
     // -------------------------------------------------------------------------
@@ -509,15 +509,15 @@
     // Scientific notation kicks in earlier as more data columns are shown,
     // since wider tables have less room per cell for long numbers.
     function getSciThreshold(visibleColCount) {
-        if (visibleColCount <= 1) return 1e27;
-        if (visibleColCount === 2) return 1e21;
-        if (visibleColCount === 3) return 1e15;
-        return 1e9;
+        if (visibleColCount <= 1) return 1e27
+        if (visibleColCount === 2) return 1e21
+        if (visibleColCount === 3) return 1e15
+        return 1e9
     }
 
     function fmtEffort(v, visibleColCount) {
-        if (!isFinite(v)) return '∞';
-        if (v > getSciThreshold(visibleColCount)) return v.toExponential(1).replace('e+', '<span class="exponent">×10<sup>') + '</sup></span>';
+        if (!isFinite(v)) return '∞'
+        if (v > getSciThreshold(visibleColCount)) return v.toExponential(1).replace('e+', '<span class="exponent">×10<sup>') + '</sup></span>'
         // if (v >= 1e27) return (v / 1e27).toFixed(0) + 'Oc';
         // if (v >= 1e24) return (v / 1e24).toFixed(0) + 'Sp';
         // if (v >= 1e21) return (v / 1e21).toFixed(0) + 'Sx';
@@ -527,7 +527,7 @@
         // if (v >= 1e9)  return (v / 1e9).toFixed(0)  + 'B';
         // if (v >= 1e6)  return (v / 1e6).toFixed(0)  + 'M';
         // if (v >= 1e3)  return (v / 1e3).toFixed(0)  + 'k';
-        return Math.round(v).toLocaleString();
+        return Math.round(v).toLocaleString()
     }
 
     // -------------------------------------------------------------------------
@@ -535,14 +535,14 @@
     // -------------------------------------------------------------------------
 
     function buildUI(maxN, enabledSet, visibleAlgos) {
-        const wrapper = document.createElement('div');
-        wrapper.className = 'bigo-wrapper';
+        const wrapper = document.createElement('div')
+        wrapper.className = 'bigo-wrapper'
 
         // Build category sections with algorithm toggles
-        const categories = getCategoriesForAlgos(visibleAlgos);
-        let categoriesHTML = '';
+        const categories = getCategoriesForAlgos(visibleAlgos)
+        let categoriesHTML = ''
         for (const category of categories) {
-            const algos = visibleAlgos.filter(a => a.category === category);
+            const algos = visibleAlgos.filter(a => a.category === category)
             const algoCardsHTML = algos.map(a => `
                 <label class="bigo-algo-card${!enabledSet.has(a.id) ? ' is-disabled' : ''}" data-id="${a.id}">
                     <input type="checkbox" class="bigo-toggle" data-id="${a.id}"${enabledSet.has(a.id) ? ' checked' : ''}>
@@ -551,14 +551,14 @@
                         ${a.complexity}
                     </div>
                 </label>
-            `).join('');
+            `).join('')
 
             categoriesHTML += `
                 <div class="bigo-category">
                     <h4 class="bigo-category-title">${getCategoryName(category)}</h3>
                     <div class="bigo-category-algos">${algoCardsHTML}</div>
                 </div>
-            `;
+            `
         }
 
         wrapper.innerHTML = `
@@ -588,9 +588,9 @@
                     <tbody class="bigo-table-body"></tbody>
                 </table>
             </div>
-        `;
+        `
 
-        return wrapper;
+        return wrapper
     }
 
     // -------------------------------------------------------------------------
@@ -598,14 +598,14 @@
     // -------------------------------------------------------------------------
 
     function renderTable(wrapper, nValues, enabled, visibleAlgos, showBestWorst = false) {
-        const headerRow = wrapper.querySelector('.bigo-table-header');
-        const tbody = wrapper.querySelector('.bigo-table-body');
+        const headerRow = wrapper.querySelector('.bigo-table-header')
+        const tbody = wrapper.querySelector('.bigo-table-body')
 
         // Gather enabled algorithms from visible ones
-        const enabledAlgos = visibleAlgos.filter(a => enabled.has(a.id));
+        const enabledAlgos = visibleAlgos.filter(a => enabled.has(a.id))
 
         // Build header (N in first column, then algorithm names)
-        let headerHTML = '<th class="bigo-th-n">N</th>';
+        let headerHTML = '<th class="bigo-th-n">N</th>'
         for (const algo of enabledAlgos) {
             if (showBestWorst && algo.fnBest && algo.fnAvg) {
                 // Show three sub-columns: Best, Avg, Worst
@@ -625,70 +625,70 @@
                             <div class="bigo-th-algo-complexity">${algo.complexity}</div>
                         </div>
                     </div>
-                </th>`;
+                </th>`
             } else {
                 headerHTML += `<th class="bigo-th-algo">
                     <div class="bigo-th-algo-complexity">${algo.complexity}</div>
                     <div class="bigo-th-algo-name">${algo.name}</div>
-                </th>`;
+                </th>`
             }
         }
-        headerRow.innerHTML = headerHTML;
+        headerRow.innerHTML = headerHTML
 
         // Build rows (one per N value)
-        let rowsHTML = '';
+        let rowsHTML = ''
         for (const n of nValues) {
             let nFmt = n.toLocaleString()
-            let cellsHTML = `<td class="bigo-td-n">${nFmt}</td>`;
+            let cellsHTML = `<td class="bigo-td-n">${nFmt}</td>`
 
             for (const algo of enabledAlgos) {
                 // If algorithm has a 'show' value, only display when N matches
                 if (algo.show !== undefined && n !== algo.show) {
-                    const colspan = (showBestWorst && algo.fnBest && algo.fnAvg) ? 3 : 1;
-                    cellsHTML += `<td class="bigo-td-effort" colspan="${colspan}">-</td>`;
-                    continue;
+                    const colspan = (showBestWorst && algo.fnBest && algo.fnAvg) ? 3 : 1
+                    cellsHTML += `<td class="bigo-td-effort" colspan="${colspan}">-</td>`
+                    continue
                 }
 
                 if (showBestWorst && algo.fnBest && algo.fnAvg) {
                     // Show three columns: Best, Avg, Worst
-                    const effortBest = algo.fnBest(n);
-                    const effortAvg = algo.fnAvg(n);
-                    const effortWorst = algo.fn(n);  // fn is worst case
+                    const effortBest = algo.fnBest(n)
+                    const effortAvg = algo.fnAvg(n)
+                    const effortWorst = algo.fn(n)  // fn is worst case
 
                     for (const effort of [effortBest, effortAvg, effortWorst]) {
-                        const formatted = fmtEffort(effort, enabledAlgos.length);
-                        let classes = 'bigo-td-effort';
+                        const formatted = fmtEffort(effort, enabledAlgos.length)
+                        let classes = 'bigo-td-effort'
                         if (effort >= TRACTABLE_LIMIT) {
-                            classes += ' is-huge';
+                            classes += ' is-huge'
                         } else if (effort >= NEAR_TRACTABLE_LIMIT) {
-                            classes += ' is-warning';
+                            classes += ' is-warning'
                         }
-                        cellsHTML += `<td class="${classes}">${formatted}</td>`;
+                        cellsHTML += `<td class="${classes}">${formatted}</td>`
                     }
                 } else {
                     // Show single column (worst case only)
-                    const effort = algo.fn(n);
-                    const formatted = fmtEffort(effort, enabledAlgos.length);
-                    let classes = 'bigo-td-effort';
+                    const effort = algo.fn(n)
+                    const formatted = fmtEffort(effort, enabledAlgos.length)
+                    let classes = 'bigo-td-effort'
                     if (effort >= TRACTABLE_LIMIT) {
-                        classes += ' is-huge';
+                        classes += ' is-huge'
                     } else if (effort >= NEAR_TRACTABLE_LIMIT) {
-                        classes += ' is-warning';
+                        classes += ' is-warning'
                     }
-                    cellsHTML += `<td class="${classes}">${formatted}</td>`;
+                    cellsHTML += `<td class="${classes}">${formatted}</td>`
                 }
             }
 
-            rowsHTML += `<tr class="bigo-table-row">${cellsHTML}</tr>`;
+            rowsHTML += `<tr class="bigo-table-row">${cellsHTML}</tr>`
         }
 
-        tbody.innerHTML = rowsHTML;
+        tbody.innerHTML = rowsHTML
 
         // Add table data attributes for column highlighting
         if (window.processTableAttributes) {
-            const table = wrapper.querySelector('.bigo-table');
+            const table = wrapper.querySelector('.bigo-table')
             if (table) {
-                window.processTableAttributes(table);
+                window.processTableAttributes(table)
             }
         }
     }
@@ -699,95 +699,95 @@
 
     function processBigO() {
         window.DocsifyUtils.processBlocks('big-o', el => {
-            const rawMax = parseInt(el.getAttribute('max') ?? '20', 10);
-            const maxN = Math.max(10, Math.min(MAX_N, isNaN(rawMax) ? 20 : rawMax));
+            const rawMax = parseInt(el.getAttribute('max') ?? '20', 10)
+            const maxN = Math.max(10, Math.min(MAX_N, isNaN(rawMax) ? 20 : rawMax))
 
             // Parse step attribute
-            const stepAttr = el.getAttribute('step');
-            const stepMode = stepAttr || '1';
-            const nValues = generateNValues(maxN, stepMode);
+            const stepAttr = el.getAttribute('step')
+            const stepMode = stepAttr || '1'
+            const nValues = generateNValues(maxN, stepMode)
 
             // Parse algos attribute (which algorithms to show)
             // Supports both algorithm IDs and category IDs
-            const algosAttr = el.getAttribute('algos');
-            let visibleAlgos;
+            const algosAttr = el.getAttribute('algos')
+            let visibleAlgos
             if (algosAttr) {
-                const tokens = algosAttr.trim().split(/\s+/);
-                const algoIds = new Set();
+                const tokens = algosAttr.trim().split(/\s+/)
+                const algoIds = new Set()
 
                 // Expand tokens: if it's a category ID, add all algos from that category
                 tokens.forEach(token => {
                     // Check if it's a category ID
-                    const category = CATEGORIES.find(c => c.id === token);
+                    const category = CATEGORIES.find(c => c.id === token)
                     if (category) {
                         // Add all algorithms from this category
                         ALGORITHMS.filter(a => a.category === token)
-                            .forEach(a => algoIds.add(a.id));
+                            .forEach(a => algoIds.add(a.id))
                     } else {
                         // Treat as algorithm ID
-                        algoIds.add(token);
+                        algoIds.add(token)
                     }
-                });
+                })
 
-                visibleAlgos = ALGORITHMS.filter(a => algoIds.has(a.id));
+                visibleAlgos = ALGORITHMS.filter(a => algoIds.has(a.id))
             } else {
-                visibleAlgos = ALGORITHMS;
+                visibleAlgos = ALGORITHMS
             }
 
             // Parse enabled attribute (which algorithms are initially enabled)
-            const enabledAttr = el.getAttribute('enabled');
-            let enabledIds;
+            const enabledAttr = el.getAttribute('enabled')
+            let enabledIds
             if (enabledAttr) {
                 // Use specified enabled list (only those that are visible)
                 enabledIds = new Set(
                     enabledAttr.trim().split(/\s+/).filter(id =>
                         visibleAlgos.some(a => a.id === id)
                     )
-                );
+                )
             } else if (algosAttr) {
                 // If algos specified but enabled not specified, enable all visible algos
-                enabledIds = new Set(visibleAlgos.map(a => a.id));
+                enabledIds = new Set(visibleAlgos.map(a => a.id))
             } else {
                 // Default: enable search-linear and search-binary (if visible)
                 enabledIds = new Set(
                     ['search-linear', 'search-binary'].filter(id =>
                         visibleAlgos.some(a => a.id === id)
                     )
-                );
+                )
             }
 
             // Parse best-worst attribute
-            const showBestWorst = el.hasAttribute('best-worst');
+            const showBestWorst = el.hasAttribute('best-worst')
 
-            const wrapper = buildUI(maxN, enabledIds, visibleAlgos);
-            el.innerHTML = '';
-            el.appendChild(wrapper);
+            const wrapper = buildUI(maxN, enabledIds, visibleAlgos)
+            el.innerHTML = ''
+            el.appendChild(wrapper)
 
-            const toggles = wrapper.querySelectorAll('.bigo-toggle');
-            const enabled = new Set(enabledIds);
+            const toggles = wrapper.querySelectorAll('.bigo-toggle')
+            const enabled = new Set(enabledIds)
 
             function redraw() {
-                renderTable(wrapper, nValues, enabled, visibleAlgos, showBestWorst);
+                renderTable(wrapper, nValues, enabled, visibleAlgos, showBestWorst)
             }
 
             toggles.forEach(cb => {
                 cb.addEventListener('change', () => {
-                    const id = cb.dataset.id;
-                    const card = wrapper.querySelector(`.bigo-algo-card[data-id="${id}"]`);
+                    const id = cb.dataset.id
+                    const card = wrapper.querySelector(`.bigo-algo-card[data-id="${id}"]`)
                     if (cb.checked) {
-                        enabled.add(id);
-                        card?.classList.remove('is-disabled');
+                        enabled.add(id)
+                        card?.classList.remove('is-disabled')
                     } else {
-                        enabled.delete(id);
-                        card?.classList.add('is-disabled');
+                        enabled.delete(id)
+                        card?.classList.add('is-disabled')
                     }
-                    redraw();
-                });
-            });
+                    redraw()
+                })
+            })
 
             // Initial render
-            redraw();
-        }, { selector: '.markdown-section big-o' });
+            redraw()
+        }, { selector: '.markdown-section big-o' })
     }
 
     // -------------------------------------------------------------------------
@@ -799,4 +799,4 @@
             hook.doneEach(() => processBigO())
         }, false)
 
-})();
+})()
