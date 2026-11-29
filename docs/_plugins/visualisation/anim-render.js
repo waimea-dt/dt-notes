@@ -917,10 +917,16 @@
     // fades in. New and gone blocks move with the block before them (or after, at the top), and
     // slide in from or out to the right as they fade (CHOREOGRAPHY: scriptAside, in cells). Each is
     // dimmed by the light (highlight line N: a spotlight within the script), as far as it's on.
+    //   from, to  A's and B's drawings (scriptDrawing; from is null when the script is the same)
+    //   map       an edit's map: for each of B's blocks, the index of A's it was, or null (new)
+    //   apart     how far A's drawing's middle is from B's; cell, a cell's size (both in the drawings' units)
     function moveBlocks(from, to, { t, map, litA, litB }, apart, cell) {
+      // the light: how far a lit line is on (0-1), whether a block is the lit one, and a block's
+      // opacity from how lit it is (1: lit, so never dimmed)
       const on = lerp(litA != null ? 1 : 0, litB != null ? 1 : 0, t)
       const lit = (block, line) => (block && block.line === line ? 1 : 0)
       const dimmed = (light) => (on > light ? 1 - (1 - BLOCK_DIM) * (on - light) : 1)
+      // a block drawn shifted from its own place, at an opacity
       const show = (block, { x, y }, opacity) => {
         attr(block.group, 'transform', x || y ? `translate(${x} ${y})` : null)
         paint(block.group, 'opacity', opacity < 1 ? String(opacity) : '')
@@ -928,6 +934,7 @@
       const still = { x: 0, y: 0 }
       const morphing = new Set() // the morph steps applied this frame
       if (from) unmorph(from, morphing) // as drawn
+      // with no map, the drawings crossfade as wholes; with one, both show and each block fades itself
       paint(to.svg, 'opacity', from && !map ? String(t) : '')
       if (from) paint(from.svg, 'opacity', map ? '' : String(1 - t))
       if (!from || !map) {
@@ -936,22 +943,29 @@
         from?.own.forEach((block) => show(block, still, dimmed(lit(block, litA))))
         return unmorph(to, morphing)
       }
+      // each of B's blocks' block in A (was: null, a new one) and each of A's blocks' in B (now:
+      // null, gone). j counts B's blocks, k A's.
       const was = to.own.map((_, j) => (map[j] === null ? null : from.own[map[j]]))
       const now = from.own.map((_, k) => to.own[map.indexOf(k)] || null)
-      // the three parts of the edit's time: going (a gone block), making room, coming (a new one)
+      // the three parts of the edit's time: going (a gone block), making room, coming (a new one).
+      // Making room takes scriptRoom of it; going and coming share the rest, or one has it all,
+      // and an edit with neither is all room. out, room and inn are how far through each is (0-1).
       const rest = 1 - CHOREOGRAPHY.scriptRoom
       const goes = now.includes(null) ? rest / (was.includes(null) ? 2 : 1) : 0
       const comes = was.includes(null) ? rest / (now.includes(null) ? 2 : 1) : 0
       const part = (start, end) => (end > start ? clamp01((t - start) / (end - start)) : 1)
       const [out, room, inn] = [part(0, goes), part(goes, 1 - comes), part(1 - comes, 1)]
-      // how far each block is from where it's drawn: B's from their places in A, A's towards B's
+      // how far each block is from where it's drawn: B's start at their places in A and settle as
+      // the room's made, A's move towards their places in B (apart: the drawings sit apart)
       const toShift = to.own.map((block, j) => was[j] && { x: (was[j].x + apart.x - block.x) * (1 - room), y: (was[j].y + apart.y - block.y) * (1 - room) })
       const fromShift = from.own.map((block, k) => now[k] && { x: (now[k].x - apart.x - block.x) * room, y: (now[k].y - apart.y - block.y) * room })
       // a new block, or one that's gone, moves with its neighbour (the one before, or after)
       const withNeighbour = (shifts) => shifts.map((shift, i) => shift || shifts.slice(0, i).reverse().find(Boolean) || shifts.slice(i + 1).find(Boolean) || still)
       const toMoves = withNeighbour(toShift)
       const fromMoves = withNeighbour(fromShift)
-      const kept = new Set(was.filter((block, j) => block?.look === to.own[j].look)) // shown as they are by B
+      // A's blocks that look the same in B: B's copy shows them all through, and A's is hidden
+      const kept = new Set(was.filter((block, j) => block?.look === to.own[j].look))
+      // a move further right by `far` of scriptAside (a new block sliding in, a gone one out)
       const aside = (far, move) => ({ x: move.x + CHOREOGRAPHY.scriptAside * cell * far, y: move.y })
       // a reshaped C block's new shape, as far as it's in (its old one is the rest)
       const span = CHOREOGRAPHY.scriptReshape
@@ -965,8 +979,13 @@
         for (const step of steps) { attr(step.el, step.name, step.at(room)); morphing.add(step) }
       })
       unmorph(to, morphing)
+      // How much of each block shows. B's (shown): a new one fades in as it comes; a kept or
+      // morphing one shows all through; a C block that can't morph swaps (reshaped); any other
+      // changed one crossfades in as the room's made. A's (hidden: how far it's gone) the reverse,
+      // a gone one fading out as it goes.
       const shown = (block, j) => (!was[j] ? inn : kept.has(was[j]) || morphed.has(was[j]) ? 1 : block.holds ? reshaped : room) // new, kept or morphing, reshaped, changed
       const hidden = (block, k) => (kept.has(block) || morphed.has(block) ? 1 : !now[k] ? out : block.holds ? reshaped : room) // kept or morphing, gone, reshaped, changed
+      // B's blocks (a new one sliding in from the right), then A's (a gone one sliding out), each dimmed by the light
       to.own.forEach((block, j) => show(block, was[j] ? toMoves[j] : aside(1 - inn, toMoves[j]), shown(block, j) * dimmed(lerp(lit(was[j], litA), lit(block, litB), t))))
       from.own.forEach((block, k) => show(block, now[k] ? fromMoves[k] : aside(out, fromMoves[k]), (1 - hidden(block, k)) * dimmed(lit(block, litA))))
     }
