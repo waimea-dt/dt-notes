@@ -118,7 +118,7 @@ Brute force guarantees the optimal solution, but becomes impossible for large pr
 2. Always visit the nearest unvisited city
 3. Return to start when all cities visited
 
-This runs in **O(n²)** time instead of **O(n!)** - meaning 30 cities takes milliseconds instead of billions of years!
+This runs in **O(N<sup>2</sup>)** time instead of **O(N!)** - meaning 30 cities takes milliseconds instead of billions of years!
 
 The trade-off? The route might not be optimal, but it's usually pretty good (typically 15-25% longer than optimal).
 

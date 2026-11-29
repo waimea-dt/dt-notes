@@ -22,7 +22,7 @@ Each bin is shown as a vertical container with capacity. Items are stacked from 
 
 ## Default (Brute Force, Normal Speed)
 
-Brute force guarantees the optimal solution by checking all possible packings. Extremely slow for large problems due to O(n<sup>n</sup>) complexity.
+Brute force guarantees the optimal solution by checking all possible packings. Extremely slow for large problems due to O(N<sup>N</sup>) complexity.
 
 <bin-packing>
 
@@ -84,18 +84,18 @@ For large problems, use instant mode to skip animations and see results immediat
 
 ## Algorithms Overview
 
-### Brute Force - O(n<sup>n</sup>)
+### Brute Force - O(N<sup>N</sup>)
 
 Tries all possible packings to find the absolute minimum number of bins. Guarantees optimal solution but extremely slow for large n. At each step, can place an item in any existing bin or create a new bin, leading to exponential branching.
 
-### Next Fit - O(n)
+### Next Fit - O(N)
 
 - Process items in order
 - If item fits in current bin, place it there
 - Otherwise, open a new bin
 - **Fast** but can use up to **twice** the optimal number of bins
 
-### Best Fit - O(n<sup>2</sup>)
+### Best Fit - O(N<sup>2</sup>)
 
 - For each item, check all existing bins
 - Place item in the bin with least remaining space that fits

@@ -48,7 +48,7 @@ Bubble Sort vs Merge Sort on an array of 60 items.
 
 ### Larger Problem
 
-Race with 100 items to see the O(n²) vs O(n log n) difference.
+Race with 100 items to see the O(N<sup>2</sup>) vs O(N log N) difference.
 
 <algo-race type="sort" size="100">
 

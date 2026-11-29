@@ -31,9 +31,9 @@
         searchTitle: 'Algorithm Race',
         searchSubtitle: 'Linear vs Binary Search',
         linearTitle: 'Linear Search',
-        linearCategory: 'O(n)',
+        linearCategory: 'O(N)',
         binaryTitle: 'Binary Search',
-        binaryCategory: 'O(log n)',
+        binaryCategory: 'O(log N)',
         targetLabel: 'Target Value to Find',
         searching: 'Searching...',
         found: 'Found!',
@@ -44,9 +44,9 @@
         sortTitle: 'Sort Algorithm Race',
         sortSubtitle: 'Bubble Sort vs Merge Sort',
         bubbleTitle: 'Bubble Sort',
-        bubbleCategory: 'O(n²)',
+        bubbleCategory: 'O(N<sup>2</sup>)',
         mergeTitle: 'Merge Sort',
-        mergeCategory: 'O(n log n)',
+        mergeCategory: 'O(N log N)',
         sorting: 'Sorting...',
         sorted: 'Sorted!',
 
@@ -105,13 +105,13 @@
     }
 
     function getBubbleStepDelay(arraySize) {
-        // Bubble sort has O(n²) operations
+        // Bubble sort has O(N<sup>2</sup>) operations
         // Delay must scale aggressively (inversely with n) to keep total time reasonable
         return Math.max(1, Math.floor(50 / Math.sqrt(arraySize)))
     }
 
     function getMergeStepDelay(arraySize) {
-        // Merge sort has O(n log n) operations
+        // Merge sort has O(N log N) operations
         // Less aggressive scaling needed since it's more efficient
         return Math.max(2, Math.floor(50 / Math.log(arraySize)))
     }

@@ -3,7 +3,7 @@
  *
  * Helps students understand:
  *   - How different complexity classes grow as input size (N) increases
- *   - Why O(N²) and O(2ⁿ) become impractical for large N
+ *   - Why O(N<sup>2</sup>) and O(2<sup>N</sup>) become impractical for large N
  *   - The massive divergence between classes as N grows
  *
  * Usage in markdown:
@@ -13,9 +13,9 @@
  * Attributes:
  *   - max: Override maximum N (optional). Auto-calculated as minimum of enabled classes:
  *          O(1), O(N), O(log N), O(N log N) → max 1000
- *          O(N²) → max 100
- *          O(N³) → max 50
- *          O(2ⁿ), O(N!) → max 20
+ *          O(N<sup>2</sup>) → max 100
+ *          O(N<sup>3</sup>) → max 50
+ *          O(2<sup>N</sup>), O(N!) → max 20
  *   - value: Initial slider position (default: 3, min: 2, max: maxN)
  *   - enabled: Comma-separated list of complexity classes to show (default: all)
  *              Accepts: on/1/const, log, n, nlogn, n2, n3, 2n, nfact

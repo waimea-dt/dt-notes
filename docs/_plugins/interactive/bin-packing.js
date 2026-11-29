@@ -38,7 +38,7 @@
 
     const METHOD_CONFIG = {
         brute: {
-            title: 'Bin Packing: Brute Force, O(n<sup>n</sup>)',
+            title: 'Bin Packing: Brute Force, O(N<sup>N</sup>)',
             subtitle: 'Checks all assignments with no pruning. Perfect answer, extremely slow.',
             workLabel: 'Assignments to Try',
             calculateWork: (n, capacity) => {
@@ -53,7 +53,7 @@
             isComparison: false
         },
         'next-fit': {
-            title: 'Bin Packing: Next Fit, O(n)',
+            title: 'Bin Packing: Next Fit, O(N)',
             subtitle: 'Pack sequentially. Opens new bin when item doesn\'t fit current bin.',
             workLabel: 'Items to Process',
             calculateWork: (n, capacity) => n,
@@ -63,7 +63,7 @@
             isComparison: false
         },
         'best-fit': {
-            title: 'Bin Packing: Best Fit, O(n<sup>2</sup>)',
+            title: 'Bin Packing: Best Fit, O(N<sup>2</sup>)',
             subtitle: 'Place each item in bin with least remaining space that fits.',
             workLabel: 'Placement Checks',
             calculateWork: (n, capacity) => Math.floor(n * n / 2),

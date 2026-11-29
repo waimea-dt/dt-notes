@@ -17,10 +17,10 @@ Drag the slider right to watch the curves diverge. The exponential curve dominat
 
 <big-o-chart enabled="o1">
 
-## Only O(1), O(n), O(n^3) enabled
+## Only O(1), O(N), O(N<sup>3</sup>) enabled
 
 <big-o-chart enabled="o1 on on3">
 
-## Only O(log n), O(n log n), O(n²), O(2ⁿ), O(n!) enabled
+## Only O(log N), O(N log N), O(N<sup>2</sup>), O(2<sup>N</sup>), O(N!) enabled
 
 <big-o-chart enabled="ologn onlogn on2 o2n ofact">

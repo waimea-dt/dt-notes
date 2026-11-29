@@ -37,7 +37,7 @@
 
     const SOLVER_CONFIG = {
         brute: {
-            title: 'Knapsack Solver: Brute Force, O(2<sup>n</sup>)',
+            title: 'Knapsack Solver: Brute Force, O(2<sup>N</sup>)',
             subtitle: 'Checks every subset. Perfect answer, explosive growth.',
             workLabel: 'Combinations to Check',
             calculateWork: (n, capacity) => Math.pow(2, n),
@@ -47,7 +47,7 @@
             isComparison: false
         },
         dynamic: {
-            title: 'Knapsack Solver: Dynamic Programming, O(n<sup>2</sup>)',
+            title: 'Knapsack Solver: Dynamic Programming, O(N<sup>2</sup>)',
             subtitle: 'Builds an exact answer by filling a value table.',
             workLabel: 'Solutions to Check',
             calculateWork: (n, capacity) => n * capacity,
@@ -57,7 +57,7 @@
             isComparison: false
         },
         greedy: {
-            title: 'Knapsack Solver: Greedy Ratio Heuristic, O(n log n)',
+            title: 'Knapsack Solver: Greedy Ratio Heuristic, O(N log N)',
             subtitle: 'Picks by value per unit of weight. Fast, but not always best.',
             workLabel: 'Sorted Items to Pack',
             calculateWork: (n, capacity) => n,
