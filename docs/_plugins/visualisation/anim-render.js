@@ -633,29 +633,38 @@
 
     // Draws one shape: `s` is its (interpolated) geometry, `v` its visibility and effect values.
     function drawNode(node, s, v, colours, byId) {
-      const { g } = node
       drawFrame(node, s, v, colours.frame)
-      if (isGroup(node)) {
-        // A group is invisible (its highlight box is drawn in drawOverlays), but a layout with a
-        // panel (LAYOUTS: a code block) has a background behind its box, which takes in its indices
-        const panel = LAYOUTS[s.layout]?.panel
-        if (panel) {
-          node.panel ||= panelLayer.appendChild(svgEl('rect', { class: 'anim-panel' }))
-          const c = boxCentre(s)
-          const pad = panel.pad * CELL
-          attr(node.panel, 'x', c.x - s.w / 2 - pad); attr(node.panel, 'y', c.y - s.h / 2 - pad)
-          attr(node.panel, 'width', Math.max(0, s.w + 2 * pad)); attr(node.panel, 'height', Math.max(0, s.h + 2 * pad))
-          attr(node.panel, 'rx', panel.corner * CELL)
-          paint(node.panel, 'opacity', v.opacity)
-        }
-        if (node.debugId) { attr(node.debugId, 'x', s.x); attr(node.debugId, 'y', s.y); setText(node.debugId, s.id) }
-        return
+      if (isGroup(node)) return drawGroup(node, s, v)
+      const stroke = {
+        width: STROKE * s.weight,
+        pattern: dashFor(s.linestyle, s.weight),
+        // a line style changing crossfades from the old to the new (syncGhost)
+        fading: Boolean(s.fromStyle && s.fromStyle !== s.linestyle && v.draw >= 1),
       }
-      const strokeWidth = STROKE * s.weight
-      const pattern = dashFor(s.linestyle, s.weight)
-      const { dash, cap } = pattern
-      // a line style changing crossfades from the old to the new (syncGhost)
-      const fading = Boolean(s.fromStyle && s.fromStyle !== s.linestyle && v.draw >= 1)
+      paintLook(node, s, v, colours)
+      if (isLine(node)) drawLine(node, s, v, colours, byId, stroke)
+      else drawBoxed(node, s, v, colours, stroke)
+    }
+
+    // A group is invisible (its highlight box is drawn in drawOverlays), but a layout with a
+    // panel (LAYOUTS: a code block) has a background behind its box, which takes in its indices
+    function drawGroup(node, s, v) {
+      const panel = LAYOUTS[s.layout]?.panel
+      if (panel) {
+        node.panel ||= panelLayer.appendChild(svgEl('rect', { class: 'anim-panel' }))
+        const c = boxCentre(s)
+        const pad = panel.pad * CELL
+        attr(node.panel, 'x', c.x - s.w / 2 - pad); attr(node.panel, 'y', c.y - s.h / 2 - pad)
+        attr(node.panel, 'width', Math.max(0, s.w + 2 * pad)); attr(node.panel, 'height', Math.max(0, s.h + 2 * pad))
+        attr(node.panel, 'rx', panel.corner * CELL)
+        paint(node.panel, 'opacity', v.opacity)
+      }
+      if (node.debugId) { attr(node.debugId, 'x', s.x); attr(node.debugId, 'y', s.y); setText(node.debugId, s.id) }
+    }
+
+    // A shape's opacity, glow and label text and font, whatever its kind
+    function paintLook(node, s, v, colours) {
+      const { g } = node
       paint(g, 'opacity', v.opacity * (s.opacity ?? 1))
       // glow: brighter, with a soft halo. The one-off glow (v.glow) uses the shape's own colour
       // (the highlight colour if it has none); highlight glow (v.hlGlow) the highlight colour.
@@ -666,8 +675,7 @@
       if (v.glow) filters.push(halo(v.glow, glowColour === 'none' ? 'var(--color-important)' : glowColour))
       if (v.hlGlow) filters.push(halo(v.hlGlow, 'var(--color-important)'))
       paint(g, 'filter', filters.join(' '))
-      const fontSize = FONT * s.font
-      paint(node.label, 'fontSize', `${fontSize}px`)
+      paint(node.label, 'fontSize', `${FONT * s.font}px`)
       paint(node.label, 'fontWeight', lookOf(s, 'bold', v.label) ? '700' : '')
       paint(node.label, 'fontFamily', s.mono ? MONO_FONT : '')
       paint(node.label, 'fontStyle', (v.nil ?? s.nil) ? 'italic' : '') // a null value
@@ -675,129 +683,156 @@
       paint(node.label, 'fill', colours.ink) // a text shape's ink, or any shape's label
       if (kindOf(node).pre) paint(node.label, 'color', colours.ink) // for tokens code.css doesn't colour
       setLabel(node, kindOf(node).script ? '' : v.label, v.typed, v.erase, s.lang) // a script is drawn by drawScript
+    }
 
-      if (isLine(node)) {
-        const ends = v.ends || resolveEnds(s, byId)
-        // dashBase: a line from a shape starts its pattern at the shape's centre, not its edge, so
-        // the dashes stay put while the edge point slides round the shape as the other end moves
-        const fromShape = s.from?.ref && byId.get(s.from.ref)
-        const dashBase = fromShape ? Math.hypot(ends.from.x - boxCentre(fromShape).x, ends.from.y - boxCentre(fromShape).y) : 0
-        // The points it's drawn through (its corners, or a curve's smooth path), with the distance
-        // along to each: as much of it as shows (LOOKS: show), from its start
-        const whole = measure(linePoints(ends).map((p) => ({ x: p.x + v.dx, y: p.y + v.dy })))
-        const wholeLen = whole[whole.length - 1].at
-        const shownLen = wholeLen * clamp01(s.show ?? 1)
-        const path = shownLen < wholeLen ? [...whole.filter((p) => p.at < shownLen), { ...pointAt(whole, shownLen), at: shownLen }] : whole
-        const total = path[path.length - 1].at
-        const at = (d) => pointAt(path, d)
-        const pathTo = (d) => [...path.filter((p) => p.at < d), at(d)]
-        const pathBetween = (d0, d1) => [at(d0), ...path.filter((p) => p.at > d0 && p.at < d1), at(d1)]
+    // A line: its end marks, its stroke up to their backs, a signal along it, and its label halfway
+    function drawLine(node, s, v, colours, byId, stroke) {
+      const { g } = node
+      const ends = v.ends || resolveEnds(s, byId)
+      // dashBase: a line from a shape starts its pattern at the shape's centre, not its edge, so
+      // the dashes stay put while the edge point slides round the shape as the other end moves
+      const fromShape = s.from?.ref && byId.get(s.from.ref)
+      const dashBase = fromShape ? Math.hypot(ends.from.x - boxCentre(fromShape).x, ends.from.y - boxCentre(fromShape).y) : 0
+      const { whole, wholeLen, path, total } = lineShown(s, v, ends)
+      const size = Math.min(HEAD * (MARK_SIZE.base + MARK_SIZE.weight * s.weight), wholeLen * MARK_SIZE.most)
+      const marks = v.marks || noMarks
+      drawEndMarks(node, v, colours, marks, { path, total, size, width: stroke.width })
+      const backOf = (end) => Object.entries(marks[end]).reduce((sum, [kind, k]) => sum + END_DRAWS[kind].back * size * k, 0)
+      const bodyStart = backOf('from')
+      strokeLine(node, s, v, colours, stroke, { path, bodyStart, bodyLen: total - backOf('to'), dashBase })
+      drawSignal(node, v.signal, path, stroke.width)
+      const { x: mx, y: my } = pointAt(whole, wholeLen / 2) // the label sits halfway along all of it
+      attr(node.label, 'x', mx); attr(node.label, 'y', my)
+      attr(node.label, 'text-anchor', 'middle')
+      node.label.classList.add('anim-halo')
+      attr(g, 'transform', v.scale === 1 && !v.rot ? '' : `translate(${mx} ${my}) rotate(${v.rot || 0}) scale(${v.scale}) translate(${-mx} ${-my})`)
+      if (node.debugId) { attr(node.debugId, 'x', path[0].x); attr(node.debugId, 'y', path[0].y); setText(node.debugId, s.id) }
+    }
 
-        // Each mark (END_DRAWS, fading in or out as it's added, taken off or changed) sits on its
-        // end, and the stroke stops at its back. While drawing in, the end's rides on the tip;
-        // erasing, the start's rides on the erased edge. tip: how far along its end's point is;
-        // way: +1 out along the line (the end's), -1 back (the start's). A line shown in part (LOOKS:
-        // show) has its end's mark on the tip of the part shown, as while it's drawn in.
-        const size = Math.min(HEAD * (MARK_SIZE.base + MARK_SIZE.weight * s.weight), wholeLen * MARK_SIZE.most)
-        const marks = v.marks || noMarks
-        const tips = { to: { tip: v.erase ? total : total * v.draw, way: 1 }, from: { tip: v.erase ? total * (1 - v.draw) : 0, way: -1 } }
-        const frameAt = ({ tip, way }) => {
-          const p = at(tip)
-          const behind = at(Math.min(total, Math.max(0, tip - way * size)))
-          const dl = Math.hypot(p.x - behind.x, p.y - behind.y)
-          const near = way > 0 ? path[path.length - 2] || path[0] : path[1] || path[0] // for its way when it's too short to measure
-          const u = dl > 1e-6 ? { x: (p.x - behind.x) / dl, y: (p.y - behind.y) / dl } : { x: Math.sign(p.x - near.x), y: Math.sign(p.y - near.y) }
-          return { p, u, n: { x: -u.y, y: u.x } }
-        }
-        const shown = clamp01(v.draw * MARK_SIZE.showRate - MARK_SIZE.showLag)
-        for (const end of Object.keys(LINE_ENDS)) {
-          const els = node.marks[end]
-          for (const kind of Object.keys(marks[end])) els[kind] ||= g.insertBefore(svgEl('path', { 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }), node.label)
-          const kinds = Object.keys(els).filter((kind) => marks[end][kind])
-          const frame = kinds.length ? frameAt(tips[end]) : null
-          for (const [kind, el] of Object.entries(els)) {
-            const k = (marks[end][kind] || 0) * shown
-            paint(el, 'opacity', k)
-            if (!k) continue
-            attr(el, 'd', END_DRAWS[kind].d(frame.p, frame.u, frame.n, size))
-            paint(el, 'strokeWidth', strokeWidth)
-            paint(el, 'fill', END_DRAWS[kind].filled ? colours.stroke : 'none')
-            paint(el, 'stroke', colours.stroke)
-          }
-        }
-        const backOf = (end) => Object.entries(marks[end]).reduce((sum, [kind, k]) => sum + END_DRAWS[kind].back * size * k, 0)
-        const bodyStart = backOf('from')
-        const bodyLen = total - backOf('to')
-        attr(node.body, 'd', `M ${(bodyStart ? pathBetween(bodyStart, bodyLen) : pathTo(bodyLen)).map((p) => `${p.x} ${p.y}`).join(' L ')}`)
-        paint(node.body, 'strokeWidth', strokeWidth)
-        if (v.draw < 1) {
-          setFlow(node.body, s, v, pattern) // off while drawing in
-          syncGhost(node, node.body, s, v, fading)
-          attr(node.body, 'pathLength', '1')
-          paint(node.body, 'strokeDasharray', '1 1')
-          // the drawn part: from the start to `draw` along, or (erasing) from `1 - draw` to the end
-          paint(node.body, 'strokeDashoffset', String(v.erase ? 1 + v.draw : 1 - v.draw))
-        } else {
-          attr(node.body, 'pathLength', null)
-          paint(node.body, 'strokeDasharray', dash)
-          paint(node.body, 'strokeLinecap', cap)
-          setFlow(node.body, s, v, pattern, dashBase + bodyStart) // the pattern keeps its place along the line
-          syncGhost(node, node.body, s, v, fading, dashBase + bodyStart)
-        }
-        paint(node.body, 'stroke', colours.stroke)
-        drawSignal(node, v.signal, path, strokeWidth)
-        const { x: mx, y: my } = pointAt(whole, wholeLen / 2) // the label sits halfway along all of it
-        attr(node.label, 'x', mx); attr(node.label, 'y', my)
-        attr(node.label, 'text-anchor', 'middle')
-        node.label.classList.add('anim-halo')
-        attr(g, 'transform', v.scale === 1 && !v.rot ? '' : `translate(${mx} ${my}) rotate(${v.rot || 0}) scale(${v.scale}) translate(${-mx} ${-my})`)
-        if (node.debugId) { attr(node.debugId, 'x', path[0].x); attr(node.debugId, 'y', path[0].y); setText(node.debugId, s.id) }
-        return
+    // The points a line is drawn through (its corners, or a curve's smooth path, shifted by v), with
+    // the distance along to each (whole, wholeLen); and as much of it as shows (LOOKS: show), from
+    // its start (path, total)
+    function lineShown(s, v, ends) {
+      const whole = measure(linePoints(ends).map((p) => ({ x: p.x + v.dx, y: p.y + v.dy })))
+      const wholeLen = whole[whole.length - 1].at
+      const shownLen = wholeLen * clamp01(s.show ?? 1)
+      const path = shownLen < wholeLen ? [...whole.filter((p) => p.at < shownLen), { ...pointAt(whole, shownLen), at: shownLen }] : whole
+      return { whole, wholeLen, path, total: path[path.length - 1].at }
+    }
+
+    // Each mark (END_DRAWS, fading in or out as it's added, taken off or changed) sits on its
+    // end, and the stroke stops at its back. While drawing in, the end's rides on the tip;
+    // erasing, the start's rides on the erased edge. tip: how far along its end's point is;
+    // way: +1 out along the line (the end's), -1 back (the start's). A line shown in part (LOOKS:
+    // show) has its end's mark on the tip of the part shown, as while it's drawn in.
+    function drawEndMarks(node, v, colours, marks, { path, total, size, width }) {
+      const at = (d) => pointAt(path, d)
+      const tips = { to: { tip: v.erase ? total : total * v.draw, way: 1 }, from: { tip: v.erase ? total * (1 - v.draw) : 0, way: -1 } }
+      const frameAt = ({ tip, way }) => {
+        const p = at(tip)
+        const behind = at(Math.min(total, Math.max(0, tip - way * size)))
+        const dl = Math.hypot(p.x - behind.x, p.y - behind.y)
+        const near = way > 0 ? path[path.length - 2] || path[0] : path[1] || path[0] // for its way when it's too short to measure
+        const u = dl > 1e-6 ? { x: (p.x - behind.x) / dl, y: (p.y - behind.y) / dl } : { x: Math.sign(p.x - near.x), y: Math.sign(p.y - near.y) }
+        return { p, u, n: { x: -u.y, y: u.x } }
       }
-
-      const c = boxCentre(s)
-      attr(g, 'transform', `translate(${c.x + v.dx} ${c.y + v.dy}) rotate(${s.angle + (v.rot || 0)}) scale(${v.scale * s.scale})`)
-      const { hw, hh } = extents(s)
-
-      BODIES[node.type].size(node, s, hw, hh, colours, v)
-      // highlight line: a band behind the text (SHAPES: band), fading in and out with it
-      const band = kindOf(node).band
-      if (band && (v.hlLine || node.band)) {
-        node.band ||= g.insertBefore(svgEl('rect', { class: 'anim-highlight-line' }), node.label)
-        setBox(node.band, hw + band.pad * fontSize, hh)
-        const corner = band.corner === null ? Math.min(s.corner || 0, hw, hh) : band.corner * fontSize
-        attr(node.band, 'rx', corner); attr(node.band, 'ry', corner)
-        paint(node.band, 'opacity', v.hlLine)
-      }
-      if (node.body) {
-        if (APPLIES.fill.includes(node.type)) {
-          const plain = plainFill(v)
-          paint(node.body, 'fill', plain > 0 ? colours.fill : 'none')
-          paint(node.body, 'fillOpacity', plain > 0 && plain < 1 ? String(plain) : '')
+      const shown = clamp01(v.draw * MARK_SIZE.showRate - MARK_SIZE.showLag)
+      for (const end of Object.keys(LINE_ENDS)) {
+        const els = node.marks[end]
+        for (const kind of Object.keys(marks[end])) els[kind] ||= node.g.insertBefore(svgEl('path', { 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }), node.label)
+        const kinds = Object.keys(els).filter((kind) => marks[end][kind])
+        const frame = kinds.length ? frameAt(tips[end]) : null
+        for (const [kind, el] of Object.entries(els)) {
+          const k = (marks[end][kind] || 0) * shown
+          paint(el, 'opacity', k)
+          if (!k) continue
+          attr(el, 'd', END_DRAWS[kind].d(frame.p, frame.u, frame.n, size))
+          paint(el, 'strokeWidth', width)
+          paint(el, 'fill', END_DRAWS[kind].filled ? colours.stroke : 'none')
+          paint(el, 'stroke', colours.stroke)
         }
-        drawBars(node, s, v, hw, hh, colours)
-        paint(node.body, 'stroke', s.weight ? colours.stroke : 'none')
-        paint(node.body, 'strokeWidth', strokeWidth)
-        paint(node.body, 'strokeDasharray', dash)
-        paint(node.body, 'strokeLinecap', cap)
-        setFlow(node.body, s, v, pattern)
+      }
+    }
+
+    // A line's stroke from bodyStart to bodyLen along its path: drawn in (or erased) by `draw`,
+    // otherwise in its pattern, which keeps its place along the line (dashBase)
+    function strokeLine(node, s, v, colours, { width, pattern, fading }, { path, bodyStart, bodyLen, dashBase }) {
+      const at = (d) => pointAt(path, d)
+      const pathTo = (d) => [...path.filter((p) => p.at < d), at(d)]
+      const pathBetween = (d0, d1) => [at(d0), ...path.filter((p) => p.at > d0 && p.at < d1), at(d1)]
+      attr(node.body, 'd', `M ${(bodyStart ? pathBetween(bodyStart, bodyLen) : pathTo(bodyLen)).map((p) => `${p.x} ${p.y}`).join(' L ')}`)
+      paint(node.body, 'strokeWidth', width)
+      if (v.draw < 1) {
+        setFlow(node.body, s, v, pattern) // off while drawing in
         syncGhost(node, node.body, s, v, fading)
+        attr(node.body, 'pathLength', '1')
+        paint(node.body, 'strokeDasharray', '1 1')
+        // the drawn part: from the start to `draw` along, or (erasing) from `1 - draw` to the end
+        paint(node.body, 'strokeDashoffset', String(v.erase ? 1 + v.draw : 1 - v.draw))
+      } else {
+        attr(node.body, 'pathLength', null)
+        paint(node.body, 'strokeDasharray', pattern.dash)
+        paint(node.body, 'strokeLinecap', pattern.cap)
+        setFlow(node.body, s, v, pattern, dashBase + bodyStart) // the pattern keeps its place along the line
+        syncGhost(node, node.body, s, v, fading, dashBase + bodyStart)
       }
-      if (node.title) setText(node.title, s.label ?? '')
+      paint(node.body, 'stroke', colours.stroke)
+    }
 
-      // Label: where its type puts it (SHAPES: label, LABEL_PLACES), or where its bar puts it
-      // (labelPlace); a script is drawn by drawScript
+    // A boxed shape: placed and turned, its body sized, its band, fill, bars and stroke, then its label
+    function drawBoxed(node, s, v, colours, stroke) {
+      const c = boxCentre(s)
+      attr(node.g, 'transform', `translate(${c.x + v.dx} ${c.y + v.dy}) rotate(${s.angle + (v.rot || 0)}) scale(${v.scale * s.scale})`)
+      const { hw, hh } = extents(s)
+      BODIES[node.type].size(node, s, hw, hh, colours, v)
+      drawBand(node, s, v, hw, hh)
+      if (node.body) strokeBody(node, s, v, hw, hh, colours, stroke)
+      if (node.title) setText(node.title, s.label ?? '')
+      placeLabel(node, s, v, hw, hh, colours)
+      if (node.debugId) { attr(node.debugId, 'x', -hw); attr(node.debugId, 'y', -hh - 4); setText(node.debugId, s.id) }
+    }
+
+    // highlight line: a band behind the text (SHAPES: band), fading in and out with it
+    function drawBand(node, s, v, hw, hh) {
+      const band = kindOf(node).band
+      if (!band || !(v.hlLine || node.band)) return
+      const fontSize = FONT * s.font
+      node.band ||= node.g.insertBefore(svgEl('rect', { class: 'anim-highlight-line' }), node.label)
+      setBox(node.band, hw + band.pad * fontSize, hh)
+      const corner = band.corner === null ? Math.min(s.corner || 0, hw, hh) : band.corner * fontSize
+      attr(node.band, 'rx', corner); attr(node.band, 'ry', corner)
+      paint(node.band, 'opacity', v.hlLine)
+    }
+
+    // A boxed shape's fill (as much as its bar leaves plain), bars and stroke
+    function strokeBody(node, s, v, hw, hh, colours, { width, pattern, fading }) {
+      if (APPLIES.fill.includes(node.type)) {
+        const plain = plainFill(v)
+        paint(node.body, 'fill', plain > 0 ? colours.fill : 'none')
+        paint(node.body, 'fillOpacity', plain > 0 && plain < 1 ? String(plain) : '')
+      }
+      drawBars(node, s, v, hw, hh, colours)
+      paint(node.body, 'stroke', s.weight ? colours.stroke : 'none')
+      paint(node.body, 'strokeWidth', width)
+      paint(node.body, 'strokeDasharray', pattern.dash)
+      paint(node.body, 'strokeLinecap', pattern.cap)
+      setFlow(node.body, s, v, pattern)
+      syncGhost(node, node.body, s, v, fading)
+    }
+
+    // Label: where its type puts it (SHAPES: label, LABEL_PLACES), or where its bar puts it
+    // (labelPlace); a script is drawn by drawScript
+    function placeLabel(node, s, v, hw, hh, colours) {
       if (kindOf(s).script) drawScript(node, s, v.script, colours)
       const { place, fade } = labelPlace(s, v, hw, hh)
       if (fade !== 1) paint(node.label, 'opacity', v.labelOpacity * fade)
-      const at = LABEL_PLACES[place].at?.(s, hw, hh, fontSize)
+      const at = LABEL_PLACES[place].at?.(s, hw, hh, FONT * s.font)
       if (at) {
         attr(node.label, 'x', at.x)
         attr(node.label, 'y', at.y)
         attr(node.label, 'text-anchor', at.anchor)
       }
       drawCover(node, v, hw, hh, colours)
-      if (node.debugId) { attr(node.debugId, 'x', -hw); attr(node.debugId, 'y', -hh - 4); setText(node.debugId, s.id) }
     }
 
     // A script shape's script (SHAPES: script), drawn by its library (SCRIPTS) or, until that has
