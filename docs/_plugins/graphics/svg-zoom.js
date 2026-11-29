@@ -1,5 +1,11 @@
 /**
- * svg-zoom.js - click-to-zoom for SVG diagrams and SVG images.
+ * svg-zoom.js - Click-to-zoom for SVG diagrams and SVG images.
+ *
+ * Usage:
+ *   No markdown syntax. Every inline <svg> and SVG <img> in the page zooms to fill
+ *   the screen on click; click again or press Escape to close.
+ *   Add class="no-zoom" to opt an element out.
+ *   Plugins that add SVGs later can call window.SvgZoom.refresh(root).
  */
 (function () {
     'use strict'

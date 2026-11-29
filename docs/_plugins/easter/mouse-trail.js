@@ -1,5 +1,10 @@
 /**
- * Mouse trails on selected routes
+ * mouse-trail.js - Sparkle trail that follows the mouse, with a burst on click.
+ *
+ * Usage:
+ *   No markdown syntax. Runs on routes listed in TRAIL_ROUTES, and on every page once the
+ *   'mouse-trails' effect has been unlocked through easter.js (window.DocsifyEasterEggs).
+ *   Clicks inside UI_CLICK_EXCLUSION_SELECTOR (or [data-no-trail-burst]) don't burst.
  * Sets data-mouse-trail on <body> while the trail is on (turns off text selection in the content).
  */
 ;(function () {

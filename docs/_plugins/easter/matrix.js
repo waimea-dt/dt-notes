@@ -1,5 +1,10 @@
 /**
- * Matrix effect on selected routes
+ * matrix.js - Falling-glyph "digital rain" behind the page content.
+ *
+ * Usage:
+ *   No markdown syntax. Runs on routes listed in MATRIX_ROUTES, and on every page once the
+ *   'matrix' effect has been unlocked through easter.js (window.DocsifyEasterEggs).
+ *   Turns on / off live when easter.js fires 'docsify-effect-change'.
  */
 ;(function () {
     'use strict'

@@ -1,3 +1,12 @@
+/**
+ * easter.js - Secret codes that unlock themes, sounds and visual effects.
+ *
+ * Usage:
+ *   No markdown syntax. Type a secret's key code anywhere on the page, or its command
+ *   in the secret console (tap the trophy 5 times quickly to open it). See SECRETS.
+ *   Unlocked secrets are saved in localStorage and listed on the achievements panel.
+ *   Exposes window.DocsifyEasterEggs.hasEffect(name) for effect plugins (matrix.js, mouse-trail.js).
+ */
 (function () {
     // code: keys typed on the page. command: text typed into the secret console.
     // Spaces in either are optional: 'red pill' and 'redpill' both match.
