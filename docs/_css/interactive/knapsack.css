@@ -404,8 +404,8 @@
     }
 
     @keyframes pulse-current {
-        0%, 100% { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5); }
-        50% { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9); }
+        0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-text), transparent 50%); }
+        50% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-text), transparent 10%); }
     }
 
     /* ---- Inventory ---- */
@@ -454,16 +454,16 @@
         }
 
         &.is-best {
-            border-color: rgba(255, 215, 0, 0.8);
-            box-shadow: 0 0 0 1px rgba(255, 215, 0, 0.4);
+            border-color: color-mix(in srgb, var(--color-warning), transparent 20%);
+            box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-warning), transparent 60%);
         }
 
         &.is-candidate {
-            border-color: rgba(255, 255, 255, 0.6);
+            border-color: color-mix(in srgb, var(--color-text), transparent 40%);
         }
 
         &.is-current {
-            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-text), transparent 50%);
             animation: pulse-current 1.5s ease-in-out infinite;
         }
 
@@ -473,11 +473,11 @@
         }
 
         &.is-take {
-            border-color: rgba(100, 255, 100, 0.7);
+            border-color: color-mix(in srgb, var(--color-good), transparent 30%);
         }
 
         &.is-skip {
-            border-color: rgba(255, 100, 100, 0.6);
+            border-color: color-mix(in srgb, var(--color-attention), transparent 40%);
         }
 
         .knapsack-item-tile-label {
