@@ -9,7 +9,7 @@
     bounds, CELL, easeFn, pointOnHops, pointOnPath, resolveAttachments, textWidth, CALLOUT_CH,
     linePoints, MONO_FONT, measure, mergeBoxes, pointAt, CHOREOGRAPHY, LERPED, kindOf, APPLIES,
     entranceFor, XML_NS, LAYOUTS, drawsBox, LOOKS, VALUE_STYLE, fieldsOf, hasBar, roundBar, isGroup, scriptOf, scriptBlocksIn, scriptTextSize, SCRIPT_TEXT, edgeOf,
-    BOX_CORNERS, LERPED_CORNERS, END_MARKS, LINE_ENDS, TEXT_MARKS, textRuns, polygonPoints, roundCorners, digitSymbol, rotateAbout, arcOffset, placeFor, COLOUR_PICKS, evaluate, MAX_DEPTH, PLAIN_EFFECT, FLOWS } = window.Anim
+    BOX_CORNERS, LERPED_CORNERS, END_MARKS, LINE_ENDS, TEXT_MARKS, textRuns, polygonPoints, roundCorners, digitSymbol, rotateAbout, arcOffset, placeFor, COLOUR_PICKS, evaluate, MAX_DEPTH, PLAIN_EFFECT, FLOWS, ANCHORS, SIDES } = window.Anim
 
   // Text centred in a shape (or a number badge) is lifted by this share of its font size: the
   // "central" baseline sits it a little low
@@ -1876,27 +1876,33 @@
       const w = Math.max(CELL, ...lines.map((line) => textWidth(line, size))) + size * BUBBLE.padW
       const h = lines.length * lineH + size * BUBBLE.padH
       const { tail, margin: m, tip: gap } = BUBBLE
+      const extent = { x: w, y: h }
+      // The axis a side (SIDES) is on; and a point past the shape's edge on that side by each of
+      // `outs` in turn (ANCHORS: -1 or 1, the way out), level with its middle
+      const axisOf = (side) => (ANCHORS[side].x ? 'x' : 'y')
+      const beyond = (side, ...outs) => {
+        const axis = axisOf(side)
+        const way = ANCHORS[side][axis]
+        const edge = axis === 'x' ? (way < 0 ? b.x0 : b.x1) : (way < 0 ? b.y0 : b.y1)
+        return { x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2, [axis]: outs.reduce((at, out) => at + way * out, edge) }
+      }
       // A side with no room for the bubble (a shape at the drawing's edge) flips to the opposite
       // side, then tries the other two; with no room anywhere it keeps its side.
-      const room = {
-        top: b.y0 - tail - h >= viewBox.y + m,
-        bottom: b.y1 + tail + h <= viewBox.y + viewBox.h - m,
-        left: b.x0 - tail - w >= viewBox.x + m,
-        right: b.x1 + tail + w <= viewBox.x + viewBox.w - m,
+      const view = { x: [viewBox.x + m, viewBox.x + viewBox.w - m], y: [viewBox.y + m, viewBox.y + viewBox.h - m] }
+      const room = (side) => {
+        const axis = axisOf(side)
+        const far = beyond(side, tail, extent[axis])[axis]
+        return ANCHORS[side][axis] < 0 ? far >= view[axis][0] : far <= view[axis][1]
       }
-      const opposite = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' }
-      const across = callout.side === 'top' || callout.side === 'bottom' ? ['left', 'right'] : ['top', 'bottom']
-      const side = [callout.side, opposite[callout.side], ...across].find((s) => room[s]) || callout.side
-      const cx0 = (b.x0 + b.x1) / 2
-      const cy0 = (b.y0 + b.y1) / 2
-      let cx = cx0, cy = cy0, tip
-      if (side === 'bottom') { tip = { x: cx0, y: b.y1 + gap }; cy = b.y1 + tail + h / 2 }
-      else if (side === 'left') { tip = { x: b.x0 - gap, y: cy0 }; cx = b.x0 - tail - w / 2 }
-      else if (side === 'right') { tip = { x: b.x1 + gap, y: cy0 }; cx = b.x1 + tail + w / 2 }
-      else { tip = { x: cx0, y: b.y0 - gap }; cy = b.y0 - tail - h / 2 }
+      const { x: sx, y: sy } = ANCHORS[callout.side]
+      const opposite = SIDES.find((s) => ANCHORS[s].x === -sx && ANCHORS[s].y === -sy)
+      const across = SIDES.filter((s) => axisOf(s) !== axisOf(callout.side))
+      const side = [callout.side, opposite, ...across].find(room) || callout.side
+      const tip = beyond(side, gap)
+      const middle = beyond(side, tail, extent[axisOf(side)] / 2)
       // Keep the bubble inside the drawing (the tail still points at the shape)
-      cx = Math.min(viewBox.x + viewBox.w - w / 2 - m, Math.max(viewBox.x + w / 2 + m, cx))
-      cy = Math.min(viewBox.y + viewBox.h - h / 2 - m, Math.max(viewBox.y + h / 2 + m, cy))
+      const cx = Math.min(viewBox.x + viewBox.w - w / 2 - m, Math.max(viewBox.x + w / 2 + m, middle.x))
+      const cy = Math.min(viewBox.y + viewBox.h - h / 2 - m, Math.max(viewBox.y + h / 2 + m, middle.y))
       attr(o.path, 'd', bubblePath(cx, cy, w, h, Math.min(BUBBLE.corner, h / 3), side, tip))
       paint(o.text, 'fontSize', `${size}px`)
       if (o.key !== callout.text) {
@@ -1926,21 +1932,28 @@
       return lines
     }
 
-    // A rounded rectangle with a tail on the side facing the shape.
+    // A rounded rectangle with a tail on the edge facing the shape (the bubble is on `side` of it),
+    // drawn clockwise from its top-left corner (BOX_CORNERS), an edge from each corner to the next
     function bubblePath(cx, cy, w, h, r, side, tip) {
-      const x0 = cx - w / 2, x1 = cx + w / 2, y0 = cy - h / 2, y1 = cy + h / 2
       const half = Math.min(BUBBLE.tailWidth, w / 4, h / 3)
-      const tx = Math.min(x1 - r - half, Math.max(x0 + r + half, tip.x))
-      const ty = Math.min(y1 - r - half, Math.max(y0 + r + half, tip.y))
-      let d = `M ${x0 + r} ${y0}`
-      if (side === 'bottom') d += ` L ${tx - half} ${y0} L ${tip.x} ${tip.y} L ${tx + half} ${y0}`
-      d += ` L ${x1 - r} ${y0} Q ${x1} ${y0} ${x1} ${y0 + r}`
-      if (side === 'left') d += ` L ${x1} ${ty - half} L ${tip.x} ${tip.y} L ${x1} ${ty + half}`
-      d += ` L ${x1} ${y1 - r} Q ${x1} ${y1} ${x1 - r} ${y1}`
-      if (side === 'top') d += ` L ${tx + half} ${y1} L ${tip.x} ${tip.y} L ${tx - half} ${y1}`
-      d += ` L ${x0 + r} ${y1} Q ${x0} ${y1} ${x0} ${y1 - r}`
-      if (side === 'right') d += ` L ${x0} ${ty + half} L ${tip.x} ${tip.y} L ${x0} ${ty - half}`
-      return `${d} L ${x0} ${y0 + r} Q ${x0} ${y0} ${x0 + r} ${y0} Z`
+      const corner = (k) => { const a = ANCHORS[BOX_CORNERS[k % 4]]; return { x: cx + a.x * w / 2, y: cy + a.y * h / 2 } }
+      // the way the edge from corner k runs (-1, 0 or 1 along each axis)
+      const way = (k) => { const [a, b] = [corner(k), corner(k + 1)]; return { x: Math.sign(b.x - a.x), y: Math.sign(b.y - a.y) } }
+      const along = (p, t, d) => `${p.x + t.x * d} ${p.y + t.y * d}`
+      const facing = ANCHORS[side]
+      let d = `M ${along(corner(0), way(0), r)}`
+      for (let k = 0; k < 4; k++) {
+        const [from, to, t] = [corner(k), corner(k + 1), way(k)]
+        // the edge facing the shape (its way out, clockwise: t.y, -t.x, is opposite the side's):
+        // its tail's middle level with the tip, clear of the corners
+        if (t.y === -facing.x && t.x === facing.y) {
+          const [axis, lo, hi] = t.x ? ['x', cx - w / 2, cx + w / 2] : ['y', cy - h / 2, cy + h / 2]
+          const base = { ...from, [axis]: Math.min(hi - r - half, Math.max(lo + r + half, tip[axis])) }
+          d += ` L ${along(base, t, -half)} L ${tip.x} ${tip.y} L ${along(base, t, half)}`
+        }
+        d += ` L ${along(to, t, -r)} Q ${to.x} ${to.y} ${along(to, way(k + 1), r)}`
+      }
+      return `${d} Z`
     }
 
     return { render }
