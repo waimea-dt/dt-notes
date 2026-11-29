@@ -1414,15 +1414,32 @@
      * highlight effects only play forwards).
      */
     function render(A, B, meta, progress, final, extra = { forward: true, beatT: 1 }) {
+      const passed = passedOf(A, B)
+      const pass = passFor(A, B, meta, final, extra.forward)
+      const { items, kept, now, uids } = blendItems(A, B, meta, progress, pass, extra.forward)
+      followAttachments(items, now, passed, meta)
+      blendLineEnds(items, meta, progress, A, B, now, passed)
+      addFlyers(items, uids, meta, progress)
+      dropGone(uids)
+      dimItems(items, A, B, extra.beatT)
+      const finalByUid = byUidOf(final)
+      order([...items.map(({ node, shape, uid, t }) => ({ node, shape: finalByUid.get(uid) || shape, raised: meta.tweens.get(uid)?.raise && t > 0 && t < 1 })),
+        ...kept.map(({ node, shape, uid }) => ({ node, shape: finalByUid.get(uid) || shape }))])
+      const [glowA, glowB] = [glowFor(A), glowFor(B)]
+      for (const item of items) drawItem(item, meta, now, pass, glowA, glowB)
+      drawSlots(meta, progress, now)
+    }
+
+    // Every shape in A or B as it is now: each changing one blended (blendShape) into an item to
+    // draw, and each still one already drawn this pass kept as it is; with `now`, each boxed shape
+    // by id as it's drawn, for what hangs off it, and every uid (uids: flyers are added to it)
+    function blendItems(A, B, meta, progress, pass, forward) {
       const aByUid = byUidOf(A)
       const bByUid = byUidOf(B)
-      const uids = new Set([...aByUid.keys(), ...bByUid.keys()]) // flyers are added to it below
+      const uids = new Set([...aByUid.keys(), ...bByUid.keys()])
       const items = []
       const kept = [] // still shapes already drawn this pass: placed and layered, not drawn again
       const now = new Map() // id -> interpolated shape, for attached line ends and shapes
-      const passed = passedOf(A, B)
-      const pass = passFor(A, B, meta, final, extra.forward)
-
       for (const uid of uids) {
         if (pass.still.has(uid) && nodes.get(uid)?.drawnIn === pass) {
           const shape = valued(bByUid.get(uid))
@@ -1434,70 +1451,90 @@
         const tw = meta.tweens.get(uid)
         const a = aByUid.get(uid) || (bByUid.has(uid) ? tw?.from : undefined)
         const b = bByUid.get(uid)
-        const raw = clamp01(progress(uid))
-        const easing = easeFn(tw?.ease)
-        // a repeated change goes round in rounds, each eased (roundsOf); its first-round looks by tOnce
-        const rounds = tw?.rounds && roundsOf(tw.rounds, raw, easing)
-        const t = rounds ? rounds.t : easing(raw) // spring goes past 1 and back
-        const tOnce = rounds ? rounds.once : t
-        let shape
-        let v
-        if (a && b) {
-          shape = interpolate(a, b, t, { once: tw?.rounds?.once, tOnce })
-          if (!extra.forward) shape.flow = a.flow // flow switches to where we're going (A, going back)
-          if (tw?.path) Object.assign(shape, tw.path.hops ? pointOnHops(tw.path.hops, raw, easing) : pointOnPath(tw.path, t))
-          // a turn about a point goes round it (a group's members ride round on it: carried)
-          if (tw?.turn && !tw.turn.carried && !isLine(shape)) Object.assign(shape, placeFor(shape, rotateAbout(boxCentre(a), tw.turn.pivot, tw.turn.by * t)))
-          v = { opacity: 1, scale: 1, draw: 1, dx: 0, dy: 0 }
-          const swap = a.label !== b.label
-          // code text changes while its box is at its wider (see fitPhase)
-          const u = kindOf(b).fitted ? textPhase(a, b, tOnce) : tOnce
-          v.label = swap && u < 0.5 ? a.label : b.label
-          v.nil = swap && u < 0.5 ? a.nil : b.nil
-          v.labelOpacity = swap ? Math.abs(2 * u - 1) : 1
-          // counter: the value counts its way there instead (tween: count)
-          if (tw?.count) Object.assign(v, { label: countLabel(tw.count, clamp01(t)), nil: false, labelOpacity: 1 })
-          // a label following counting values counts along with them (tween: counting)
-          const counted = tw?.counting && countedText(tw.counting, clamp01(t))
-          if (counted !== null && counted !== undefined) Object.assign(v, { label: counted, labelOpacity: 1 })
-          // One-off effects, forwards only (going back doesn't replay them)
-          if (extra.forward && tw?.effect) EMPHASIS_FRAMES[tw.effect](v, rounds ? rounds.raw : raw) // once a round
-          // swap: the cell bows out to one side on its way to the other's place
-          if (tw?.arc) {
-            const off = arcOffset(tw.arc, clamp01(t))
-            v.dx += off.x
-            v.dy += off.y
-          }
-        } else if (b) {
-          shape = valued(b)
-          v = appear(tw?.enter || PLAIN_EFFECT, t, b, raw)
-          // a row's cell slides in from beside the row (insert)
-          if (tw?.offset) { v.dx += tw.offset.x * (1 - t); v.dy += tw.offset.y * (1 - t) }
-        } else {
-          shape = valued(a)
-          v = appear(tw?.exit || PLAIN_EFFECT, 1 - t, a, 1 - raw)
-          v.erase = true // a drawn line or typed text is erased from its start, not wound back from its end
-          if (tw?.offset) { v.dx += tw.offset.x * t; v.dy += tw.offset.y * t } // and out (remove)
-        }
-        // a bar grows or shrinks to its new value (or turns on or off) with the change; a value that
-        // lands from a flyer (tween: lands), which showed it on the way, is taken as it lands
-        v.barKind = a && b ? barKindOf(b, a) : barKindOf(shape)
-        v.barFades = a && b ? barFades(a, b, t) : null
-        if (v.barKind) v.bar = !(a && b) ? barShare(shape) : tw?.lands ? barShare(t < 0.5 ? a : b) : lerp(barShare(a), barShare(b), t)
-        v.round = a && b ? lerp(roundness(a), roundness(b), t) : roundness(shape)
-        // a mark on an end fades in or out as it's added to, taken off or changed on a line
-        if (isLine(shape)) v.marks = a && b ? blendMarks(marksOf(a), marksOf(b), t) : marksOf(shape)
-        v.label ??= shape.label
-        v.labelOpacity ??= 1
+        const { shape, v, t, tOnce } = blendShape(a, b, tw, clamp01(progress(uid)), forward)
         const node = nodes.get(uid) || makeNode(shape)
         items.push({ uid, shape, v, node, a, b, t, tOnce })
         if (!isLine(shape) && (!now.has(shape.id) || b)) now.set(shape.id, { ...shape, x: shape.x + v.dx, y: shape.y + v.dy })
       }
+      return { items, kept, now, uids }
+    }
 
-      // Attached shapes and group members follow their ref's current (interpolated) place, so they
-      // stay together along curves and routes. A shape whose attachment changes this beat keeps its
-      // own interpolated path; a group member moved within its group glides to its new offset.
-      // An id held by a shape leaving and one arriving (a removed cell's place) is the arriving one's
+    // A shape `raw` of the way through its change (tw) from a to b, or entering (no a) or leaving
+    // (no b): the shape to draw, how it's drawn (v), and its eased progress (t; tOnce, for the
+    // looks a repeated change finishes in its first round)
+    function blendShape(a, b, tw, raw, forward) {
+      const easing = easeFn(tw?.ease)
+      // a repeated change goes round in rounds, each eased (roundsOf); its first-round looks by tOnce
+      const rounds = tw?.rounds && roundsOf(tw.rounds, raw, easing)
+      const t = rounds ? rounds.t : easing(raw) // spring goes past 1 and back
+      const tOnce = rounds ? rounds.once : t
+      let shape
+      let v
+      if (a && b) ({ shape, v } = blendChange(a, b, tw, { raw, t, tOnce, rounds, easing, forward }))
+      else if (b) {
+        shape = valued(b)
+        v = appear(tw?.enter || PLAIN_EFFECT, t, b, raw)
+        // a row's cell slides in from beside the row (insert)
+        if (tw?.offset) { v.dx += tw.offset.x * (1 - t); v.dy += tw.offset.y * (1 - t) }
+      } else {
+        shape = valued(a)
+        v = appear(tw?.exit || PLAIN_EFFECT, 1 - t, a, 1 - raw)
+        v.erase = true // a drawn line or typed text is erased from its start, not wound back from its end
+        if (tw?.offset) { v.dx += tw.offset.x * t; v.dy += tw.offset.y * t } // and out (remove)
+      }
+      blendBarAndMarks(v, a, b, shape, tw, t)
+      v.label ??= shape.label
+      v.labelOpacity ??= 1
+      return { shape, v, t, tOnce }
+    }
+
+    // A shape changing from a to b: its look and place blended, along its route or turn, its label
+    // swapped, counted or counting along, a one-off effect, and a swap's bow
+    function blendChange(a, b, tw, { raw, t, tOnce, rounds, easing, forward }) {
+      const shape = interpolate(a, b, t, { once: tw?.rounds?.once, tOnce })
+      if (!forward) shape.flow = a.flow // flow switches to where we're going (A, going back)
+      if (tw?.path) Object.assign(shape, tw.path.hops ? pointOnHops(tw.path.hops, raw, easing) : pointOnPath(tw.path, t))
+      // a turn about a point goes round it (a group's members ride round on it: carried)
+      if (tw?.turn && !tw.turn.carried && !isLine(shape)) Object.assign(shape, placeFor(shape, rotateAbout(boxCentre(a), tw.turn.pivot, tw.turn.by * t)))
+      const v = { opacity: 1, scale: 1, draw: 1, dx: 0, dy: 0 }
+      const swap = a.label !== b.label
+      // code text changes while its box is at its wider (see fitPhase)
+      const u = kindOf(b).fitted ? textPhase(a, b, tOnce) : tOnce
+      v.label = swap && u < 0.5 ? a.label : b.label
+      v.nil = swap && u < 0.5 ? a.nil : b.nil
+      v.labelOpacity = swap ? Math.abs(2 * u - 1) : 1
+      // counter: the value counts its way there instead (tween: count)
+      if (tw?.count) Object.assign(v, { label: countLabel(tw.count, clamp01(t)), nil: false, labelOpacity: 1 })
+      // a label following counting values counts along with them (tween: counting)
+      const counted = tw?.counting && countedText(tw.counting, clamp01(t))
+      if (counted !== null && counted !== undefined) Object.assign(v, { label: counted, labelOpacity: 1 })
+      // One-off effects, forwards only (going back doesn't replay them)
+      if (forward && tw?.effect) EMPHASIS_FRAMES[tw.effect](v, rounds ? rounds.raw : raw) // once a round
+      // swap: the cell bows out to one side on its way to the other's place
+      if (tw?.arc) {
+        const off = arcOffset(tw.arc, clamp01(t))
+        v.dx += off.x
+        v.dy += off.y
+      }
+      return { shape, v }
+    }
+
+    // A bar grows or shrinks to its new value (or turns on or off) with the change; a value that
+    // lands from a flyer (tween: lands), which showed it on the way, is taken as it lands. A mark
+    // on a line's end fades in or out as it's added to, taken off or changed.
+    function blendBarAndMarks(v, a, b, shape, tw, t) {
+      v.barKind = a && b ? barKindOf(b, a) : barKindOf(shape)
+      v.barFades = a && b ? barFades(a, b, t) : null
+      if (v.barKind) v.bar = !(a && b) ? barShare(shape) : tw?.lands ? barShare(t < 0.5 ? a : b) : lerp(barShare(a), barShare(b), t)
+      v.round = a && b ? lerp(roundness(a), roundness(b), t) : roundness(shape)
+      if (isLine(shape)) v.marks = a && b ? blendMarks(marksOf(a), marksOf(b), t) : marksOf(shape)
+    }
+
+    // Attached shapes and group members follow their ref's current (interpolated) place, so they
+    // stay together along curves and routes. A shape whose attachment changes this beat keeps its
+    // own interpolated path; a group member moved within its group glides to its new offset.
+    // An id held by a shape leaving and one arriving (a removed cell's place) is the arriving one's
+    function followAttachments(items, now, passed, meta) {
       const byItem = new Map()
       for (const item of items) if (item.b || !byItem.has(item.shape.id)) byItem.set(item.shape.id, item)
       resolveAttachments(now, (shape) => {
@@ -1517,9 +1554,11 @@
         item.shape = { ...item.shape, x: p.x, y: p.y }
         Object.assign(shape, { x: p.x + item.v.dx, y: p.y + item.v.dy }) // `now` keeps the drawn place
       })
+    }
 
-      // Lines whose ends move between A and B (or swap between a shape and a point) blend the two.
-      // An end on an id that passes to another shape goes from its place in A to its place in B.
+    // Lines whose ends move between A and B (or swap between a shape and a point) blend the two.
+    // An end on an id that passes to another shape goes from its place in A to its place in B.
+    function blendLineEnds(items, meta, progress, A, B, now, passed) {
       const at = (state) => (passed.size ? { get: (id) => (passed.has(id) ? state.get(id) : now.get(id)) } : now)
       for (const item of items) {
         if (!isLine(item.shape)) continue
@@ -1545,10 +1584,12 @@
         const end = (key) => (item.a[key].ref && item.a[key].ref === item.b[key].ref ? item.b[key] : item.v.ends[key])
         if (ea.worked && eb.worked) item.v.ends = resolveEnds({ ...item.shape, from: end('from'), to: end('to') }, at(B))
       }
+    }
 
-      // Flyers: copies of a value gliding between vars and cells, drawn only while the beat plays.
-      // Hop by hop through the first `move` of their time, their look blending from `from`'s to
-      // `to`'s, then fading out (or, with move 1, gone as they arrive, where a cell takes over).
+    // Flyers: copies of a value gliding between vars and cells, drawn only while the beat plays.
+    // Hop by hop through the first `move` of their time, their look blending from `from`'s to
+    // `to`'s, then fading out (or, with move 1, gone as they arrive, where a cell takes over).
+    function addFlyers(items, uids, meta, progress) {
       for (const flyer of meta.flyers || []) {
         uids.add(flyer.uid)
         const easing = easeFn(meta.tweens.get(flyer.uid)?.ease)
@@ -1564,18 +1605,22 @@
         v.round = lerp(roundness(flyer.from), roundness(flyer.to), k)
         items.push({ uid: flyer.uid, shape, v, node: nodes.get(flyer.uid) || makeNode(shape), a: flyer.from, b: flyer.to, t: k, flyer: true })
       }
+    }
 
+    // Takes away the drawing of every shape that isn't in this transition
+    function dropGone(uids) {
       for (const [uid, node] of nodes) {
-        if (!uids.has(uid)) {
-          node.g.remove()
-          node.panel?.remove()
-          node.frame?.remove()
-          for (const o of Object.values(node.overlays || {})) o.el.remove()
-          nodes.delete(uid)
-        }
+        if (uids.has(uid)) continue
+        node.g.remove()
+        node.panel?.remove()
+        node.frame?.remove()
+        for (const o of Object.values(node.overlays || {})) o.el.remove()
+        nodes.delete(uid)
       }
+    }
 
-      // Spotlight: shapes outside it fade to DIM over the beat
+    // Spotlight: shapes outside it fade to DIM over the beat
+    function dimItems(items, A, B, beatT) {
       const litA = litFor(A)
       const litB = litFor(B)
       for (const item of items) {
@@ -1583,68 +1628,69 @@
         // each state by the shape's id in it (a swapped cell's id changes)
         const dimA = litA && !litA.has((item.a || item.shape).id) ? 1 : 0
         const dimB = litB && !litB.has((item.b || item.shape).id) ? 1 : 0
-        const dim = lerp(dimA, dimB, extra.beatT)
+        const dim = lerp(dimA, dimB, beatT)
         item.dimK = 1 - (1 - DIM) * dim // its highlights and callout dim with it
         item.v.opacity *= item.dimK
       }
+    }
 
-      const glowA = glowFor(A)
-      const glowB = glowFor(B)
-      const finalByUid = byUidOf(final)
-      order([...items.map(({ node, shape, uid, t }) => ({ node, shape: finalByUid.get(uid) || shape, raised: meta.tweens.get(uid)?.raise && t > 0 && t < 1 })),
-        ...kept.map(({ node, shape, uid }) => ({ node, shape: finalByUid.get(uid) || shape }))])
+    // Draws an item: its colours, its glow and line highlight, a script's step, then its overlays
+    function drawItem(item, meta, now, pass, glowA, glowB) {
+      const colours = coloursOf(item)
+      // highlight glow fades in / out like the box; a shape glows too when one covering it does
+      // (a span's cells: covers)
+      item.v.hlGlow = blend(item, (s, inB) => s.hl?.glow || (inB ? glowB : glowA).has(s.id))
+      // highlight line: with no number, a band behind its text (a script's: scriptStep)
+      item.v.hlLine = blend(item, (s) => s.hl?.line === true)
+      if (kindOf(item.shape).script) item.v.script = scriptStep(item, meta.tweens.get(item.uid))
+      drawNode(item.node, item.shape, item.v, colours, now)
+      drawOverlays(item, now)
+      if (pass.still.has(item.uid)) item.node.drawnIn = pass
+    }
 
-      for (const item of items) {
-        // colours: blended from A's to B's over the shape's progress (entering / leaving: their own)
-        const from = item.a || item.b
-        const to = item.b || item.a
-        const t = item.a && item.b ? clamp01(item.tOnce ?? item.t) : 1 // a repeated change's colours change in its first round
-        // a null value is muted (colour none still hides it); a digit, its value's colour
-        const ink = (s) => (s.nil && s.ink !== 'none' ? 'muted' : lookOf(s, 'ink'))
-        const [fillA, fillB] = [colourCss(lookOf(from, 'fill'), 'fill'), colourCss(lookOf(to, 'fill'), 'fill')]
-        const colours = {
-          fill: mixCss(fillA, fillB, t),
-          stroke: mixCss(colourCss(lookOf(from, 'stroke'), 'stroke'), colourCss(lookOf(to, 'stroke'), 'stroke'), t),
-          frame: mixCss(colourCss(from.frame, 'stroke'), colourCss(to.frame, 'stroke'), t),
-        }
-        // a bar's track: none on a shape without a bar, so it fades in and out as the bar turns on and off
-        let track = null
-        let raw = null
-        if (item.v.bar !== undefined) {
-          const trackOf = (s) => rgba(colourCss(hasBar(s) ? s.track : 'none', 'fill'))
-          track = mixRgba(trackOf(from), trackOf(to), t)
-          // its fill as it is, not tinted as a fill (BAR_DRAWS choose which to use)
-          raw = mixRgba(rgba(colourCss(from.fill, 'stroke')), rgba(colourCss(to.fill, 'stroke')), t)
-          Object.assign(colours, { track: cssOf(track), raw: cssOf(raw) })
-        }
-        // The label's colour. One picked from what's behind it (COLOUR_PICKS: contrast) is picked
-        // against the backdrop, or, where the label sits on the shape (LABEL_PLACES: over), its fill
-        // and its bar's track (unless the label is clear of it: BAR_DRAWS: holed) over that. Where it
-        // sits on a bar, the part of it over the bar is drawn again in the colour picked against
-        // the bar (colours.cover: drawCover). What's behind is only worked out for a picked colour.
-        const inkOn = (backing) => mixRgba(...[from, to].map((s) => (COLOUR_PICKS[ink(s)] ? pickInk(COLOUR_PICKS[ink(s)], backing) : rgba(colourCss(ink(s), 'stroke')))), t)
-        if (![from, to].some((s) => COLOUR_PICKS[ink(s)])) colours.ink = mixCss(colourCss(ink(from), 'stroke'), colourCss(ink(to), 'stroke'), t)
-        else {
-          const fill = mixRgba(rgba(fillA), rgba(fillB), t)
-          const backdrop = rgba(COLOURS.bg)
-          const onShape = LABEL_PLACES[kindOf(item.shape).label]?.over
-          const bar = BAR_DRAWS[item.v.barKind]
-          const base = onShape ? over(track && !bar?.holed ? track : null, backdrop) : backdrop
-          const behind = onShape ? over(fill && [...fill.slice(0, 3), fill[3] * plainFill(item.v)], base) : backdrop
-          colours.ink = cssOf(inkOn(behind))
-          if (onShape && raw && bar?.cover) colours.cover = cssOf(inkOn(over(raw, base)))
-        }
-        // highlight glow fades in / out like the box; a shape glows too when one covering it does
-        // (a span's cells: covers)
-        item.v.hlGlow = blend(item, (s, inB) => s.hl?.glow || (inB ? glowB : glowA).has(s.id))
-        // highlight line: with no number, a band behind its text (a script's: scriptStep)
-        item.v.hlLine = blend(item, (s) => s.hl?.line === true)
-        if (kindOf(item.shape).script) item.v.script = scriptStep(item, meta.tweens.get(item.uid))
-        drawNode(item.node, item.shape, item.v, colours, now)
-        drawOverlays(item, now)
-        if (pass.still.has(item.uid)) item.node.drawnIn = pass
+    // An item's colours: blended from A's to B's over the shape's progress (entering / leaving: their own)
+    function coloursOf(item) {
+      const from = item.a || item.b
+      const to = item.b || item.a
+      const t = item.a && item.b ? clamp01(item.tOnce ?? item.t) : 1 // a repeated change's colours change in its first round
+      const [fillA, fillB] = [colourCss(lookOf(from, 'fill'), 'fill'), colourCss(lookOf(to, 'fill'), 'fill')]
+      const colours = {
+        fill: mixCss(fillA, fillB, t),
+        stroke: mixCss(colourCss(lookOf(from, 'stroke'), 'stroke'), colourCss(lookOf(to, 'stroke'), 'stroke'), t),
+        frame: mixCss(colourCss(from.frame, 'stroke'), colourCss(to.frame, 'stroke'), t),
       }
-      drawSlots(meta, progress, now)
+      // a bar's track: none on a shape without a bar, so it fades in and out as the bar turns on and off
+      let track = null
+      let raw = null
+      if (item.v.bar !== undefined) {
+        const trackOf = (s) => rgba(colourCss(hasBar(s) ? s.track : 'none', 'fill'))
+        track = mixRgba(trackOf(from), trackOf(to), t)
+        // its fill as it is, not tinted as a fill (BAR_DRAWS choose which to use)
+        raw = mixRgba(rgba(colourCss(from.fill, 'stroke')), rgba(colourCss(to.fill, 'stroke')), t)
+        Object.assign(colours, { track: cssOf(track), raw: cssOf(raw) })
+      }
+      return Object.assign(colours, labelInk(item, from, to, t, { fillA, fillB, track, raw }))
+    }
+
+    // The label's colour (ink; and cover). One picked from what's behind it (COLOUR_PICKS: contrast)
+    // is picked against the backdrop, or, where the label sits on the shape (LABEL_PLACES: over),
+    // its fill and its bar's track (unless the label is clear of it: BAR_DRAWS: holed) over that.
+    // Where it sits on a bar, the part of it over the bar is drawn again in the colour picked against
+    // the bar (cover: drawCover). What's behind is only worked out for a picked colour.
+    function labelInk(item, from, to, t, { fillA, fillB, track, raw }) {
+      // a null value is muted (colour none still hides it); a digit, its value's colour
+      const ink = (s) => (s.nil && s.ink !== 'none' ? 'muted' : lookOf(s, 'ink'))
+      const inkOn = (backing) => mixRgba(...[from, to].map((s) => (COLOUR_PICKS[ink(s)] ? pickInk(COLOUR_PICKS[ink(s)], backing) : rgba(colourCss(ink(s), 'stroke')))), t)
+      if (![from, to].some((s) => COLOUR_PICKS[ink(s)])) return { ink: mixCss(colourCss(ink(from), 'stroke'), colourCss(ink(to), 'stroke'), t) }
+      const fill = mixRgba(rgba(fillA), rgba(fillB), t)
+      const backdrop = rgba(COLOURS.bg)
+      const onShape = LABEL_PLACES[kindOf(item.shape).label]?.over
+      const bar = BAR_DRAWS[item.v.barKind]
+      const base = onShape ? over(track && !bar?.holed ? track : null, backdrop) : backdrop
+      const behind = onShape ? over(fill && [...fill.slice(0, 3), fill[3] * plainFill(item.v)], base) : backdrop
+      const picked = { ink: cssOf(inkOn(behind)) }
+      if (onShape && raw && bar?.cover) picked.cover = cssOf(inkOn(over(raw, base)))
+      return picked
     }
 
     // The slots (muted outlines) of a beat's row / column edits (insert, remove), which only show
