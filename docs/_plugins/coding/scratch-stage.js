@@ -10,7 +10,7 @@
  *   ```
  *
  * Commands:
- *   stage [back-img] [back-col] - Start a stage container
+ *   stage [back-img|none] [back-col] - Start a stage container
  *   endstage - End the stage container
  *   sprite [image] [x] [y] [size] [angle] [opacity] [speech]
  *   spriteinfo [image] [x] [y] [size] [angle] [opacity] [speech]
@@ -195,6 +195,7 @@
                     styling += `--stage-colour:${val}; `
                     break
                 case 'back-img':
+                    if (val === 'none') break
                     styling += `--stage-image:url('../../_assets/scratch/stages/${val}.svg'); `
                     break
             }
