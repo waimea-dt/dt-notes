@@ -13,7 +13,7 @@
     }
 
     .output-wrapper {
-        background-color: var(--md-code-bg-color) !important;
+        background-color: var(--code-bg-color) !important;
         font-size: unset !important;
         border-bottom: none !important;
     }
@@ -47,7 +47,7 @@
             }
 
             .standard-output {
-                color: var(--md-code-fg-color) !important;
+                color: var(--code-fg-color) !important;
             }
 
             .run-button {

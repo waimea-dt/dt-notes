@@ -252,7 +252,7 @@
                     font-weight: 500;
 
                     &:not(.trace-table-line-number) {
-                        background-color: color-mix(in srgb, var(--trace-row-active-bg) 65%, var(--trace-bg-table-value));
+                        background-color: color-mix(in srgb, var(--trace-row-active-bg) 65%, var(--trace-bg-table));
                     }
                 }
             }

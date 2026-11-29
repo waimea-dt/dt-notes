@@ -18,7 +18,7 @@
 .markdown-section .playlist-grid-container {
     --video-thumb-back-color:       var(--color-mono-1);
     --video-thumb-text-color:       var(--color-mono-7);
-    --video-thumb-text-hover-color: var(--text-color);
+    --video-thumb-text-hover-color: var(--color-text);
     --video-thumb-border-color:     var(--color-mono-3);
     --video-thumb-hover-color:      var(--theme-color);
     --video-thumb-current-color:    var(--highlight-color);

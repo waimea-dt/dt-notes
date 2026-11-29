@@ -7,7 +7,7 @@
 
 .markdown-section tls {
     --tls-code-bg: color-mix(in srgb, var(--exchange-accent-public), transparent 88%);
-    --tls-chip-bg: color-mix(in srgb, var(--exchange-accent-shared), var(--exchange-bg) 90%);
+    --tls-chip-bg: color-mix(in srgb, var(--exchange-accent-shared), var(--exchange-step-bg) 90%);
     --tls-chip-border: var(--exchange-accent-shared);
     --tls-meta-gap: 0.35rem;
     --tls-toggle-gap: var(--gap-tiny);
@@ -30,8 +30,8 @@
         gap: var(--tls-toggle-gap);
         padding: var(--tls-toggle-padding);
         border-radius: 999px;
-        border: 1px solid var(--exchange-border);
-        background: var(--exchange-bg);
+        border: 1px solid var(--exchange-step-border);
+        background: var(--exchange-step-bg);
     }
 
     .tls-toggle-btn {

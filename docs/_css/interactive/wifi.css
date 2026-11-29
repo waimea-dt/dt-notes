@@ -12,7 +12,7 @@
 
 .markdown-section wifi {
     --wifi-func-color:      var(--palette-color-10);
-    --wifi-banner-bg:       color-mix(in srgb, var(--color-good), var(--exchange-bg) 85%);
+    --wifi-banner-bg:       color-mix(in srgb, var(--color-good), var(--exchange-step-bg) 85%);
     --wifi-banner-border:   var(--color-good);
     --wifi-wpa2-color:      var(--palette-color-8, #e07b00);
     --wifi-wpa3-color:      var(--color-good);
@@ -34,7 +34,7 @@
         align-items: center;
         gap: 0.4em;
         padding: 0.35em 0.75em;
-        background: color-mix(in srgb, var(--exchange-accent-shared), var(--exchange-bg) 88%);
+        background: color-mix(in srgb, var(--exchange-accent-shared), var(--exchange-step-bg) 88%);
         border: 1px solid var(--exchange-accent-shared);
         border-radius: var(--border-radius);
         font-size: var(--exchange-font-body);

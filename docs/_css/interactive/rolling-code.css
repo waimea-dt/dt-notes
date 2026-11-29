@@ -6,7 +6,7 @@
  */
 
 .markdown-section rolling-code {
-    --rc-chip-bg: color-mix(in srgb, var(--exchange-accent-shared), var(--exchange-bg) 88%);
+    --rc-chip-bg: color-mix(in srgb, var(--exchange-accent-shared), var(--exchange-step-bg) 88%);
     --rc-chip-border: var(--exchange-accent-shared);
     --rc-code-bg: color-mix(in srgb, var(--exchange-accent-public), transparent 88%);
 

@@ -27,7 +27,7 @@
         align-items: center;
         gap: var(--exchange-gap-small);
         padding: var(--exchange-padding-small);
-        background: color-mix(in srgb, var(--exchange-accent-shared), var(--exchange-bg) 90%);
+        background: color-mix(in srgb, var(--exchange-accent-shared), var(--exchange-step-bg) 90%);
         border: 2px solid var(--exchange-accent-shared);
         border-radius: var(--border-radius-small);
 
@@ -105,8 +105,8 @@
 
     .sa-operation {
         padding: var(--exchange-padding-small);
-        background: var(--exchange-bg);
-        border: 1px solid var(--exchange-border);
+        background: var(--exchange-step-bg);
+        border: 1px solid var(--exchange-step-border);
         border-radius: var(--border-radius-small);
         align-self: center;
     }

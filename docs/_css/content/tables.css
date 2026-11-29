@@ -135,8 +135,8 @@
 
             /* Manual row highlighting */
             &.highlight-row {
-                background-color: var(--color-primary-0);
-                box-shadow: inset 3px 0 0 0 var(--color-primary);
+                background-color: var(--theme-color-1);
+                box-shadow: inset 3px 0 0 0 var(--theme-color);
             }
         }
     }

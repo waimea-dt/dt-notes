@@ -251,7 +251,7 @@
                     .drag-drop-drag-handle {
                         border: 0;
                         background-color: transparent;
-                        color: var(--drag-drop-control);
+                        color: var(--drag-drop-border-high);
                         cursor: grab;
                         user-select: none;
                         padding: 0;
@@ -294,7 +294,7 @@
                             border: 1px solid var(--plugin-wrapper-border);
                             border-radius: var(--border-radius-small);
                             background-color: var(--color-mono-2);
-                            color: var(--drag-drop-control);
+                            color: var(--drag-drop-border-high);
                             padding: 0;
                             margin: 0;
 

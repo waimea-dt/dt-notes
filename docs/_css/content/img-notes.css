@@ -19,7 +19,7 @@
     --img-notes-accent:                 var(--palette-color-4);
 
     --img-notes-label-bg:               var(--img-notes-accent);
-    --img-notes-label-fg:               var(--text-color);
+    --img-notes-label-fg:               var(--color-text);
     --img-notes-label-size:             var(--font-display);
     --img-notes-hotspot-transition:     160ms ease;
 

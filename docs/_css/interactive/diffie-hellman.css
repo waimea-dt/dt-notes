@@ -29,8 +29,8 @@
         flex-direction: column;
         gap: var(--exchange-gap-small);
         padding: var(--exchange-padding-small) var(--exchange-padding);
-        background: color-mix(in srgb, var(--exchange-accent-public), var(--exchange-bg) 95%);
-        border: 2px solid var(--exchange-border);
+        background: color-mix(in srgb, var(--exchange-accent-public), var(--exchange-step-bg) 95%);
+        border: 2px solid var(--exchange-step-border);
         border-radius: var(--border-radius-med);
         text-align: center;
 
@@ -105,7 +105,7 @@
         padding: var(--exchange-padding-small);
         background: var(--dh-formula-bg);
         border-radius: var(--border-radius-small);
-        border: 1px solid var(--exchange-border);
+        border: 1px solid var(--exchange-step-border);
     }
 
     .dh-calc-display {

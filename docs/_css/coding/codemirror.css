@@ -24,7 +24,7 @@
     &.cm-comment    { color: var(--code-hl-comment-color)     !important; }
     &.cm-link       { color: var(--code-hl-url-color)         !important; }
     &.cm-atom       { color: var(--code-hl-constant-color)    !important; }
-    &.cm-error      { color: var(--code-hl-important-color)   !important; }
+    &.cm-error      { color: var(--code-hl-alert-color)   !important; }
     &.cm-tag        { color: var(--code-hl-tag-color)         !important; }
     &.cm-attribute  { color: var(--code-hl-property-color)    !important; }
     &.cm-qualifier  { color: var(--code-color-orange)         !important; }
@@ -113,8 +113,8 @@
 
     /* Line numbers and gutters */
     .CodeMirror-gutters {
-        background: var(--md-code-bg-color) !important;
-        border-right: 1px solid var(--md-border-color) !important;
+        background: var(--code-bg-color) !important;
+        border-right: 1px solid var(--code-border-color) !important;
     }
 
     .CodeMirror-guttermarker        { color: var(--code-color-yellow) !important; }

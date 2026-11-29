@@ -316,7 +316,7 @@
 
         .exchange-arrow-label {
             font-size: var(--exchange-font-caption);
-            color: var(--exchange-text);
+            color: var(--exchange-text-secondary);
             text-transform: uppercase;
             letter-spacing: 0.05em;
             margin-top: var(--exchange-padding-tiny);

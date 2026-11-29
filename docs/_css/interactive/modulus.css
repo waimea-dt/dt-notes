@@ -357,10 +357,10 @@
 
     .mod-error {
         padding: 1em;
-        background: color-mix(in srgb, var(--color-bad), transparent 85%);
-        border: 2px solid var(--color-bad);
+        background: color-mix(in srgb, var(--color-attention), transparent 85%);
+        border: 2px solid var(--color-attention);
         border-radius: var(--border-radius);
-        color: var(--color-bad-6);
+        color: var(--color-attention);
         text-align: center;
         font-weight: 600;
     }

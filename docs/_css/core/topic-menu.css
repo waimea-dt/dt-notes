@@ -6,7 +6,7 @@
 .markdown-section .menu-container {
     --topic-menu-back-color:         var(--theme-color-1);
     --topic-menu-text-color:         var(--color-mono-7);
-    --topic-menu-icon-color:         var(--text-color);
+    --topic-menu-icon-color:         var(--color-text);
     --topic-menu-min-width:          15rem;
     --topic-menu-icon-size:          3rem;
     --topic-menu-spacing:            var(--gap);
@@ -169,7 +169,7 @@
         &:hover {
             box-shadow: var(--box-shadow);
             transform: translateY(calc(-1 * var(--gap-small)));
-            --topic-menu-text-color: var(--text-color);
+            --topic-menu-text-color: var(--color-text);
             filter: brightness(1.2);
 
             svg.icon,

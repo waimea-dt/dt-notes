@@ -190,7 +190,7 @@
             }
 
             &:hover:not(:focus) {
-                border-color: color-mix(in srgb, var(--operand1-color), var(--text) 20%);
+                border-color: color-mix(in srgb, var(--operand1-color), var(--color-text) 20%);
             }
         }
 
@@ -203,7 +203,7 @@
             }
 
             &:hover:not(:focus) {
-                border-color: color-mix(in srgb, var(--operand2-color), var(--text) 20%);
+                border-color: color-mix(in srgb, var(--operand2-color), var(--color-text) 20%);
             }
         }
     }
