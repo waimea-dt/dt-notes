@@ -824,41 +824,25 @@
     }
 
     function runLine(text, meta, warn) {
-      // `defaults …` has no id (and no colon), like pause and auto
+      // `camera …` and `defaults …` have no id (and no colon), like pause and auto
       const cameraLine = text.match(/^camera(\s*:)?(?:\s+(.*))?$/)
       if (cameraLine) return runCameraLine(cameraLine, meta, warn)
       const defaultsLine = text.match(/^defaults(\s*:)?(?:\s+(.*))?$/)
       if (defaultsLine?.[1]) throw new Error('"defaults" takes no colon, e.g. "defaults fill blue"')
-      const match = defaultsLine ? ['', 'defaults', defaultsLine[2] || ''] : text.match(/^((?:[^:\s[]|\[[^\]]*\])+)\s*:\s*(.*)$/) // an id may have places in [ ]: "G[1][2]:"
+      if (defaultsLine) return runDefaultsLine(tokenize(defaultsLine[2] || ''), warn)
+      const match = text.match(/^((?:[^:\s[]|\[[^\]]*\])+)\s*:\s*(.*)$/) // an id may have places in [ ]: "G[1][2]:"
       if (!match) throw new Error('expected "Id: …" (or defaults, camera, pause, auto, then)')
       const id = canonicalRef(match[1])
       const tokens = tokenize(match[2])
-
-      if (defaultsLine) {
-        const props = parseProps(tokens, 0, 'defaults', shapes)
-        const reset = Object.keys(props).find((key) => props[key] === RESET)
-        if (reset) throw new Error(`"${reset} reset" puts a shape's look back, so it isn't a default`)
-        for (const [key, look] of Object.entries(LOOKS)) { const problem = props[key] && look.check?.(props[key]); if (problem) warn(problem) }
-        if (props.reset) { for (const key of Object.keys(defaults)) delete defaults[key]; delete props.reset }
-        const before = JSON.stringify(defaults)
-        Object.assign(defaults, props)
-        if (JSON.stringify(defaults) === before && !tokens.some((t) => t.value === CLEAR)) warn('this defaults line changes nothing')
-        return
-      }
-
       // "Arr[0..2]: fill red", "B[0..3]: flip": some of a layout's places (rangeOf)
       if (id.includes('..')) return runRange(id, tokens, meta, warn)
       if (!REF.test(id)) throw notAnId(id)
 
       const first = tokens[0]
-      // "V: var 67 at 5,3": a rect that holds a value (a number, "text" or null), straight after "var"
-      const isVar = first?.kind === 'word' && first.value === 'var'
-      const varFollows = isVar ? followedValue(id, tokens[1], id) : null // "V: var {A * 2}"
-      const varValue = isVar ? valueOf(tokens[1]) || varFollows : undefined
-      const type = isVar ? 'rect' : typeOf(first)
+      const varLine = varLineOf(id, tokens)
+      const type = varLine ? 'rect' : typeOf(first)
       if (first?.kind === 'res' && !type) throw new Error(`unknown shape "${first.name}(…)"`)
       const existing = shapes.get(id)
-
       // "Arr: row [5 3 8 1] at 2,3" (or column): its cells are Arr[0], Arr[1], …
       const word = first?.kind === 'word' ? first.value : ''
       if (!existing && (type || LAYOUT_TYPES.includes(word)) && !ID.test(id)) throw notAnId(id) // a new shape's: no parts
@@ -869,43 +853,70 @@
       if (LAYOUT_TYPES.includes(word)) return createLayout(id, word, tokens, existing, meta, warn)
       // a verb: delete, swap, insert, remove, copy, group, ungroup, arrange (LINES)
       if (LINES[word]?.verb) return VERBS[word](id, existing, tokens, meta, warn, word)
-
       // "L: arrow" on a line that already exists, with no new ends, isn't a new line: its ends'
       // marks are changed with start / end
       const newEnds = tokens.some((t) => t.kind === 'word' && LINE_ENDS[t.value])
       if (type && SHAPES[type].line && existing && isLine(existing) && !newEnds) {
         throw new Error(`"${id}" is already a line: to change what's on its ends, e.g. "${id}: end arrow" or "${id}: start dot"`)
       }
-      if (type) {
-        const props = propsOf(type, tokens, varValue ? 2 : 1, 'create', id)
-        if (isVar && props.label !== undefined) throw new Error(`a var's value goes straight after "var", e.g. "${id}: var 67" or "${id}: var "Dog""`)
-        noStagger(props, warn)
-        const shape = { ...baseShape(type), id, uid: newUid() }
-        if (isVar) Object.assign(shape, { var: true, holds: true })
-        checkParts(shape, props)
-        applyDefaults(shape)
-        if (RESOURCES[type]) RESOURCES[type](shape, first.arg, context)
-        applyProps(shape, props, id, warn, meta)
-        if (isVar) setValue(shape, varValue || { label: '' })
-        if (varFollows) followValue(shape, varFollows, warn)
-        shape.layer = layerOf(props)
-        if (existing) {
-          // Lines attached to the old shape attach to its replacement (same id).
-          replaced(id, warn)
-          schedule(meta, existing.uid, props).exit = PLAIN_EFFECT
-        }
-        shapes.set(id, shape)
-        schedule(meta, shape.uid, props).enter = effectOf(props)
-        if (props.effect) warnEffect(shape, props.effect, warn)
-        updateParts(shape, props, meta, warn)
-        if (props.trail !== undefined) setTrail(shape, shape, props, meta, warn)
-        return
-      }
-
+      if (type) return createShape(id, type, tokens, existing, varLine, meta, warn)
       if (!existing) {
         const known = !word || KEYWORDS[word] || KNOWN_WORDS.has(word)
         throw new Error(known ? `no shape called "${id}" (to create one, put a type after the colon, e.g. "${id}: rect")` : `unknown shape type "${first.value}"`)
       }
+      changeShape(id, existing, tokens, match[2], meta, warn)
+    }
+
+    // "defaults …": the looks and timing every shape made after it takes (reset: none)
+    function runDefaultsLine(tokens, warn) {
+      const props = parseProps(tokens, 0, 'defaults', shapes)
+      const reset = Object.keys(props).find((key) => props[key] === RESET)
+      if (reset) throw new Error(`"${reset} reset" puts a shape's look back, so it isn't a default`)
+      for (const [key, look] of Object.entries(LOOKS)) { const problem = props[key] && look.check?.(props[key]); if (problem) warn(problem) }
+      if (props.reset) { for (const key of Object.keys(defaults)) delete defaults[key]; delete props.reset }
+      const before = JSON.stringify(defaults)
+      Object.assign(defaults, props)
+      if (JSON.stringify(defaults) === before && !tokens.some((t) => t.value === CLEAR)) warn('this defaults line changes nothing')
+    }
+
+    // "V: var 67 at 5,3": a rect that holds a value (a number, "text" or null), straight after "var";
+    // or one that follows a sum, "V: var {A * 2}" (follows). Null for a line that isn't a var's.
+    function varLineOf(id, tokens) {
+      if (tokens[0]?.kind !== 'word' || tokens[0].value !== 'var') return null
+      const follows = followedValue(id, tokens[1], id)
+      return { value: valueOf(tokens[1]) || follows, follows }
+    }
+
+    // "A: rect at 2,3": a new shape of a type (a var: varLine), replacing any shape with its id
+    function createShape(id, type, tokens, existing, varLine, meta, warn) {
+      const props = propsOf(type, tokens, varLine?.value ? 2 : 1, 'create', id)
+      if (varLine && props.label !== undefined) throw new Error(`a var's value goes straight after "var", e.g. "${id}: var 67" or "${id}: var "Dog""`)
+      noStagger(props, warn)
+      const shape = { ...baseShape(type), id, uid: newUid() }
+      if (varLine) Object.assign(shape, { var: true, holds: true })
+      checkParts(shape, props)
+      applyDefaults(shape)
+      if (RESOURCES[type]) RESOURCES[type](shape, tokens[0].arg, context)
+      applyProps(shape, props, id, warn, meta)
+      if (varLine) setValue(shape, varLine.value || { label: '' })
+      if (varLine?.follows) followValue(shape, varLine.follows, warn)
+      shape.layer = layerOf(props)
+      if (existing) {
+        // Lines attached to the old shape attach to its replacement (same id).
+        replaced(id, warn)
+        schedule(meta, existing.uid, props).exit = PLAIN_EFFECT
+      }
+      shapes.set(id, shape)
+      schedule(meta, shape.uid, props).enter = effectOf(props)
+      if (props.effect) warnEffect(shape, props.effect, warn)
+      updateParts(shape, props, meta, warn)
+      if (props.trail !== undefined) setTrail(shape, shape, props, meta, warn)
+    }
+
+    // A line on a shape that's there (rest: the line after its colon): a new value for it (given,
+    // followed or worked out), a copy of another's gliding over, or a change (applyChange)
+    function changeShape(id, existing, tokens, rest, meta, warn) {
+      const first = tokens[0]
       // "V2: {V1 * 2}": a value that follows a sum (LINKS: value); "V3: V1 + V2": one worked out
       // from others, once (OPERATORS)
       const followed = existing.holds ? followedValue(id, first) : null
@@ -928,8 +939,14 @@
       if (LAYOUTS[existing.layout]?.lines && props.label !== undefined) {
         const { item, base } = LAYOUTS[existing.layout]
         if (existing.members.length !== 1) throw new Error(`"${id}" has ${existing.members.length} ${item}s, so say which one, e.g. "${cellId(id, base)}: "x = 1""`)
-        return runLine(`${existing.members[0]}: ${match[2]}`, meta, warn)
+        return runLine(`${existing.members[0]}: ${rest}`, meta, warn)
       }
+      applyChange(id, existing, props, { newValue, followed, before }, meta, warn)
+    }
+
+    // A change's props (and new value) applied to a copy of the shape: its layout's rules and gap,
+    // a group's members' looks and numbers, its rounds if repeated, its route, timing and parts
+    function applyChange(id, existing, props, { newValue, followed, before }, meta, warn) {
       checkParts(existing, props)
       if (props.match) setRules(existing, props, meta) // "B: match 1 ink green": takes the rule's looks out of props
       if (props.gap && existing.layout && !gapBeside(existing, props)) respace(existing, props, meta, warn) // "Arr: gap 0.2": takes the gap out of props
