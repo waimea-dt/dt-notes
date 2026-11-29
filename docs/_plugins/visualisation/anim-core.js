@@ -1022,7 +1022,7 @@
   // Words that start a line (after "id:") rather than describe it: the verbs, and var
   const LINE_STARTS = [...Object.keys(LINES).filter((kind) => LINES[kind].verb), 'var']
   // Words inside a row edit: "insert 7 at end", "remove 2 into V1"
-  const EDIT_WORDS = { end: 'end', into: 'into' }
+  const EDIT_WORDS = { at: 'at', end: 'end', into: 'into' }
 
   // Every word the language knows (no id is one, as ids are capitalised): for a message that tells an
   // unknown word from a known one in the wrong place, and so a lang name isn't mistaken for one

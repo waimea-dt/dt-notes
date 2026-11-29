@@ -246,7 +246,7 @@
         const put = insert(row, axis, tokens, next, example)
         Object.assign(edit, { values: put.values, source: put.source })
         next = put.next
-        if (tokens[next]?.value !== 'at' || place(tokens[next + 1]) === undefined) throw new Error(`"insert" expects ${inserts} and where it goes (a ${noun} number or end), e.g. ${example}`)
+        if (tokens[next]?.value !== EDIT_WORDS.at || place(tokens[next + 1]) === undefined) throw new Error(`"insert" expects ${inserts} and where it goes (a ${noun} number or end), e.g. ${example}`)
         edit.at = place(tokens[next + 1])
         next += 2
       }
@@ -451,7 +451,7 @@
     function insertLines(ask) {
       const { lines, tokens, example, script } = ask
       const { opens, middle, indent } = script.syntax
-      const end = tokens.findIndex((token, k) => k > 0 && token.kind === 'word' && token.value === 'at')
+      const end = tokens.findIndex((token, k) => k > 0 && token.kind === 'word' && token.value === EDIT_WORDS.at)
       if (end < 0) throw new Error(`"insert" expects where the lines go, e.g. ${example}`)
       const at = lineAt(ask, tokens[end + 1], '"insert … at"', true)
       const before = lines[at - 1]
