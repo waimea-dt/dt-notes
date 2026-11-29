@@ -817,6 +817,12 @@
       schedule(meta, 'camera', props, { dur: speedOf(props) * (route ? route.length - 1 : 1) }).path = route // a route takes `speed` per hop
     }
 
+    // The shape type a line's first token names (a resource by the word before its ( )), or null
+    function typeOf(token) {
+      if (token?.kind === 'res') return RESOURCE_TYPES.includes(token.name) ? token.name : null
+      return SHAPE_TYPES.includes(token?.value) ? token.value : null
+    }
+
     function runLine(text, meta, warn) {
       // `defaults …` has no id (and no colon), like pause and auto
       const cameraLine = text.match(/^camera(\s*:)?(?:\s+(.*))?$/)
@@ -849,7 +855,7 @@
       const isVar = first?.kind === 'word' && first.value === 'var'
       const varFollows = isVar ? followedValue(id, tokens[1], id) : null // "V: var {A * 2}"
       const varValue = isVar ? valueOf(tokens[1]) || varFollows : undefined
-      const type = isVar ? 'rect' : first && (first.kind === 'res' ? (RESOURCE_TYPES.includes(first.name) ? first.name : null) : (SHAPE_TYPES.includes(first.value) ? first.value : null))
+      const type = isVar ? 'rect' : typeOf(first)
       if (first?.kind === 'res' && !type) throw new Error(`unknown shape "${first.name}(…)"`)
       const existing = shapes.get(id)
 
@@ -897,7 +903,6 @@
       }
 
       if (!existing) {
-        const word = first?.kind === 'word' ? first.value : ''
         const known = !word || KEYWORDS[word] || KNOWN_WORDS.has(word)
         throw new Error(known ? `no shape called "${id}" (to create one, put a type after the colon, e.g. "${id}: rect")` : `unknown shape type "${first.value}"`)
       }
