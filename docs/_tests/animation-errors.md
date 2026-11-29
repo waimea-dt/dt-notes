@@ -71,11 +71,13 @@ camera fill red
 camera reset zoom 2
 camera zoom 0
 camera zoom 1
+camera travel 2,2 3,3 move 4,4
 At2: circle attach Dw gap 1
 Cp: copy Zz
 Vb: rect at 4,1 via 5,2
 A: fill blue via 3,2
 A: move 6,1 via Zz
+A: travel 2,2 3,3 move 4,4
 Gb1: group A B
 Gb2: group [A, Zz]
 Gb3: group [A

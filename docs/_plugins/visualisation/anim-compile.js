@@ -233,9 +233,8 @@
       if (props.angle.bind) throw new Error(`"about" turns by a number of degrees, not one that follows values, ${example}`)
       const layout = LAYOUTS[shape.layout]
       if (layout) throw new Error(`${article(layout.noun)} ${layout.noun} can't be turned`)
-      if (anyOf(props, [...MOVES, 'attach', 'from', 'to'])) {
-        throw new Error('"about" sets the route, so it can\'t go with at / move / x / y / via / travel / follow / attach / from / to')
-      }
+      const clash = [...MOVES, 'attach', ...Object.keys(LINE_ENDS)].find((key) => props[key])
+      if (clash) throw new Error(`"about" sets the route, so it can't go with "${wordFor(clash, props[clash], 'change')}"`)
       const by = numberValue(props.angle, shape.angle) - shape.angle
       const { about } = props
       const own = isLine(shape) ? resolveEnds(shape, shapes).from : boxCentre(shape)
@@ -399,7 +398,9 @@
           : `${article(nounOf(shape))} ${nounOf(shape)} can't be moved: ${owned}`)
       }
       if (props.travel && props.follow) throw new Error('give either "travel" or "follow", not both')
-      if ((props.travel || props.follow) && (positioned || props.via)) throw new Error('"travel" and "follow" set the route, so they can\'t go with at / move / x / y / via')
+      const route = ['travel', 'follow'].find((key) => props[key])
+      const clash = route && [...PLACING, 'via'].find((key) => props[key])
+      if (clash) throw new Error(`"${route}" sets the route, so it can't go with "${wordFor(clash, props[clash], creating ? 'create' : 'change')}"`)
       if ((props.travel || props.follow) && creating) throw new Error('"travel" and "follow" only work when moving an existing shape')
       if (props.attach && (positioned || props.via || props.travel || props.follow)) throw new Error('"attach" sets the position, so it can\'t go with a move')
       if (props.via && creating) throw new Error('"via" only works when moving an existing shape')
@@ -768,9 +769,10 @@
       if (colon) throw new Error('"camera" takes no colon, e.g. "camera move 4,3 zoom 2"')
       const props = parseProps(tokenize(rest), 0, 'camera', shapes)
       if (props.x?.bind || props.y?.bind) throw new Error('the camera goes to a number, not one that follows values, e.g. "camera x 4"')
-      if (!anyOf(props, CAMERA_MOVES)) throw new Error('"camera" expects move, travel, zoom or reset, e.g. "camera move 4,3 zoom 2"')
+      if (!anyOf(props, CAMERA_MOVES)) throw new Error(`"camera" expects ${orList(CAMERA_MOVES.map((key) => wordFor(key, undefined, 'camera')))}, e.g. "camera move 4,3 zoom 2"`)
       if (props.reset && anyOf(props, CAMERA_MOVES.filter((key) => key !== 'reset'))) throw new Error(`"camera reset" takes only ${listProps(TIMING)}`)
-      if (props.travel && anyOf(props, PLACING)) throw new Error('"camera travel" sets the route, so it can\'t go with at / x / y')
+      const clash = props.travel && PLACING.find((key) => props[key])
+      if (clash) throw new Error(`"camera travel" sets the route, so it can't go with "${wordFor(clash, props[clash], 'camera')}"`)
 
       const before = JSON.stringify(camera)
       const next = props.reset ? { x: null, y: null, zoom: 1 } : { ...camera }
