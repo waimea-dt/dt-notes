@@ -75,10 +75,12 @@
   //   internal not a word an author types: a cell a flyer brings in is there from the start
   //            (appear), one a flyer takes away goes at once (vanish)
   //   default  the one a shape gets when none is given (on its line or a defaults line)
+  //   plain    the one a shape gets that the line didn't choose for it: one replaced, one made or
+  //            taken away along with another (a part, a view), or where its own doesn't apply
   //   inTurn   a layout that types in turn (LAYOUTS: typeInTurn) brings its cells in one after another
   const isLine = (shape) => Boolean(SHAPES[shape.type]?.line)
   const ENTRANCES = {
-    fade: { quiet: true, default: true },
+    fade: { quiet: true, default: true, plain: true },
     pop: {},
     draw: { applies: isLine, unless: (noun) => `"draw" only draws lines and arrows, so this ${noun} fades instead` },
     slide: { applies: (shape) => !isLine(shape), unless: (noun) => `"slide" doesn't move lines, so this ${noun} fades instead` },
@@ -88,8 +90,9 @@
   }
   const EFFECTS = Object.keys(ENTRANCES).filter((name) => !ENTRANCES[name].internal)
   const DEFAULT_EFFECT = Object.keys(ENTRANCES).find((name) => ENTRANCES[name].default)
-  // The entrance a shape really gets: its own, or a fade where that doesn't apply
-  const entranceFor = (effect, shape) => (ENTRANCES[effect]?.applies?.(shape) === false ? 'fade' : effect)
+  const PLAIN_EFFECT = Object.keys(ENTRANCES).find((name) => ENTRANCES[name].plain)
+  // The entrance a shape really gets: its own, or the plain one where that doesn't apply
+  const entranceFor = (effect, shape) => (ENTRANCES[effect]?.applies?.(shape) === false ? PLAIN_EFFECT : effect)
   const LAYERS = { back: 0, normal: 1, front: 2 }
   // How an image fills its box (its SVG preserveAspectRatio): contain, all of it inside the box;
   // cover, filling the box, cropped to it (e.g. a backdrop of another shape than the grid)
@@ -751,6 +754,9 @@
   // isn't drawn)
   const GROUP = 'group'
   const isGroup = (shape) => shape?.type === GROUP
+  // The off words a look or part can be given: back to how it started, or taken away
+  const RESET = 'reset'
+  const CLEAR = 'clear'
 
   // Every word that can follow "id:" (or "defaults"), in one table. Each entry gives the prop it
   // sets (key) and the values that follow it:
@@ -1721,7 +1727,7 @@
   }
 
   Object.assign(window.Anim, { REPEATS, SHAPES, kindOf, SCRIPTS, OPERATORS, evaluate, digitSymbol, SCRIPT_TEXT, scriptOf, scriptBlocksIn, blockOnLine, scriptSize, scriptTextSize, scriptLibraries, BRACKET_NOUNS, DIRECTIONS, FULL_TURN, APPLIES, BARS, hasBar, roundBar, CALLOUT_CH, SIDES, CAPTION_MS, CELL, CELL_STYLE, STYLE, VALUE_STYLE, CHOREOGRAPHY, EDIT_PACES, SLIDES, COLOURS, COLOUR_VARIANTS, COLOUR_FUNCTIONS, COLOUR_PICKS, FILL_MIXES, towardsBg, EASES,
-    BOX_CORNERS, LERPED_CORNERS, LAYOUTS, LAYOUT_NAMES, LAYOUT_PROPS, LAYOUT_NOUNS, drawsBox, OWN_STYLE, nounList, orList, GROUP, isGroup, DEFAULT_EFFECT, EDIT_WORDS, nounOf, XML_NS, FLOW_SPEED, FONT, HEAD, HIGHLIGHTS, HIGHLIGHT_KINDS, VALUED_HIGHLIGHTS, KEPT_STYLE, KEYWORDS, IMAGE_FITS, LAYERS, LAYOUT_TYPES, LERPED, LINES, LINE_STARTS, isLine, listProps,
+    BOX_CORNERS, LERPED_CORNERS, LAYOUTS, LAYOUT_NAMES, LAYOUT_PROPS, LAYOUT_NOUNS, drawsBox, OWN_STYLE, nounList, orList, GROUP, isGroup, RESET, CLEAR, DEFAULT_EFFECT, PLAIN_EFFECT, FLOWS, EDIT_WORDS, nounOf, XML_NS, FLOW_SPEED, FONT, HEAD, HIGHLIGHTS, HIGHLIGHT_KINDS, VALUED_HIGHLIGHTS, KEPT_STYLE, KEYWORDS, IMAGE_FITS, LAYERS, LAYOUT_TYPES, LERPED, LINES, LINE_STARTS, isLine, listProps,
     LOOKS, NORMAL_MS, NUMBERINGS, PARTS, article, wordFor,
     PATTERNS, PLACE_GAP, PLAY_PAUSE, KNOWN_WORDS, RESOURCE_TYPES, SHAPE_TYPES,
     EMPHASES, ENTRANCES, entranceFor, SPEEDS, STROKE, attachPos, besideOf, bounds, boxCentre, placeFor, edgeOf, offsetFrom, buildPath, buildPolyline, cellToPx, clamp01, ease, easeFn,

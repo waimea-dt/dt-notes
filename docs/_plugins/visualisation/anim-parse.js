@@ -5,7 +5,7 @@
 
 ;(function () {
   const { escapeHtml, HIGHLIGHTS, VALUED_HIGHLIGHTS, SIDES, DIRECTIONS, COLOURS, COLOUR_FUNCTIONS, COLOUR_PICKS, SPEEDS, EASES, KNOWN_WORDS,
-    ANCHORS, END_MARKS, KEYWORDS, SHAPE_TYPES, LAYOUT_TYPES, BRACKET_NOUNS, LINE_STARTS, LINES, listProps } = window.Anim
+    ANCHORS, END_MARKS, KEYWORDS, SHAPE_TYPES, LAYOUT_TYPES, BRACKET_NOUNS, LINE_STARTS, LINES, listProps, RESET, CLEAR } = window.Anim
 
   // ---------------------------------------------------------------------------
   // Markdown -> source markup (beforeEach)
@@ -221,9 +221,7 @@
       case 'highlight': return HIGHLIGHTS.includes(word) ? word : undefined
       case 'valued': return VALUED_HIGHLIGHTS.includes(word) ? word : undefined // a highlight that takes a number
       case 'side': return SIDES.includes(word) ? word : undefined // where a callout, name or number goes
-      case 'clear': return word === 'clear' ? word : undefined
-      case 'forever': return word === 'forever' ? word : undefined // repeat forever
-      case 'reset': return word === 'reset' ? word : undefined
+      case CLEAR: case RESET: case 'forever': return word === type ? word : undefined // the word itself (forever: repeat forever)
       case 'num': return NUMBER.test(word) ? { v: parseFloat(word), rel: /^[+-]/.test(word) } : undefined
       case 'index': return /^\d+$/.test(word) ? Number(word) : undefined // a row's / column's cell number
       // a digit's value, or a range of them, whole numbers written in any base ("1", "1..9", "0xA..0xF"),

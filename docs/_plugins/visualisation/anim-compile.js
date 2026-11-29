@@ -11,7 +11,7 @@
     LINES, wordFor, LOOKS, article, SHAPES, kindOf, HIGHLIGHT_KINDS, LAYOUTS, drawsBox, nounOf, PARTS, isGroup,
     DEFAULT_EFFECT, nounList, LAYOUT_NAMES, GROUP, LAYOUT_NOUNS, EDIT_WORDS, FULL_TURN, scriptSize, placeFor, isLoop,
     NUMBERINGS, DIRECTIONS, orList, roundBar, COLOUR_FUNCTIONS, fieldsOf, refPoint, LINE_ENDS, AXES, REPEATS, LERPED,
-    PLACING, ROUTES, anyOf, SIZE_PROPS, TIMING, listProps } = window.Anim
+    PLACING, ROUTES, anyOf, SIZE_PROPS, TIMING, listProps, PLAIN_EFFECT, RESET, CLEAR, FLOWS, PATTERNS } = window.Anim
 
   // The ids of the shapes that go with a var, row or column: numbered places in [ ], named parts
   // after a dot. A row's / column's cells (id[0], id[1], …; a code block's lines from id[1]), their
@@ -157,13 +157,13 @@
           const problem = look.check?.(value, shape)
           if (problem) warn(problem)
           unlink(shape, key) // a look given again no longer follows any values
-          if (value === 'reset') resetLook(shape, key)
+          if (value === RESET) resetLook(shape, key)
           else if (COLOUR_FUNCTIONS[value?.fn]) linkColour(shape, key, value, warn, creating) // "rgb(R G B)"
           else if (value?.bind) linkNumber(shape, key, value, warn, creating) // "weight {V1}", "angle {V1 * 2}", "x V1" (once)
           else if (look.unit) for (const field of fieldsOf(look)) shape[field] = lookValue(look, value, now(shape[field]))
           else shape[look.field] = look.map && value in look.map ? look.map[value] : value
           // a digit given a look no longer takes that look from its value
-          if (value !== 'reset' && shape.auto?.includes(key)) shape.auto = shape.auto.filter((field) => field !== key)
+          if (value !== RESET && shape.auto?.includes(key)) shape.auto = shape.auto.filter((field) => field !== key)
         }
       }
       if (props.style) STYLE.forEach((key) => resetLook(shape, key))
@@ -184,8 +184,9 @@
       // a round bar's shape is square, at its shorter side
       if (roundBar(shape)) shape.w = shape.h = Math.min(shape.w, shape.h)
       // flow only shows on a dashed or dotted line
-      if (props.linestyle === 'solid' && shape.flow !== 'none' && !props.flow) warn('this line is still flowing, but flow only shows on a dashed or dotted line (add static to stop it)')
-      if (props.flow && shape.flow !== 'none' && shape.linestyle === 'solid') warn(`"${props.flow}" only shows on a dashed or dotted line`)
+      const flowing = shape.flow !== FLOWS.static
+      if (props.linestyle && !PATTERNS[props.linestyle] && flowing && !props.flow) warn('this line is still flowing, but flow only shows on a dashed or dotted line (add static to stop it)')
+      if (props.flow && flowing && !PATTERNS[shape.linestyle]) warn(`"${props.flow}" only shows on a dashed or dotted line`)
     }
 
     // A grid coordinate (the centre of a cell), absolute, or relative to `current` when signed
@@ -285,7 +286,7 @@
         const n = typeof item === 'object' ? item[name] : null
         const kind = HIGHLIGHT_KINDS[name]
         if (kind?.applies && !kind.applies(shape, n)) throw new Error(kind.refuse(shape, n))
-        if (item === 'clear') Object.assign(hl, HIGHLIGHTS_OFF)
+        if (item === CLEAR) Object.assign(hl, HIGHLIGHTS_OFF)
         else if (typeof item === 'object') hl[name] = valuedHighlight(shape, name, n)
         else hl[item] = true
       }
@@ -827,13 +828,13 @@
 
       if (defaultsLine) {
         const props = parseProps(tokens, 0, 'defaults', shapes)
-        const reset = Object.keys(props).find((key) => props[key] === 'reset')
+        const reset = Object.keys(props).find((key) => props[key] === RESET)
         if (reset) throw new Error(`"${reset} reset" puts a shape's look back, so it isn't a default`)
         for (const [key, look] of Object.entries(LOOKS)) { const problem = props[key] && look.check?.(props[key]); if (problem) warn(problem) }
         if (props.reset) { for (const key of Object.keys(defaults)) delete defaults[key]; delete props.reset }
         const before = JSON.stringify(defaults)
         Object.assign(defaults, props)
-        if (JSON.stringify(defaults) === before && !tokens.some((t) => t.value === 'clear')) warn('this defaults line changes nothing')
+        if (JSON.stringify(defaults) === before && !tokens.some((t) => t.value === CLEAR)) warn('this defaults line changes nothing')
         return
       }
 
@@ -883,7 +884,7 @@
         if (existing) {
           // Lines attached to the old shape attach to its replacement (same id).
           replaced(id, warn)
-          schedule(meta, existing.uid, props).exit = 'fade'
+          schedule(meta, existing.uid, props).exit = PLAIN_EFFECT
         }
         shapes.set(id, shape)
         schedule(meta, shape.uid, props).enter = effectOf(props)
@@ -1050,7 +1051,7 @@
       if (path) setRoute(meta, shape.uid, path)
       if (existing) {
         replaced(id, warn)
-        schedule(meta, existing.uid, props).exit = 'fade'
+        schedule(meta, existing.uid, props).exit = PLAIN_EFFECT
       }
       shapes.set(id, shape)
       schedule(meta, shape.uid, props, moveTime(props)).enter = 'copy'
@@ -1089,7 +1090,7 @@
       if (takeBareNumber(props)) numberEach(members.map((m) => shapes.get(m)), props, meta, warn)
       applyProps(group, props, false, warn, meta)
       shapes.set(id, group)
-      schedule(meta, group.uid, props).enter = 'fade'
+      schedule(meta, group.uid, props).enter = PLAIN_EFFECT
       if (props.trail !== undefined) setTrail(group, group, props, meta, warn)
     }
 
@@ -1100,7 +1101,7 @@
       parseProps(tokens, 1, 'ungroup', shapes)
       for (const m of existing.members) { const member = shapes.get(m); if (member?.attach?.ref === id) own(member).attach = null }
       shapes.delete(id)
-      tween(meta, existing.uid).exit = 'fade'
+      tween(meta, existing.uid).exit = PLAIN_EFFECT
     }
 
     // "G: arrange right gap 0.5" (a direction, or degrees): its shapes in a line that way, in the

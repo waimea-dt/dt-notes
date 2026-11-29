@@ -6,7 +6,7 @@
 
 ;(function () {
   const { copyOf, CELL, parseProps, offsetFrom, CHOREOGRAPHY: C, EDIT_PACES, SLIDES, LAYOUTS, BARS, cellId, baseOf, cellRange,
-    baseShape, LAYOUT_TYPES, LINES, EDIT_WORDS, SHAPES, nounOf, nounList, scriptOf, scriptBlocksIn, blockOnLine, ANCHORS, BOX_CORNERS } = window.Anim
+    baseShape, LAYOUT_TYPES, LINES, EDIT_WORDS, SHAPES, nounOf, nounList, scriptOf, scriptBlocksIn, blockOnLine, ANCHORS, BOX_CORNERS, PLAIN_EFFECT } = window.Anim
 
   // The layouts that can be edited (not LAYOUTS: fixed), for messages
   const EDITABLE_NOUNS = nounList(LAYOUT_TYPES.filter((layout) => !LAYOUTS[layout].fixed).map((layout) => LAYOUTS[layout].noun))
@@ -302,7 +302,7 @@
         const [gone] = list.splice(at, 1)
         for (const cell of gone) {
           if (target) tween(meta, cell.uid).exit = 'vanish' // it flies to the target instead (flyEdited)
-          else Object.assign(tween(meta, cell.uid), { exit: 'fade', offset: aside(cell) })
+          else Object.assign(tween(meta, cell.uid), { exit: PLAIN_EFFECT, offset: aside(cell) })
           timing(cell.uid, moves.unit)
         }
         list.slice(at).flat().forEach((cell) => timing(cell.uid, moves.room))
@@ -318,7 +318,7 @@
         list.splice(at, 0, fresh)
         list.slice(at + 1).flat().forEach((other) => timing(other.uid, moves.room))
         for (const cell of fresh) {
-          Object.assign(tween(meta, cell.uid), { enter: 'fade', offset: aside(cell) })
+          Object.assign(tween(meta, cell.uid), { enter: PLAIN_EFFECT, offset: aside(cell) })
           timing(cell.uid, moves.unit) // when a flyer brings a var's value (flyEdited), as it arrives
         }
         slotUnit = fresh

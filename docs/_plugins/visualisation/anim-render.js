@@ -9,7 +9,7 @@
     bounds, CELL, easeFn, pointOnHops, pointOnPath, resolveAttachments, textWidth, CALLOUT_CH,
     linePoints, MONO_FONT, measure, mergeBoxes, pointAt, CHOREOGRAPHY, LERPED, kindOf, APPLIES,
     entranceFor, XML_NS, LAYOUTS, drawsBox, LOOKS, VALUE_STYLE, fieldsOf, hasBar, roundBar, isGroup, scriptOf, scriptBlocksIn, scriptTextSize, SCRIPT_TEXT, edgeOf,
-    BOX_CORNERS, LERPED_CORNERS, END_MARKS, LINE_ENDS, TEXT_MARKS, textRuns, polygonPoints, roundCorners, digitSymbol, rotateAbout, arcOffset, placeFor, COLOUR_PICKS, evaluate, MAX_DEPTH } = window.Anim
+    BOX_CORNERS, LERPED_CORNERS, END_MARKS, LINE_ENDS, TEXT_MARKS, textRuns, polygonPoints, roundCorners, digitSymbol, rotateAbout, arcOffset, placeFor, COLOUR_PICKS, evaluate, MAX_DEPTH, PLAIN_EFFECT, FLOWS } = window.Anim
 
   // Text centred in a shape (or a number badge) is lifted by this share of its font size: the
   // "central" baseline sits it a little low
@@ -605,7 +605,7 @@
     // stopped or changed, so a new pattern, a change of direction or stopping carries on from
     // where the dashes are instead of jumping.
     function setFlow(el, s, v, pat, base = 0) {
-      const on = s.flow !== 'none' && !pat.plain && v.draw >= 1 && !reducedMotion()
+      const on = s.flow !== FLOWS.static && !pat.plain && v.draw >= 1 && !reducedMotion()
       const period = pat.dashLen + pat.gapLen
       const key = on ? `${period.toFixed(3)}|${s.flow}` : ''
       let state = flowState.get(el)
@@ -622,7 +622,7 @@
         state.key = key
         if (on && el.animate && period) {
           state.period = period
-          state.reverse = s.flow === 'reverse'
+          state.reverse = s.flow === FLOWS['flow-reverse']
           state.anim = el.animate([{ strokeDashoffset: '0px' }, { strokeDashoffset: `${-period}px` }], {
             duration: (period / FLOW_SPEED) * 1000, iterations: Infinity, direction: state.reverse ? 'reverse' : 'normal', composite: 'add',
           })
@@ -1228,7 +1228,7 @@
     }
     function appear(effect, t, shape, raw = t) {
       const v = { opacity: 1, scale: 1, draw: 1, dx: 0, dy: 0 }
-      ;(FRAMES[entranceFor(effect, shape)] || FRAMES.fade)(v, t, raw, shape)
+      ;(FRAMES[entranceFor(effect, shape)] || FRAMES[PLAIN_EFFECT])(v, t, raw, shape)
       return v
     }
 
@@ -1470,12 +1470,12 @@
           }
         } else if (b) {
           shape = valued(b)
-          v = appear(tw?.enter || 'fade', t, b, raw)
+          v = appear(tw?.enter || PLAIN_EFFECT, t, b, raw)
           // a row's cell slides in from beside the row (insert)
           if (tw?.offset) { v.dx += tw.offset.x * (1 - t); v.dy += tw.offset.y * (1 - t) }
         } else {
           shape = valued(a)
-          v = appear(tw?.exit || 'fade', 1 - t, a, 1 - raw)
+          v = appear(tw?.exit || PLAIN_EFFECT, 1 - t, a, 1 - raw)
           v.erase = true // a drawn line or typed text is erased from its start, not wound back from its end
           if (tw?.offset) { v.dx += tw.offset.x * t; v.dy += tw.offset.y * t } // and out (remove)
         }

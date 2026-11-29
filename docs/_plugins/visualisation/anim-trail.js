@@ -6,11 +6,13 @@
 
 ;(function () {
   const { copyOf, boxCentre, isLine, MAX_DEPTH, STYLE, pick, baseShape, trailId, rotateAbout, arcOffset, pointOnHops, pointOnPath,
-    easeFn, lerp } = window.Anim
+    easeFn, lerp, PLAIN_EFFECT } = window.Anim
 
   // How finely a trail follows a move: points per hop of a travel, along a route (via, follow), and
   // degrees per point of a turn (about). A straight move needs no more than its end.
   const TRAIL_STEPS = { hop: 16, route: 48, degrees: 5 }
+  // A trail's shape type (SHAPES), and its role (PARTS) as its shape's part
+  const TRAIL = 'trail'
 
   window.Anim.COMPILER_PARTS.push((cx) => {
     const { shapes, newUid, tween } = cx
@@ -25,12 +27,12 @@
       if (!props.trail) {
         if (!old) return warn(`"${shape.id}" has no trail to clear`)
         shapes.delete(id)
-        schedule(meta, old.uid, props).exit = 'fade'
+        schedule(meta, old.uid, props).exit = PLAIN_EFFECT
         return
       }
       if (old) return warn(`"${shape.id}" already leaves a trail`)
       const start = boxCentre(before)
-      const trail = { ...baseShape('trail'), id, uid: newUid(), part: shape.id, owner: shape.uid, role: 'trail', from: start, to: { ...start }, via: [] }
+      const trail = { ...baseShape(TRAIL), id, uid: newUid(), part: shape.id, owner: shape.uid, role: TRAIL, from: start, to: { ...start }, via: [] }
       trail.start = pick(trail, STYLE)
       shapes.set(id, trail)
       schedule(meta, trail.uid, props).enter = 'appear' // there from the start, so it grows from nothing
@@ -82,7 +84,7 @@
     // Once a beat's lines have run: each trail whose shape has moved takes the way it went, drawn
     // as it moves (tween: grow, in the mover's time)
     function growTrails(meta) {
-      for (const trail of [...shapes.values()].filter((s) => s.role === 'trail')) {
+      for (const trail of [...shapes.values()].filter((s) => s.role === TRAIL)) {
         const owner = shapes.get(trail.part)
         if (!owner) continue
         const end = boxCentre(owner)

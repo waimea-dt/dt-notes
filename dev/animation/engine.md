@@ -37,7 +37,7 @@ Most features are an entry in a table, with no other code to change. Words, chec
 - **No inline tuning numbers.** Numbers that tune how things look or move go in `CHOREOGRAPHY`, the table entry, or a named, commented constant. Defaults go in the table too (`LOOKS: default`, `SHAPES: defaults`).
 - **Errors and messages come from the shared paths.** Use `parseProps`, `LINES` and `wordFor`, so a message names the word as it was typed. If you find yourself digging through the tokens to rebuild a message, the feature is probably on the wrong path (a verb parsed as a prop, say).
 - **Message wording:** lists of things come from their tables (`LAYOUT_NOUNS`, `nounList`), never written out, so they stay right as entries are added. An example that ends a message goes after a comma (`, e.g. "…"`); one in the middle goes in brackets. Use `noShape(id)` and `replaced(id, warn)` for those messages, and `effectOf` / `layerOf` / `inTurn` for a line's effect and layer.
-- **No word literals:** compare against a table's flag or a named word (`EDIT_WORDS.end`, `isGroup`, `GROUP`, `LINES[word].takesOut`, `SHAPES[type].bends`), not a string.
+- **No word literals:** compare against a table's flag or a named word (`EDIT_WORDS.end`, `isGroup`, `GROUP`, `RESET`, `CLEAR`, `PLAIN_EFFECT`, `LINES[word].takesOut`, `SHAPES[type].bends`), not a string.
 - **Plan for the next variant.** If a feature will plausibly get siblings (another kind of bar, layout or highlight), make the first one an entry in a table, so the next is an entry too.
 
 **Only when it's truly unavoidable:** if a special case really can't be expressed through the structures, keep it as small as possible, comment it in place with the reason, and tell the user about it when you hand the change over.

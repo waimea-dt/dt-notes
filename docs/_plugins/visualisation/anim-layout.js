@@ -8,7 +8,7 @@
   const { copyOf, CELL, placeBeside, placeFor, attachPos, unionBounds, parseProps, bounds, parseAs, NUMBER, besideOf,
     offsetFrom, CHOREOGRAPHY: C, kindOf, LAYOUTS, FONT, textWidth, BARS, mergeBoxes, cellId, indexId,
     markId, NUMBERINGS, nameId, decimalId, LAYOUT_PROPS, LAYOUT_TYPES, article, viewKey, viewId, headId, baseOf, cellRange, pick, baseShape, CELL_STYLE, OWN_STYLE, VALUE_STYLE, digitSymbol, EDIT_WORDS, REF,
-    LAYOUT_NOUNS, nounList, orList, LAYOUT_NAMES, GROUP, wordFor, PARTS, LOOKS, KEYWORDS, lookValue, ANCHORS, BOX_CORNERS, LERPED_CORNERS, SIZE_PROPS, MAX_DEPTH } = window.Anim
+    LAYOUT_NOUNS, nounList, orList, LAYOUT_NAMES, GROUP, wordFor, PARTS, LOOKS, KEYWORDS, lookValue, ANCHORS, BOX_CORNERS, LERPED_CORNERS, SIZE_PROPS, MAX_DEPTH, PLAIN_EFFECT, RESET } = window.Anim
 
   window.Anim.COMPILER_PARTS.push((cx) => {
     const { shapes, defaults, newUid, tween, own } = cx
@@ -173,7 +173,7 @@
       const rowId = row.id
       const props = parseProps(tokens, 2, 'span', shapes)
       if (rowId === id) throw new Error('a span needs an id of its own')
-      const respan = existing?.type === 'span'
+      const respan = Boolean(existing?.span)
       if (existing && !respan) {
         replaced(id, warn)
         removeShape(existing, props, meta, warn)
@@ -382,7 +382,7 @@
       if (!tag) {
         if (!old) return
         shapes.delete(id)
-        tween(meta, old.uid).exit = 'fade'
+        tween(meta, old.uid).exit = PLAIN_EFFECT
         schedule(meta, old.uid, props)
         return
       }
@@ -393,7 +393,7 @@
       text.attach = besideOf(owner.id, tag.side, tag.gap * CELL)
       Object.assign(text, attachPos(text, owner, text.attach))
       shapes.set(id, text)
-      if (!old) tween(meta, text.uid).enter = 'fade'
+      if (!old) tween(meta, text.uid).enter = PLAIN_EFFECT
       schedule(meta, text.uid, props)
     }
     const TAG_FONT = 1.2 // a name's and a decimal's font
@@ -444,7 +444,7 @@
       // a rule holds a look as it is: a number worked out (lookValue, relative to the rule's, else the
       // digit's own), a colour or a flag, not one that follows values or "reset" (its own form)
       for (const key of given) {
-        if (look[key]?.bind || look[key]?.fn || look[key] === 'reset') throw new Error(`"${word}" takes a look as it is, so not "${wordFor(key, look[key])} ${look[key] === 'reset' ? 'reset' : '…'}" (to put a value's looks back: "${row.id}: ${word} 1 reset")`)
+        if (look[key]?.bind || look[key]?.fn || look[key] === RESET) throw new Error(`"${word}" takes a look as it is, so not "${wordFor(key, look[key])} ${look[key] === RESET ? RESET : '…'}" (to put a value's looks back: "${row.id}: ${word} 1 reset")`)
       }
       const first = shapes.get(row.members[0])
       const ruleOf = (rule) => Object.fromEntries(given.map((key) => [key, LOOKS[key].unit ? lookValue(LOOKS[key], look[key], rule?.[key] ?? first[LOOKS[key].field]) : look[key]]))
@@ -502,13 +502,13 @@
           continue
         }
         shapes.set(id, text)
-        tween(meta, text.uid).enter = 'fade'
+        tween(meta, text.uid).enter = PLAIN_EFFECT
         schedule(meta, text.uid, props, add)
       }
       // the ones with nothing left to number (or all of them, with indices clear)
       for (const old of partsOf(row, numbering.part).filter((s) => !kept.has(s.id))) {
         shapes.delete(old.id)
-        tween(meta, old.uid).exit = 'fade'
+        tween(meta, old.uid).exit = PLAIN_EFFECT
         schedule(meta, old.uid, props, remove)
       }
     }
@@ -716,7 +716,7 @@
           w: b.x1 - b.x0, h: b.y1 - b.y0, cx: (b.x0 + b.x1) / 2 - first.x, cy: (b.y0 + b.y1) / 2 - first.y,
         })
         shapes.set(id, view)
-        if (!old) schedule(meta, view.uid, props).enter = 'fade'
+        if (!old) schedule(meta, view.uid, props).enter = PLAIN_EFFECT
         else if (JSON.stringify([old.members, old.attach]) !== JSON.stringify([view.members, view.attach])) retime(meta, view.uid, busiest(meta, cells))
       }
       const keep = new Set(wanted.map(([id]) => id))
@@ -838,7 +838,7 @@
       Object.assign(row, kind.look) // its own look as made (a number's frame), before its line's
       applyProps(row, pick(props, ['at', 'x', 'y', 'highlight', 'callout', ...OWN_STYLE]), id, warn, meta)
       shapes.set(id, row)
-      schedule(meta, row.uid, props).enter = 'fade'
+      schedule(meta, row.uid, props).enter = PLAIN_EFFECT
       for (const cell of cells) {
         Object.assign(cell, { x: row.x + cell.attach.dx, y: row.y + cell.attach.dy })
         shapes.set(cell.id, cell)
