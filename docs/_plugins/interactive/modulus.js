@@ -208,7 +208,6 @@
      * Animate clock rotation with ease-in-out timing
      */
     async function animateClockRotation(svg, value, mod, durationMs = 3000, equationEl = null, cancelSignal = null) {
-        const finalPosition = value % mod
         const totalSteps = value
 
         if (totalSteps === 0) {
@@ -464,7 +463,6 @@
 
         updateDisplay() {
             const result = this.value % this.mod
-            const lots = Math.floor(this.value / this.mod)
 
             // Set to unknown state before animation
             this.equationDisplay.innerHTML = `<span class="mod-equation-message"><strong>${this.value}</strong> is <strong>?</strong> lots of <strong>${this.mod}</strong>, remainder <strong>?</strong></span>`

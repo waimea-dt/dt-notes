@@ -200,12 +200,6 @@
 
     /* ==================== Steps ==================== */
 
-    .exchange-spacer {
-        @container (min-width: 960px) {
-            height: var(--exchange-gap-big);
-        }
-    }
-
     .exchange-step {
         width: 100%;
         background: var(--exchange-step-bg);

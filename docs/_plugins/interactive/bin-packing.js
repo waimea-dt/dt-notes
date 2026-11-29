@@ -194,13 +194,6 @@
         return formatTime(avgTimePerCheck * remainingChecks)
     }
 
-    function describePacking(bins) {
-        if (!bins || bins.length === 0) return 'No bins used'
-        const binCount = bins.length
-        const itemCount = bins.reduce((sum, bin) => sum + bin.items.length, 0)
-        return `${binCount} bin${binCount !== 1 ? 's' : ''} | ${itemCount} item${itemCount !== 1 ? 's' : ''}`
-    }
-
     // =========================================================================
     // Utility Functions - Items
     // =========================================================================
@@ -581,8 +574,6 @@
             const startedAt = Date.now()
             let actualComputeTime = 0
             const bins = []
-            let checksPerformed = 0
-            const totalChecks = Math.floor(this.items.length * this.items.length / 2)
 
             for (let i = 0; i < this.items.length; i++) {
                 if (!this.running) break
@@ -594,7 +585,6 @@
 
                 // Find best fitting bin (least remaining space after placing)
                 for (let binIndex = 0; binIndex < bins.length; binIndex++) {
-                    checksPerformed++
                     const bin = bins[binIndex]
                     if (canFit(bin, item, this.capacity)) {
                         const remainingAfter = bin.remaining - item.size

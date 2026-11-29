@@ -120,7 +120,6 @@
         }
 
         getPlaceValuesPerNibble() {
-            const binary = this.getBinary()
             const nibbles = this.getBinaryNibbles()
             const allValues = []
 

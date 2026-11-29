@@ -1007,7 +1007,6 @@
             }
 
             const MIN_TILE_PX = CONFIG.MIN_TILE_PX
-            const MAX_TILE_PX = Math.max(44, trackWidth)
 
             this.itemList.innerHTML = this.items.map(item => {
                 const isBest = bestIds.has(item.id)

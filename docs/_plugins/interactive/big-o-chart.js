@@ -165,10 +165,6 @@
 	// Build DOM
 	// -------------------------------------------------------------------------
 
-	function cssColor(el, cssVar) {
-		return getComputedStyle(el).getPropertyValue(cssVar).trim()
-	}
-
 	function buildUI(maxN, enabledSet, initialValue) {
 		const wrapper = document.createElement('div')
 		wrapper.className = 'bigo-wrapper'
@@ -482,7 +478,6 @@
 				const startN = currentN;
 				const endN = targetN;
 				const duration = 320; // ms
-				const step = 0.1;
 				const startTime = performance.now();
 
 				function animate(now) {

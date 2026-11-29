@@ -57,13 +57,6 @@
     }
 
     /**
-     * Simple modular multiplication for animation
-     */
-    function modMul(a, b, mod) {
-        return (a * b) % mod
-    }
-
-    /**
      * Generate a safe random private key (between 2 and 9 for smaller values)
      */
     function generatePrivateKey(p) {

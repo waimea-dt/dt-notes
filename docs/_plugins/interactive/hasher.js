@@ -157,16 +157,6 @@
 
     const HISTORY_MAX = 15
 
-    function buildHistoryEl() {
-        const div = document.createElement('div')
-        div.className = 'hasher-history'
-        div.innerHTML = `
-            <div class="hasher-history-label">History <span class="hasher-history-note">· last ${HISTORY_MAX} values</span></div>
-            <pre class="hasher-history-pre"><code class="hasher-history-code"></code></pre>
-        `
-        return div
-    }
-
     function renderHistory(historyEl, entries) {
         const codeEl = historyEl.querySelector('.hasher-history-code')
         const hasSalt = entries.some(e => e.salt)

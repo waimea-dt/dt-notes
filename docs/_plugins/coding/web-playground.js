@@ -360,7 +360,6 @@
 
         // Vertical split between editor panes - always active.
         let vSplit = null
-        let savedSizes = null
         let maximisedPane = null
 
         if (paneEls.length > 1) {
@@ -395,7 +394,6 @@
                 onDragEnd: () => {
                     // If the user drags after a maximise, clear the maximised state.
                     maximisedPane = null
-                    savedSizes = null
                     refreshAll()
                 },
             })
@@ -410,10 +408,8 @@
                         const restoreSizes = lineCounts.map(n => (n / totalLines) * 100)
                         vSplit.setSizes(restoreSizes)
                         maximisedPane = null
-                        savedSizes = null
                     } else {
                         // Maximise this pane
-                        savedSizes = vSplit.getSizes()
                         maximisedPane = pane
                         const expandedSizes = paneEls.map((_, j) =>
                             j === i ? 100 - (paneEls.length - 1) * 2 : 2

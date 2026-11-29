@@ -115,13 +115,6 @@
 .markdown-section .btn-unlink::before { mask-image: var(--butt-icon-unlink); }
 .markdown-section .btn-check::before { mask-image: var(--butt-icon-check); }
 
-/* Compact button variant - half the padding around the icon/label. Padding and the icon-only
-   minimum size are both calculated from these variables, so halving them shrinks everything */
-:where(.markdown-section .btn-compact) {
-    --butt-padding-block: calc(var(--padding-small) / 2);
-    --butt-padding-inline: calc(var(--padding-small) / 2);
-}
-
 /* Bordered button variant - uses --butt-action-color set by semantic button class
    Border = action color; background = translucent 10% opaque; hover increases to 33% */
 :where(.markdown-section .btn-bordered:not(:disabled)) {

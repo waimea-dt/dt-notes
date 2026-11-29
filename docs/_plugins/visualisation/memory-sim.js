@@ -41,7 +41,6 @@
         return SimCore.makeClassDefResolver(classes)
     }
 
-    const parseValue = SimCore.parseValue
 
     // -------------------------------------------------------------------------
     // UI Generation

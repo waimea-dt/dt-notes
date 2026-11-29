@@ -126,7 +126,7 @@
         }
 
         // Any parentheses still open at EOF are unclosed
-        for (const { ch, pos } of stack) {
+        for (const { pos } of stack) {
             errors.push({
                 from:     pos,
                 to:       CodeMirror.Pos(pos.line, pos.ch + 1),

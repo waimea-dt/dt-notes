@@ -1521,16 +1521,6 @@
         return { variableOrder, tableRows }
     }
 
-    function formatValue(value, adapter) {
-        if (Array.isArray(value)) {
-            return `[${value.map(item => formatValue(item, adapter)).join(', ')}]`
-        }
-        if (value === null || value === undefined) return adapter.formatNullLiteral()
-        if (typeof value === 'string') return `'${value}'`
-        if (typeof value === 'boolean') return adapter.formatBoolean(value)
-        return String(value)
-    }
-
     function formatValueHtml(value, adapter) {
         if (Array.isArray(value)) {
             const items = value.map(item => formatValueHtml(item, adapter))

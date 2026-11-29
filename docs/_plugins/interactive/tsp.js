@@ -638,7 +638,6 @@
             // NN-specific options
             partialRoute = null,
             visited = null,
-            unvisited = null,
             currentCity = null,
             // Comparison mode options
             comparisonNNRoute = null,

@@ -41,7 +41,6 @@
     const ANIMATION_SHIFT_VALUE1_PHASE_MS = 1000   // Duration to highlight ALL bits in value1 (1s)
     const ANIMATION_SHIFT_COPY_PHASE_MS = 1000     // Duration to copy to result and highlight (1s)
     const ANIMATION_SHIFT_STEP_PHASE_MS = 1000     // Duration for each shift iteration (1s)
-    const ANIMATION_SHIFT_PAUSE_PHASE_MS = 0       // No pause - shift happens immediately
 
     // Negation (two's complement) animation timing
     const ANIMATION_NEG_INPUT_PHASE_MS = 1000      // Duration to highlight input bit (1s)
@@ -1285,21 +1284,6 @@
         `
     }
 
-    function renderBinaryBits(value, bits, className) {
-        const binary = value.toString(2).padStart(bits, '0')
-        return Array.from(binary).map((bit, idx) => {
-            const position = bits - idx - 1
-            const placeValue = Math.pow(2, position)
-            return `
-                <div class="calc-bit ${className}-bit">
-                    <span class="calc-bit-value">${bit}</span>
-                    <span class="calc-bit-position">2<sup>${position}</sup></span>
-                    <span class="calc-bit-decimal">${bit === '1' ? placeValue : '·'}</span>
-                </div>
-            `
-        }).join('')
-    }
-
     function renderSteps(steps) {
         if (!steps || steps.length === 0) {
             return '<p>No steps available</p>'
@@ -1666,8 +1650,6 @@
         updateCalcUI(wrapper, state)
 
         const runBitAnimation = () => {
-            const bitPos = state.animationStep
-
             // Phase 1: Show inputs (highlight 1-bits at current position)
             state.animationPhase = 'inputs'
             updateCalcUI(wrapper, state)

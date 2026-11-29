@@ -548,7 +548,6 @@
 
         setupDOM() {
             const q = (s) => this.el.querySelector(s)
-            const isWPA3 = this.isWPA3
 
             this.dom = {
                 device: {

@@ -692,7 +692,6 @@
     }
 
     function parseOperand(operand, lineNum, operandIndex, errors) {
-        const originalOperand = operand
 
         // Memory address with brackets: [addr] or [label]
         const memMatch = operand.match(/^\[(.+)\]$/)

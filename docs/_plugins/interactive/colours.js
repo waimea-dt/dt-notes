@@ -500,7 +500,7 @@
             // Light mode: use lighter shades for backgrounds, darker for accents
             let headerBg, navBg, heroBg, heroBg2, contentBg, cardBg, cardBorder, footerBg
             let buttonBg, badgeColour, linkColour, cardHeadingColour
-            let textOnContent, textOnCard
+            let textOnCard
 
             if (this.darkMode) {
                 // Dark mode backgrounds
@@ -514,7 +514,6 @@
                 footerBg = primaryShades.darker[2]
 
                 // Text colors for dark mode
-                textOnContent = '#e0e0e0'
                 textOnCard = '#e0e0e0'
                 cardHeadingColour = primaryShades.lighter[1]
 
@@ -540,7 +539,6 @@
                 footerBg = primaryShades.darker[2]
 
                 // Text colors for light mode
-                textOnContent = '#1a1a1a'
                 textOnCard = '#1a1a1a'
                 cardHeadingColour = primaryShades.darker[1]
 

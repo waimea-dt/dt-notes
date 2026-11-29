@@ -116,15 +116,6 @@
         return Math.max(2, Math.floor(50 / Math.log(arraySize)))
     }
 
-    function isSorted(array) {
-        for (let i = 1; i < array.length; i++) {
-            if (array[i] < array[i - 1]) {
-                return false
-            }
-        }
-        return true
-    }
-
     // -------------------------------------------------------------------------
     // Algorithm implementations
     // -------------------------------------------------------------------------
@@ -1090,7 +1081,7 @@
             this.mode = mode
             const headerConfig = parseHeaderConfig(this.element)
 
-            const { wrapper, array, target, instanceId } = buildUI(mode, initialSize, this.instanceId, initialTarget, headerConfig)
+            const { wrapper, array, target } = buildUI(mode, initialSize, this.instanceId, initialTarget, headerConfig)
             this.wrapper = wrapper
             this.array = array
             this.target = target
