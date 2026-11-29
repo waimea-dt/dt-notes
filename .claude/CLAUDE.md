@@ -4,15 +4,34 @@ Docsify site in `docs/`. Work directly on `main`.
 
 ## Plugin conventions
 
-Shared with Copilot - follow them:
+For files in `docs/_plugins` and `docs/_css`, plus their `docs/_tests` pages and `docs/_tests/_sidebar.md` entries.
 
-@../.github/copilot-instructions.md
+- Structure:
+    - One JS file per plugin feature in the right `docs/_plugins` subfolder, with styles in the matching `docs/_css` subfolder.
+    - Document plugin-specific features in the JS file header.
+- JS:
+    - IIFE pattern.
+    - Use `window.DocsifyUtils` helpers before writing local utilities. Register plugins with `window.DocsifyUtils.registerPlugin`.
+    - Keep `doneEach` logic idempotent with the `processBlocks` / `processVisualBlocks` helpers.
+    - Keep domain-specific parsing/rendering in the plugin file. Only add general-purpose helpers to `docs/_plugins/core/utils.js`.
+    - Don't override other plugins' behaviour. Use unique namespaces/prefixes for plugin-specific logic.
+- CSS:
+    - Use the global vars in `docs/_css/core/theme.css` (colours, spacing, buttons, etc.) before plugin-specific styles.
+    - If needed, scope local CSS vars to the plugin's root container, e.g. `.markdown-section diffie-hellman { ... }`.
+- Content: complexity notation in HTML with uppercase N, not LaTeX - **O(N)**, **O(N<sup>2</sup>)**, **O(log N)**, **O(N log N)**, **O(2<sup>N</sup>)**, **O(N!)**.
+
+### Checklist for new plugins
+
+1. JS in `docs/_plugins`, CSS in `docs/_css`.
+2. Script and stylesheet links in `docs/index.html`.
+3. Test/demo page in `docs/_tests`, listed in `docs/_tests/_sidebar.md`.
+4. Look for outdated or unused plugins and suggest removing them and their references (confirm first).
 
 ## Testing
 
 Drive the relevant `docs/_tests/` page with headless puppeteer: check for page errors, plus screenshots for visual changes.
 
-Serve `docs/` from inside the puppeteer script (Node's `http` module, closed in a `finally`), so the server dies with the script. Don't start a separate `python -m http.server`: `python` here is the WindowsApps alias, which starts the real interpreter as another process, so `kill $!` / `Stop-Process` miss it and the server is left running.
+Serve `docs/` from inside the puppeteer script (Node's `http` module, closed in a `finally`), so the server dies with the script.
 
 ## Animation plugin
 
@@ -27,4 +46,4 @@ Serve `docs/` from inside the puppeteer script (Node's `http` module, closed in 
 
 ## VS Code extension
 
-`vscode/dt-notes-syntax/` provides highlighting for the anim language. After changing it: bump the version in `package.json`, rebuild and reinstall per its README, then tell me to reload the window.
+`vscode/dt-notes-syntax/` provides highlighting for the anim language. After changing it: bump the version in `package.json`, rebuild and reinstall per its README, then tell Steve to reload the window.
