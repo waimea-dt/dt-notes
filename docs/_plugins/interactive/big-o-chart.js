@@ -398,7 +398,7 @@
 	// -------------------------------------------------------------------------
 
 	function processBigOChart() {
-		document.querySelectorAll('.markdown-section big-o-chart').forEach(el => {
+		window.DocsifyUtils.processBlocks('big-o-chart', el => {
 			// Parse enabled attribute (case-insensitive, flexible)
 			let enabledAttr = el.getAttribute('enabled')
 			let enabledSet
@@ -550,7 +550,7 @@
 
 			// Initial draw
 			renderChart(wrapper, currentN, enabled);
-		})
+		}, { selector: '.markdown-section big-o-chart' })
 	}
 
 	// -------------------------------------------------------------------------

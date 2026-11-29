@@ -1051,17 +1051,13 @@
         hook.afterEach(html => window.DocsifyUtils.closeSingleTags(html, 'p-np'))
 
         hook.doneEach(function () {
-            const pnpElements = document.querySelectorAll('p-np')
-            pnpElements.forEach(element => {
-                if (!element.dataset.initialized) {
-                    const mode = element.getAttribute('mode') || 'venn'
-                    const collapse = element.hasAttribute('collapse')
-                    const markers = element.hasAttribute('markers')
-                    const headerConfig = window.DocsifyUtils.parseHeaderConfig(element)
-                    new PNPVisualizer(element, mode, collapse, markers, headerConfig)
-                    element.dataset.initialized = 'true'
-                }
-            })
+            window.DocsifyUtils.processBlocks('p-np', element => {
+                const mode = element.getAttribute('mode') || 'venn'
+                const collapse = element.hasAttribute('collapse')
+                const markers = element.hasAttribute('markers')
+                const headerConfig = window.DocsifyUtils.parseHeaderConfig(element)
+                new PNPVisualizer(element, mode, collapse, markers, headerConfig)
+            }, { selector: 'p-np' })
         })
     }
 

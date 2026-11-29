@@ -1991,14 +1991,10 @@ ${headerPanel}
     }
 
     function processAccessibilityWidgets() {
-        const widgets = document.querySelectorAll('.markdown-section accessibility[data-a11y-id]:not(.accessibility-initialized)')
-
-        widgets.forEach((el) => {
+        window.DocsifyUtils.processBlocks('accessibility', (el) => {
             const blockId = el.getAttribute('data-a11y-id') || ''
             const mode = parseModeAttribute(el.getAttribute('data-a11y-mode'), 'screen-reader')
             const block = pageBlocks[blockId]
-
-            el.classList.add('accessibility-initialized')
 
             if (!block || !block.html) {
                 el.innerHTML = `<div class="accessibility-error">${escapeHtml(ACCESSIBILITY_CONFIG.ui.missingInput)}</div>`
@@ -2021,7 +2017,7 @@ ${headerPanel}
             }
 
             hydrateSimulationWidget(el, block, mode)
-        })
+        }, { selector: '.markdown-section accessibility[data-a11y-id]' })
     }
 
     function docsifyAccessibility(hook) {

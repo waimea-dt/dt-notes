@@ -16,14 +16,8 @@
  */
 
 ;(function () {
-  const { resolveScope } = window.DocsifyUtils
-
-  function processCards(root) {
-    const scope = resolveScope(root)
-    const selector = scope === document ? '.markdown-section cards' : 'cards'
-    const cardBlocks = scope.querySelectorAll(selector)
-
-    cardBlocks.forEach((cardBlock) => {
+  function processCards() {
+    window.DocsifyUtils.processBlocks('cards', (cardBlock) => {
       // Get all direct children
       const children = Array.from(cardBlock.children)
       if (children.length === 0) return
@@ -66,13 +60,11 @@
 
       // Replace the cards tag with the formatted container
       cardBlock.parentNode.replaceChild(cardsContainer, cardBlock)
-    })
+    }, { selector: '.markdown-section cards' })
   }
 
   var docsifyCards = function (hook) {
-    hook.doneEach(function () {
-      processCards()
-    })
+    hook.doneEach(processCards)
   }
 
   window.DocsifyUtils.registerPlugin(docsifyCards)

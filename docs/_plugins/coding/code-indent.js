@@ -40,16 +40,6 @@
         )
     }
 
-    function applyLineHighlights(root = document) {
-        const highlightLines = window.Prism?.plugins?.lineHighlight?.highlightLines
-        if (typeof highlightLines !== 'function') return
-
-        root.querySelectorAll('.markdown-section pre[data-line]').forEach(pre => {
-            const mutateDom = highlightLines(pre)
-            if (typeof mutateDom === 'function') mutateDom()
-        })
-    }
-
     const docsifyCodeIndent = function (hook) {
         // Strip show-indent (and optional [lines]) from the fence header,
         // replacing with a plain-text marker paragraph
@@ -68,22 +58,19 @@
         })
 
         hook.doneEach(function () {
-            document
-                .querySelectorAll('.markdown-section pre[data-show-indent]:not(.show-indent-done)')
-                .forEach(pre => {
-                    pre.classList.add('show-indent', 'show-indent-done')
+            // data-line set here is highlighted by code-line-highlight.js, whose doneEach runs after this one
+            window.DocsifyUtils.processBlocks('show-indent', pre => {
+                pre.classList.add('show-indent')
 
-                    const lineSpec = pre.getAttribute('data-show-indent')
-                    if (lineSpec) {
-                        // Normalise both | and , separators
-                        const lines = lineSpec.replace(/\|/g, ',')
-                        pre.setAttribute('data-line', lines)
-                    }
+                const lineSpec = pre.getAttribute('data-show-indent')
+                if (lineSpec) {
+                    // Normalise both | and , separators
+                    const lines = lineSpec.replace(/\|/g, ',')
+                    pre.setAttribute('data-line', lines)
+                }
 
-                    addIndentGuides(pre)
-                })
-
-            applyLineHighlights(document)
+                addIndentGuides(pre)
+            }, { selector: '.markdown-section pre[data-show-indent]' })
         })
     }
 

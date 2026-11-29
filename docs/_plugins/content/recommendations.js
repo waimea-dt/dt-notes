@@ -64,8 +64,6 @@
         'computing':   { icon: 'computer',               title: 'Computing' },
     }
 
-    const { resolveScope } = window.DocsifyUtils
-
     function addMetadataFilter(container, metadataValues) {
         container.querySelectorAll('.recommendations-filter').forEach(filter => filter.remove())
 
@@ -159,9 +157,8 @@
         })
     }
 
-    function processRecommendations(root) {
-        const scope = resolveScope(root)
-        const container = scope === document ? document.querySelector('.markdown-section') : scope
+    function processRecommendations() {
+        const container = document.querySelector('.markdown-section')
 
         if (!container) return
 
@@ -190,10 +187,7 @@
         const metadataValues = new Set()
 
         // Process ALL h2 headings in the page
-        const selector = scope === document ? '.markdown-section h2' : 'h2'
-        const headings = container.querySelectorAll(selector)
-
-        headings.forEach(heading => {
+        const headings = window.DocsifyUtils.processBlocks('recommendations', heading => {
             heading.classList.add('recommendations-heading')
 
             // Find the next sibling UL
@@ -268,8 +262,10 @@
 
                 addIcons(li, foundClasses)
             })
-        })
+        }, { selector: '.markdown-section h2' })
 
+        // Nothing new (a repeat run): keep the filter already built
+        if (!headings.length) return
         addMetadataFilter(container, metadataValues)
 
         if (window.lucide) {

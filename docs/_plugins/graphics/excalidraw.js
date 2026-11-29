@@ -14,9 +14,6 @@
  */
 
 ;(function () {
-
-    const { resolveScope } = window.DocsifyUtils
-
     const { resolveSourcePath, renderErrorBox, loadLibrary } = window.DocsifyUtils
 
     const SCENE_CACHE = new Map()
@@ -143,14 +140,8 @@
         }
     }
 
-    function processExcalidrawBlocks(root) {
-        const scope = resolveScope(root)
-        const blocks = scope.querySelectorAll('excalidraw')
-        if (blocks.length === 0) return
-
-        blocks.forEach(block => {
-            processExcalidrawBlock(block)
-        })
+    function processExcalidrawBlocks() {
+        window.DocsifyUtils.processBlocks('excalidraw', processExcalidrawBlock, { selector: 'excalidraw' })
     }
 
     // Re-render already-rendered diagrams when the site theme toggles, since
@@ -169,9 +160,7 @@
 
     const docsifyExcalidraw = function (hook) {
         hook.afterEach(html => window.DocsifyUtils.closeSingleTags(html, 'excalidraw'))
-        hook.doneEach(function () {
-            processExcalidrawBlocks()
-        })
+        hook.doneEach(processExcalidrawBlocks)
     }
 
     window.DocsifyUtils.registerPlugin(docsifyExcalidraw)

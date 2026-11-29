@@ -161,7 +161,7 @@
     // -------------------------------------------------------------------------
 
     function processRainbowTables() {
-        document.querySelectorAll('.markdown-section rainbow').forEach(el => {
+        window.DocsifyUtils.processBlocks('rainbow', el => {
             const speedAttr = el.getAttribute('speed') || 'normal'
             const stepDelay = SPEEDS[speedAttr] ?? SPEEDS.normal
 
@@ -211,7 +211,7 @@
             input.addEventListener('focus', () => { input.select() })
             input.addEventListener('input', () => { if (!isRunning) resetTable(el) })
             input.addEventListener('paste', () => { if (!isRunning) setTimeout(() => resetTable(el), 0) })
-        })
+        }, { selector: '.markdown-section rainbow' })
     }
 
     const docsifyRainbow = function (hook) {

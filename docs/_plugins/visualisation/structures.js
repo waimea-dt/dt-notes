@@ -20,14 +20,9 @@
   const FOCUS_MARKER = '!! '
   const { extractMarker } = window.DocsifyUtils
 
-  const { resolveScope } = window.DocsifyUtils
 
-  function processStructures(root) {
-    const scope = resolveScope(root)
-    const selector = scope === document ? '.markdown-section structure' : 'structure'
-    const structureBlocks = scope.querySelectorAll(selector)
-
-    structureBlocks.forEach((structureBlock) => {
+  function processStructures() {
+    window.DocsifyUtils.processBlocks('structure', (structureBlock) => {
       // Find the UL element inside the structure tag
       const structureList = structureBlock.querySelector('ul')
       if (!structureList) return
@@ -65,7 +60,7 @@
 
       // Replace the structure tag with the formatted UL
       structureBlock.parentNode.replaceChild(structureList, structureBlock)
-    })
+    }, { selector: '.markdown-section structure' })
   }
 
   const docsifyStructure = function (hook) {

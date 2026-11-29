@@ -885,7 +885,7 @@
     // -------------------------------------------------------------------------
 
     function processDiffieHellman() {
-        document.querySelectorAll('.markdown-section diffie-hellman').forEach(el => {
+        window.DocsifyUtils.processBlocks('diffie-hellman', el => {
             // Check if intercept mode is enabled
             const showIntercept = el.hasAttribute('intercept')
 
@@ -934,7 +934,7 @@
                 // Initialize animation controller
                 new DiffieHellmanAnimation(el, p, g, 'numeric', null, showIntercept)
             }
-        })
+        }, { selector: '.markdown-section diffie-hellman' })
     }
 
     const docsifyDiffieHellman = function (hook) {

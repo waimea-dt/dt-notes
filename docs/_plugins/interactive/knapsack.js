@@ -1356,9 +1356,9 @@
     }
 
     function processKnapsack() {
-        document.querySelectorAll('.markdown-section knapsack').forEach(el => {
+        window.DocsifyUtils.processBlocks('knapsack', el => {
             new KnapsackWidget(el)
-        })
+        }, { selector: '.markdown-section knapsack' })
     }
 
     const docsifyKnapsack = function (hook) {

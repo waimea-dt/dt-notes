@@ -1909,10 +1909,7 @@
         })
 
         hook.doneEach(function () {
-            document.querySelectorAll('.trace-table-block pre code').forEach(codeEl => {
-                if (codeEl.dataset.traceProcessed) return
-                codeEl.dataset.traceProcessed = 'true'
-
+            window.DocsifyUtils.processBlocks('trace-table', codeEl => {
                 const sourceCode = codeEl.textContent
                 const container = document.createElement('div')
                 container.className = 'trace-table-container'
@@ -1936,7 +1933,7 @@
                 } catch (err) {
                     renderError(container, `Trace Error: ${err.message}`)
                 }
-            })
+            }, { selector: '.trace-table-block pre code' })
         })
     }
 

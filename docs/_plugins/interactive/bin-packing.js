@@ -1100,13 +1100,7 @@
     function plugin(hook, vm) {
         hook.afterEach(html => window.DocsifyUtils.closeSingleTags(html, 'bin-packing'))
         hook.doneEach(() => {
-            const elements = document.querySelectorAll('bin-packing')
-            elements.forEach(element => {
-                if (!element.classList.contains('bin-packing-initialized')) {
-                    element.classList.add('bin-packing-initialized')
-                    new BinPackingWidget(element)
-                }
-            })
+            window.DocsifyUtils.processBlocks('bin-packing', element => new BinPackingWidget(element), { selector: 'bin-packing' })
         })
     }
 

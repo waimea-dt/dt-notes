@@ -1591,9 +1591,9 @@
     // -------------------------------------------------------------------------
 
     function processTSP() {
-        document.querySelectorAll('.markdown-section tsp').forEach(el => {
+        window.DocsifyUtils.processBlocks('tsp', el => {
             new TSPWidget(el);
-        });
+        }, { selector: '.markdown-section tsp' });
     }
 
     // -------------------------------------------------------------------------

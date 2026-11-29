@@ -82,38 +82,21 @@
             .catch(error => console.warn('scratchblocks library failed to load', error))
     }
 
+    // pre blocks render block-style; code.language-scratch renders inline in text
+    const RENDERS = [
+        ['pre[data-lang="scratch"]', { style: 'scratch3' }],
+        ['pre[data-lang="scratch-inline"]', { style: 'scratch3', inline: false }],
+        ['code.language-scratch', { style: 'scratch3', inline: true }],
+    ]
+
     function renderScratchBlocks() {
         setUp(window.scratchblocks)
 
-        // Render standard scratch blocks
-        window.DocsifyUtils.processBlocks('scratch', () => {}, {
-            processedClass: 'scratch-processed'
-        })
-
-        scratchblocks.renderMatching('pre[data-lang="scratch"]', {
-            style: 'scratch3',
-        })
-
-        // Render scratch-inline blocks (block style but not inline)
-        window.DocsifyUtils.processBlocks('scratch-inline', () => {}, {
-            processedClass: 'scratch-processed'
-        })
-
-        scratchblocks.renderMatching('pre[data-lang="scratch-inline"]', {
-            style: 'scratch3',
-            inline: false,
-        })
-
-        // Render inline scratch blocks (within text)
-        window.DocsifyUtils.processBlocks('scratch-inline-code', () => {}, {
-            selector: 'code.language-scratch',
-            processedClass: 'scratch-processed'
-        })
-
-        scratchblocks.renderMatching('code.language-scratch', {
-            style: 'scratch3',
-            inline: true,
-        })
+        // renderMatching takes a selector and renders into each element, so render the unmarked ones, then mark them
+        for (const [selector, options] of RENDERS) {
+            scratchblocks.renderMatching(`${selector}:not(.scratch-processed)`, options)
+            window.DocsifyUtils.processBlocks('scratch', () => {}, { selector, processedClass: 'scratch-processed' })
+        }
     }
 
     // -------------------------------------------------------------------------

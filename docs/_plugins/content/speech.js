@@ -19,8 +19,6 @@
 ;(function () {
   let fontIsReady = false
 
-  const { resolveScope } = window.DocsifyUtils
-
   function whenFontReady(callback) {
     if (fontIsReady) {
       callback()
@@ -98,31 +96,23 @@
     return wrapper.innerHTML
   }
 
-  function processSpeechInDom(root) {
-    const scope = resolveScope(root)
-
-    scope.querySelectorAll('speak').forEach((speakEl) => {
+  // Not scoped to .markdown-section: the cover page can hold <speak> too
+  function processSpeechInDom() {
+    window.DocsifyUtils.processBlocks('speak', (speakEl) => {
       const figure = convertSpeakElement(speakEl, speakEl.ownerDocument)
       if (!figure) return
       speakEl.replaceWith(figure)
-    })
+    }, { selector: 'speak' })
   }
 
-  function revealSpeechFigures(root) {
-    const scope = resolveScope(root)
-
-    scope.querySelectorAll('figure.speech[data-speech-loading]')
+  function revealSpeechFigures() {
+    document.querySelectorAll('figure.speech[data-speech-loading]')
       .forEach((fig) => fig.removeAttribute('data-speech-loading'))
   }
 
-  function runSpeechPass(root) {
-    const scope = resolveScope(root)
-
-    processSpeechInDom(scope)
-
-    whenFontReady(function () {
-      revealSpeechFigures(scope)
-    })
+  function runSpeechPass() {
+    processSpeechInDom()
+    whenFontReady(revealSpeechFigures)
   }
 
   const docsifySpeech = function (hook) {

@@ -698,7 +698,7 @@
     // -------------------------------------------------------------------------
 
     function processBigO() {
-        document.querySelectorAll('.markdown-section big-o').forEach(el => {
+        window.DocsifyUtils.processBlocks('big-o', el => {
             const rawMax = parseInt(el.getAttribute('max') ?? '20', 10);
             const maxN = Math.max(10, Math.min(MAX_N, isNaN(rawMax) ? 20 : rawMax));
 
@@ -787,7 +787,7 @@
 
             // Initial render
             redraw();
-        });
+        }, { selector: '.markdown-section big-o' });
     }
 
     // -------------------------------------------------------------------------

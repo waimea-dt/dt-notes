@@ -506,7 +506,7 @@
     // -------------------------------------------------------------------------
 
     function processRollingCode() {
-        document.querySelectorAll('.markdown-section rolling-code').forEach(el => {
+        window.DocsifyUtils.processBlocks('rolling-code', el => {
             const startCounter = clampInt(el.getAttribute('counter'), 100, 0, 999999)
             const windowSize = clampInt(el.getAttribute('window'), 8, 1, 100)
             const drift = clampInt(el.getAttribute('drift'), 0, 0, 500)
@@ -515,7 +515,7 @@
             el.innerHTML = ''
             el.appendChild(buildUI(startCounter, windowSize, drift, showIntercept))
             new RollingCodeAnimation(el, startCounter, windowSize, drift, showIntercept)
-        })
+        }, { selector: '.markdown-section rolling-code' })
     }
 
     const docsifyRollingCode = function (hook) {

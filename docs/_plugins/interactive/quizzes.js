@@ -256,17 +256,15 @@
             quizList.insertBefore(scoreDisplay, quizList.firstChild)
         }
 
-        const quizBlocks = document.querySelectorAll('.markdown-section quiz')
-        quizBlocks.forEach(quizBlock => {
+        window.DocsifyUtils.processBlocks('quiz', quizBlock => {
             showQuiz(quizBlock)
-            // Move the quizList out of the wrapper before removing the wrapper
+            // Move the quizList out of the wrapper, then remove the wrapper
             const quizList = quizBlock.querySelector('ul.quiz')
             if (quizList) {
                 quizBlock.parentNode.insertBefore(quizList, quizBlock)
             }
-        })
-        // Tidy up
-        quizBlocks.forEach(quizBlock => quizBlock.remove())
+            quizBlock.remove()
+        }, { selector: '.markdown-section quiz' })
     }
 
     var docsifyQuizzes = function (hook) {

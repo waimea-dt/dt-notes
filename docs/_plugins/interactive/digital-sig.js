@@ -565,14 +565,14 @@
     // -------------------------------------------------------------------------
 
     function processPlugin() {
-        document.querySelectorAll('.markdown-section digital-sig').forEach(el => {
+        window.DocsifyUtils.processBlocks('digital-sig', el => {
             const filename    = el.getAttribute('file') || 'report.pdf'
             const showTamper  = el.hasAttribute('tamper')
 
             el.innerHTML = ''
             el.appendChild(buildUI(filename, showTamper))
             new DigitalSigAnimation(el, filename, showTamper)
-        })
+        }, { selector: '.markdown-section digital-sig' })
     }
 
     const docsifyPlugin = function (hook) {

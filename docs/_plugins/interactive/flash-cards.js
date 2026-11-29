@@ -45,23 +45,14 @@
 
     const HOLD_SECONDS = 3 // each side's time while playing, unless hold="s"
 
-    let cleanupWindowListeners = () => {}
+    let deckCleanups = [] // { cardList, cleanup } - window listeners each deck added
 
     function processFlashCards() {
+        // Tear down window listeners left by decks from the previous page
+        deckCleanups.filter(({ cardList }) => !cardList.isConnected).forEach(({ cleanup }) => cleanup())
+        deckCleanups = deckCleanups.filter(({ cardList }) => cardList.isConnected)
 
-        // Docsify re-runs plugins on route changes. Tear down old global listeners first.
-        cleanupWindowListeners()
-        cleanupWindowListeners = () => {}
-
-        const cleanups = []
-
-        const triggers = document.querySelectorAll('.markdown-section flashcards')
-
-        if (triggers.length === 0) {
-            return
-        }
-
-        triggers.forEach(function (trigger, triggerIndex) {
+        window.DocsifyUtils.processBlocks('flashcards', function (trigger) {
 
             const cardList = trigger.querySelector('ul')
 
@@ -154,7 +145,7 @@
                 cardList.toggleAttribute('data-playing', false)
             }
             const autoplay = playback.autoplay ? playWhileOnScreen(cardList, { play, pause }) : null
-            cleanups.push(() => { autoplay?.cancel(); pause() })
+            deckCleanups.push({ cardList, cleanup: () => { autoplay?.cancel(); pause() } })
 
             // The viewer's own moves stop playing, and autoplay
             const takeOver = () => { autoplay?.cancel(); pause() }
@@ -259,14 +250,12 @@
             }
 
             window.addEventListener('fullscreenchange', fullscreenHandler)
-            cleanups.push(() => window.removeEventListener('fullscreenchange', fullscreenHandler))
+            deckCleanups.push({ cardList, cleanup: () => window.removeEventListener('fullscreenchange', fullscreenHandler) })
 
             // Move the cardList out of the wrapper before removing the wrapper
             trigger.parentNode.insertBefore(cardList, trigger)
             trigger.remove()
-        })
-
-        cleanupWindowListeners = () => cleanups.forEach(fn => fn())
+        }, { selector: '.markdown-section flashcards' })
     }
 
 

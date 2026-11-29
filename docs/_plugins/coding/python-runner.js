@@ -23,11 +23,9 @@
     }
 
     function initPythonRunnerBlocks(root = document, hiddenBlocks = {}) {
-        const snippets = [...root.querySelectorAll('codapi-snippet[sandbox="python"][editor="external"]:not([data-python-runner-initialized])')]
-        if (!snippets.length) return
-
         // Marked now so a repeat call doesn't queue the same snippets while the libraries load
-        snippets.forEach(snippet => { snippet.dataset.pythonRunnerInitialized = 'true' })
+        const snippets = window.DocsifyUtils.processBlocks('python-runner', () => {}, { root, selector: 'codapi-snippet[sandbox="python"][editor="external"]' })
+        if (!snippets.length) return
 
         window.DocsifyUtils.withLibraries(['codemirror', 'codapi'], snippets, snippet => initSnippet(snippet, hiddenBlocks))
     }

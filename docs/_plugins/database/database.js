@@ -21,7 +21,6 @@
 
 (function () {
 
-    const { resolveScope } = window.DocsifyUtils
 
     // -------------------------------------------------------------------------
     // Constants
@@ -477,19 +476,15 @@
     // Main Processing Function
     // -------------------------------------------------------------------------
 
-    function processDBs(root) {
-        const scope = resolveScope(root)
+    function processDBs() {
         // Process schema tables
-        const schemaBlocks = scope.querySelectorAll('db-schema')
-        schemaBlocks.forEach(block => formatSchemaTables(block))
+        window.DocsifyUtils.processBlocks('db-schema', formatSchemaTables, { selector: 'db-schema' })
 
         // Process data tables
-        const dataBlocks = scope.querySelectorAll('db-data')
-        dataBlocks.forEach(block => formatDataTables(block))
+        window.DocsifyUtils.processBlocks('db-data', formatDataTables, { selector: 'db-data' })
 
         // Process relationships
-        const relBlocks = scope.querySelectorAll('db-relationship')
-        relBlocks.forEach(block => formatRelationships(block))
+        window.DocsifyUtils.processBlocks('db-relationship', formatRelationships, { selector: 'db-relationship' })
     }
 
     // -------------------------------------------------------------------------
@@ -497,9 +492,7 @@
     // -------------------------------------------------------------------------
 
     var docsifyDatabase = function (hook) {
-        hook.doneEach(function () {
-            processDBs()
-        })
+        hook.doneEach(processDBs)
     }
 
     window.DocsifyUtils.registerPlugin(docsifyDatabase)

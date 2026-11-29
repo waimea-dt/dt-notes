@@ -36,8 +36,6 @@
     // Callout markers from the current page's markdown, captured in beforeEach
     let pageCallouts = []
 
-    const { resolveScope } = window.DocsifyUtils
-
     function normalizeText(value) {
         return String(value || '').replace(/\s+/g, ' ').trim()
     }
@@ -79,16 +77,12 @@
         return callouts
     }
 
-    function recoverPlainBlockquotes(root, sourceCallouts) {
+    function recoverPlainBlockquotes(sourceCallouts) {
         if (!sourceCallouts.length) return
 
-        const scope = resolveScope(root)
-        const selector = scope === document
-            ? '.markdown-section blockquote:not(.callout)'
-            : 'blockquote:not(.callout)'
         const remaining = sourceCallouts.slice()
 
-        scope.querySelectorAll(selector).forEach(function (blockquote) {
+        window.DocsifyUtils.processBlocks('blockquote', function (blockquote) {
             const text = normalizeText(blockquote.textContent)
             if (!text) return
 
@@ -100,17 +94,11 @@
 
             const match = remaining.splice(matchIndex, 1)[0]
             blockquote.classList.add('callout', match.type.toLowerCase())
-        })
+        }, { selector: '.markdown-section blockquote:not(.callout)' })
     }
 
-    function addTitles(root) {
-        const scope = resolveScope(root)
-        const selector = scope === document ? '.markdown-section .callout' : '.callout'
-
-        scope.querySelectorAll(selector).forEach(function (callout) {
-            const firstChild = callout.firstElementChild
-            if (firstChild && firstChild.classList.contains(CALLOUT_TITLE_CLASS)) return
-
+    function addTitles() {
+        window.DocsifyUtils.processBlocks('callout', function (callout) {
             const type = TYPES.find(t => callout.classList.contains(t.toLowerCase()))
             if (!type) return
 
@@ -123,7 +111,7 @@
             title.appendChild(icon)
             title.appendChild(document.createTextNode(LABELS[type]))
             callout.prepend(title)
-        })
+        }, { selector: '.markdown-section .callout' })
 
         if (window.lucide) {
             lucide.createIcons({
@@ -136,9 +124,9 @@
         }
     }
 
-    function runCalloutPass(root) {
-        recoverPlainBlockquotes(root || document, pageCallouts)
-        addTitles(root)
+    function runCalloutPass() {
+        recoverPlainBlockquotes(pageCallouts)
+        addTitles()
     }
 
     const docsifyCallouts = function (hook) {
@@ -148,7 +136,7 @@
         })
 
         hook.doneEach(function () {
-            runCalloutPass(document)
+            runCalloutPass()
         })
     }
 

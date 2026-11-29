@@ -15,8 +15,6 @@
  */
 
 ;(function () {
-  const { resolveScope } = window.DocsifyUtils
-
   function getIframeAllowValue() {
     const ua = navigator.userAgent || ''
     const isFirefox = /firefox/i.test(ua)
@@ -39,10 +37,9 @@
   }
 
   // Convert closed videoembed tags to iframes
-  async function processVideoEmbeds(root) {
-    const scope = resolveScope(root)
-    const selector = scope === document ? '.markdown-section videoembed' : 'videoembed'
-    const videoEmbeds = scope.querySelectorAll(selector)
+  async function processVideoEmbeds() {
+    // Marked first; the embeds then load one at a time
+    const videoEmbeds = window.DocsifyUtils.processBlocks('videoembed', () => {}, { selector: '.markdown-section videoembed' })
 
     for (const videoEmbed of videoEmbeds) {
       // Get the video ID from the id attribute
@@ -175,11 +172,7 @@
   var docsifyVideoEmbed = function (hook) {
     hook.afterEach(html => window.DocsifyUtils.closeSingleTags(html, 'videoembed'))
     // Convert to iframes after DOM is ready
-    // Docsify v5 doneEach may pass a lifecycle object instead of a DOM root.
-    // Call without arguments so processVideoEmbeds resolves document scope.
-    hook.doneEach(function () {
-      processVideoEmbeds()
-    })
+    hook.doneEach(processVideoEmbeds)
   }
 
   window.DocsifyUtils.registerPlugin(docsifyVideoEmbed)

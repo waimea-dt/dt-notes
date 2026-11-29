@@ -970,7 +970,7 @@
     // -------------------------------------------------------------------------
 
     function processWiFi() {
-        document.querySelectorAll('.markdown-section wifi').forEach(el => {
+        window.DocsifyUtils.processBlocks('wifi', el => {
             const security     = (el.getAttribute('security') || 'wpa2').toLowerCase()
             const ssid         = el.getAttribute('ssid') || 'SchoolWiFi'
             const showIntercept = el.hasAttribute('intercept')
@@ -983,7 +983,7 @@
             el.innerHTML = ''
             el.appendChild(buildUI(security, ssid, showIntercept))
             new WiFiAnimation(el, security, ssid, showIntercept)
-        })
+        }, { selector: '.markdown-section wifi' })
     }
 
     const docsifyWiFi = function (hook) {

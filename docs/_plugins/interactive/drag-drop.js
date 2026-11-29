@@ -463,12 +463,7 @@
     }
 
     function processDragDrop() {
-        const widgets = document.querySelectorAll('.markdown-section drag-drop:not(.drag-drop-initialized)')
-
-        widgets.forEach((el) => {
-            el.classList.add('drag-drop-initialized')
-            new DragDropWidget(el)
-        })
+        window.DocsifyUtils.processBlocks('drag-drop', el => new DragDropWidget(el), { selector: '.markdown-section drag-drop' })
     }
 
     function docsifyDragDrop(hook) {

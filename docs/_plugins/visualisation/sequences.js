@@ -14,14 +14,8 @@
  */
 
 ;(function () {
-  const { resolveScope } = window.DocsifyUtils
-
-  function processSequences(root) {
-    const scope = resolveScope(root)
-    const selector = scope === document ? '.markdown-section sequence' : 'sequence'
-    const sequenceBlocks = scope.querySelectorAll(selector)
-
-    sequenceBlocks.forEach((sequenceBlock) => {
+  function processSequences() {
+    window.DocsifyUtils.processBlocks('sequence', (sequenceBlock) => {
       // Find the OL element inside the sequence tag
       const seqList = sequenceBlock.querySelector('ol')
       if (!seqList) return
@@ -45,7 +39,7 @@
 
       // Replace the sequence tag with the formatted OL
       sequenceBlock.parentNode.replaceChild(seqList, sequenceBlock)
-    })
+    }, { selector: '.markdown-section sequence' })
   }
 
   var docsifySequence = function (hook) {

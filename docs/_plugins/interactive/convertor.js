@@ -820,12 +820,7 @@
     // -------------------------------------------------------------------------
 
     function processConvertors() {
-        const convertors = document.querySelectorAll('.markdown-section convertor')
-
-        convertors.forEach(container => {
-            // Skip if already processed
-            if (container.querySelector('.convertor-wrapper')) return
-
+        window.DocsifyUtils.processBlocks('convertor', container => {
             // Read attributes
             const from = container.getAttribute('from') || 'dec'
             const to = container.getAttribute('to') || 'bin'
@@ -843,7 +838,7 @@
 
             // Attach event listeners
             attachInputListeners(state, container)
-        })
+        }, { selector: '.markdown-section convertor' })
     }
 
     // -------------------------------------------------------------------------

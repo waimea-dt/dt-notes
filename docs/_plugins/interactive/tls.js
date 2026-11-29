@@ -623,9 +623,9 @@
             })
         }
 
-        document.querySelectorAll('.markdown-section tls').forEach(el => {
+        window.DocsifyUtils.processBlocks('tls', el => {
             mountTls(el)
-        })
+        }, { selector: '.markdown-section tls' })
     }
 
     const docsifyPlugin = function (hook) {

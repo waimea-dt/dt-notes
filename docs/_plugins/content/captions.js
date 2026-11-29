@@ -16,14 +16,8 @@
  */
 
 ;(function () {
-  const { resolveScope } = window.DocsifyUtils
-
-  function processCaptions(root) {
-    const scope = resolveScope(root)
-    const selector = scope === document ? '.markdown-section captioned' : 'captioned'
-    const captionBlocks = scope.querySelectorAll(selector)
-
-    captionBlocks.forEach((captionBlock) => {
+  function processCaptions() {
+    window.DocsifyUtils.processBlocks('captioned', (captionBlock) => {
       const img = captionBlock.querySelector('img')
       const video = captionBlock.querySelector('video')
       if (!img && !video) return
@@ -62,15 +56,11 @@
       }
 
       captionBlock.parentNode.replaceChild(figure, captionBlock)
-    })
+    }, { selector: '.markdown-section captioned' })
   }
 
   var docsifyCaptions = function (hook) {
-    // Docsify v5 doneEach may pass a lifecycle object instead of a DOM root.
-    // Call without arguments so processCaptions uses document scope safely.
-    hook.doneEach(function () {
-      processCaptions()
-    })
+    hook.doneEach(processCaptions)
   }
 
   window.DocsifyUtils.registerPlugin(docsifyCaptions)

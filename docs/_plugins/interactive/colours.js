@@ -902,13 +902,7 @@
         hook.afterEach(html => window.DocsifyUtils.closeSingleTags(html, 'colours'))
 
         hook.doneEach(function () {
-            const elements = document.querySelectorAll('colours')
-            elements.forEach(element => {
-                if (!element.dataset.initialized) {
-                    new ColourPickerVisualizer(element)
-                    element.dataset.initialized = 'true'
-                }
-            })
+            window.DocsifyUtils.processBlocks('colours', element => new ColourPickerVisualizer(element), { selector: 'colours' })
         })
     }
 

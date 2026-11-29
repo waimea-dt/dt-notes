@@ -14,9 +14,7 @@
  */
 
 ;(function () {
-    const { escapeHtml } = window.DocsifyUtils
-
-    const { resolveScope, clamp } = window.DocsifyUtils
+    const { escapeHtml, clamp } = window.DocsifyUtils
 
     const DEFAULT_ALT = 'Annotated image'
     const HOTSPOT_EVENTS_ACTIVATE = ['mouseenter', 'focus', 'click']
@@ -327,21 +325,12 @@
         }
     }
 
-    function processImgNotes(root) {
-        const scope = resolveScope(root)
-        const selector = scope === document ? '.markdown-section img-notes:not(.img-notes-initialized)' : 'img-notes:not(.img-notes-initialized)'
-        scope.querySelectorAll(selector).forEach((el) => {
-            el.classList.add('img-notes-initialized')
-
-            new ImgNotesWidget(el)
-        })
+    function processImgNotes() {
+        window.DocsifyUtils.processBlocks('img-notes', el => new ImgNotesWidget(el), { selector: '.markdown-section img-notes' })
     }
 
     function docsifyImgNotes(hook) {
-        // Docsify v5 doneEach may pass a lifecycle object instead of a DOM root.
-        hook.doneEach(function () {
-            processImgNotes()
-        })
+        hook.doneEach(processImgNotes)
     }
 
     window.DocsifyUtils.registerPlugin(docsifyImgNotes)

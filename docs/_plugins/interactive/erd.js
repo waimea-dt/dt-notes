@@ -797,8 +797,7 @@
      * Process ERD elements after Docsify renders the page
      */
     function processERD() {
-        const widgets = [...document.querySelectorAll('.markdown-section erd:not(.erd-initialized)')]
-        widgets.forEach(el => el.classList.add('erd-initialized'))
+        const widgets = window.DocsifyUtils.processBlocks('erd', () => {}, { selector: '.markdown-section erd' })
         window.DocsifyUtils.withLibraries(['codemirror'], widgets, el => new ERDComponent(el, takeSQL(el)))
     }
 

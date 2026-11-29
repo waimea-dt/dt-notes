@@ -56,13 +56,10 @@
 
     const docsifySiteSearch = function (hook, vm) {
         hook.doneEach(function () {
-            const boxes = document.querySelectorAll('.markdown-section site-search:not([data-ready])')
+            const boxes = window.DocsifyUtils.processBlocks('site-search', () => {}, { selector: '.markdown-section site-search' })
             if (!boxes.length) return
             const initial = document.querySelector('.markdown-section .not-found') ? wordsFromPath(vm.route.path) : ''
-            boxes.forEach(el => {
-                el.dataset.ready = ''
-                build(el, initial)
-            })
+            boxes.forEach(el => build(el, initial))
             window.DocsifyUtils.createLucideIcons()
         })
     }

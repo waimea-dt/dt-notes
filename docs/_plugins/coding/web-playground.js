@@ -583,14 +583,13 @@
 
         hook.doneEach(function () {
             const shown = []
-            document.querySelectorAll('web-playground:not([data-initialized])').forEach(el => {
-                el.dataset.initialized = 'true'
+            window.DocsifyUtils.processBlocks('web-playground', el => {
                 // Hidden playgrounds render nothing; their id=NAME blocks were already
                 // registered in beforeEach for use by later playgrounds.
                 if (!el.hasAttribute('hidden')) return shown.push(el)
                 el.innerHTML = ''
                 el.style.display = 'none'
-            })
+            }, { selector: 'web-playground' })
 
             // This page's blocks, kept now: the next page's beforeEach replaces them
             const blocks = hiddenBlocks

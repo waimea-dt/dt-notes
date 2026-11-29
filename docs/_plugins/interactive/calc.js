@@ -2088,12 +2088,7 @@
     // -------------------------------------------------------------------------
 
     function processCalculators() {
-        const calcElements = document.querySelectorAll('.markdown-section calculator')
-
-        calcElements.forEach(element => {
-            // Skip if already processed
-            if (element.querySelector('.calc-wrapper')) return
-
+        window.DocsifyUtils.processBlocks('calculator', element => {
             // Parse expression from element content
             const expression = element.textContent || ''
             const { value1, value2, op } = parseCalculatorExpression(expression)
@@ -2155,7 +2150,7 @@
                 populateImmediateState(state)
                 updateCalcUI(ui, state)
             }
-        })
+        }, { selector: '.markdown-section calculator' })
     }
 
     // -------------------------------------------------------------------------

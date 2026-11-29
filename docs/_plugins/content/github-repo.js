@@ -25,8 +25,6 @@
 
     const GITHUB_URL = 'https://github.com/'
 
-    const { resolveScope } = window.DocsifyUtils
-
     function buildPanel(tag) {
         const repo = (tag.getAttribute('repo') || '').trim()
         if (!repo) return null
@@ -56,19 +54,16 @@
         return panel
     }
 
-    function processGithubTags(root) {
-        const scope = resolveScope(root)
-        const selector = scope === document ? '.markdown-section github' : 'github'
-
-        scope.querySelectorAll(selector).forEach(tag => {
+    function processGithubTags() {
+        window.DocsifyUtils.processBlocks('github', tag => {
             const panel = buildPanel(tag)
             if (panel) tag.replaceWith(panel)
-        })
+        }, { selector: '.markdown-section github' })
     }
 
     const docsifyGithubRepo = function (hook) {
         hook.afterEach(html => window.DocsifyUtils.closeSingleTags(html, 'github'))
-        hook.doneEach(() => processGithubTags())
+        hook.doneEach(processGithubTags)
     }
 
     window.DocsifyUtils.registerPlugin(docsifyGithubRepo)

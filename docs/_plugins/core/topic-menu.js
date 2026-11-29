@@ -15,8 +15,6 @@
  */
 
 ; (function () {
-    const { resolveScope } = window.DocsifyUtils
-
     // If the item contains a link, wrap all its content in it so the whole item is clickable
     function wrapItemContentInLink(item) {
         removeHeadingAnchors(item)
@@ -49,12 +47,8 @@
         })
     }
 
-    function processMenu(root) {
-        const scope = resolveScope(root)
-        const selector = scope === document ? '.markdown-section menu' : 'menu'
-        const menuBlocks = scope.querySelectorAll(selector)
-
-        menuBlocks.forEach((menuBlock) => {
+    function processMenu() {
+        window.DocsifyUtils.processBlocks('menu', (menuBlock) => {
             // Get all direct children
             const children = Array.from(menuBlock.children)
             if (children.length === 0) return
@@ -90,13 +84,11 @@
 
             // Replace the menu tag with the formatted container
             menuBlock.parentNode.replaceChild(menuContainer, menuBlock)
-        })
+        }, { selector: '.markdown-section menu' })
     }
 
     var docsifyMenu = function (hook) {
-        hook.doneEach(function () {
-            processMenu()
-        })
+        hook.doneEach(processMenu)
     }
 
     window.DocsifyUtils.registerPlugin(docsifyMenu)

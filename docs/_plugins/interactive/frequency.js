@@ -342,9 +342,7 @@
     }
 
     function processFrequency() {
-        document.querySelectorAll('.markdown-section frequency:not(.frequency-initialized)').forEach(el => {
-            el.classList.add('frequency-initialized');
-
+        window.DocsifyUtils.processBlocks('frequency', el => {
             // Get text from stored data if available, otherwise from element
             const dataId = el.getAttribute('data-id');
             let text = '';
@@ -358,7 +356,7 @@
             const sort = el.getAttribute('sort') || DEFAULT_SORT;
             const headerConfig = window.DocsifyUtils.parseHeaderConfig(el);
             new FrequencyVisualizer(el, text, sort, headerConfig);
-        });
+        }, { selector: '.markdown-section frequency' });
     }
 
     // -------------------------------------------------------------------------

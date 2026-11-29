@@ -501,7 +501,7 @@
     // -------------------------------------------------------------------------
 
     function processModulus() {
-        document.querySelectorAll('.markdown-section modulus').forEach(el => {
+        window.DocsifyUtils.processBlocks('modulus', el => {
             const value = parseInt(el.getAttribute('value')) || 30
             const mod = parseInt(el.getAttribute('mod')) || 12
             const headerConfig = window.DocsifyUtils.parseHeaderConfig(el)
@@ -522,7 +522,7 @@
             el.appendChild(ui)
 
             new ModulusVisualizer(ui, value, mod)
-        })
+        }, { selector: '.markdown-section modulus' })
     }
 
     // Install plugin

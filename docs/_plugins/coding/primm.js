@@ -421,12 +421,7 @@
     }
 
     function processPrimm() {
-        const widgets = document.querySelectorAll('.markdown-section primm:not(.primm-initialized)')
-
-        widgets.forEach((el) => {
-            el.classList.add('primm-initialized')
-            new PrimmWidget(el)
-        })
+        window.DocsifyUtils.processBlocks('primm', el => new PrimmWidget(el), { selector: '.markdown-section primm' })
     }
 
     function docsifyPrimm(hook) {

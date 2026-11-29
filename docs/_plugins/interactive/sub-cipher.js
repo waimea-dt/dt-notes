@@ -528,9 +528,7 @@
     }
 
     function processSubCipher() {
-        document.querySelectorAll('.markdown-section sub-cipher:not(.sub-cipher-initialized)').forEach(el => {
-            el.classList.add('sub-cipher-initialized');
-
+        window.DocsifyUtils.processBlocks('sub-cipher', el => {
             // Get text from stored data if available
             const dataId = el.getAttribute('data-id');
             let text = '';
@@ -547,7 +545,7 @@
             const isDecrypt = el.hasAttribute('decrypt');
 
             new SubCipherVisualizer(el, scheme, key, text, showFrequency, isDecrypt);
-        });
+        }, { selector: '.markdown-section sub-cipher' });
     }
 
     // -------------------------------------------------------------------------

@@ -21,14 +21,9 @@
   const FOCUS_MARKER = '!! '
   const { extractMarker } = window.DocsifyUtils
 
-  const { resolveScope } = window.DocsifyUtils
 
-  function processHierarchies(root) {
-    const scope = resolveScope(root)
-    const selector = scope === document ? '.markdown-section hierarchy' : 'hierarchy'
-    const hierarchyBlocks = scope.querySelectorAll(selector)
-
-    hierarchyBlocks.forEach((hierarchyBlock) => {
+  function processHierarchies() {
+    window.DocsifyUtils.processBlocks('hierarchy', (hierarchyBlock) => {
       // Find the UL element inside the hierarchy tag
       const hierarchyList = hierarchyBlock.querySelector('ul')
       if (!hierarchyList) return
@@ -74,7 +69,7 @@
 
       // Replace the hierarchy tag with the wrapped hierarchy
       hierarchyBlock.parentNode.replaceChild(scrollWrapper, hierarchyBlock)
-    })
+    }, { selector: '.markdown-section hierarchy' })
   }
 
   const docsifyHierarchies = function (hook) {

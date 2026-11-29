@@ -184,7 +184,7 @@
     // -------------------------------------------------------------------------
 
     function processHashers() {
-        document.querySelectorAll('.markdown-section hasher').forEach(el => {
+        window.DocsifyUtils.processBlocks('hasher', el => {
             const initialValue = el.getAttribute('value') ?? 'hello'
             const saltAttr     = el.getAttribute('salted')  // null | '' | 'true' | 'false'
             const saltMode     = saltAttr === null ? null : saltAttr === 'false' ? false : true
@@ -285,7 +285,7 @@
                     setTimeout(() => { copyBtn.textContent = 'Copy' }, 1500)
                 })
             })
-        })
+        }, { selector: '.markdown-section hasher' })
     }
 
     const docsifyHasher = function (hook) {

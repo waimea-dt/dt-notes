@@ -42,19 +42,13 @@
  */
 
 ;(function () {
-  const { resolveScope } = window.DocsifyUtils
-
   const LEFT_MARKER = 'Left: '
   const RIGHT_MARKER = 'Right: '
   const MIDDLE_MARKER = 'Middle: '
   const REQUEST_MARKER = 'Requests:'
 
-  function processRequests(root) {
-    const scope = resolveScope(root)
-    const selector = scope === document ? '.markdown-section requests' : 'requests'
-    const requestBlocks = scope.querySelectorAll(selector)
-
-    requestBlocks.forEach((requestBlock) => {
+  function processRequests() {
+    window.DocsifyUtils.processBlocks('requests', (requestBlock) => {
       // Find the UL element inside
       const list = requestBlock.querySelector('ul')
       if (!list) return
@@ -340,7 +334,7 @@
 
       // Replace the requests tag with the formatted sequence
       requestBlock.parentNode.replaceChild(sequence, requestBlock)
-    })
+    }, { selector: '.markdown-section requests' })
   }
 
   var docsifyRequests = function (hook) {

@@ -45,7 +45,6 @@
  *   withLibraries(names, els, init)     - Load libraries, then init each element still on the page
  *   createEditor(place, mode, options)  - Create a CodeMirror editor with the site's shared settings
  *                                         (after loadLibrary('codemirror'))
- *   resolveScope(root)                  - Use root if it is a queryable node, else document
  *   parseHeaderConfig(el, defaults)     - Parse header/title/sub-title attributes from a plugin element
  *   addSwipeSupport(el, handlers, ign)  - Touch swipes { left, right, up, down } and doubleTap (tap or click)
  *   preventSwipeNavigation(el)          - Stop sideways swipes over el going back / forward in history
@@ -750,17 +749,6 @@
     }
 
     // -------------------------------------------------------------------------
-    // DOM scope
-    // -------------------------------------------------------------------------
-
-    /**
-     * Plugins can process a given root (e.g. a slide or PRIMM section) or the whole page.
-     */
-    function resolveScope(root) {
-        return root && typeof root.querySelectorAll === 'function' ? root : document
-    }
-
-    // -------------------------------------------------------------------------
     // Gestures
     // -------------------------------------------------------------------------
 
@@ -1011,7 +999,6 @@
         playbackOptions,
         playWhileOnScreen,
         createEditor,
-        resolveScope,
         parseHeaderConfig,
         addSwipeSupport,
         preventSwipeNavigation,

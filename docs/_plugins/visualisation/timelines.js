@@ -22,15 +22,10 @@
  */
 
 ;(function () {
-  const { resolveScope } = window.DocsifyUtils
   const MEDIA_SELECTOR = 'svg, img, figure, [data-lucide]'
 
-  function processTimelines(root) {
-    const scope = resolveScope(root)
-    const selector = scope === document ? '.markdown-section timeline' : 'timeline'
-    const timelineBlocks = scope.querySelectorAll(selector)
-
-    timelineBlocks.forEach((timelineBlock) => {
+  function processTimelines() {
+    window.DocsifyUtils.processBlocks('timeline', (timelineBlock) => {
       // Find the UL element inside the timeline tag
       const list = timelineBlock.querySelector('ul')
       if (!list) return
@@ -132,7 +127,7 @@
 
       // Replace the timeline tag with the formatted DL
       timelineBlock.parentNode.replaceChild(dl, timelineBlock)
-    })
+    }, { selector: '.markdown-section timeline' })
   }
 
   var docsifyTimeline = function (hook) {

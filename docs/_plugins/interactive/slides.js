@@ -247,11 +247,11 @@
   function initDecks() {
     if (isReceiver) document.documentElement.classList.add('slides-receiver')
 
-    const decks = [...document.querySelectorAll('.reveal.docsify-slide-deck:not([data-initialized])')]
+    const decks = window.DocsifyUtils.processBlocks('slide-deck', () => {}, { selector: '.reveal.docsify-slide-deck' })
       .filter((deck) => !isReceiver || deck.id === receiverDeckId)
     if (!decks.length) return
 
-    // Mark now so a repeat doneEach doesn't queue the same decks while reveal.js downloads
+    // data-initialized marks the decks that start: the speaker preview shows only those, and cleanup finds them
     decks.forEach((deck) => {
       deck.setAttribute('data-initialized', 'true')
       followPreview(deck)

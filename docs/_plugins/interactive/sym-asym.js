@@ -688,7 +688,7 @@
     // -------------------------------------------------------------------------
 
     function processSymAsym() {
-        document.querySelectorAll('.markdown-section sym-asym').forEach(el => {
+        window.DocsifyUtils.processBlocks('sym-asym', el => {
             const mode = el.getAttribute('mode') || 'symmetric'
             const message = el.getAttribute('message') || 'Hello, Bob!'
             const showIntercept = el.hasAttribute('intercept')
@@ -703,7 +703,7 @@
             el.appendChild(buildUI(mode, message, showIntercept, showInterceptKey))
 
             new SymAsymAnimation(el, mode, message, showIntercept, showInterceptKey)
-        })
+        }, { selector: '.markdown-section sym-asym' })
     }
 
     const docsifySymAsym = function (hook) {

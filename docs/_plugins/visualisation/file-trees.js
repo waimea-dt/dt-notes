@@ -23,9 +23,7 @@
   const { extractMarker } = window.DocsifyUtils
 
   function processFileTrees() {
-    const fileTreeBlocks = document.querySelectorAll('.markdown-section filetree')
-
-    fileTreeBlocks.forEach((fileTreeBlock) => {
+    window.DocsifyUtils.processBlocks('filetree', (fileTreeBlock) => {
       // Find the UL element inside the file-tree tag
       const fileList = fileTreeBlock.querySelector('ul')
       if (!fileList) return
@@ -93,7 +91,7 @@
 
       // Replace the file-tree tag with the formatted UL
       fileTreeBlock.parentNode.replaceChild(fileList, fileTreeBlock)
-    })
+    }, { selector: '.markdown-section filetree' })
   }
 
   const docsifyFileTree = function (hook) {

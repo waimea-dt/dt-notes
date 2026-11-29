@@ -26,14 +26,14 @@
         return normalized
     }
 
-    function applyLineHighlights(root = document) {
+    function applyLineHighlights() {
         const highlightLines = window.Prism?.plugins?.lineHighlight?.highlightLines
         if (typeof highlightLines !== 'function') return
 
-        root.querySelectorAll('.markdown-section pre[data-line]').forEach(pre => {
+        window.DocsifyUtils.processBlocks('line-highlight', pre => {
             const mutateDom = highlightLines(pre)
             if (typeof mutateDom === 'function') mutateDom()
-        })
+        }, { selector: '.markdown-section pre[data-line]' })
     }
 
     const docsifyPrismLineHighlight = function (hook) {
@@ -55,7 +55,7 @@
         })
 
         hook.doneEach(function () {
-            applyLineHighlights(document)
+            applyLineHighlights()
         })
     }
 

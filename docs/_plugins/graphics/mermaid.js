@@ -87,8 +87,8 @@
         })
 
         hook.doneEach(function () {
-            const diagrams = [...document.querySelectorAll('.markdown-section .mermaid')].filter(el => !sources.has(el))
-            diagrams.forEach(el => sources.set(el, el.textContent.trim()))
+            // sources keeps each diagram's text so a theme change can re-render it
+            const diagrams = window.DocsifyUtils.processBlocks('mermaid', el => sources.set(el, el.textContent.trim()), { selector: '.markdown-section .mermaid' })
             renderAll(diagrams)
         })
     }

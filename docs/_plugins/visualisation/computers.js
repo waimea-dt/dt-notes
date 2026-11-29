@@ -14,8 +14,6 @@
 
 ;(function () {
 
-    const { resolveScope } = window.DocsifyUtils
-
     // -------------------------------------------------------------------------
     // SVG Cache and Loading
     // -------------------------------------------------------------------------
@@ -46,16 +44,8 @@
     // Main Processing Function
     // -------------------------------------------------------------------------
 
-    async function processComputers(root) {
-        const scope = resolveScope(root)
-        const computers = scope.querySelectorAll('computer')
-
-        if (computers.length === 0) {
-            return
-        }
-
-        // Process all computers
-        const promises = Array.from(computers).map(async (computer) => {
+    function processComputers() {
+        window.DocsifyUtils.processBlocks('computer', async (computer) => {
             // Skip if already processed
             if (computer.querySelector('.computer-screen-content')) {
                 return
@@ -102,9 +92,7 @@
             contentWrapper.innerHTML = originalContent
 
             computer.appendChild(contentWrapper)
-        })
-
-        await Promise.all(promises)
+        }, { selector: 'computer' })
     }
 
     // -------------------------------------------------------------------------

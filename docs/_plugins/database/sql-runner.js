@@ -213,11 +213,9 @@
         })
 
         hook.doneEach(function () {
-            const snippets = [...document.querySelectorAll('codapi-snippet[sandbox="sqlite"][editor="external"]:not([data-initialized])')]
-            if (!snippets.length) return
-
             // Marked now so a repeat doneEach doesn't queue the same snippets while the libraries load
-            snippets.forEach(snippet => { snippet.dataset.initialized = 'true' })
+            const snippets = window.DocsifyUtils.processBlocks('sql-runner', () => {}, { selector: 'codapi-snippet[sandbox="sqlite"][editor="external"]' })
+            if (!snippets.length) return
 
             window.DocsifyUtils.withLibraries(['codemirror', 'codapi'], snippets, initSnippet)
         })

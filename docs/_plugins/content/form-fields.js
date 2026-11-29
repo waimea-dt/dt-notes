@@ -41,9 +41,9 @@
 
         // Saved answers are restored here (see core/persist.js)
         hook.doneEach(function () {
-            document.querySelectorAll('[data-form-field]').forEach(el => {
+            window.DocsifyUtils.processBlocks('form-field', el => {
                 window.DocsifyPersist?.bindField(el, el.dataset.formField)
-            })
+            }, { selector: '[data-form-field]' })
         })
     }
 
