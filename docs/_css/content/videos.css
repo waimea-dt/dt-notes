@@ -1,6 +1,13 @@
-/** Video Embeds
+/** Video Embeds (content/videos.js)
  * Styling for embedded YouTube videos
+ *
+ * Scope:    .markdown-section iframe.video.youtube, .markdown-section
+ *           .playlist-grid-container
+ * Vars:     --video-thumb-back-color, --video-thumb-text-color,
+ *           --video-thumb-text-hover-color, --video-thumb-border-color,
+ *           --video-thumb-hover-color, … (6 in all)
  */
+
 .markdown-section iframe.video.youtube {
     display: block;
     margin: var(--margin-block) auto;

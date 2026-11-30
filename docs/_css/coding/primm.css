@@ -1,6 +1,10 @@
-/**
- * PRIMM Predict & Run Widget
+/** PRIMM Predict & Run Widget (coding/primm.js)
  * Interactive code prediction and execution learning tool
+ *
+ * Scope:    .markdown-section primm
+ * Features: Code Display Section, Prediction Section, Action Buttons
+ * Vars:     --primm-text, --primm-code-bg, --primm-code-border, --primm-prediction-bg,
+ *           --primm-prediction-border
  */
 
 .markdown-section primm {

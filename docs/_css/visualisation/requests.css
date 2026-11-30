@@ -1,5 +1,12 @@
-/** HTTP Request Sequence
+/** HTTP Request Sequence (visualisation/requests.js)
  * Visual representation of client-server communication flows
+ *
+ * Scope:    .markdown-section .request-sequence
+ * Features: Container, Endpoints, Vertical layout styling, Horizontal layout adjustments,
+ *           Requests lists, Message items
+ * Vars:     --requests-end-point-color1, --requests-end-point-color2,
+ *           --requests-end-point-color3, --requests-end-point-back-color,
+ *           --requests-border-color, … (16 in all)
  */
 
 /* Container */

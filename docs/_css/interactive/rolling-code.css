@@ -1,8 +1,9 @@
-/**
- * rolling-code.css - Rolling Code Plugin Specific Styles
- *
+/** Rolling Code Plugin Specific Styles (interactive/rolling-code.js)
  * Shared exchange layout and animations are in exchange-core.css.
- * This file contains only rolling-code specific styling.
+ *
+ * Scope:    .markdown-section rolling-code
+ * Vars:     --rc-chip-bg, --rc-chip-border, --rc-code-bg
+ * Notes:    This file contains only rolling-code specific styling.
  */
 
 .markdown-section rolling-code {

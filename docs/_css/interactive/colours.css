@@ -1,6 +1,11 @@
-/* =============================================================================
-   Colours - Interactive Colour Scheme Designer
-   ============================================================================= */
+/** Colours (interactive/colours.js)
+ * Interactive Colour Scheme Designer
+ *
+ * Scope:    .markdown-section colours
+ * Vars:     --cp-border-hover, --cp-label-color, --cp-input-bg, --cp-input-border,
+ *           --cp-shadow-sm, … (7 in all)
+ * Gotchas:  1× !important is on an interactive state, not yet tested without it
+ */
 
 .markdown-section colours {
 

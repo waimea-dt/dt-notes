@@ -1,8 +1,14 @@
 /** Mermaid Diagram Theme
- * Styles for the inside of Mermaid's SVGs. NOT linked in index.html: graphics/mermaid.js
- * fetches this file and passes it to Mermaid as `themeCSS`. Mermaid prefixes every rule with
- * the diagram's id and places it after its own styles, so these win without !important.
- * Colours come from the --mermaid-* vars set on .mermaid in mermaid.css (inherited by the SVG).
+ * Styles for the inside of Mermaid's SVGs. NOT linked in index.html:
+ * graphics/mermaid.js
+ *
+ * Scope:    .error-icon, .error-text, .marker, …
+ * Features: Error icons, Markers, Flowchart nodes, Terminators (start/end), Decisions, Join
+ *           points
+ * Gotchas:  not linked in index.html (see Notes)
+ * Notes:    fetches this file and passes it to Mermaid as `themeCSS`. Mermaid prefixes every rule with
+ *           the diagram's id and places it after its own styles, so these win without !important.
+ *           Colours come from the --mermaid-* vars set on .mermaid in mermaid.css (inherited by the SVG).
  */
 
 /* Error icons */

@@ -1,6 +1,12 @@
-/* =============================================================================
-   Trace Table Visualizer - Variable state tracing for Python code
-   ============================================================================= */
+/** Trace Table Visualizer (interactive/trace-table.js)
+ * Python variable trace visualiser for Docsify pages.
+ *
+ * Scope:    .markdown-section .trace-table-container
+ * Features: Progressive row reveal when stepping
+ * Vars:     --trace-bg-code, --trace-muted, --trace-bg-table, --trace-bg-table-line,
+ *           --trace-value-color, … (9 in all)
+ * Gotchas:  4× !important are on interactive states, not yet tested without them
+ */
 
 .markdown-section .trace-table-container {
 

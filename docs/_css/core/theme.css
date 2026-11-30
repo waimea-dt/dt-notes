@@ -1,13 +1,21 @@
 /** Global Theme
- * Design tokens, color system, typography, spacing, and base element styling
+ * Design tokens for the whole site, plus base element styling for page content
  *
- * Single source of truth: plugins use these tokens directly - no plugin-prefixed
- * copies (e.g. --x-gap-small). Docsify's own variables are set here on :root.
- *   Colour   --color-*, --theme-color(-N), --secondary-color(-N), --palette-color-N,
- *            --color-on-fill (text on fills), --shadow-color (shadows / overlays)
- *   Size     --font-size-xxs/xs/s/m/l/xl/xxl (Docsify names + xxs), --space-xxxs/xxs/xs/s/m/l/xl
- *   Shape    --border-radius-xs/s, --border-radius, --box-shadow(-small/-large)
- *   Plugins  --plugin-wrapper-*, --plugin-panel-*, --plugin-header-*, --butt-*
+ * Scope:    :root (tokens, dark by default), :root[data-theme="light"], .markdown-section
+ * Features: Colours and their shades, typography, spacing, radii and shadows, plugin
+ *           building blocks (wrapper, panel, header, buttons), headings, paragraphs, lists,
+ *           images, blockquotes, rules
+ * Vars:     Colour   --color-*, --theme-color(-N), --secondary-color(-N), --palette-color-N,
+ *                    --color-on-fill (text on fills), --shadow-color (shadows / overlays)
+ *           Size     --font-size-xxs/xs/s/m/l/xl/xxl (Docsify names + xxs),
+ *                    --space-xxxs/xxs/xs/s/m/l/xl
+ *           Shape    --border-radius-xs/s, --border-radius, --box-shadow(-small/-large)
+ *           Plugins  --plugin-wrapper-*, --plugin-panel-*, --plugin-header-*, --butt-*
+ * Gotchas:  Single source of truth: plugins use these tokens directly - no plugin-prefixed
+ *           copies (e.g. --x-gap-small) and no local redefinitions.
+ *           Docsify's own variables (--color-bg, --font-size-*, --sidebar-*...) are set here
+ *           on :root; Docsify derives its --color-mono-N and --theme-color-N shades from them.
+ *           Headings use @scope (.markdown-section) to (.reveal) so they stop at slide decks.
  */
 
 /* Base colors */

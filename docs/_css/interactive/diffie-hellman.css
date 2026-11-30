@@ -1,11 +1,15 @@
-/**
- * diffie-hellman.css - Diffie-Hellman Plugin Specific Styles
+/** Diffie-Hellman Plugin Specific Styles (interactive/diffie-hellman.js)
+ * Common exchange patterns (grid, arrows, eve, footer, buttons) are in
+ * exchange-core.css
  *
- * Common exchange patterns (grid, arrows, eve, footer, buttons) are in exchange-core.css
- * This file contains only diffie-hellman specific styling:
- *   - Color swatch components (color mixing mode)
- *   - Calculation/formula displays (modular arithmetic)
- *   - Public/private/shared key badges
+ * Scope:    .markdown-section diffie-hellman
+ * Features: DH-specific design tokens
+ * Vars:     --dh-swatch-color, --dh-formula-bg, --dh-swatch-color-text,
+ *           --dh-swatch-color-border
+ * Notes:    This file contains only diffie-hellman specific styling:
+ *             - Color swatch components (color mixing mode)
+ *             - Calculation/formula displays (modular arithmetic)
+ *             - Public/private/shared key badges
  */
 
 .markdown-section diffie-hellman {

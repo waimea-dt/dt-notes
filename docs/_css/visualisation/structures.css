@@ -1,5 +1,12 @@
-/** Data Structures
+/** Data Structures (visualisation/structures.js)
  * Visual representation of arrays, linked lists, trees, and other data structures
+ *
+ * Scope:    .markdown-section .structure
+ * Features: Container, Structure items, Headings - positioned absolutely at top, Items
+ *           without paragraphs (just heading), Notes (non-first paragraphs), Top-level
+ *           items
+ * Vars:     --structure-outer-color, --structure-color-1, --structure-color-2,
+ *           --structure-color-3, --structure-color-4, … (18 in all)
  */
 
 /* Container */

@@ -1,6 +1,9 @@
-/**
- * Hash Demo
+/** Hash Demo (interactive/hasher.js)
  * Interactive SHA-256 hashing visualisation
+ *
+ * Scope:    .markdown-section hasher
+ * Vars:     --hasher-accent, --hasher-output-accent, --hasher-label-color,
+ *           --hasher-label-note-color, --hasher-empty-color, … (13 in all)
  */
 
 .markdown-section hasher {

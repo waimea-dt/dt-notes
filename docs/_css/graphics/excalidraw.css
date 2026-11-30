@@ -1,4 +1,8 @@
-/* Excalidraw block styles */
+/** Excalidraw block styles (graphics/excalidraw.js)
+ * Renders .excalidraw scene files as SVG images.
+ *
+ * Scope:    .markdown-section excalidraw
+ */
 
 .markdown-section excalidraw {
     display: block;

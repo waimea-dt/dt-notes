@@ -1,5 +1,12 @@
 /** Code Syntax Highlighting
  * Color scheme and styling for inline code and code blocks
+ *
+ * Scope:    :root, .markdown-section code[class*="language-"], .markdown-section
+ *           pre[class*="language-"], …
+ * Features: Editor UI, Block and inline code containers, Text selection, Token
+ *           highlighting, General, Code line highlighting
+ * Gotchas:  3× !important beat Docsify core's own !important code-block rules
+ *            1× !important is needed: the page changes without it
  */
 
 :root {

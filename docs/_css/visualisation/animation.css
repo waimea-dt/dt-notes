@@ -1,5 +1,11 @@
-/** Animation
+/** Animation (visualisation/animation.js)
  * Step-by-step animated SVG explanations (<animation> blocks)
+ *
+ * Scope:    .markdown-section .animation
+ * Features: Title (the step 1 `#`), Drawing, Callout: a speech bubble pointing at a shape,
+ *           Teacher notes, Errors and debug warnings
+ * Vars:     --anim-bg, --anim-fg, --anim-accent, --anim-muted, --anim-faint, … (10 in all)
+ * Gotchas:  1× !important is needed: the page changes without it
  */
 
 .markdown-section .animation {

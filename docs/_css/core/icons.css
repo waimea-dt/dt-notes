@@ -1,6 +1,10 @@
 /** Icon Sizing
  * Size utilities for Lucide icons and simple-icons
+ *
+ * Scope:    .lucide.icon, i.si::before
+ * Vars:     --icon-size
  */
+
 .lucide.icon,
 i.si::before {
     --icon-size: 1.2em;

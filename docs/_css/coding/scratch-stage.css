@@ -1,6 +1,14 @@
-/** Scratch Stage
+/** Scratch Stage (coding/scratch-stage.js)
  * Visual stage representation for Scratch demos
+ *
+ * Scope:    :is(.markdown-section pre[data-lang="scratch-stage"])
+ * Features: Stage item defaults, Container styling, Hide comments, Stage container
+ * Vars:     --stage-back-color, --stage-border-color, --stage-info-back-color,
+ *           --stage-move-back-color, --stage-look-back-color, … (26 in all)
+ * Gotchas:  1× !important beats Docsify core's own !important code-block rule
+ *            2× !important are needed: the page changes without them
  */
+
 :is(.markdown-section pre[data-lang="scratch-stage"]) {
     --stage-back-color:          #eceff1;
     --stage-border-color:        var(--color-mono-4);

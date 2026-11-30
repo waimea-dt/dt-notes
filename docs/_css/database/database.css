@@ -1,6 +1,14 @@
-/** Database Visualizations
+/** Database Visualizations (database/database.js)
  * Schema tables, data tables, and relationship diagrams
+ *
+ * Scope:    .db-data-wrapper, .db-schema-wrapper, .db-relationship, …
+ * Features: Scroll container, Scroll wrappers, Tables, Focussed, Schema-specific styles,
+ *           Overflow: hidden;
+ * Vars:     --schema-back-color, --table-row-alt-bg, --schema-table-color,
+ *           --schema-table-color1, --schema-table-color2, … (43 in all)
+ * Gotchas:  3× !important are on interactive states, not yet tested without them
  */
+
 .db-data-wrapper,
 .db-schema-wrapper,
 .db-relationship {

@@ -1,6 +1,11 @@
-/* =============================================================================
-   Frequency Analyzer - Text letter frequency visualizer
-   ============================================================================= */
+/** Frequency Analyzer (interactive/frequency.js)
+ * Text frequency analysis visualizer
+ *
+ * Scope:    :root, .markdown-section frequency, .markdown-section .frequency-chart
+ * Vars:     --frequency-accent, --frequency-bg-stat, --frequency-label-color,
+ *           --frequency-value-color, --frequency-muted, … (13 in all)
+ */
+
 :root {
     /* Default accent colour - can be overridden */
     --frequency-accent: var(--theme-color);

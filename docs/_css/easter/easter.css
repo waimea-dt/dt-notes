@@ -1,3 +1,15 @@
+/** Easter (easter/easter.js)
+ * Secret codes that unlock themes, sounds and visual effects.
+ *
+ * Scope:    :root[data-theme="candy"], :root[data-theme="90s"], :root[data-theme="retro"],
+ *           …
+ * Features: Code, Sidebar, Pastel images, Plugin containers, Gravity
+ *           ----------------------------------------, Image overlay
+ *           -----------------------------------
+ * Vars:     --strong-font-weight, --tertiary-color, --sidebar-bg,
+ *           --flash-question-back-color, --border-color, … (20 in all)
+ */
+
 :root[data-theme="candy"] {
     color-scheme: light;
 

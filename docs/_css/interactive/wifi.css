@@ -1,13 +1,17 @@
-/**
- * wifi.css - Wi-Fi Authentication Handshake Plugin Styles
+/** Wi-Fi Authentication Handshake Plugin Styles (interactive/wifi.js)
+ * Common exchange patterns (grid, arrows, eve, footer, buttons) are in
+ * exchange-core.css.
  *
- * Common exchange patterns (grid, arrows, eve, footer, buttons) are in exchange-core.css.
- * This file contains only wifi-specific styling:
- *   - Network info / SSID header badge
- *   - Security badge variants (WPA2 / WPA3)
- *   - Nonce / key display styles
- *   - Formula rendering
- *   - Session-established banner
+ * Scope:    .markdown-section wifi
+ * Features: Network Info (Header), Formula Lines, Key Display, Session Banner
+ * Vars:     --wifi-func-color, --wifi-banner-bg, --wifi-banner-border, --wifi-wpa2-color,
+ *           --wifi-wpa3-color
+ * Notes:    This file contains only wifi-specific styling:
+ *             - Network info / SSID header badge
+ *             - Security badge variants (WPA2 / WPA3)
+ *             - Nonce / key display styles
+ *             - Formula rendering
+ *             - Session-established banner
  */
 
 .markdown-section wifi {

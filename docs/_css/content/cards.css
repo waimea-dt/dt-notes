@@ -1,6 +1,10 @@
-/**
- * Card Grid System
+/** Card Grid System (content/cards.js)
  * Responsive grid layout for card components with hover effects
+ *
+ * Scope:    .markdown-section .cards-container
+ * Features: Narrow variant - smaller minimum width, Full width variant - single column,
+ *           Individual card styling
+ * Vars:     --card-back-color, --card-border-color, --card-min-width
  */
 
 .markdown-section .cards-container {

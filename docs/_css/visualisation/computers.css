@@ -1,5 +1,15 @@
-/** Computer Displays
+/** Computer Displays (visualisation/computers.js)
  * SVG-based computer screen visualizations
+ *
+ * Scope:    .markdown-section[data-computer-page], .markdown-section computer
+ * Features: Text colors for different screen types, SVG frame fills the container, Content
+ *           wrapper overlays the screen area, Type: desktop / simple, Type: window, Type:
+ *           laptop
+ * Vars:     --computer-text-color-norm, --computer-text-color-inv,
+ *           --computer-text-color--vintage, --computer-text-color,
+ *           --computer-text-inv-color
+ * Gotchas:  2× !important beat Docsify core's own !important code-block rules
+ *            3× !important beat code.css's code-block rules
  */
 
 /* data-computer-page is set by computers.js on a page that is one computer plus a script */

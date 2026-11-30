@@ -1,6 +1,9 @@
-/** Figure Captions
+/** Figure Captions (content/captions.js)
  * Styling for images with captions
+ *
+ * Scope:    .markdown-section figure
  */
+
 .markdown-section figure {
     margin: var(--margin-block) auto;
     width: fit-content;

@@ -1,6 +1,10 @@
-/** Site Search
+/** Site Search (core/site-search.js)
  * In-page search box (<site-search>) and the 404 page layout
+ *
+ * Scope:    .markdown-section site-search, .markdown-section .site-search,
+ *           .markdown-section .not-found
  */
+
 .markdown-section site-search {
     display: block;
     margin: var(--margin-block) auto;

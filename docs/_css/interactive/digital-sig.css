@@ -1,14 +1,19 @@
-/**
- * digital-sig.css - Digital Signature Plugin Styles
+/** Digital Signature Plugin Styles (interactive/digital-sig.js)
+ * Common exchange patterns (grid, arrows, eve, footer, buttons) are in
+ * exchange-core.css.
  *
- * Common exchange patterns (grid, arrows, eve, footer, buttons) are in exchange-core.css.
- * This file contains only digital-sig specific styling:
- *   - Header filename badge + tamper badge
- *   - Formula display lines
- *   - Hash / key monospace value display
- *   - File content display
- *   - Compare label (match / mismatch)
- *   - Invalid verdict colour
+ * Scope:    .markdown-section digital-sig
+ * Features: Header Badge, Formula Lines, Value Display, Public key second row, Compare
+ *           label, Invalid verdict group
+ * Vars:     --ds-func-color, --ds-hash-bg, --ds-key-bg, --ds-content-bg, --ds-tamper-color,
+ *           … (8 in all)
+ * Notes:    This file contains only digital-sig specific styling:
+ *             - Header filename badge + tamper badge
+ *             - Formula display lines
+ *             - Hash / key monospace value display
+ *             - File content display
+ *             - Compare label (match / mismatch)
+ *             - Invalid verdict colour
  */
 
 .markdown-section digital-sig {

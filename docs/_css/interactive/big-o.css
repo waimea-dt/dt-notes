@@ -1,6 +1,9 @@
-/**
- * Big-O Algorithm Complexity Explorer
+/** Big-O Algorithm Complexity Explorer (interactive/big-o.js)
  * Interactive comparison of algorithm complexities across different N values
+ *
+ * Scope:    .markdown-section big-o
+ * Vars:     --bigo-bg, --bigo-border, --bigo-border-high, --bigo-card-bg,
+ *           --bigo-card-hover, … (14 in all)
  */
 
 .markdown-section big-o {

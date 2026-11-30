@@ -1,6 +1,11 @@
-/* =============================================================================
-   Substitution Cipher - Interactive Caesar & Vigenère cipher visualizer
-   ============================================================================= */
+/** Substitution Cipher (interactive/sub-cipher.js)
+ * Interactive substitution cipher visualizer
+ *
+ * Scope:    .markdown-section sub-cipher, .sub-cipher-wrapper
+ * Vars:     --sub-cipher-accent, --sub-cipher-secondary, --sub-cipher-bg,
+ *           --sub-cipher-bg-header, --sub-cipher-bg-textarea, … (23 in all)
+ * Gotchas:  1× !important is needed: the page changes without it
+ */
 
 /* ---- Design tokens ---- */
 .markdown-section sub-cipher {

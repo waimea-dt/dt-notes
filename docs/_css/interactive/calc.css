@@ -1,7 +1,15 @@
-/**
- * Binary Calculator
+/** Binary Calculator (interactive/calc.js)
  * Interactive visualization for binary arithmetic and bitwise operations
- * Displays numbers in vertical stack notation like traditional arithmetic
+ *
+ * Scope:    .markdown-section calculator
+ * Features: Header with operation display, Input fields, Animation toggle, Overflow and
+ *           undercarry placeholder columns, Active digit during animation, Error state
+ *           during animation
+ * Vars:     --operand1-color, --operand2-color, --plus-one-color, --result-color,
+ *           --operation-color, … (33 in all)
+ * Gotchas:  2× !important are needed: the page changes without them
+ *            em on purpose: spacing scales with the widget's responsive font size
+ * Notes:    Displays numbers in vertical stack notation like traditional arithmetic
  */
 
 .markdown-section calculator {

@@ -1,3 +1,11 @@
+/** Img Notes (content/img-notes.js)
+ * Renders <img-notes> blocks as image annotations with tooltips.
+ *
+ * Scope:    .markdown-section img-notes
+ * Vars:     --img-notes-margin, --img-notes-border, --img-notes-stage-bg,
+ *           --img-notes-stage-shadow, --img-notes-accent, … (24 in all)
+ */
+
 .markdown-section img-notes {
     /* ---- Design tokens ---- */
     --img-notes-margin:                 var(--margin-block);

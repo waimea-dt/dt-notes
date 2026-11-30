@@ -1,6 +1,11 @@
-/** Theme Toggle
+/** Theme Toggle (core/theme-toggle.js)
  * Light/dark mode toggle button, fixed to the top-right corner of the sidebar
+ *
+ * Scope:    :is(.sidebar) .theme-toggle-button
+ * Vars:     --theme-toggle-color, --theme-toggle-color-bg, --theme-toggle-color-bg-hover,
+ *           --theme-toggle-color-sun, --theme-toggle-color-moon, … (6 in all)
  */
+
 :is(.sidebar) .theme-toggle-button {
     --theme-toggle-color:           var(--color-mono-5);
     --theme-toggle-color-bg:        var(--color-mono-2);

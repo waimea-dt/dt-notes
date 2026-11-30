@@ -1,6 +1,14 @@
-/** Scratch Blocks
+/** Scratch Blocks (coding/scratch-blocks.js)
  * Visual styling for scratchblocks library output
+ *
+ * Scope:    .markdown-section
+ * Features: Inline blocks, Block code, Comment text color override for scratchblocks
+ * Vars:     --scratch-comment-text, --scratch-grey-fill, --scratch-grey-stroke
+ * Gotchas:  2× !important beat Docsify core's own !important code-block rules
+ *            4× !important are needed: the page changes without them
+ *            some colours are a deliberately fixed look (named vars, not themed)
  */
+
 .markdown-section {
     /* Fixed look: Scratch's own block colours, not themed */
     --scratch-comment-text: #333;

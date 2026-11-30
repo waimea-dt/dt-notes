@@ -1,4 +1,9 @@
-/* Responses for user input (e.g. in PRIMM I phase) */
+/** Form Fields (content/form-fields.js)
+ * Single-tag shortcuts for common answer fields, e.g. responses in the PRIMM "Investigate" phase
+ *
+ * Scope:    .markdown-section
+ * Vars:     --form-element-border-color
+ */
 
 .markdown-section {
     textarea.response,

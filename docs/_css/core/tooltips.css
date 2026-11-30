@@ -1,8 +1,13 @@
-/*
- * Tooltip box is a single shared element moved to <body> by tooltips.js
- * so it can never be clipped by, or add scrollbars to, an overflow-hidden/auto
- * ancestor such as a table wrapper.
+/** Tooltips (core/tooltips.js)
+ * Smart positioning for any element with data-tooltip
+ *
+ * Scope:    .dt-tooltip
+ * Vars:     --tooltip-back-color, --tooltip-text-color, --tooltip-border-color
+ * Notes:    Tooltip box is a single shared element moved to <body> by tooltips.js
+ *           so it can never be clipped by, or add scrollbars to, an overflow-hidden/auto
+ *           ancestor such as a table wrapper.
  */
+
 .dt-tooltip {
     --tooltip-back-color:   var(--color-mono-0);
     --tooltip-text-color:   var(--color-mono-9);

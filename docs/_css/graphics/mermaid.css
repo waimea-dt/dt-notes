@@ -1,7 +1,13 @@
-/** Mermaid Diagrams
+/** Mermaid Diagrams (graphics/mermaid.js)
  * Diagram colours (as vars), the SVG container and the error box.
- * Styles for the inside of the SVGs live in mermaid-diagram.css (passed to Mermaid as themeCSS).
+ *
+ * Scope:    .mermaid
+ * Features: SVG container
+ * Vars:     --mermaid-red-color, --mermaid-orange-color, --mermaid-yellow-color,
+ *           --mermaid-green-color, --mermaid-blue-color, … (36 in all)
+ * Notes:    Styles for the inside of the SVGs live in mermaid-diagram.css (passed to Mermaid as themeCSS).
  */
+
 .mermaid {
     --mermaid-red-color:               var(--code-color-red);
     --mermaid-orange-color:            var(--code-color-orange);

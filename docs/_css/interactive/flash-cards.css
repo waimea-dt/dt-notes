@@ -1,6 +1,12 @@
-/** Flash Cards
+/** Flash Cards (interactive/flash-cards.js)
  * Interactive flip cards for learning and memory retention
+ *
+ * Scope:    .markdown-section .flash-cards
+ * Features: Card dimensions, Animation, Controls, Fullscreen overlay, Layout, Cards
+ * Vars:     --flash-question-back-color, --flash-answer-back-color, --flash-border-color,
+ *           --flash-border-color-focus, --flash-border-width, … (18 in all)
  */
+
 .markdown-section .flash-cards {
     /* Colors */
     --flash-question-back-color:    var(--color-mono-1);

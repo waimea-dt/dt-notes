@@ -1,4 +1,9 @@
-/* Saved answers / code (see _plugins/core/persist.js) */
+/** Saved answers / code (core/persist.js)
+ * Saves user-edited answers and code in localStorage so they survive a page
+ * refresh.
+ *
+ * Scope:    .markdown-section
+ */
 
 .markdown-section {
     position: relative;

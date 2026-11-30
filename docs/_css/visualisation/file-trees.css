@@ -1,5 +1,10 @@
-/** File Tree Structure
+/** File Tree Structure (visualisation/file-trees.js)
  * Directory and file hierarchy visualization
+ *
+ * Scope:    .markdown-section .file-tree
+ * Features: Items, Folders
+ * Vars:     --file-tree-back-color, --file-tree-border-color, --file-tree-folder-color,
+ *           --file-tree-folder-color-low, --file-tree-file-color, … (14 in all)
  */
 
 .markdown-section .file-tree {

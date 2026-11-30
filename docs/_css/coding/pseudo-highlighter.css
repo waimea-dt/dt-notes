@@ -1,6 +1,9 @@
-/**
- * Pseudocode Syntax Highlighting
+/** Pseudocode Syntax Highlighting (coding/pseudo-highlighter.js)
  * Color scheme for algorithm pseudocode blocks
+ *
+ * Scope:    .language-pseudo
+ * Vars:     --pseudo-terminator-col, --pseudo-function-col, --pseudo-loop-col,
+ *           --pseudo-decision-col, --pseudo-action-col, … (7 in all)
  */
 
 .language-pseudo {

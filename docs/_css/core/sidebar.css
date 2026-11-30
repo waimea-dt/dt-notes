@@ -1,5 +1,11 @@
 /** Sidebar Navigation
  * Layout, branding, and navigation structure
+ *
+ * Scope:    :root, .sidebar-toggle, :is(.sidebar), …
+ * Features: Fix mobile toggle button sizing, Flexbox layout, Section ordering, Branding,
+ *           Navigation links, Navigation groups and icons
+ * Vars:     --sidebar-width-mobile, --sidebar-width-desktop, --sidebar-width, --sidebar-bg,
+ *           --sidebar-border-color, … (18 in all)
  */
 
 :root {

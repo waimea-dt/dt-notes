@@ -1,6 +1,10 @@
 /** Codapi Code Runner
  * Interactive code execution for multiple languages
+ *
+ * Scope:    .markdown-section .codapi-runner, .markdown-section codapi-snippet
+ * Gotchas:  1× !important beats Docsify core's own !important code-block rule
  */
+
 .markdown-section .codapi-runner {
     margin-top: var(--margin-block);
     margin-bottom: 0;

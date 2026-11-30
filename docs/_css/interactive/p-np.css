@@ -1,6 +1,10 @@
-/* =============================================================================
-   P-NP Visualizer - Complexity Class Explorer
-   ============================================================================= */
+/** P-NP Visualizer - Complexity Class Explorer (interactive/p-np.js)
+ * P, NP, NP-Complete, and NP-Hard Complexity Class Visualizer
+ *
+ * Scope:    .markdown-section p-np
+ * Vars:     --pnp-label-color, --pnp-muted, --pnp-bg-canvas, --pnp-color-p, --pnp-color-np,
+ *           … (15 in all)
+ */
 
 .markdown-section p-np {
 

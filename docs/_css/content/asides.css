@@ -1,5 +1,11 @@
 /** Aside Blocks
  * Styled floating asides for notes, tips, warnings, and other highlighted content
+ *
+ * Scope:    .markdown-section :is(h1, h2, h3), .markdown-section > aside, .markdown-section
+ *           :not(.reveal) aside
+ * Features: Color palette for aside variants, Type variants - attribute selectors
+ * Vars:     --aside-note-color, --aside-tip-color, --aside-question-color,
+ *           --aside-example-color, --aside-important-color, … (10 in all)
  */
 
 /* Asides are the only floats on the site, so this has no effect on pages without them */

@@ -1,6 +1,10 @@
-/**
- * Algorithm Race - Compact grid-based algorithm comparison visualizer
+/** Algorithm Race (interactive/algo-race.js)
  * Shows Linear Search vs Binary/Logarithmic Search with visual states
+ *
+ * Scope:    .markdown-section algo-race
+ * Features: Button & controls, Grid spacing, Animations
+ * Vars:     --ar-border-hover, --ar-label-color, --ar-muted, --ar-linear-color,
+ *           --ar-binary-color, … (14 in all)
  */
 
 .markdown-section algo-race {

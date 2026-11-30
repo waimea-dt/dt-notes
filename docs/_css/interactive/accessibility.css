@@ -1,5 +1,10 @@
-/**
- * Accessibility plugin - screen-reader mode
+/** Accessibility (interactive/accessibility.js)
+ * Accessibility teaching widgets: screen-reader, low-vision, colour-blind, motor-impairment and contrast modes
+ *
+ * Scope:    .markdown-section accessibility
+ * Vars:     --accessibility-bg, --accessibility-bg-header, --accessibility-bg-panel,
+ *           --accessibility-border, --accessibility-border-high, … (14 in all)
+ * Gotchas:  some colours are a deliberately fixed look (named vars, not themed)
  */
 
 .markdown-section accessibility {

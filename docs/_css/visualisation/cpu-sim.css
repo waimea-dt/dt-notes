@@ -1,5 +1,12 @@
-/** CPU Simulator
+/** CPU Simulator (visualisation/cpu-sim.js)
  * Interactive CPU execution visualizer for teaching computer architecture
+ *
+ * Scope:    .markdown-section .cpu-simulator, .markdown-section .cpu-simulator-error
+ * Features: Gap (rem units - consistent spacing), Margin (rare cases where gap cannot be
+ *           used), Assembly Error Display, Panels, Control Unit, Registers
+ * Vars:     --cpu-fetch-color, --cpu-decode-color, --cpu-execute-color,
+ *           --memory-addr-color, --memory-value-color, … (25 in all)
+ * Gotchas:  em on purpose: spacing scales with the widget's responsive font size
  */
 
 .markdown-section .cpu-simulator {

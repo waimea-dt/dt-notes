@@ -1,5 +1,11 @@
 /** Button Components
  * Base states, semantic colours, icon variants, and bordered modifier
+ *
+ * Scope:    :where(.markdown-section button, .markdown-section [role="button"]),
+ *           :where(.markdown-section button:not(:disabled), .markdown-section
+ *           [role="button"]:not(:disabled)), …
+ * Features: Button enabled state, Button disabled state, Icon-only button sizing
+ * Gotchas:  6× !important let the modifier class beat plugins' own button styles
  */
 
 /* a.button, button[type], input.button, input:is([type=button],[type=reset],[type=submit]) */

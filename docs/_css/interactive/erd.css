@@ -1,6 +1,11 @@
-/* =============================================================================
-   ERD - Interactive SQLite Entity-Relationship Diagram Generator
-   ============================================================================= */
+/** ERD (interactive/erd.js)
+ * Interactive SQLite ERD Generator
+ *
+ * Scope:    .markdown-section erd, .erd-diagram
+ * Features: Foreign Key highlighting, Hover highlights for non-exported SVGs
+ * Vars:     --erd-bg, --erd-bg-header, --erd-bg-sub-header, --erd-bg-section, --erd-border,
+ *           … (15 in all)
+ */
 
 /* ---- Design tokens ---- */
 .markdown-section erd {

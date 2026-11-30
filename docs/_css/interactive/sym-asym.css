@@ -1,12 +1,14 @@
-/**
- * sym-asym.css - Symmetric vs Asymmetric Encryption Plugin Specific Styles
+/** Symmetric vs Asymmetric Encryption Plugin Specific Styles (interactive/sym-asym.js)
+ * Common exchange patterns (grid, arrows, eve, footer, buttons) are in
+ * exchange-core.css
  *
- * Common exchange patterns (grid, arrows, eve, footer, buttons) are in exchange-core.css
- * This file contains only sym-asym specific styling:
- *   - Mode info display
- *   - Encryption/decryption specific elements
- *   - Ciphertext styling
- *   - Key display variants
+ * Scope:    .markdown-section sym-asym
+ * Vars:     --sa-func-color
+ * Notes:    This file contains only sym-asym specific styling:
+ *             - Mode info display
+ *             - Encryption/decryption specific elements
+ *             - Ciphertext styling
+ *             - Key display variants
  */
 
 .markdown-section sym-asym {

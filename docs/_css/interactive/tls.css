@@ -1,8 +1,9 @@
-/**
- * tls.css - Simplified TLS Plugin Specific Styles
- *
+/** Simplified TLS Plugin Specific Styles (interactive/tls.js)
  * Shared exchange layout/animations are in exchange-core.css.
- * This file only contains TLS-specific elements.
+ *
+ * Scope:    .markdown-section tls
+ * Vars:     --tls-code-bg, --tls-chip-bg, --tls-chip-border
+ * Notes:    This file only contains TLS-specific elements.
  */
 
 .markdown-section tls {

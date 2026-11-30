@@ -1,5 +1,11 @@
-/**
- * Drag Drop Reorder Challenge
+/** Drag Drop Reorder Challenge (interactive/drag-drop.js)
+ * Reorder challenge widget for Docsify
+ *
+ * Scope:    .markdown-section drag-drop
+ * Vars:     --drag-drop-bg-item, --drag-drop-border-high, --drag-drop-text,
+ *           --drag-drop-feedback, --drag-drop-feedback-correct, … (13 in all)
+ * Gotchas:  3× !important beat Docsify core's own !important code-block rules
+ *            1× !important is on an interactive state, not yet tested without it
  */
 
 .markdown-section drag-drop {

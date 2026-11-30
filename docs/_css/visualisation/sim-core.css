@@ -1,29 +1,34 @@
-/**
- * sim-core.css - Shared styles for educational simulator plugins
- *
+/** Shared styles for educational simulator plugins (visualisation/sim-core.js)
  * Provides base styling for any .sim-block component.
- * Individual sims extend this with their own scoped styles.
  *
- * Class conventions:
- *   .sim-block            - outer wrapper (any sim)
- *   .sim-panel            - content panel
- *   .sim-grid             - responsive grid layout
- *   .sim-empty            - empty-state placeholder
- *   .sim-btn              - control button
- *   .sim-btn-reset        - reset button variant
- *   .sim-btn-next         - next button variant
- *   .sim-ref              - clickable reference link
- *   .variable-item        - stack variable row
- *   .object-field         - heap field row
- *   .value-primitive      - primitive value span
- *   .value-reference      - reference value span
- *   .value-null           - null value span
- *   .field-name           - field name span
- *   .field-value          - field value span
- *   .field-ref            - reference field value
- *   .code-line            - single line in code listing
- *   .flash                - triggers value-flash animation
- *   .flash-object         - triggers object-flash animation
+ * Scope:    .markdown-section .sim-block
+ * Features: Panel accent colours - override per sim, Grid + Panels, Code Display, Value
+ *           types, Variable rows, Object fields
+ * Vars:     --sim-header-color, --sim-highlight-color, --sim-flash-duration,
+ *           --sim-variable-color, --sim-variable-back, … (19 in all)
+ * Gotchas:  em on purpose: spacing scales with the widget's responsive font size
+ * Notes:    Individual sims extend this with their own scoped styles.
+ *
+ *           Class conventions:
+ *             .sim-block            - outer wrapper (any sim)
+ *             .sim-panel            - content panel
+ *             .sim-grid             - responsive grid layout
+ *             .sim-empty            - empty-state placeholder
+ *             .sim-btn              - control button
+ *             .sim-btn-reset        - reset button variant
+ *             .sim-btn-next         - next button variant
+ *             .sim-ref              - clickable reference link
+ *             .variable-item        - stack variable row
+ *             .object-field         - heap field row
+ *             .value-primitive      - primitive value span
+ *             .value-reference      - reference value span
+ *             .value-null           - null value span
+ *             .field-name           - field name span
+ *             .field-value          - field value span
+ *             .field-ref            - reference field value
+ *             .code-line            - single line in code listing
+ *             .flash                - triggers value-flash animation
+ *             .flash-object         - triggers object-flash animation
  */
 
 /* ============================================================

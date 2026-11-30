@@ -1,6 +1,9 @@
-/**
- * Details / Summary
+/** Details / Summary
  * Styled collapsible containers. Groups are styled as a single, linked set
+ *
+ * Scope:    .markdown-section details
+ * Vars:     --details-back-color, --details-border-color, --details-summary-color,
+ *           --details-summary-back-color, --details-summary-back-color-high, … (7 in all)
  */
 
 .markdown-section details {

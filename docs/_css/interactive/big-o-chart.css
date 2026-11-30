@@ -1,6 +1,13 @@
-/**
- * Big-O Chart Complexity Growth Visualiser
+/** Big-O Chart Complexity Growth Visualiser (interactive/big-o-chart.js)
  * Interactive chart showing how algorithm complexity classes diverge
+ *
+ * Scope:    .markdown-section big-o-chart
+ * Features: Grid & axes, Tick labels, Marker line, Curve hover highlight, Chart title, Axis
+ *           labels
+ * Vars:     --bigo-chart-bg, --bigo-chart-border, --bigo-chart-line-color-1,
+ *           --bigo-chart-line-color-2, --bigo-chart-line-color-3, … (21 in all)
+ * Gotchas:  1× !important is needed: the page changes without it
+ *            3× !important are on interactive states, not yet tested without them
  */
 
 .markdown-section big-o-chart {

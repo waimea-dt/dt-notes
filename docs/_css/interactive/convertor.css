@@ -1,6 +1,11 @@
-/**
- * Number Base Converter
+/** Number Base Converter (interactive/convertor.js)
  * Interactive visualization for binary, decimal, and hexadecimal conversions
+ *
+ * Scope:    .markdown-section convertor
+ * Features: Place values
+ * Vars:     --source-color, --source-color-light, --target-color, --target-color-light,
+ *           --steps-color, … (26 in all)
+ * Gotchas:  em on purpose: spacing scales with the widget's responsive font size
  */
 
 .markdown-section convertor {

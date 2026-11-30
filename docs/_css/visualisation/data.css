@@ -1,6 +1,14 @@
-/** Data Visualization
+/** Data Visualization (visualisation/data.js)
  * Binary, hexadecimal, decimal, ASCII, and color display
+ *
+ * Scope:    .markdown-section .display-data
+ * Features: Layout, Info headings, Number tables
+ * Vars:     --num-table-back-color, --num-pixels-back-color, --num-headings-color,
+ *           --num-border-width, --num-color-inset, … (12 in all)
+ * Gotchas:  1× !important is needed: the page changes without it
+ *            some colours are a deliberately fixed look (named vars, not themed)
  */
+
 .markdown-section .display-data {
     /* Colors */
     --num-table-back-color: var(--color-mono-0);

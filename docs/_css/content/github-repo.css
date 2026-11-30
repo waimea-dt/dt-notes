@@ -1,3 +1,11 @@
+/** Github Repo (content/github-repo.js)
+ * Converts <github> tags into GitHub repository link panels.
+ *
+ * Scope:    .markdown-section .github-repo
+ * Vars:     --github-link-width, --github-link-back, --github-link-back-hover,
+ *           --github-link-border, --github-link-border-hover, … (7 in all)
+ */
+
 .markdown-section .github-repo {
 
     --github-link-width:        30rem;

@@ -1,6 +1,12 @@
-/**
- * Python Test Coverage Styles
+/** Python Test Coverage Styles (coding/python-test.js)
  * Visual code coverage analysis for Python testing education
+ *
+ * Scope:    .markdown-section .python-test-container, .python-test-container +
+ *           codapi-snippet
+ * Features: Coverage color palette, Container layout, Collapse grid when no test results
+ *           exist yet, Tests editor section, Controls, Stats grid layout
+ * Vars:     --coverage-hit-color, --coverage-miss-color, --coverage-hit-bg,
+ *           --coverage-miss-bg, --results-bg, … (20 in all)
  */
 
 .markdown-section .python-test-container {

@@ -1,6 +1,10 @@
-/**
- * Modulo Arithmetic Visualizer
+/** Modulo Arithmetic Visualizer (interactive/modulus.js)
  * Interactive clock face visualization
+ *
+ * Scope:    .markdown-section modulus
+ * Vars:     --mod-accent, --mod-accent-light, --mod-accent-dark, --mod-bg, --mod-card-bg, …
+ *           (15 in all)
+ * Gotchas:  1× !important is on an interactive state, not yet tested without it
  */
 
 @keyframes mod-pop {

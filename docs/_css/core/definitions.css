@@ -1,6 +1,9 @@
-/**
- * Definitions/Glossary Plugin Styles
+/** Definitions/Glossary Plugin Styles (core/definitions.js)
  * Styles for automatically generated <abbr> tags from glossary terms
+ *
+ * Scope:    [id]:is(.markdown-section :where(h1, h2, h3, h4, h5, h6))
+ *           a:has(abbr.glossary-term), abbr.glossary-term
+ * Features: Hover state
  */
 
 [id]:is(.markdown-section :where(h1, h2, h3, h4, h5, h6)) a:has(abbr.glossary-term) {

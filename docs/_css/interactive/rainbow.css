@@ -1,6 +1,12 @@
-/**
- * Rainbow Table Attack Demo
+/** Rainbow Table Attack Demo (interactive/rainbow.js)
  * Interactive visualisation of pre-computed hash lookup tables
+ *
+ * Scope:    .markdown-section rainbow
+ * Features: Start / Reset buttons, Copy button in SHA-256 column header, Password column -
+ *           hidden until a row matches
+ * Vars:     --rt-accent, --rt-crack-accent, --rt-found-color, --rt-label-color,
+ *           --rt-note-color, … (25 in all)
+ * Gotchas:  2× !important are on interactive states, not yet tested without them
  */
 
 .markdown-section rainbow {

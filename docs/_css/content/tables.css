@@ -1,5 +1,13 @@
-/** Data Tables
+/** Data Tables (content/tables.js)
  * Enhanced table styling with scrolling, hover effects, and highlighting
+ *
+ * Scope:    .table-scroll, :is(.markdown-section table)
+ * Features: Scroll container, Table styling, Table headers, Table body, Manually
+ *           highlighted columns, Manually highlighted rows
+ * Vars:     --table-back-color, --table-border-color, --table-vert-border-color,
+ *           --table-head-back-color, --table-hover-row-color, … (9 in all)
+ * Gotchas:  1× !important is needed: the page changes without it
+ *            1× !important is on an interactive state, not yet tested without it
  */
 
 /* Scroll container */

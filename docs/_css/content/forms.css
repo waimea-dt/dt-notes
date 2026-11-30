@@ -1,6 +1,9 @@
-/**
- * Demo Forms
+/** Demo Forms
  * Fake forms to show faked user inputs
+ *
+ * Scope:    .markdown-section form.demo-form
+ * Vars:     --demo-form-accent-color, --demo-form-back-color, --demo-form-text-color,
+ *           --demo-form-border-color, --demo-form-input-back-color
  */
 
 .markdown-section form.demo-form {

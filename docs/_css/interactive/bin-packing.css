@@ -1,6 +1,10 @@
-/* =============================================================================
-   Bin Packing Visualizer - 1D Bin Packing Problem solver
-   ============================================================================= */
+/** Bin Packing Visualizer (interactive/bin-packing.js)
+ * 1D Bin Packing Problem Visualizer
+ *
+ * Scope:    .markdown-section bin-packing
+ * Vars:     --bin-packing-bg-stat, --bin-packing-bin-border, --bin-packing-slice-bg,
+ *           --bin-packing-slice-bg2, --bin-packing-label-color, … (12 in all)
+ */
 
 .markdown-section bin-packing {
 

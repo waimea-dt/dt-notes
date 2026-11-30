@@ -1,3 +1,14 @@
+/** Macintosh
+ * The smiling Mac on the home page, and the retro Mac "chat" screen on mac.md
+ *
+ * Scope:    .markdown-section .home-mac, .markdown-section .macintosh-chat
+ * Features: Home-page Mac (hover animation), chat screen: messages, ASCII art, video, GUI and PC
+ *           screens, hangman
+ * Vars:     --home-mac-easing, --mac-chat-border-color, --mac-chat-panel-bg,
+ *           --mac-chat-message-bg, --mac-chat-ascii-bg, … (6 in all)
+ * Gotchas:  1× !important beats Docsify core's own !important code-block rule
+ */
+
 .markdown-section .home-mac {
     --home-mac-easing: linear(
         0, 1.114 8.5%, 1.296, 1.37 12.9%, 1.364, 1.315 16.2%, 0.941 24%, 0.891,

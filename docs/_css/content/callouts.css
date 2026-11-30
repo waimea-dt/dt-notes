@@ -1,6 +1,12 @@
-/** Callout Blocks
+/** Callout Blocks (content/callouts.js)
  * Styled blockquotes for notes, tips, warnings, and other highlighted content
+ *
+ * Scope:    .markdown-section .callout
+ * Features: Type variants
+ * Vars:     --callout-back-color, --callout-note-color, --callout-tip-color,
+ *           --callout-question-color, --callout-example-color, … (10 in all)
  */
+
 .markdown-section .callout {
     --callout-back-color:             var(--theme-color-1);
     --callout-note-color:             var(--secondary-color);

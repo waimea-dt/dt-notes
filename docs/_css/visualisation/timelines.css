@@ -1,5 +1,10 @@
-/** Timeline Visualization
+/** Timeline Visualization (visualisation/timelines.js)
  * Vertical timeline display using definition lists
+ *
+ * Scope:    .markdown-section dl.timeline
+ * Features: Container, Date and title row, Timeline content, Hover effects
+ * Vars:     --timeline-min-text-width, --timeline-max-image-width, --timeline-max-width,
+ *           --timeline-border-width, --timeline-line-color, … (10 in all)
  */
 
 /* Container */

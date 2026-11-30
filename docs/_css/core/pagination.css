@@ -1,3 +1,14 @@
+/** Pagination
+ * Navigation bar linking every page in a series (e.g. Computing History)
+ *
+ * Scope:    .markdown-section pagination
+ * Features: A marker and link per page (the current page is unlinked), top and .bottom bars
+ * Vars:     --pagination-max-width, --pagination-dot-color, --pagination-dot-size,
+ *           --pagination-border-color, --pagination-border-width, … (12 in all)
+ * Gotchas:  CSS only: pages write <pagination> HTML directly in their markdown (no plugin, no
+ *           _tests page)
+ */
+
 .markdown-section pagination {
     --pagination-max-width: 25rem;
 

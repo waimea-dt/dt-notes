@@ -1,6 +1,9 @@
-/** Unicode Lucide
+/** Unicode Lucide (content/unicode-lucide.js)
  * Inline icon alignment for unicode-to-lucide replacements
+ *
+ * Scope:    .markdown-section
  */
+
 .markdown-section {
     i.unicode-lucide,
     svg.unicode-lucide {

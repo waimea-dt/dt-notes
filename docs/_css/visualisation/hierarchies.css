@@ -1,5 +1,11 @@
-/** Hierarchical Tree Diagrams
+/** Hierarchical Tree Diagrams (visualisation/hierarchies.js)
  * Vertical and horizontal tree structures for organizational charts
+ *
+ * Scope:    .markdown-section .hierarchy-scroll-wrapper, .markdown-section .hierarchy
+ * Features: Container, Tree items, Headings and notes, Connecting lines, Line from parent,
+ *           Lines above children
+ * Vars:     --hierarchy-top-color, --hierarchy-color-1, --hierarchy-color-2,
+ *           --hierarchy-color-3, --hierarchy-color-4, … (13 in all)
  */
 
 /* Container */

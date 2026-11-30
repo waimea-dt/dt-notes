@@ -1,5 +1,11 @@
-/** Recommendations
+/** Recommendations (content/recommendations.js)
  * Styling for recommendation lists with metadata badges
+ *
+ * Scope:    .markdown-section .recommendations, .markdown-section .recommendations-filter
+ * Features: Individual tool items, Filtering
+ * Vars:     --recommendations-item-bg, --recommendations-border,
+ *           --recommendations-border-hover, --recommendations-border-high,
+ *           --recommendations-border-high-hover, … (28 in all)
  */
 
 .markdown-section .recommendations {

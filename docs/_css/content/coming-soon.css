@@ -1,6 +1,10 @@
-/** Coming Soon
+/** Coming Soon (content/coming-soon.js)
  * Placeholder box for pages that haven't been written yet (<coming-soon>)
+ *
+ * Scope:    .markdown-section .coming-soon
+ * Vars:     --coming-soon-color, --coming-soon-gap
  */
+
 .markdown-section .coming-soon {
     --coming-soon-color: var(--color-warning);
     --coming-soon-gap: 5rem;

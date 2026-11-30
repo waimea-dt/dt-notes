@@ -1,6 +1,10 @@
-/** Kotlin Playground
+/** Kotlin Playground (coding/kotlin-runner.js)
  * Interactive Kotlin code execution widget
+ *
+ * Scope:    .markdown-section .kotlin-run
+ * Gotchas:  9× !important are on interactive states, not yet tested without them
  */
+
 .markdown-section .kotlin-run {
     margin-block: var(--margin-block);
 

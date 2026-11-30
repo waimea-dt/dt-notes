@@ -1,6 +1,13 @@
-/** Sequence Diagrams
+/** Sequence Diagrams (visualisation/sequences.js)
  * Step-by-step process visualization with connecting arrows
+ *
+ * Scope:    .markdown-section .sequence
+ * Features: Sequence items, Content formatting, Arrow connectors, Hover effects,
+ *           Animations, Staggered animation delays
+ * Vars:     --sequence-block-back-color, --sequence-block-border-color,
+ *           --sequence-block-border-color--focus, --sequence-arrow-color
  */
+
 .markdown-section .sequence {
     --sequence-block-back-color: var(--color-mono-1);
     --sequence-block-border-color: var(--color-mono-3);

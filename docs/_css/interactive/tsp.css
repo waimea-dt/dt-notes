@@ -1,6 +1,11 @@
-/* =============================================================================
-   TSP Visualizer - Travelling Salesperson Problem brute-force solver
-   ============================================================================= */
+/** TSP Visualizer (interactive/tsp.js)
+ * Travelling Salesperson Problem visualizer
+ *
+ * Scope:    .markdown-section tsp
+ * Vars:     --tsp-bg-stat, --tsp-label-color, --tsp-value-color, --tsp-factorial-color,
+ *           --tsp-muted, … (19 in all)
+ * Gotchas:  1× !important is on an interactive state, not yet tested without it
+ */
 
 .markdown-section tsp {
 

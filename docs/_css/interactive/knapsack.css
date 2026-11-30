@@ -1,6 +1,10 @@
-/* =============================================================================
-   Knapsack Visualizer - 0/1 Knapsack Problem solver
-   ============================================================================= */
+/** Knapsack Visualizer - 0/1 Knapsack Problem solver (interactive/knapsack.js)
+ * 0/1 Knapsack Problem Visualizer
+ *
+ * Scope:    .markdown-section knapsack
+ * Vars:     --knapsack-bg-stat, --knapsack-track-border, --knapsack-slice-bg,
+ *           --knapsack-label-color, --knapsack-input-bg, … (7 in all)
+ */
 
 .markdown-section knapsack {
 

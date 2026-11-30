@@ -1,13 +1,17 @@
-/**
- * exchange-core.css - Shared styles for two-party exchange visualizers
+/** Shared styles for two-party exchange visualizers (interactive/exchange-core.js)
+ * Party 1 | exchange | party 2 layout shared by the exchange plugins
  *
- * Used by: diffie-hellman, sym-asym, and future exchange-based plugins
- * (e.g., wifi-handshake, digital-signature)
+ * Scope:    .markdown-section sym-asym, .markdown-section diffie-hellman, .markdown-section
+ *           wifi, …
+ * Features: Header, Main Grid (Party1 | Exchange | Party2), General Labels, Party Sections,
+ *           Steps, Exchange Column
+ * Vars:     --exchange-text-primary, --exchange-text-secondary, --exchange-accent,
+ *           --exchange-accent-party1, --exchange-accent-party2, … (20 in all)
+ * Notes:    Used by diffie-hellman, sym-asym, wifi, rolling-code, digital-sig and tls.
+ *           All plugins use common .exchange-* classes defined here.
+ *           Plugin-specific styling goes in separate CSS files.
  *
- * All plugins use common .exchange-* classes defined here.
- * Plugin-specific styling goes in separate CSS files.
- *
- * Pattern: Party1 | Exchange/Arrows | Party2 grid layout
+ *           Pattern: Party1 | Exchange/Arrows | Party2 grid layout
  */
 
 /* ==================== Base Container ==================== */

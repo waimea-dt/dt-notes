@@ -1,10 +1,13 @@
-/**
- * CodeMirror Editor Styling
- * The site's CodeMirror theme, "dt-notes" (EDITOR_DEFAULTS.theme in core/utils.js).
+/** CodeMirror Editor Styling
+ * The site's CodeMirror theme, "dt-notes" (EDITOR_DEFAULTS.theme in
+ * core/utils.js).
  *
- * CodeMirror puts .cm-s-dt-notes on each editor, so every rule starts with it. That is as
- * specific as CodeMirror's own .cm-s-default rules (or more), and this file loads after
- * CodeMirror's CSS, so no !important is needed.
+ * Scope:    .CodeMirror.cm-s-dt-notes, :is(.code-area, .codapi-runner):has(.CodeMirror)
+ * Features: Line numbers and gutters, Lint markers in the gutter and the code, Code lines,
+ *           Editor focus highlighting
+ * Notes:    CodeMirror puts .cm-s-dt-notes on each editor, so every rule starts with it. That is as
+ *           specific as CodeMirror's own .cm-s-default rules (or more), and this file loads after
+ *           CodeMirror's CSS, so no !important is needed.
  */
 
 .CodeMirror.cm-s-dt-notes {

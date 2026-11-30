@@ -1,6 +1,9 @@
-/** JavaScript Code Runner
+/** JavaScript Code Runner (coding/js-runner.js)
  * Editable JS block with run button and output panel
+ *
+ * Scope:    .markdown-section .js-run
  */
+
 .markdown-section .js-run {
     margin-block: var(--margin-block);
     border-radius: var(--border-radius);

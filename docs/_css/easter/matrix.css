@@ -1,3 +1,10 @@
+/** Matrix (easter/matrix.js)
+ * Falling-glyph "digital rain" behind the page content.
+ *
+ * Scope:    .matrix-root, .matrix-item, .matrix-head
+ * Vars:     --matrix-back, --matrix-colour, --matrix-head-colour, --matrix-head-glow
+ */
+
 .matrix-root {
     --matrix-back:        var(--color-mono-0);
     --matrix-colour:      #0f0;

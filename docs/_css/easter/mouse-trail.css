@@ -1,4 +1,12 @@
-/* data-mouse-trail is set by mouse-trail.js while the trail is on */
+/** Mouse Trail (easter/mouse-trail.js)
+ * Sparkle trail that follows the mouse, with a burst on click.
+ *
+ * Scope:    body[data-mouse-trail] .content, .mouse-trail-root, .mouse-trail-item
+ * Vars:     --trail-lifetime, --trail-size, --trail-angle-start, --trail-angle-end,
+ *           --trail-vx, … (6 in all)
+ * Notes:    data-mouse-trail is set by mouse-trail.js while the trail is on
+ */
+
 body[data-mouse-trail] .content,
 body[data-mouse-trail] .content * {
     /* pointer-events: none; */

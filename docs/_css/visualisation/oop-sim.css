@@ -1,7 +1,8 @@
-/**
- * OOP Simulator Styles
+/** OOP Simulator Styles (visualisation/oop-sim.js)
  * Interactive visualization for teaching OOP: class definitions, instantiation,
- * field updates, and method calls.
+ *
+ * Scope:    .markdown-section .oop-sim
+ * Notes:    field updates, and method calls.
  */
 
 .markdown-section .oop-sim {

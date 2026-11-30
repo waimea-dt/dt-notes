@@ -1,6 +1,10 @@
-/**
- * Menu Grid System
+/** Menu Grid System (core/topic-menu.js)
  * Responsive grid layout for topic menus
+ *
+ * Scope:    .markdown-section .menu-container
+ * Features: Individual card styling
+ * Vars:     --topic-menu-back-color, --topic-menu-text-color, --topic-menu-min-width,
+ *           --topic-menu-icon-size, --topic-menu-easing, … (6 in all)
  */
 
 .markdown-section .menu-container {

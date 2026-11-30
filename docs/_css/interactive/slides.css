@@ -1,5 +1,12 @@
-/** Presentation Slides
+/** Presentation Slides (interactive/slides.js)
  * Reveal.js slide deck integration
+ *
+ * Scope:    :root, html.slides-receiver, .markdown-section .docsify-slide-deck
+ * Features: Play / pause, Headings
+ * Vars:     --r-background, --r-background-color, --r-highlight-color, --r-main-font,
+ *           --r-main-font-size, … (19 in all)
+ * Gotchas:  1× !important beats Docsify core's own !important code-block rule
+ *            9× !important beat reveal.js's own styles
  */
 
 /* Override reveal.js's dracula theme vars with our own tokens, so decks

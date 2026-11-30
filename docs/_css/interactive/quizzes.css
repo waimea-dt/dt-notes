@@ -1,6 +1,12 @@
-/** Interactive Quizzes
+/** Interactive Quizzes (interactive/quizzes.js)
  * Multiple choice questions with answer checking
+ *
+ * Scope:    .markdown-section .quiz
+ * Features: Layout
+ * Vars:     --quiz-title-color, --quiz-title-back-color, --quiz-heading-color,
+ *           --quiz-heading-num-color, --quiz-back-color, … (23 in all)
  */
+
 .markdown-section .quiz {
     /* Colors */
     --quiz-title-color:                 var(--secondary-color);

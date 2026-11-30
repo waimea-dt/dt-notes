@@ -1,5 +1,10 @@
-/** Speech Bubbles
+/** Speech Bubbles (content/speech.js)
  * Comic-style speech bubbles for character dialogue
+ *
+ * Scope:    figure.speech[data-speech-loading], figure.speech
+ * Features: Character image, Speech bubble, Horizontal layout for wider screens (fallback)
+ * Vars:     --speech-font-family, --speech-back-color, --speech-border-color,
+ *           --speech-text-color, --speech-text-color-em, … (7 in all)
  */
 
 /* Hide speech figures until the font is confirmed loaded.

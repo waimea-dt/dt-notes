@@ -1,6 +1,15 @@
-/** Logic Gates
+/** Logic Gates (visualisation/logic.js)
  * Interactive logic gate visualizations and truth tables
+ *
+ * Scope:    .display-logic, .logic-scroll, .markdown-section .display-logic
+ *           table.logic-table
+ * Features: Logic gate containers, Single input gate (NOT), Grid area assignments, Three
+ *           input gate layout, Gate body - robust grid placement, Label positioning
+ *           adjustments per gate type
+ * Vars:     --logic-gate-body-size, --logic-gate-line-width, --logic-gate-text-color,
+ *           --logic-gate-line-color, --logic-gate-back-color, … (17 in all)
  */
+
 .display-logic {
     --logic-gate-body-size:     4em;
 

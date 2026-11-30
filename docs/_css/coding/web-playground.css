@@ -1,6 +1,9 @@
-/**
- * Web Playground - Live HTML/CSS/JS Editor
+/** Web Playground - Live HTML/CSS/JS Editor (coding/web-playground.js)
  * Responsive editor widget with split panes and live preview
+ *
+ * Scope:    .markdown-section web-playground
+ * Features: Editors column, Preview column
+ * Vars:     --wp-panel-label, --wp-panel-label-bg, --wp-panel-gutter-bg, --wp-border-color
  */
 
 .markdown-section web-playground {
