@@ -21,7 +21,9 @@ For files in `docs/_plugins` and `docs/_css`, plus their `docs/_tests` pages and
     - No hard-coded colours: `--color-on-fill` for text on coloured fills, `--shadow-color` (alpha via `color-mix`) for shadows and overlays, `--color-min` / `--color-mono-max` to mix towards the background / the text. A deliberately fixed look gets a `/* fixed look: ... */` comment.
     - Every CSS file starts with the standard header: `/** Title (folder/plugin.js)`, a one-line purpose, then `Scope:` (root selectors), `Features:`, `Vars:` (the plugin's own), `Gotchas:` (anything non-obvious, incl. why each `!important` exists), `Notes:`. Purpose and Scope are required; leave out empty sections. Every `!important` gets a comment saying why.
     - `em` only where the widget's own font size is responsive and its spacing should scale with it (say so in a comment); otherwise use the tokens.
-    - If needed, scope local CSS vars to the plugin's root container, e.g. `.markdown-section diffie-hellman { ... }`. Local vars are for values the plugin genuinely owns (state colours, sizes of its own parts).
+    - If needed, scope local CSS vars to the plugin's root container, e.g. `.markdown-section diffie-hellman { ... }`. Local vars are for values the plugin genuinely owns (state colours, sizes of its own parts). Every one starts with the plugin's prefix (its name, or one short abbreviation used throughout the file, e.g. `--ar-` for algo-race): vars inherit, so a generic name like `--input-bg` collides when one plugin sits inside another.
+    - Specificity: when a general base rule (theme.css, content/*.css) keeps beating plugins, lower it with `:where()` to Docsify's own specificity (e.g. code.css's inline-code rule, `.markdown-section :where(:not(pre)) > code`) rather than adding `!important` in the plugins. Do this per rule as conflicts appear: wrapping every base rule would let Docsify core beat the theme.
+    - `!important` only when nothing else can win: beating a library's own `!important` (Docsify's code blocks) or styles a library injects at runtime, or a modifier class that must beat plugin styles. Never just to win against our own CSS.
 - Content: complexity notation in HTML with uppercase N, not LaTeX - **O(N)**, **O(N<sup>2</sup>)**, **O(log N)**, **O(N log N)**, **O(2<sup>N</sup>)**, **O(N!)**.
 
 ### Checklist for new plugins
@@ -36,6 +38,11 @@ For files in `docs/_plugins` and `docs/_css`, plus their `docs/_tests` pages and
 Drive the relevant `docs/_tests/` page with headless puppeteer: check for page errors, plus screenshots for visual changes.
 
 Serve `docs/` from inside the puppeteer script (Node's `http` module, closed in a `finally`), so the server dies with the script.
+
+CSS checks, after any change in `docs/_css`:
+
+- `node tools/css/lint.js` - the conventions above (undefined / unused vars, hard-coded colours, uncommented `!important`, token aliases, prefixes, headers...). Must be clean.
+- `node tools/css/compare.js [pages]` - computed styles before / after against HEAD (default: the `_tests` pages named like the changed CSS files). A refactor should change nothing; widgets with random or animated content differ run to run.
 
 ## Animation plugin
 
