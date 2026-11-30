@@ -25,17 +25,17 @@
 }
 
 .markdown-section .hierarchy {
-    margin: 0 auto !important;
+    margin: 0 auto;
     width: fit-content;
     padding: 0;
     list-style: none;
 }
 
 .markdown-section .hierarchy .hierarchy-container {
-    margin: calc(2 * var(--space-m)) 0 0 !important;
+    margin: calc(2 * var(--space-m)) 0 0;
     padding: 0;
     list-style: none;
-    display: flex !important;
+    display: flex;
     justify-content: center;
     align-items: flex-start;
     gap: var(--space-m);
@@ -46,8 +46,8 @@
 }
 
 .markdown-section .hierarchy.horizontal .hierarchy-container {
-    margin: 0 0 0 calc(2 * var(--space-m)) !important;
-    flex-direction: column !important;
+    margin: 0 0 0 calc(2 * var(--space-m));
+    flex-direction: column;
 }
 
 /* Tree items */

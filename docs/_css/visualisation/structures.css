@@ -24,7 +24,7 @@
 
     --structure-item-min-width: 30ch;
 
-    margin: var(--margin-block) auto !important;
+    margin: var(--margin-block) auto;
     width: fit-content;
     padding: 0;
     list-style: none;
@@ -32,7 +32,7 @@
 }
 
 .markdown-section .structure .structure-container {
-    margin-inline: 0 !important;
+    margin-inline: 0;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-m);
@@ -72,11 +72,11 @@
 
     /* Adjust paragraph spacing */
     > p + * {
-        margin-top: var(--space-m) !important;
+        margin-top: var(--space-m);
     }
 
     > p:first-child + * {
-        margin-top: calc(1.333em + var(--space-m)) !important;
+        margin-top: calc(1.333em + var(--space-m));
     }
 
     /* Headings - positioned absolutely at top */

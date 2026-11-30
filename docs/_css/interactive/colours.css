@@ -617,7 +617,7 @@
                     strong {
                         font-size: var(--font-size-s);
                         margin-bottom: var(--space-xxs);
-                        color: inherit !important;
+                        color: inherit;
                     }
 
                     span {

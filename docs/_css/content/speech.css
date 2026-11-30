@@ -65,7 +65,7 @@ figure.speech {
 
         /* Reset child margins */
         > * {
-            margin-block: 0 !important;
+            margin-block: 0;
         }
 
         /* Emphasis styling */

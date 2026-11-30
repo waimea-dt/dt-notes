@@ -188,7 +188,7 @@
             flex: 1 1 0;
             width: 100%;
             border: none;
-            margin: 0 !important;
+            margin: 0;
         }
     }
 }
