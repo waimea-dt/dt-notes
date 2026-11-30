@@ -86,7 +86,7 @@
         font-weight: 500;
         line-height: 1.2;
         color: var(--hierarchy-heading-color);
-        background-color: var(--item-bg-color, var(--hierarchy-top-color));
+        background-color: var(--hierarchy-item-bg-color, var(--hierarchy-top-color));
         z-index: 1;
     }
 
@@ -262,16 +262,16 @@
 
 .markdown-section .hierarchy.depth {
     > .hierarchy-item > .hierarchy-container > .hierarchy-item {
-        --item-bg-color: var(--hierarchy-color-1);
+        --hierarchy-item-bg-color: var(--hierarchy-color-1);
 
         & > .hierarchy-container > .hierarchy-item {
-            --item-bg-color: var(--hierarchy-color-2);
+            --hierarchy-item-bg-color: var(--hierarchy-color-2);
 
             & > .hierarchy-container > .hierarchy-item {
-                --item-bg-color: var(--hierarchy-color-3);
+                --hierarchy-item-bg-color: var(--hierarchy-color-3);
 
                 & > .hierarchy-container > .hierarchy-item {
-                    --item-bg-color: var(--hierarchy-color-4);
+                    --hierarchy-item-bg-color: var(--hierarchy-color-4);
                 }
             }
         }
@@ -285,22 +285,22 @@
     > .hierarchy-item > .hierarchy-container > .hierarchy-item {
         &:nth-of-type(4n+1),
         &:nth-of-type(4n+1) .hierarchy-item {
-            --item-bg-color: var(--hierarchy-color-1);
+            --hierarchy-item-bg-color: var(--hierarchy-color-1);
         }
 
         &:nth-of-type(4n+2),
         &:nth-of-type(4n+2) .hierarchy-item {
-            --item-bg-color: var(--hierarchy-color-2);
+            --hierarchy-item-bg-color: var(--hierarchy-color-2);
         }
 
         &:nth-of-type(4n+3),
         &:nth-of-type(4n+3) .hierarchy-item {
-            --item-bg-color: var(--hierarchy-color-3);
+            --hierarchy-item-bg-color: var(--hierarchy-color-3);
         }
 
         &:nth-of-type(4n+4),
         &:nth-of-type(4n+4) .hierarchy-item {
-            --item-bg-color: var(--hierarchy-color-4);
+            --hierarchy-item-bg-color: var(--hierarchy-color-4);
         }
     }
 }

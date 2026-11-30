@@ -18,12 +18,12 @@
     --num-color-inset:      5px;
     --num-border-color:     var(--color-mono-3);
 
-    --zero-color:           var(--color-mono-5);
-    --zero-color-padding:   var(--color-mono-3);
-    --digit-color-bin:      var(--palette-color-1);
-    --digit-color-dec:      var(--color-text);
-    --digit-color-hex:      var(--theme-color);
-    --ascii-ctrl-color:     var(--color-mono-5);
+    --num-zero-color:           var(--color-mono-5);
+    --num-zero-color-padding:   var(--color-mono-3);
+    --num-digit-color-bin:      var(--palette-color-1);
+    --num-digit-color-dec:      var(--color-text);
+    --num-digit-color-hex:      var(--theme-color);
+    --num-ascii-ctrl-color:     var(--color-mono-5);
 
     /* Layout */
     display: grid;
@@ -129,7 +129,7 @@
 
         &.base-2 td,
         .values-base-2 td {
-            color: var(--digit-color-bin);
+            color: var(--num-digit-color-bin);
         }
 
         /* -----------------------------------------------------------------------
@@ -138,7 +138,7 @@
 
         &.base-10 td,
         .values-base-10 td {
-            color: var(--digit-color-dec);
+            color: var(--num-digit-color-dec);
         }
 
         /* -----------------------------------------------------------------------
@@ -147,7 +147,7 @@
 
         &.base-16 td,
         .values-base-16 td {
-            color: var(--digit-color-hex);
+            color: var(--num-digit-color-hex);
         }
 
         /* -----------------------------------------------------------------------
@@ -155,11 +155,11 @@
         ----------------------------------------------------------------------- */
 
         td[data-value="0"] {
-            color: var(--zero-color);
+            color: var(--num-zero-color);
         }
 
         td.num-padding {
-            color: var(--zero-color-padding);
+            color: var(--num-zero-color-padding);
         }
 
         /* -----------------------------------------------------------------------
@@ -209,7 +209,7 @@
                 &.control-char {
                     font-weight: normal;
                     font-style: italic;
-                    color: var(--ascii-ctrl-color);
+                    color: var(--num-ascii-ctrl-color);
                 }
             }
         }

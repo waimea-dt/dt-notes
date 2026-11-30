@@ -4,51 +4,51 @@
  * Scope:    .markdown-section .cpu-simulator, .markdown-section .cpu-simulator-error
  * Features: Gap (rem units - consistent spacing), Margin (rare cases where gap cannot be
  *           used), Assembly Error Display, Panels, Control Unit, Registers
- * Vars:     --cpu-fetch-color, --cpu-decode-color, --cpu-execute-color,
- *           --memory-addr-color, --memory-value-color, … (25 in all)
+ * Vars:     --cpu-sim-fetch-color, --cpu-sim-decode-color, --cpu-sim-execute-color,
+ *           --cpu-sim-memory-addr-color, --cpu-sim-memory-value-color, … (25 in all)
  * Gotchas:  em on purpose: spacing scales with the widget's responsive font size
  */
 
 .markdown-section .cpu-simulator {
     /* Component-specific colors */
-    --cpu-fetch-color:          var(--palette-color-3);
-    --cpu-decode-color:         var(--color-warning);
-    --cpu-execute-color:        var(--palette-color-1);
+    --cpu-sim-fetch-color:          var(--palette-color-3);
+    --cpu-sim-decode-color:         var(--color-warning);
+    --cpu-sim-execute-color:        var(--palette-color-1);
 
     /* Code display colors */
-    --code-linenum-color:       var(--color-mono-6);
-    --code-instruction-color:   var(--code-fg-color);
-    --code-comment-color:       var(--code-color-muted);
-    --code-directive-color:     var(--code-fg-color);
-    --code-keyword-color:       var(--code-color-blue);
-    --code-label-color:         var(--code-color-yellow);
-    --code-memory-color:        var(--code-color-green);
-    --code-register-color:      var(--code-color-cyan);
-    --code-number-color:        var(--code-color-orange);
-    --code-punctuation-color:   var(--code-fg-color);
+    --cpu-sim-code-linenum-color:       var(--color-mono-6);
+    --cpu-sim-code-instruction-color:   var(--code-fg-color);
+    --cpu-sim-code-comment-color:       var(--code-color-muted);
+    --cpu-sim-code-directive-color:     var(--code-fg-color);
+    --cpu-sim-code-keyword-color:       var(--code-color-blue);
+    --cpu-sim-code-label-color:         var(--code-color-yellow);
+    --cpu-sim-code-memory-color:        var(--code-color-green);
+    --cpu-sim-code-register-color:      var(--code-color-cyan);
+    --cpu-sim-code-number-color:        var(--code-color-orange);
+    --cpu-sim-code-punctuation-color:   var(--code-fg-color);
 
-    --code-marker-color:        var(--cpu-execute-color);
-    --code-executed-opacity:    0.5;
+    --cpu-sim-code-marker-color:        var(--cpu-sim-execute-color);
+    --cpu-sim-code-executed-opacity:    0.5;
 
     /* Memory display colors */
-    --memory-addr-color:        var(--color-mono-6);
-    --memory-value-color:       var(--color-text);
+    --cpu-sim-memory-addr-color:        var(--color-mono-6);
+    --cpu-sim-memory-value-color:       var(--color-text);
 
     /* Register display colors */
-    --register-label-color:     var(--color-mono-6);
-    --register-value-color:     var(--color-text);
+    --cpu-sim-register-label-color:     var(--color-mono-6);
+    --cpu-sim-register-value-color:     var(--color-text);
 
     /* Flag colors */
-    --flag-inactive-bg:         var(--color-mono-1);
-    --flag-active-color:        var(--color-important);
+    --cpu-sim-flag-inactive-bg:         var(--color-mono-1);
+    --cpu-sim-flag-active-color:        var(--color-important);
 
     /* Status colors */
-    --status-text-color:        var(--color-text);
-    --status-secondary-color:   var(--color-mono-6);
+    --cpu-sim-status-text-color:        var(--color-text);
+    --cpu-sim-status-secondary-color:   var(--color-mono-6);
 
     /* Section header colors */
-    --section-header-color:     var(--theme-color-6);
-    --directive-header-color:   var(--secondary-color-6);
+    --cpu-sim-section-header-color:     var(--theme-color-6);
+    --cpu-sim-directive-header-color:   var(--secondary-color-6);
 
     /* em on purpose: this widget's font size is responsive, so its spacing scales with it */
     /* Font sizes */
@@ -181,7 +181,7 @@
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            color: var(--section-header-color);
+            color: var(--cpu-sim-section-header-color);
             /* padding-bottom: var(--cpu-sim-gap-normal); */
         }
     }
@@ -225,7 +225,7 @@
 
         .reg-label {
             font-weight: 700;
-            color: var(--register-label-color);
+            color: var(--cpu-sim-register-label-color);
             font-size: var(--cpu-sim-font-size-xs);
         }
 
@@ -233,7 +233,7 @@
             font-family: var(--font-family-mono);
             font-weight: 600;
             line-height: 1.1;
-            color: var(--register-value-color);
+            color: var(--cpu-sim-register-value-color);
         }
     }
 
@@ -257,21 +257,21 @@
         align-items: center;
 
         &.highlight {
-            background: color-mix(in srgb, var(--cpu-execute-color) 15%, var(--color-mono-1));
-            border-color: var(--cpu-execute-color);
-            box-shadow: 0 0 0 2px color-mix(in srgb, var(--cpu-execute-color) 20%, transparent);
+            background: color-mix(in srgb, var(--cpu-sim-execute-color) 15%, var(--color-mono-1));
+            border-color: var(--cpu-sim-execute-color);
+            box-shadow: 0 0 0 2px color-mix(in srgb, var(--cpu-sim-execute-color) 20%, transparent);
             transform: scale(1.02);
         }
 
         .reg-label {
             font-weight: 700;
-            color: var(--register-label-color);
+            color: var(--cpu-sim-register-label-color);
             font-size: var(--cpu-sim-font-size-xs);
         }
 
         .reg-value {
             font-weight: 600;
-            color: var(--register-value-color);
+            color: var(--cpu-sim-register-value-color);
             font-family: var(--font-family-mono);
         }
 
@@ -296,7 +296,7 @@
 
     .cpu-flag {
         padding: var(--cpu-sim-padding-button);
-        background: var(--flag-inactive-bg);
+        background: var(--cpu-sim-flag-inactive-bg);
         border: 1px solid var(--border-color);
         border-radius: calc(var(--border-radius) / 2);
         font-family: var(--font-family-mono);
@@ -304,8 +304,8 @@
         transition: all 0.3s ease;
 
         &.active {
-            background: color-mix(in srgb, var(--flag-active-color) 20%, var(--color-mono-1));
-            border-color: var(--flag-active-color);
+            background: color-mix(in srgb, var(--cpu-sim-flag-active-color) 20%, var(--color-mono-1));
+            border-color: var(--cpu-sim-flag-active-color);
             font-weight: 600;
         }
 
@@ -340,14 +340,14 @@
         transition: all 0.3s ease;
 
         &.highlight {
-            background: color-mix(in srgb, var(--cpu-execute-color) 15%, var(--color-mono-1));
-            border-color: var(--cpu-execute-color);
-            box-shadow: 0 0 0 2px color-mix(in srgb, var(--cpu-execute-color) 20%, transparent);
+            background: color-mix(in srgb, var(--cpu-sim-execute-color) 15%, var(--color-mono-1));
+            border-color: var(--cpu-sim-execute-color);
+            box-shadow: 0 0 0 2px color-mix(in srgb, var(--cpu-sim-execute-color) 20%, transparent);
         }
 
         .mem-addr {
             font-size: var(--cpu-sim-font-size-xs);
-            color: var(--memory-addr-color);
+            color: var(--cpu-sim-memory-addr-color);
             font-weight: 600;
             text-align: left;
         }
@@ -365,7 +365,7 @@
         .mem-value {
             font-family: var(--font-family-mono);
             font-weight: 600;
-            color: var(--memory-value-color);
+            color: var(--cpu-sim-memory-value-color);
             font-size: var(--cpu-sim-font-size-base);
             text-align: left;
         }
@@ -395,10 +395,10 @@
         padding: var(--cpu-sim-padding-code-line);
         border-left: 3px solid transparent;
         transition: all 0.2s ease;
-        color: var(--code-instruction-color);
+        color: var(--cpu-sim-code-instruction-color);
 
         &.executed {
-            opacity: var(--code-executed-opacity);
+            opacity: var(--cpu-sim-code-executed-opacity);
         }
 
         &.current-line {
@@ -406,29 +406,29 @@
             font-weight: 600;
 
             &.fetching {
-                border-left-color: var(--cpu-fetch-color);
-                background: color-mix(in srgb, var(--cpu-fetch-color) 8%, var(--color-mono-1));
+                border-left-color: var(--cpu-sim-fetch-color);
+                background: color-mix(in srgb, var(--cpu-sim-fetch-color) 8%, var(--color-mono-1));
 
                 .line-marker {
-                    color: var(--cpu-fetch-color);
+                    color: var(--cpu-sim-fetch-color);
                 }
             }
 
             &.decoding {
-                border-left-color: var(--cpu-decode-color);
-                background: color-mix(in srgb, var(--cpu-decode-color) 8%, var(--color-mono-1));
+                border-left-color: var(--cpu-sim-decode-color);
+                background: color-mix(in srgb, var(--cpu-sim-decode-color) 8%, var(--color-mono-1));
 
                 .line-marker {
-                    color: var(--cpu-decode-color);
+                    color: var(--cpu-sim-decode-color);
                 }
             }
 
             &.executing {
-                border-left-color: var(--cpu-execute-color);
-                background: color-mix(in srgb, var(--cpu-execute-color) 8%, var(--color-mono-1));
+                border-left-color: var(--cpu-sim-execute-color);
+                background: color-mix(in srgb, var(--cpu-sim-execute-color) 8%, var(--color-mono-1));
 
                 .line-marker {
-                    color: var(--cpu-execute-color);
+                    color: var(--cpu-sim-execute-color);
                 }
             }
         }
@@ -436,7 +436,7 @@
         &.non-executable.directive {
             font-style: normal;
             font-weight: 600;
-            color: var(--directive-header-color);
+            color: var(--cpu-sim-directive-header-color);
             border-bottom: 1px solid var(--border-color);
             margin-bottom: 0.5em;
 
@@ -450,7 +450,7 @@
         }
 
         .line-marker {
-            color: var(--code-marker-color);
+            color: var(--cpu-sim-code-marker-color);
             font-weight: 700;
         }
 
@@ -458,17 +458,17 @@
             text-align: right;
 
             .hl-name {
-                color: var(--code-label-color);
+                color: var(--cpu-sim-code-label-color);
                 font-weight: 600;
             }
 
             .hl-punctuation {
-                color: var(--code-punctuation-color);
+                color: var(--cpu-sim-code-punctuation-color);
             }
         }
 
         .line-num {
-            color: var(--code-linenum-color);
+            color: var(--cpu-sim-code-linenum-color);
             font-size: var(--cpu-sim-font-size-xs);
             text-align: left;
         }
@@ -479,57 +479,57 @@
             white-space: pre;
 
             .code-comment {
-                color: var(--code-comment-color);
+                color: var(--cpu-sim-code-comment-color);
                 font-style: italic;
                 opacity: 0.7;
             }
 
             /* Assembly syntax highlighting */
             .hl-comment {
-                color: var(--code-comment-color);
+                color: var(--cpu-sim-code-comment-color);
                 font-style: italic;
             }
 
             .hl-directive,
             .hl-atrule {
-                color: var(--code-directive-color);
+                color: var(--cpu-sim-code-directive-color);
                 font-weight: 500;
             }
 
             .hl-keyword {
-                color: var(--code-keyword-color);
+                color: var(--cpu-sim-code-keyword-color);
                 font-weight: 500;
             }
 
             .hl-register,
             .hl-constant {
-                color: var(--code-register-color);
+                color: var(--cpu-sim-code-register-color);
                 font-weight: 500;
             }
 
             .hl-literal,
             .hl-number {
-                color: var(--code-number-color);
+                color: var(--cpu-sim-code-number-color);
                 font-weight: 500;
             }
 
             .hl-memory {
-                color: var(--code-memory-color);
+                color: var(--cpu-sim-code-memory-color);
                 font-weight: 500;
             }
 
             .hl-property {
-                color: var(--code-label-color);
+                color: var(--cpu-sim-code-label-color);
                 font-weight: 500;
             }
 
             .hl-name {
-                color: var(--code-label-color);
+                color: var(--cpu-sim-code-label-color);
                 font-weight: 500;
             }
 
             .hl-punctuation {
-                color: var(--code-punctuation-color);
+                color: var(--cpu-sim-code-punctuation-color);
             }
         }
     }
@@ -561,18 +561,18 @@
 
         .phase-label {
             font-weight: 600;
-            color: var(--status-secondary-color);
+            color: var(--cpu-sim-status-secondary-color);
             font-size: var(--cpu-sim-font-size-sm);
         }
     }
 
     .status-cycle {
         font-size: var(--cpu-sim-font-size-sm);
-        color: var(--status-secondary-color);
+        color: var(--cpu-sim-status-secondary-color);
         white-space: nowrap;
 
         strong {
-            color: var(--status-text-color);
+            color: var(--cpu-sim-status-text-color);
             font-family: var(--font-family-mono);
         }
     }
@@ -600,27 +600,27 @@
             transform: scale(1.05);
 
             &.fetch {
-                background: color-mix(in srgb, var(--cpu-fetch-color) 20%, var(--color-mono-1));
-                border-color: var(--cpu-fetch-color);
-                color: var(--cpu-fetch-color);
+                background: color-mix(in srgb, var(--cpu-sim-fetch-color) 20%, var(--color-mono-1));
+                border-color: var(--cpu-sim-fetch-color);
+                color: var(--cpu-sim-fetch-color);
             }
 
             &.decode {
-                background: color-mix(in srgb, var(--cpu-decode-color) 20%, var(--color-mono-1));
-                border-color: var(--cpu-decode-color);
-                color: var(--cpu-decode-color);
+                background: color-mix(in srgb, var(--cpu-sim-decode-color) 20%, var(--color-mono-1));
+                border-color: var(--cpu-sim-decode-color);
+                color: var(--cpu-sim-decode-color);
             }
 
             &.execute {
-                background: color-mix(in srgb, var(--cpu-execute-color) 20%, var(--color-mono-1));
-                border-color: var(--cpu-execute-color);
-                color: var(--cpu-execute-color);
+                background: color-mix(in srgb, var(--cpu-sim-execute-color) 20%, var(--color-mono-1));
+                border-color: var(--cpu-sim-execute-color);
+                color: var(--cpu-sim-execute-color);
             }
         }
     }
 
     .phase-arrow {
-        color: var(--status-secondary-color);
+        color: var(--cpu-sim-status-secondary-color);
         font-weight: 700;
     }
 
@@ -629,7 +629,7 @@
         background: var(--color-mono-1);
         border-radius: calc(var(--border-radius) / 2);
         font-size: var(--cpu-sim-font-size-base);
-        color: var(--status-text-color);
+        color: var(--cpu-sim-status-text-color);
     }
 
     /* Controls */

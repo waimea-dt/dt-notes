@@ -65,8 +65,8 @@
     overflow: hidden;
     min-width: var(--structure-item-min-width);
     flex: 1;
-    border: var(--structure-border-width) solid var(--item-border-color, var(--structure-outer-color));
-    background-color: var(--item-back-color, var(--structure-back-color));
+    border: var(--structure-border-width) solid var(--structure-item-border-color, var(--structure-outer-color));
+    background-color: var(--structure-item-back-color, var(--structure-back-color));
 
     /* Remove default spacing from first and last children */
     > :first-child {
@@ -96,7 +96,7 @@
         font-weight: 500;
         line-height: 1.2;
         color: var(--structure-heading-color);
-        background-color: var(--item-heading-color, var(--structure-outer-color));
+        background-color: var(--structure-item-heading-color, var(--structure-outer-color));
     }
 
     /* Items without paragraphs (just heading) */
@@ -105,7 +105,7 @@
         font-weight: 500;
         line-height: 1.2;
         color: var(--structure-heading-color);
-        background-color: var(--item-heading-color, var(--structure-outer-color));
+        background-color: var(--structure-item-heading-color, var(--structure-outer-color));
     }
 
     /* Notes (non-first paragraphs) */
@@ -148,24 +148,24 @@
 
 .markdown-section .structure.depth {
     > .structure-item > .structure-container > .structure-item {
-        --item-border-color: var(--structure-color-1);
-        --item-back-color: var(--structure-back-color1);
-        --item-heading-color: var(--structure-color-1);
+        --structure-item-border-color: var(--structure-color-1);
+        --structure-item-back-color: var(--structure-back-color1);
+        --structure-item-heading-color: var(--structure-color-1);
 
         & > .structure-container > .structure-item {
-            --item-border-color: var(--structure-color-2);
-            --item-back-color: var(--structure-back-color2);
-            --item-heading-color: var(--structure-color-2);
+            --structure-item-border-color: var(--structure-color-2);
+            --structure-item-back-color: var(--structure-back-color2);
+            --structure-item-heading-color: var(--structure-color-2);
 
             & > .structure-container > .structure-item {
-                --item-border-color: var(--structure-color-3);
-                --item-back-color: var(--structure-back-color3);
-                --item-heading-color: var(--structure-color-3);
+                --structure-item-border-color: var(--structure-color-3);
+                --structure-item-back-color: var(--structure-back-color3);
+                --structure-item-heading-color: var(--structure-color-3);
 
                 & > .structure-container > .structure-item {
-                    --item-border-color: var(--structure-color-4);
-                    --item-back-color: var(--structure-back-color4);
-                    --item-heading-color: var(--structure-color-4);
+                    --structure-item-border-color: var(--structure-color-4);
+                    --structure-item-back-color: var(--structure-back-color4);
+                    --structure-item-heading-color: var(--structure-color-4);
                 }
             }
         }
@@ -178,27 +178,27 @@
 .markdown-section .structure.branch {
     > .structure-item > .structure-container .structure-item {
         &:nth-of-type(4n+1) {
-            --item-border-color: var(--structure-color-1);
-            --item-back-color: var(--structure-back-color1);
-            --item-heading-color: var(--structure-color-1);
+            --structure-item-border-color: var(--structure-color-1);
+            --structure-item-back-color: var(--structure-back-color1);
+            --structure-item-heading-color: var(--structure-color-1);
         }
 
         &:nth-of-type(4n+2) {
-            --item-border-color: var(--structure-color-2);
-            --item-back-color: var(--structure-back-color2);
-            --item-heading-color: var(--structure-color-2);
+            --structure-item-border-color: var(--structure-color-2);
+            --structure-item-back-color: var(--structure-back-color2);
+            --structure-item-heading-color: var(--structure-color-2);
         }
 
         &:nth-of-type(4n+3) {
-            --item-border-color: var(--structure-color-3);
-            --item-back-color: var(--structure-back-color3);
-            --item-heading-color: var(--structure-color-3);
+            --structure-item-border-color: var(--structure-color-3);
+            --structure-item-back-color: var(--structure-back-color3);
+            --structure-item-heading-color: var(--structure-color-3);
         }
 
         &:nth-of-type(4n+4) {
-            --item-border-color: var(--structure-color-4);
-            --item-back-color: var(--structure-back-color4);
-            --item-heading-color: var(--structure-color-4);
+            --structure-item-border-color: var(--structure-color-4);
+            --structure-item-back-color: var(--structure-back-color4);
+            --structure-item-heading-color: var(--structure-color-4);
         }
     }
 }

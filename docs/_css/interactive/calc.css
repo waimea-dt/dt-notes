@@ -5,8 +5,8 @@
  * Features: Header with operation display, Input fields, Animation toggle, Overflow and
  *           undercarry placeholder columns, Active digit during animation, Error state
  *           during animation
- * Vars:     --operand1-color, --operand2-color, --plus-one-color, --result-color,
- *           --operation-color, … (33 in all)
+ * Vars:     --calc-operand1-color, --calc-operand2-color, --calc-plus-one-color, --calc-result-color,
+ *           --calc-operation-color, … (33 in all)
  * Gotchas:  2× !important are needed: the page changes without them
  *            em on purpose: spacing scales with the widget's responsive font size
  * Notes:    Displays numbers in vertical stack notation like traditional arithmetic
@@ -14,32 +14,32 @@
 
 .markdown-section calculator {
     /* Component-specific colors */
-    --operand1-color: var(--theme-color);
-    --operand2-color: var(--palette-color-1);
-    --plus-one-color: var(--palette-color-2);
-    --result-color: var(--secondary-color);
-    --operation-color: var(--secondary-color);
-    --overflow-color: var(--error-color);
+    --calc-operand1-color: var(--theme-color);
+    --calc-operand2-color: var(--palette-color-1);
+    --calc-plus-one-color: var(--palette-color-2);
+    --calc-result-color: var(--secondary-color);
+    --calc-operation-color: var(--secondary-color);
+    --calc-overflow-color: var(--error-color);
 
     /* Background colors */
-    --wrapper-bg: var(--color-mono-1);
-    --operand1-bg: color-mix(in srgb, var(--operand1-color), transparent 85%);
-    --operand2-bg: color-mix(in srgb, var(--operand2-color), transparent 85%);
-    --plus-one-bg: color-mix(in srgb, var(--plus-one-color), transparent 85%);
-    --result-bg: color-mix(in srgb, var(--result-color), transparent 85%);
-    --overflow-bg: color-mix(in srgb, var(--overflow-color), transparent 80%);
-    --input-bg: var(--color-mono-0);
+    --calc-wrapper-bg: var(--color-mono-1);
+    --calc-operand1-bg: color-mix(in srgb, var(--calc-operand1-color), transparent 85%);
+    --calc-operand2-bg: color-mix(in srgb, var(--calc-operand2-color), transparent 85%);
+    --calc-plus-one-bg: color-mix(in srgb, var(--calc-plus-one-color), transparent 85%);
+    --calc-result-bg: color-mix(in srgb, var(--calc-result-color), transparent 85%);
+    --calc-overflow-bg: color-mix(in srgb, var(--calc-overflow-color), transparent 80%);
+    --calc-input-bg: var(--color-mono-0);
 
     /* Border colors */
-    --wrapper-border: var(--color-mono-3);
-    --input-border: var(--color-mono-4);
-    --input-border-hover: var(--color-mono-5);
-    --input-border-focus: var(--theme-color);
+    --calc-wrapper-border: var(--color-mono-3);
+    --calc-input-border: var(--color-mono-4);
+    --calc-input-border-hover: var(--color-mono-5);
+    --calc-input-border-focus: var(--theme-color);
 
     /* Text colors */
-    --input-color: var(--color-text);
-    --label-color: var(--color-mono-7);
-    --steps-title-color: var(--color-mono-8);
+    --calc-input-color: var(--color-text);
+    --calc-label-color: var(--color-mono-7);
+    --calc-steps-title-color: var(--color-mono-8);
 
     /* Font settings */
     --calc-font-mono: var(--font-family-mono);
@@ -70,8 +70,8 @@
     font-size: var(--calc-font-size-base);
 
     .calc-wrapper {
-        background: var(--wrapper-bg);
-        border: 1px solid var(--wrapper-border);
+        background: var(--calc-wrapper-bg);
+        border: 1px solid var(--calc-wrapper-border);
         border-radius: var(--border-radius);
         padding: var(--calc-padding-wrapper);
         box-shadow: var(--box-shadow);
@@ -102,14 +102,14 @@
         .calc-op-name {
             font-size: var(--font-size-l);
             font-weight: 600;
-            color: var(--operation-color);
+            color: var(--calc-operation-color);
         }
     }
 
     .calc-op-symbol {
         font-size: var(--font-size-xxl);
         font-weight: 600;
-        color: var(--operation-color);
+        color: var(--calc-operation-color);
         font-family: var(--calc-font-mono);
         line-height: 1;
     }
@@ -139,7 +139,7 @@
     .calc-input-label {
         font-size: var(--font-size-xxl);
         font-weight: 600;
-        color: var(--label-color);
+        color: var(--calc-label-color);
         text-align: center;
 
         &:not([data-operand]) {
@@ -147,24 +147,24 @@
         }
 
         &[data-operand="1"] {
-            color: var(--operand1-color);
+            color: var(--calc-operand1-color);
         }
 
         &[data-operand="2"] {
-            color: var(--operand2-color);
+            color: var(--calc-operand2-color);
         }
     }
 
     .calc-input {
         width: 11ch;
         padding: var(--calc-padding-input);
-        background: var(--input-bg);
-        border: 2px solid var(--input-border);
+        background: var(--calc-input-bg);
+        border: 2px solid var(--calc-input-border);
         border-radius: var(--border-radius);
         font-family: var(--calc-font-mono);
         font-size: var(--font-size-xl);
         font-weight: 600;
-        color: var(--input-color);
+        color: var(--calc-input-color);
         transition: border-color 0.2s, box-shadow 0.2s;
         text-align: center;
 
@@ -174,38 +174,38 @@
 
         &:focus {
             outline: none;
-            border-color: var(--input-border-focus);
-            box-shadow: 0 0 0 3px color-mix(in srgb, var(--input-border-focus), transparent 70%);
+            border-color: var(--calc-input-border-focus);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--calc-input-border-focus), transparent 70%);
         }
 
         &:hover:not(:focus) {
-            border-color: var(--input-border-hover);
+            border-color: var(--calc-input-border-hover);
         }
 
         /* Colored borders for operand inputs */
         &[data-operand="1"] {
-            border-color: var(--operand1-color);
+            border-color: var(--calc-operand1-color);
 
             &:focus {
-                border-color: var(--operand1-color);
-                box-shadow: 0 0 0 3px color-mix(in srgb, var(--operand1-color), transparent 70%);
+                border-color: var(--calc-operand1-color);
+                box-shadow: 0 0 0 3px color-mix(in srgb, var(--calc-operand1-color), transparent 70%);
             }
 
             &:hover:not(:focus) {
-                border-color: color-mix(in srgb, var(--operand1-color), var(--color-text) 20%);
+                border-color: color-mix(in srgb, var(--calc-operand1-color), var(--color-text) 20%);
             }
         }
 
         &[data-operand="2"]:not(.decimal-input) {
-            border-color: var(--operand2-color);
+            border-color: var(--calc-operand2-color);
 
             &:focus {
-                border-color: var(--operand2-color);
-                box-shadow: 0 0 0 3px color-mix(in srgb, var(--operand2-color), transparent 70%);
+                border-color: var(--calc-operand2-color);
+                box-shadow: 0 0 0 3px color-mix(in srgb, var(--calc-operand2-color), transparent 70%);
             }
 
             &:hover:not(:focus) {
-                border-color: color-mix(in srgb, var(--operand2-color), var(--color-text) 20%);
+                border-color: color-mix(in srgb, var(--calc-operand2-color), var(--color-text) 20%);
             }
         }
     }
@@ -258,7 +258,7 @@
         padding: var(--calc-padding-stack);
         overflow-x: auto;
         background: color-mix(in srgb, var(--color-mono-0), transparent 50%);
-        border: 1px solid var(--wrapper-border);
+        border: 1px solid var(--calc-wrapper-border);
         border-radius: var(--border-radius);
     }
 
@@ -307,7 +307,7 @@
         text-align: center;
         font-weight: 600;
         font-size: var(--calc-font-size-col-head);
-        color: var(--label-color);
+        color: var(--calc-label-color);
     }
 
     .calc-stack-row {
@@ -322,11 +322,11 @@
     }
 
     .calc-stack-value1 .calc-stack-operator {
-        color: var(--operand1-color);
+        color: var(--calc-operand1-color);
     }
 
     .calc-stack-value2 .calc-stack-operator {
-        color: var(--operand2-color);
+        color: var(--calc-operand2-color);
     }
 
     /* Overflow and undercarry placeholder columns */
@@ -392,48 +392,48 @@
 
     .calc-stack-value1 {
         .calc-stack-digit {
-            background: var(--operand1-bg);
-            color: var(--operand1-color);
+            background: var(--calc-operand1-bg);
+            color: var(--calc-operand1-color);
         }
     }
 
     .calc-stack-value2 {
         .calc-stack-digit {
-            background: var(--operand2-bg);
-            color: var(--operand2-color);
+            background: var(--calc-operand2-bg);
+            color: var(--calc-operand2-color);
         }
     }
 
     .calc-stack-plusone {
         .calc-stack-operator {
-            color: var(--plus-one-color);
+            color: var(--calc-plus-one-color);
         }
 
         .calc-stack-digit {
-            background: var(--plus-one-bg);
-            color: var(--plus-one-color);
+            background: var(--calc-plus-one-bg);
+            color: var(--calc-plus-one-color);
         }
 
         .calc-stack-interp-value {
-            color: var(--plus-one-color);
+            color: var(--calc-plus-one-color);
         }
     }
 
     .calc-stack-result {
         .calc-stack-operator {
-            color: var(--result-color);
+            color: var(--calc-result-color);
         }
 
         .calc-stack-digit {
-            background: var(--result-bg);
-            color: var(--result-color);
+            background: var(--calc-result-bg);
+            color: var(--calc-result-color);
             font-weight: 600;
         }
     }
 
     .calc-stack-overflow-bit {
-        color: var(--overflow-color);
-        background: var(--overflow-bg);
+        color: var(--calc-overflow-color);
+        background: var(--calc-overflow-bg);
         padding: var(--calc-padding-digit);
         border-radius: 4px;
         font-weight: 600;
@@ -444,7 +444,7 @@
     .calc-stack-divider {
         grid-column: 1 / -1;
         height: 3px;
-        background: var(--input-border);
+        background: var(--calc-input-border);
         margin: var(--calc-gap-small) 0;
         /* opacity: 0.6; */
         border-radius: 2px;
@@ -476,7 +476,7 @@
     .calc-stack-interp-header {
         display: contents;
         font-weight: 600;
-        color: var(--label-color);
+        color: var(--calc-label-color);
         text-transform: uppercase;
         letter-spacing: 0.05em;
     }
@@ -493,22 +493,22 @@
     }
 
     .calc-stack-value1 .calc-stack-interp-value {
-        color: var(--operand1-color);
+        color: var(--calc-operand1-color);
     }
 
     .calc-stack-value2 .calc-stack-interp-value {
-        color: var(--operand2-color);
+        color: var(--calc-operand2-color);
     }
 
     .calc-stack-result .calc-stack-interp-value {
-        color: var(--result-color);
+        color: var(--calc-result-color);
     }
 
     /* Steps explanation */
     .calc-steps {
         font-size: var(--font-size-s);
         border-radius: var(--border-radius);
-        border: 1px solid var(--wrapper-border);
+        border: 1px solid var(--calc-wrapper-border);
         margin: 0;
         line-height: 1.5;
     }
@@ -516,7 +516,7 @@
     .calc-steps-title {
         font-size: 0.9rem;
         font-weight: 600;
-        color: var(--steps-title-color);
+        color: var(--calc-steps-title-color);
         text-transform: uppercase;
         letter-spacing: 0.05em;
         cursor: pointer;
@@ -551,7 +551,7 @@
 
         .calc-step-title {
             font-weight: 600;
-            color: var(--steps-title-color);
+            color: var(--calc-steps-title-color);
             margin-top: 1em;
 
             &:first-child {
@@ -603,11 +603,11 @@
             th {
                 background: var(--color-mono-3);
                 font-weight: 600;
-                color: var(--steps-title-color);
+                color: var(--calc-steps-title-color);
             }
 
             td {
-                background: var(--wrapper-bg);
+                background: var(--calc-wrapper-bg);
             }
 
             tr:hover td {

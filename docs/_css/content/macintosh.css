@@ -4,19 +4,19 @@
  * Scope:    .markdown-section .home-mac, .markdown-section .macintosh-chat
  * Features: Home-page Mac (hover animation), chat screen: messages, ASCII art, video, GUI and PC
  *           screens, hangman
- * Vars:     --home-mac-easing, --mac-chat-border-color, --mac-chat-panel-bg,
+ * Vars:     --mac-home-easing, --mac-chat-border-color, --mac-chat-panel-bg,
  *           --mac-chat-message-bg, --mac-chat-ascii-bg, … (6 in all)
  * Gotchas:  1× !important beats Docsify core's own !important code-block rule
  */
 
 .markdown-section .home-mac {
-    --home-mac-easing: linear(
+    --mac-home-easing: linear(
         0, 1.114 8.5%, 1.296, 1.37 12.9%, 1.364, 1.315 16.2%, 0.941 24%, 0.891,
         0.869 27.8%, 0.882 30.7%, 1.012 38.3%, 1.046 42.7%, 1.042 45.7%, 0.996 53.3%,
         0.984 57.5%, 1.006 72.2%, 1
     );
 
-    transition: transform 800ms var(--home-mac-easing);
+    transition: transform 800ms var(--mac-home-easing);
 
     &:hover {
         transform: scale(1.05) rotate(3deg);

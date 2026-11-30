@@ -75,7 +75,7 @@
     --plugin-search-input-bg:                   var(--color-bg);
     --plugin-search-kbd-bg:                     var(--color-mono-1);
     --plugin-search-input-border-color:         var(--color-mono-3);
-    --plugin-search-input-border-color-hover:   var(--color-mono-4);
+    --plugin-search-input-border-color-hover:   var(--color-mono-4);   /* ours: hover variant of the search plugin's var */
 
     /* Flexbox layout */
     display: flex;

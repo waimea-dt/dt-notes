@@ -9,11 +9,11 @@
 
 @keyframes mod-pop {
     0%   { margin-left: 0;                  max-height: 0;   max-width: 0;     opacity: 0; transform: scale(1); overflow: hidden; }
-    50%  { margin-left: var(--message-gap); max-height: 2em; max-width: 30rem; opacity: 0; transform: scale(1); overflow: hidden; }
-    51%  { margin-left: var(--message-gap); max-height: 2em; max-width: 30rem; opacity: 0; transform: scale(0.5); overflow: visible; }
-    75%  { margin-left: var(--message-gap); max-height: 2em; max-width: 30rem; opacity: 1; transform: scale(1.15); overflow: visible; }
-    90%  { margin-left: var(--message-gap); max-height: 2em; max-width: 30rem; opacity: 1; transform: scale(0.95); overflow: visible; }
-    100% { margin-left: var(--message-gap); max-height: 2em; max-width: 30rem; opacity: 1; transform: scale(1); overflow: visible; }
+    50%  { margin-left: var(--mod-message-gap); max-height: 2em; max-width: 30rem; opacity: 0; transform: scale(1); overflow: hidden; }
+    51%  { margin-left: var(--mod-message-gap); max-height: 2em; max-width: 30rem; opacity: 0; transform: scale(0.5); overflow: visible; }
+    75%  { margin-left: var(--mod-message-gap); max-height: 2em; max-width: 30rem; opacity: 1; transform: scale(1.15); overflow: visible; }
+    90%  { margin-left: var(--mod-message-gap); max-height: 2em; max-width: 30rem; opacity: 1; transform: scale(0.95); overflow: visible; }
+    100% { margin-left: var(--mod-message-gap); max-height: 2em; max-width: 30rem; opacity: 1; transform: scale(1); overflow: visible; }
 }
 
 .markdown-section modulus {
@@ -234,10 +234,10 @@
         white-space: nowrap;
         font-size: 1.8rem;
 
-        --message-gap: 0;
+        --mod-message-gap: 0;
 
         @container (min-width: 700px) {
-            --message-gap: var(--space-xl);
+            --mod-message-gap: var(--space-xl);
         }
     }
 

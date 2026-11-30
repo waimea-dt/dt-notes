@@ -108,7 +108,7 @@
             content: "";
             position: absolute;
             width: 500%;
-            border-top: var(--requests-border-width) solid var(--endpoint-color);
+            border-top: var(--requests-border-width) solid var(--requests-endpoint-color);
         }
 
         &::before {
@@ -151,26 +151,26 @@
 /* Endpoint colors - assign color variable to each endpoint */
 .markdown-section .request-sequence .end-point {
     &.left {
-        --endpoint-color: var(--requests-end-point-color1);
+        --requests-endpoint-color: var(--requests-end-point-color1);
     }
 
     &.middle {
-        --endpoint-color: var(--requests-end-point-color2);
+        --requests-endpoint-color: var(--requests-end-point-color2);
     }
 
     &.right {
-        --endpoint-color: var(--requests-end-point-color3);
+        --requests-endpoint-color: var(--requests-end-point-color3);
     }
 
-    border-color: var(--endpoint-color);
+    border-color: var(--requests-endpoint-color);
     > * {
-        color: color-mix(in srgb, var(--endpoint-color) 50%, var(--color-mono-max));
+        color: color-mix(in srgb, var(--requests-endpoint-color) 50%, var(--color-mono-max));
     }
 }
 
 /* Two-endpoint mode: right uses color2 instead of color3 */
 .markdown-section .request-sequence:not(:has(.end-point.middle)) .end-point.right {
-    --endpoint-color: var(--requests-end-point-color2);
+    --requests-endpoint-color: var(--requests-end-point-color2);
 }
 
 
@@ -267,8 +267,8 @@
         min-width: 10ch;
         max-width: 75%;
         padding-block: var(--space-xxs);
-        background-color: color-mix(in srgb, var(--message-color) 25%, transparent);
-        --animation-text: color-mix(in srgb, var(--message-color) 25%, var(--color-mono-max));
+        background-color: color-mix(in srgb, var(--requests-message-color) 25%, transparent);
+        --requests-animation-text: color-mix(in srgb, var(--requests-message-color) 25%, var(--color-mono-max));
     }
 
     &.info-left {
@@ -302,17 +302,17 @@
 
 /* Message color variables - set on each message type */
 .markdown-section .request-sequence .requests .message {
-    --animation-border: var(--message-color);
-    --animation-text: currentColor;
+    --requests-animation-border: var(--requests-message-color);
+    --requests-animation-text: currentColor;
 
     &.info-left,
     &.left-to-right {
-        --message-color: var(--requests-end-point-color1);
+        --requests-message-color: var(--requests-end-point-color1);
     }
 
     &.info-right,
     &.right-to-left {
-        --message-color: var(--requests-end-point-color2);
+        --requests-message-color: var(--requests-end-point-color2);
     }
 }
 
@@ -320,30 +320,30 @@
 .markdown-section .request-sequence .requests.right .message {
     &.info-left,
     &.left-to-right {
-        --message-color: var(--requests-end-point-color2);
+        --requests-message-color: var(--requests-end-point-color2);
     }
 
     &.info-right,
     &.right-to-left {
-        --message-color: var(--requests-end-point-color3);
+        --requests-message-color: var(--requests-end-point-color3);
     }
 }
 
 /* Generic color application using variables */
 .markdown-section .request-sequence .requests .message {
-    color: var(--animation-text);
+    color: var(--requests-animation-text);
 
     &.left-to-right,
     &.right-to-left {
-        border-color: var(--animation-border);
+        border-color: var(--requests-animation-border);
     }
 
     &.left-to-right::after {
-        border-left-color: var(--animation-border);
+        border-left-color: var(--requests-animation-border);
     }
 
     &.right-to-left::after {
-        border-right-color: var(--animation-border);
+        border-right-color: var(--requests-animation-border);
     }
 }
 
@@ -370,56 +370,56 @@
 @keyframes reqHighlight {
     0% {
         opacity: var(--requests-dimmed-opacity);
-        --animation-text: currentColor;
-        --animation-border: var(--message-color);
+        --requests-animation-text: currentColor;
+        --requests-animation-border: var(--requests-message-color);
     }
     0.1% {
         opacity: 1;
-        --animation-text: var(--highlight-color);
-        --animation-border: var(--highlight-color);
+        --requests-animation-text: var(--highlight-color);
+        --requests-animation-border: var(--highlight-color);
     }
     8% {
         opacity: 1;
-        --animation-text: var(--highlight-color);
-        --animation-border: var(--highlight-color);
+        --requests-animation-text: var(--highlight-color);
+        --requests-animation-border: var(--highlight-color);
     }
     8.1% {
         opacity: var(--requests-dimmed-opacity);
-        --animation-text: currentColor;
-        --animation-border: var(--message-color);
+        --requests-animation-text: currentColor;
+        --requests-animation-border: var(--requests-message-color);
     }
     100% {
         opacity: var(--requests-dimmed-opacity);
-        --animation-text: currentColor;
-        --animation-border: var(--message-color);
+        --requests-animation-text: currentColor;
+        --requests-animation-border: var(--requests-message-color);
     }
 }
 
 @keyframes shortReqHighlight {
     0% {
         opacity: var(--requests-dimmed-opacity);
-        --animation-text: currentColor;
-        --animation-border: var(--message-color);
+        --requests-animation-text: currentColor;
+        --requests-animation-border: var(--requests-message-color);
     }
     0.1% {
         opacity: 1;
-        --animation-text: var(--highlight-color);
-        --animation-border: var(--highlight-color);
+        --requests-animation-text: var(--highlight-color);
+        --requests-animation-border: var(--highlight-color);
     }
     16% {
         opacity: 1;
-        --animation-text: var(--highlight-color);
-        --animation-border: var(--highlight-color);
+        --requests-animation-text: var(--highlight-color);
+        --requests-animation-border: var(--highlight-color);
     }
     16.1% {
         opacity: var(--requests-dimmed-opacity);
-        --animation-text: currentColor;
-        --animation-border: var(--message-color);
+        --requests-animation-text: currentColor;
+        --requests-animation-border: var(--requests-message-color);
     }
     100% {
         opacity: var(--requests-dimmed-opacity);
-        --animation-text: currentColor;
-        --animation-border: var(--message-color);
+        --requests-animation-text: currentColor;
+        --requests-animation-border: var(--requests-message-color);
     }
 }
 
@@ -450,8 +450,8 @@
 /* Hover to pause animation */
 .markdown-section .request-sequence.animated:hover .requests .message:not(.dummy) {
     opacity: 1;
-    --animation-text: currentColor;
-    --animation-border: var(--message-color);
+    --requests-animation-text: currentColor;
+    --requests-animation-border: var(--requests-message-color);
     animation: none;
 }
 

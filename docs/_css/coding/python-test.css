@@ -5,39 +5,39 @@
  *           codapi-snippet
  * Features: Coverage color palette, Container layout, Collapse grid when no test results
  *           exist yet, Tests editor section, Controls, Stats grid layout
- * Vars:     --coverage-hit-color, --coverage-miss-color, --coverage-hit-bg,
- *           --coverage-miss-bg, --results-bg, … (20 in all)
+ * Vars:     --python-test-coverage-hit-color, --python-test-coverage-miss-color, --python-test-coverage-hit-bg,
+ *           --python-test-coverage-miss-bg, --python-test-results-bg, … (20 in all)
  */
 
 .markdown-section .python-test-container {
     /* Wrapper */
     /* Sections */
     /* Coverage color palette */
-    --coverage-hit-color: var(--color-good);
-    --coverage-miss-color: var(--color-attention);
+    --python-test-coverage-hit-color: var(--color-good);
+    --python-test-coverage-miss-color: var(--color-attention);
 
-    --coverage-hit-bg: color-mix(in srgb, var(--coverage-hit-color) 15%, transparent);
-    --coverage-miss-bg: color-mix(in srgb, var(--coverage-miss-color) 15%, transparent);
+    --python-test-coverage-hit-bg: color-mix(in srgb, var(--python-test-coverage-hit-color) 15%, transparent);
+    --python-test-coverage-miss-bg: color-mix(in srgb, var(--python-test-coverage-miss-color) 15%, transparent);
 
     /* Results colors */
-    --results-bg: var(--plugin-panel-bg);
-    --results-border: var(--plugin-panel-border);
+    --python-test-results-bg: var(--plugin-panel-bg);
+    --python-test-results-border: var(--plugin-panel-border);
 
-    --results-pass-bg: color-mix(in srgb, var(--color-good) 10%, transparent);
-    --results-fail-bg: color-mix(in srgb, var(--color-attention) 20%, transparent);
+    --python-test-results-pass-bg: color-mix(in srgb, var(--color-good) 10%, transparent);
+    --python-test-results-fail-bg: color-mix(in srgb, var(--color-attention) 20%, transparent);
 
     /* Stats colors */
-    --stats-bg: var(--plugin-panel-bg);
-    --stats-border: var(--plugin-panel-border);
-    --stats-excellent: var(--color-good);
-    --stats-good: var(--palette-color-1);
-    --stats-fair: var(--color-important);
-    --stats-poor: var(--color-attention);
+    --python-test-stats-bg: var(--plugin-panel-bg);
+    --python-test-stats-border: var(--plugin-panel-border);
+    --python-test-stats-excellent: var(--color-good);
+    --python-test-stats-good: var(--palette-color-1);
+    --python-test-stats-fair: var(--color-important);
+    --python-test-stats-poor: var(--color-attention);
 
     /* Gutter marker colors */
-    --gutter-hit-color: var(--coverage-hit-color);
-    --gutter-miss-color: var(--coverage-miss-color);
-    --gutter-bg: color-mix(in srgb, var(--color-mono-0) 80%, transparent);
+    --python-test-gutter-hit-color: var(--python-test-coverage-hit-color);
+    --python-test-gutter-miss-color: var(--python-test-coverage-miss-color);
+    --python-test-gutter-bg: color-mix(in srgb, var(--color-mono-0) 80%, transparent);
 
     /* Typography */
     --python-test-font-family: var(--font-family-mono);
@@ -137,11 +137,11 @@
                     padding-left: 4em;
 
                     &.python-test-hit {
-                        background: var(--coverage-hit-bg);
+                        background: var(--python-test-coverage-hit-bg);
                     }
 
                     &.python-test-miss {
-                        background: var(--coverage-miss-bg);
+                        background: var(--python-test-coverage-miss-bg);
                     }
 
                     .python-test-gutter {
@@ -153,7 +153,7 @@
                         justify-content: space-between;
                         min-width: 3.5em;
                         padding: 0 0.5em;
-                        background: var(--gutter-bg);
+                        background: var(--python-test-gutter-bg);
                         border-right: 1px solid var(--code-color-dark);
                         flex-shrink: 0;
                     }
@@ -189,13 +189,13 @@
                     }
 
                     .python-test-hit-count {
-                        color: var(--gutter-hit-color);
+                        color: var(--python-test-gutter-hit-color);
                         font-weight: bold;
                         font-size: var(--font-size-xs);
                     }
 
                     .python-test-miss-marker {
-                        color: var(--gutter-miss-color);
+                        color: var(--python-test-gutter-miss-color);
                         font-weight: bold;
                         font-size: var(--font-size-s);
                     }
@@ -257,8 +257,8 @@
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(5em, 1fr));
         gap: var(--space-m);
-        background-color: var(--stats-bg);
-        border: 1px solid var(--stats-border);
+        background-color: var(--python-test-stats-bg);
+        border: 1px solid var(--python-test-stats-border);
         border-radius: var(--python-test-border-radius-sm);
         padding: var(--space-s);
 
@@ -290,19 +290,19 @@
 
             /* Coverage level colors */
             .python-test-stat-excellent {
-                color: var(--stats-excellent);
+                color: var(--python-test-stats-excellent);
             }
 
             .python-test-stat-good {
-                color: var(--stats-good);
+                color: var(--python-test-stats-good);
             }
 
             .python-test-stat-fair {
-                color: var(--stats-fair);
+                color: var(--python-test-stats-fair);
             }
 
             .python-test-stat-poor {
-                color: var(--stats-poor);
+                color: var(--python-test-stats-poor);
             }
         }
     }
@@ -313,9 +313,9 @@
         padding: 0;
         margin: 0;
         padding: var(--space-s);
-        background: var(--results-bg);
+        background: var(--python-test-results-bg);
         border-radius: var(--python-test-border-radius-sm);
-        border: 1px solid var(--results-border);
+        border: 1px solid var(--python-test-results-border);
 
         li {
             padding: var(--python-test-padding-message);
@@ -329,22 +329,22 @@
 
             &.test-pass,
             &.coverage-pass {
-                background: var(--results-pass-bg);
-                border-left: 3px solid var(--coverage-hit-color);
+                background: var(--python-test-results-pass-bg);
+                border-left: 3px solid var(--python-test-coverage-hit-color);
 
                 .test-icon {
-                    color: var(--coverage-hit-color);
+                    color: var(--python-test-coverage-hit-color);
                     font-weight: bold;
                 }
             }
 
             &.test-fail,
             &.coverage-fail {
-                background: var(--results-fail-bg);
-                border-left: 3px solid var(--coverage-miss-color);
+                background: var(--python-test-results-fail-bg);
+                border-left: 3px solid var(--python-test-coverage-miss-color);
 
                 .test-icon {
-                    color: var(--coverage-miss-color);
+                    color: var(--python-test-coverage-miss-color);
                     font-weight: bold;
                 }
             }
@@ -447,7 +447,7 @@
         opacity: 0.7;
         animation: pyTestPulse 1.5s ease-in-out infinite;
         background: var(--plugin-panel-bg);
-        border: 1px solid var(--stats-border);
+        border: 1px solid var(--python-test-stats-border);
         border-radius: var(--python-test-border-radius-sm);
         font-size: var(--font-size-s);
         line-height: 1.5;
@@ -457,8 +457,8 @@
         grid-area: output;
         padding: var(--space-s);
         color: var(--color-text);
-        background: var(--coverage-miss-bg);
-        border: 1px solid var(--coverage-miss-color);
+        background: var(--python-test-coverage-miss-bg);
+        border: 1px solid var(--python-test-coverage-miss-color);
         border-radius: var(--python-test-border-radius-sm);
         font-size: var(--font-size-s);
         font-weight: 400;
@@ -468,7 +468,7 @@
             display: block;
             margin-bottom: var(--space-xs);
             font-weight: 600;
-            color: var(--coverage-miss-color);
+            color: var(--python-test-coverage-miss-color);
         }
 
         .error-message {

@@ -3,40 +3,40 @@
  *
  * Scope:    .markdown-section convertor
  * Features: Place values
- * Vars:     --source-color, --source-color-light, --target-color, --target-color-light,
- *           --steps-color, … (26 in all)
+ * Vars:     --convertor-source-color, --convertor-source-color-light, --convertor-target-color, --convertor-target-color-light,
+ *           --convertor-steps-color, … (26 in all)
  * Gotchas:  em on purpose: spacing scales with the widget's responsive font size
  */
 
 .markdown-section convertor {
     /* Component-specific colors */
-    --source-color:             var(--theme-color);
-    --source-color-light:       var(--theme-color-5);
-    --target-color:             var(--secondary-color);
-    --target-color-light:       var(--secondary-color-5);
-    --steps-color:              var(--palette-color-1);
+    --convertor-source-color:             var(--theme-color);
+    --convertor-source-color-light:       var(--theme-color-5);
+    --convertor-target-color:             var(--secondary-color);
+    --convertor-target-color-light:       var(--secondary-color-5);
+    --convertor-steps-color:              var(--palette-color-1);
 
     /* Background colors */
-    --input-bg:                 var(--color-mono-0);
-    --place-value-bg:           var(--color-mono-0);
+    --convertor-input-bg:                 var(--color-mono-0);
+    --convertor-place-value-bg:           var(--color-mono-0);
 
     /* Border colors */
-    --input-border:             var(--color-mono-4);
-    --input-border-hover:       var(--color-mono-5);
-    --input-border-focus:       var(--theme-color);
+    --convertor-input-border:             var(--color-mono-4);
+    --convertor-input-border-hover:       var(--color-mono-5);
+    --convertor-input-border-focus:       var(--theme-color);
 
     /* Place values */
-    --place-value-border:       var(--color-mono-3);
-    --place-value-nibble-1:     var(--palette-color-1);
-    --place-value-nibble-2:     var(--palette-color-2);
+    --convertor-place-value-border:       var(--color-mono-3);
+    --convertor-place-value-nibble-1:     var(--palette-color-1);
+    --convertor-place-value-nibble-2:     var(--palette-color-2);
 
     /* Text colors */
-    --input-color:              var(--color-text);
-    --title-color:              var(--color-mono-7);
-    --conversion-title-color:   var(--color-mono-9);
-    --info-color:               var(--color-mono-6);
-    --place-exponent-color:     var(--color-mono-6);
-    --place-operator-color:     var(--color-mono-6);
+    --convertor-input-color:              var(--color-text);
+    --convertor-title-color:              var(--color-mono-7);
+    --convertor-conversion-title-color:   var(--color-mono-9);
+    --convertor-info-color:               var(--color-mono-6);
+    --convertor-place-exponent-color:     var(--color-mono-6);
+    --convertor-place-operator-color:     var(--color-mono-6);
 
     /* Typography - base size for scaling. em on purpose: this widget's font size is responsive, so its spacing scales with it */
     --convertor-base-font-size: 0.45rem;
@@ -45,11 +45,11 @@
 
     /* Bits used */
     --convertor-bits:           8;
-    --nibble-gap:               var(--space-m);
+    --convertor-nibble-gap:               var(--space-m);
 
     &[bits="4"] {
         --convertor-bits:       4;
-        --nibble-gap:           0rem;
+        --convertor-nibble-gap:           0rem;
     }
 
     display: block;
@@ -108,16 +108,16 @@
         gap: 0.75em;
 
         &.convertor-source {
-            --place-color:       var(--source-color);
-            --place-color-light: var(--source-color-light);
-            border: 1px solid var(--source-color);
+            --convertor-place-color:       var(--convertor-source-color);
+            --convertor-place-color-light: var(--convertor-source-color-light);
+            border: 1px solid var(--convertor-source-color);
             grid-area: source;
         }
 
         &.convertor-target {
-            --place-color:       var(--target-color);
-            --place-color-light: var(--target-color-light);
-            border: 1px solid var(--target-color);
+            --convertor-place-color:       var(--convertor-target-color);
+            --convertor-place-color-light: var(--convertor-target-color-light);
+            border: 1px solid var(--convertor-target-color);
             grid-area: target;
         }
     }
@@ -126,7 +126,7 @@
     .convertor-wrapper[data-convert-from="bin"][data-convert-to="hex"] {
         .convertor-section[data-base="bin"] {
             .convertor-place-value:nth-of-type(4n):not(:last-of-type) {
-                margin-right: var(--nibble-gap);
+                margin-right: var(--convertor-nibble-gap);
             }
         }
     }
@@ -135,14 +135,14 @@
         .convertor-section[data-base="bin"] {
             .convertor-place-value[data-nibble-index="0"],
             .convertor-nibble-value[data-nibble-index="0"] {
-                border-color: color-mix(in srgb, var(--place-value-nibble-1), var(--place-value-border) 50%);
-                background: color-mix(in srgb, var(--place-value-nibble-1), transparent 95%);
+                border-color: color-mix(in srgb, var(--convertor-place-value-nibble-1), var(--convertor-place-value-border) 50%);
+                background: color-mix(in srgb, var(--convertor-place-value-nibble-1), transparent 95%);
             }
 
             .convertor-place-value[data-nibble-index="1"],
             .convertor-nibble-value[data-nibble-index="1"] {
-                border-color: color-mix(in srgb, var(--place-value-nibble-2), var(--place-value-border) 50%);
-                background: color-mix(in srgb, var(--place-value-nibble-2), transparent 95%);
+                border-color: color-mix(in srgb, var(--convertor-place-value-nibble-2), var(--convertor-place-value-border) 50%);
+                background: color-mix(in srgb, var(--convertor-place-value-nibble-2), transparent 95%);
             }
         }
     }
@@ -151,7 +151,7 @@
         font-weight: 600;
         letter-spacing: 0.05em;
         text-transform: uppercase;
-        color: var(--title-color);
+        color: var(--convertor-title-color);
         border: none;
 
         &:is(h4) {
@@ -173,25 +173,25 @@
 
     .convertor-input {
         width: 5ch;
-        background: var(--input-bg);
-        border: 2px solid var(--input-border);
+        background: var(--convertor-input-bg);
+        border: 2px solid var(--convertor-input-border);
         border-radius: calc(var(--border-radius) * 1);
         padding: 0.5em;
         font-family: var(--convertor-font-mono);
         font-size: var(--font-size-xl);
-        color: var(--input-color);
+        color: var(--convertor-input-color);
         transition: border-color 200ms, box-shadow 200ms;
         text-align: center;
         letter-spacing: 0.05em;
 
         &:focus {
             outline: none;
-            border-color: var(--input-border-focus);
-            box-shadow: 0 0 0 3px color-mix(in srgb, var(--input-border-focus), transparent 70%);
+            border-color: var(--convertor-input-border-focus);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--convertor-input-border-focus), transparent 70%);
         }
 
         &:hover:not(:focus) {
-            border-color: var(--input-border-hover);
+            border-color: var(--convertor-input-border-hover);
         }
 
         &[data-base="bin"] {
@@ -217,13 +217,13 @@
 
         .convertor-nibble-row {
             display: grid;
-            grid-template-columns: 1fr calc((var(--convertor-bits) * 5.2cqw) + var(--nibble-gap)) 1fr;
+            grid-template-columns: 1fr calc((var(--convertor-bits) * 5.2cqw) + var(--convertor-nibble-gap)) 1fr;
             align-items: center;
             gap: var(--space-m);
 
             .convertor-nibble-label {
                 font-family: var(--convertor-font-mono);
-                color: var(--place-exponent-color);
+                color: var(--convertor-place-exponent-color);
                 font-size: 0.95em;
                 white-space: nowrap;
             }
@@ -236,7 +236,7 @@
                 .convertor-nibble-value {
                     flex: 1;
                     min-width: 2.5em;
-                    border: 1px solid var(--place-value-border);
+                    border: 1px solid var(--convertor-place-value-border);
                     border-radius: calc(var(--border-radius) * 0.75);
                     padding: 0.2em 0.45em;
                     text-align: center;
@@ -244,7 +244,7 @@
                     font-weight: 600;
 
                     &.nibble-hex {
-                        color: var(--place-color);
+                        color: var(--convertor-place-color);
                         letter-spacing: 0.05em;
                     }
                 }
@@ -260,8 +260,8 @@
     }
 
     .convertor-place-value {
-        background: var(--place-value-bg);
-        border: 1px solid var(--place-value-border);
+        background: var(--convertor-place-value-bg);
+        border: 1px solid var(--convertor-place-value-border);
         border-radius: calc(var(--border-radius) * 0.75);
         padding: 0.5em 0.2em 0.7em;
         min-width: max(2.9em, 5cqw);
@@ -274,19 +274,19 @@
         transition: border-color 200ms;
 
         &:hover {
-            border-color: var(--place-color-light);
+            border-color: var(--convertor-place-color-light);
         }
 
         .place-digit {
             font-size: 1.75em;
             font-weight: 500;
-            color: var(--place-color);
+            color: var(--convertor-place-color);
         }
 
         .place-mult,
         .place-equal {
             font-size: 1.5em;
-            color: var(--place-operator-color);
+            color: var(--convertor-place-operator-color);
         }
 
         .place-equal {
@@ -299,7 +299,7 @@
 
         .place-exponent {
             font-size: 0.9em;
-            color: var(--place-exponent-color);
+            color: var(--convertor-place-exponent-color);
         }
 
         .place-value {
@@ -311,7 +311,7 @@
             font-weight: 500;
             margin-top: 0.125em;
             opacity: 0.3;
-            color: var(--place-color-light);
+            color: var(--convertor-place-color-light);
 
             &.non-zero {
                 opacity: 1;
@@ -349,7 +349,7 @@
 
         /* Rotate triangle when open */
         &[open] {
-            border-color: var(--steps-color);
+            border-color: var(--convertor-steps-color);
 
             .convertor-title {
                 margin-bottom: 1em;
@@ -367,7 +367,7 @@
         font-weight: 500;
         font-family: var(--convertor-font-mono);
         font-size: 0.9em;
-        color: var(--conversion-title-color);
+        color: var(--convertor-conversion-title-color);
     }
 
     .convertor-steps-list {
@@ -381,7 +381,7 @@
             margin: 0;
 
             &::marker {
-                color: var(--steps-color);
+                color: var(--convertor-steps-color);
                 font-weight: 500;
             }
         }
@@ -396,7 +396,7 @@
             margin: 0;
 
             &::marker {
-                color: var(--steps-color);
+                color: var(--convertor-steps-color);
             }
         }
     }
@@ -413,7 +413,7 @@
 
     .convertor-info {
         font-size: var(--convertor-note-font-size);
-        color: var(--info-color);
+        color: var(--convertor-info-color);
         font-family: var(--convertor-font-mono);
     }
 }
