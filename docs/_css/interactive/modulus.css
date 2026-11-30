@@ -2,8 +2,8 @@
  * Interactive clock face visualization
  *
  * Scope:    .markdown-section modulus
- * Vars:     --mod-accent, --mod-accent-light, --mod-accent-dark, --mod-bg, --mod-card-bg, …
- *           (15 in all)
+ * Vars:     --mod-accent, --mod-accent-dark, --mod-bg, --mod-card-bg, --mod-border, …
+ *           (14 in all)
  * Gotchas:  1× !important is on an interactive state, not yet tested without it
  */
 
@@ -20,7 +20,6 @@
 
     /* ---- Design tokens ---- */
     --mod-accent:           var(--theme-color);
-    --mod-accent-light:     var(--theme-color-3);
     --mod-accent-dark:      var(--theme-color-6);
 
     --mod-bg:               var(--color-mono-0);
@@ -309,27 +308,6 @@
 
     .mod-restart-btn {
         flex-shrink: 0;
-        padding: 0.6em 1.4em;
-        font-family: var(--font-family);
-        font-size: 0.9em;
-        font-weight: 600;
-        color: var(--mod-accent-dark);
-        background: var(--mod-bg);
-        border: 2px solid var(--mod-accent-light);
-        border-radius: calc(var(--border-radius) / 2);
-        transition: all 150ms ease;
-        white-space: nowrap;
-
-        &:hover {
-            background: var(--mod-accent-light);
-            border-color: var(--mod-accent);
-            color: var(--mod-bg);
-            transform: translateY(-1px);
-        }
-
-        &:active {
-            transform: translateY(0);
-        }
     }
 
     /* ---- Error display ---- */

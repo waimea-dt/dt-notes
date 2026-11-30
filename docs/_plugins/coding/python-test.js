@@ -72,7 +72,7 @@
                             '<div class="python-test-tests"></div>' +
                            '</div>' +
                            '<div class="python-test-controls">' +
-                            '<button class="python-test-run-btn">▶ Run Tests</button>' +
+                            '<button class="python-test-run-btn btn-go">Run Tests</button>' +
                             '<button class="python-test-clear-btn btn-reset">Reset</button>' +
                            '</div>' +
                            '<div class="python-test-original" style="display:none;">' + cleaned + '</div>' +
@@ -128,7 +128,7 @@
                 // Run coverage analysis
                 runBtn.addEventListener('click', async () => {
                     runBtn.disabled = true
-                    runBtn.textContent = '⏳ Running...'
+                    runBtn.textContent = 'Running...'
 
                     try {
                         // Get current test code from editor
@@ -171,7 +171,7 @@
                         console.error('Coverage error:', error)
                     } finally {
                         runBtn.disabled = false
-                        runBtn.textContent = '▶ Run Tests'
+                        runBtn.textContent = 'Run Tests'
                     }
                 })
 
