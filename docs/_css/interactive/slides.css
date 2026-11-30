@@ -123,7 +123,10 @@ html.slides-receiver {
                 justify-content: center;
             }
 
-            * {
+            /* The slide's flex gap spaces its content blocks. Direct children only, so
+               plugins embedded in a slide keep their own internal spacing. */
+            > *,
+            > .fragment > * {
                 margin-block: 0;
             }
 
