@@ -89,7 +89,7 @@
         }
 
         pre[data-lang] > code {
-            padding: 0.7em 0.9em !important;
+            padding: 0.7em 0.9em !important;   /* beats Docsify core's !important */
         }
 
         em, strong {
@@ -224,7 +224,7 @@
             pre[data-lang],
             pre[data-lang] > code {
                 background-color: transparent !important;
-                padding-inline: 0 !important;
+                padding-inline: 0 !important;   /* beats Docsify core's !important */
             }
 
             animation: crt-flicker 6s infinite;

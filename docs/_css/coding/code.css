@@ -133,7 +133,7 @@
     border: 1px solid var(--code-border-color);
     border-radius: var(--border-radius);
     font-size: var(--code-font-size);
-    line-height: var(--code-line-height) !important;
+    line-height: var(--code-line-height) !important;   /* beats Docsify core's !important */
 }
 
 .markdown-section code[class*="language-"] {
@@ -142,12 +142,13 @@
 }
 
 :is(.markdown-section pre[data-lang]) > code {
-    padding-block: 1rem !important;
-    padding-inline: 1rem !important;
+    padding-block: 1rem !important;   /* beats Docsify core's !important */
+    padding-inline: 1rem !important;   /* beats Docsify core's !important */
 }
 
-/* Inline code */
-.markdown-section code:not([class*="lang-"]):not([class*="language-"]),
+/* Inline code. :where() keeps this at Docsify's own specificity (.markdown-section code),
+   so it never reaches code inside <pre> and any plugin selector beats it without !important. */
+.markdown-section :where(:not(pre)) > code,
 .markdown-section :not(pre) > code[class*="language-"] {
     padding: 0.1em 0.3em 0.15em;
     border: 1px solid var(--code-border-color);

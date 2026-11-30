@@ -165,7 +165,7 @@
         > pre {
             margin: 0 !important;
             padding: 0 1em 1.2em;
-            border-radius: 0.4em !important;
+            border-radius: 0.4em !important;   /* beats Docsify core's !important */
             text-align: center;
             font-size: 0.9em;
             font-weight: bold;

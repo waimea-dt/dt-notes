@@ -165,12 +165,12 @@
                 }
 
                 code, pre {
-                    padding: var(--space-xxs) var(--space-xs) !important;
+                    padding: var(--space-xxs) var(--space-xs) !important;   /* beats Docsify core's !important */
                 }
 
                 &[data-code-only] {
                     pre {
-                        padding: 0.1rem 0 !important;
+                        padding: 0.1rem 0 !important;   /* beats Docsify core's !important */
 
                         &::after {
                             display: none;
@@ -178,7 +178,7 @@
                     }
 
                     code {
-                        padding: 0 0.25rem !important;
+                        padding: 0 0.25rem !important;   /* beats Docsify core's !important (pre[data-lang] > code) */
                     }
                 }
 

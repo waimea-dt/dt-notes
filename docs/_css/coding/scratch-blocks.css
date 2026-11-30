@@ -15,7 +15,7 @@
         margin-inline: 0.5em;
         line-height: 1.1;
         vertical-align: middle;
-        padding: unset !important;
+        padding: unset !important;   /* beats Docsify core's !important */
         background-color: transparent !important;
         border: none !important;
 
@@ -29,7 +29,7 @@
     /* Block code */
     pre[data-lang="scratch"]:not([data-lang="scratch-inline"]) {
         margin: var(--margin-block) 0;
-        padding: unset !important;
+        padding: unset !important;   /* beats Docsify core's !important */
         background-color: transparent !important;
         border: none !important;
 

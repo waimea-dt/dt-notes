@@ -40,7 +40,7 @@
     }
 
     > code {
-        padding: 0 0 var(--space-m) !important;
+        padding: 0 0 var(--space-m) !important;   /* beats Docsify core's !important */
         background: none;
         border: none;
         white-space: normal;

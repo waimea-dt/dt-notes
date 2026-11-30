@@ -210,7 +210,7 @@ html.slides-receiver {
         /* Code blocks */
 
         pre[data-lang] {
-            font-size: min(4cqh, 0.9em) !important;
+            font-size: min(4cqh, 0.9em) !important;   /* beats Docsify core's !important */
             padding: 0;
             overflow: auto;
             background-color: var(--code-bg-color);

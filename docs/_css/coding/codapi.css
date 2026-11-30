@@ -16,8 +16,8 @@
         > code {
             display: block;
             margin: 0;
-            padding: var(--space-m) var(--space-l) !important;
-            border: none !important;
+            padding: var(--space-m) var(--space-l) !important;   /* beats Docsify core's !important */
+            border: none;
         }
     }
 }
@@ -94,8 +94,8 @@
                 display: block;
                 width: 100%;
                 margin: 0;
-                border: none !important;
-                padding: var(--space-m) !important;
+                border: none;
+                padding: var(--space-m);
                 overflow-x: auto;
                 font-family: var(--code-font-family);
                 line-height: var(--code-output-line-height);

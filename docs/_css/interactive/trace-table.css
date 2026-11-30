@@ -137,12 +137,12 @@
 
         code {
             background: none;
-            border: none !important;
+            border: none;
             /* border: 2px solid transparent !important; */
             color: inherit;
             font-size: inherit;
             white-space: pre;
-            padding: var(--space-xxs) var(--space-xs) !important;
+            padding: var(--space-xxs) var(--space-xs);
             min-height: 1.8rem;
         }
     }

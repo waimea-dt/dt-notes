@@ -73,7 +73,7 @@
             code {
                 display: block;
                 padding: var(--space-m);
-                border: none !important;
+                border: none;
                 overflow-x: auto;
             }
         }

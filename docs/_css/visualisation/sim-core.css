@@ -132,11 +132,11 @@
 
         code {
             background-color: transparent;
-            padding: var(--space-s) !important;
+            padding: var(--space-s);
             color: var(--code-fg-color, var(--color-text));
-            border: none !important;
+            border: none;
             display: block;
-            width: fit-content !important;
+            width: fit-content;
         }
     }
 
