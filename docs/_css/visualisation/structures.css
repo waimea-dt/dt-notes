@@ -16,7 +16,6 @@
     --structure-back-color2:      color-mix(in srgb, var(--structure-color-2),     var(--color-mono-min) 85%);
     --structure-back-color3:      color-mix(in srgb, var(--structure-color-3),     var(--color-mono-min) 85%);
     --structure-back-color4:      color-mix(in srgb, var(--structure-color-4),     var(--color-mono-min) 85%);
-    --structure-focus-back-color: color-mix(in srgb, var(--structure-focus-color), var(--color-mono-min) 85%);
 
     --structure-heading-color: var(--color-text);
 

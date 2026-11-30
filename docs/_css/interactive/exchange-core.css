@@ -25,7 +25,6 @@
     /* Design tokens */
     --exchange-text-primary:        var(--color-text);
     --exchange-text-secondary:      var(--color-mono-6);
-    --exchange-text-muted:          var(--color-mono-5);
 
     /* Party-specific accent colors (can be overridden by plugins) */
     --exchange-accent:              var(--theme-color);

@@ -9,12 +9,9 @@
     /* Coverage color palette */
     --coverage-hit-color: var(--color-good);
     --coverage-miss-color: var(--color-attention);
-    --coverage-partial-color: var(--color-important);
-    --coverage-neutral-color: transparent;
 
     --coverage-hit-bg: color-mix(in srgb, var(--coverage-hit-color) 15%, transparent);
     --coverage-miss-bg: color-mix(in srgb, var(--coverage-miss-color) 15%, transparent);
-    --coverage-partial-bg: color-mix(in srgb, var(--coverage-partial-color) 15%, transparent);
 
     /* Results colors */
     --results-bg: var(--plugin-panel-bg);
@@ -41,12 +38,9 @@
 
     /* Spacing */
     --python-test-padding-message: var(--space-xxs) var(--space-xs);
-    --python-test-padding-button: var(--butt-padding-block) var(--butt-padding-inline);
-    --python-test-padding-gutter: 0.25rem 0.5rem;
 
     /* Effects */
     --python-test-border-radius-sm: calc(var(--border-radius) * 0.75);
-    --transition-duration: 200ms;
 
     /* Container layout */
     container-type: inline-size;

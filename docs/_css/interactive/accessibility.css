@@ -9,7 +9,6 @@
     --accessibility-border: var(--color-mono-3);
     --accessibility-border-high: var(--color-mono-6);
 
-    --accessibility-title: var(--theme-color);
     --accessibility-subtitle: var(--color-mono-6);
     --accessibility-text: var(--color-text);
     --accessibility-text-muted: var(--color-mono-7);

@@ -20,7 +20,6 @@
     /* DH-specific design tokens */
     --dh-swatch-color:        var(--theme-color-5);
     --dh-formula-bg:          var(--color-mono-0);
-    --dh-calc-line-bg:        var(--color-mono-0);
 
     /* ---- Public parameters display ---- */
 

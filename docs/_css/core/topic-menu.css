@@ -6,7 +6,6 @@
 .markdown-section .menu-container {
     --topic-menu-back-color:         var(--theme-color-1);
     --topic-menu-text-color:         var(--color-mono-7);
-    --topic-menu-icon-color:         var(--color-text);
     --topic-menu-min-width:          15rem;
     --topic-menu-icon-size:          3rem;
 

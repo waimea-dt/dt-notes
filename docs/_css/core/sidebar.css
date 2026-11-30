@@ -47,7 +47,6 @@
     --sidebar-bg:                           var(--color-mono-1);
     --sidebar-border-color:                 var(--border-color);
 
-    --sidebar-group-color:                  var(--secondary-color);
     --sidebar-group-border-color:           var(--color-mono-4);
 
     --sidebar-link-color:                   var(--color-mono-7);
@@ -208,12 +207,6 @@
             color: inherit;
             font-weight: 600;
         }
-    }
-
-    /* ------------------------------------------------------- */
-    /* Home page */
-    > ul > li > a[href$="/"] {
-        /* color: var(--sidebar-group-color); */
     }
 
     /* ------------------------------------------------------- */

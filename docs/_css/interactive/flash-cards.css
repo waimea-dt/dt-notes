@@ -12,8 +12,6 @@
     --flash-border-width:           2px;
 
     /* Typography */
-    --flash-question-text-size:     min(1.5rem, 4vw);
-    --flash-answer-text-size:       min(1.5rem, 4vw);
     --flash-text-size:              min(1.5rem, 4vw);
     --flash-h1-text-size:           1.8em;
     --flash-h2-text-size:           1.5em;

@@ -10,14 +10,12 @@
 
     --trace-bg-table: var(--code-bg-color);
     --trace-bg-table-line: var(--color-mono-min);
-    --trace-label-color: var(--color-text);
     --trace-value-color: var(--color-text);
     --trace-empty: var(--color-mono-4);
 
     --trace-line-active: var(--highlight-color);
     --trace-line-active-bg: color-mix(in srgb, var(--highlight-color) 10%, transparent);
     --trace-row-active-bg: color-mix(in srgb, var(--theme-color) 15%, transparent);
-    --trace-cell-highlight: var(--theme-color);
 
 
     display: block;

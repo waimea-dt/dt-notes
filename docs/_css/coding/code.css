@@ -10,14 +10,12 @@
     --code-color-bright:        #ABB2BF;
     --code-color-muted:         #7F848E;
     --code-color-dark:          #3f4146;
-    --code-color-darker:        #232325;
 
     /* Palette */
     --code-color-red:           #e18c8c;
     --code-color-orange:        #e3b489;
     --code-color-yellow:        #dfda87;
     --code-color-green:         #aee387;
-    --code-color-sage:          #79dbb5;
     --code-color-cyan:          #81e0e3;
     --code-color-blue:          #75a5e0;
     --code-color-purple:        #b28adf;
@@ -32,14 +30,12 @@
     --code-color-bright:        #3f4146;
     --code-color-muted:         #7F848E;
     --code-color-dark:          #ABB2BF;
-    --code-color-darker:        #cdd3df;
 
     /* Palette */
     --code-color-red:           #a80000;
     --code-color-orange:        #a24e00;
     --code-color-yellow:        #a49c00;
     --code-color-green:         #47a900;
-    --code-color-sage:          #00a566;
     --code-color-cyan:          #009ca1;
     --code-color-blue:          #004aa3;
     --code-color-purple:        #4b00a1;
@@ -63,11 +59,7 @@
     --code-error-color:          var(--color-attention);
 
     --code-high-mark:            var(--highlight-color);
-    --code-high-back:            color-mix(in srgb, var(--code-high-mark) 20%, transparent);
 
-    --code-popup-color:          var(--code-color-normal);
-    --code-popup-back-color:     var(--code-color-darker);
-    --code-popup-active-color:   var(--code-color-dark);
     --code-border-color:         var(--code-color-dark);
 
     --code-control-color:        var(--code-color-muted);
@@ -81,7 +73,6 @@
 
     /* Syntax highlighting colors */
     --code-hl-number-color:      var(--code-color-orange);
-    --code-hl-special-color:     var(--code-color-sage);
     --code-hl-function-color:    var(--code-color-blue);
     --code-hl-doctype-color:     var(--code-color-purple);
     --code-hl-tag-color:         var(--code-color-blue);
@@ -99,7 +90,6 @@
     --code-hl-interpol-color:    var(--code-color-pink);
     --code-hl-atrule-color:      var(--code-color-normal);
     --code-hl-rule-color:        var(--code-color-purple);
-    --code-hl-generic-color:     var(--code-color-bright);
     --code-hl-variable-color:    var(--code-color-bright);
     --code-hl-type-color:        var(--code-color-yellow);
     --code-hl-url-color:         var(--code-color-cyan);
@@ -107,7 +97,6 @@
     --code-hl-alert-color:       var(--code-color-red);
 
     --code-hl-color:             var(--code-high-mark);
-    --code-hl-color--light:      var(--code-high-back);
 }
 
 /* Base styling for code elements */

@@ -11,22 +11,11 @@
     --knapsack-label-color: var(--color-mono-7);
     --knapsack-input-bg: var(--color-mono-0);
     --knapsack-value-color: var(--theme-color);
-    --knapsack-metric-color: color-mix(in srgb, var(--theme-color), var(--color-text) 55%);
     --knapsack-muted: var(--color-mono-6);
 
-    --knapsack-item-default: var(--color-mono-3);
-    --knapsack-item-selected: var(--theme-color);
-    --knapsack-item-considering: var(--highlight-color);
-    --knapsack-item-rejected: var(--color-mono-4);
-    --knapsack-capacity-line: var(--color-attention);
-    --knapsack-text: var(--color-text);
-    --knapsack-comparison-primary: var(--palette-color-4);
-    --knapsack-comparison-equal: var(--theme-color);
-    --knapsack-comparison-different: var(--color-attention);
 
 
 
-    --knapsack-status-bg: rgba(0, 0, 0, 0.5);
 
     display: block;
     margin: var(--margin-block) 0;

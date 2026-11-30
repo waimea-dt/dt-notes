@@ -10,9 +10,7 @@
     --sub-cipher-bg: var(--color-mono-1);
     --sub-cipher-bg-header: var(--color-mono-2);
     --sub-cipher-bg-textarea: var(--color-mono-0);
-    --sub-cipher-bg-control: var(--color-mono-2);
     --sub-cipher-border: var(--color-mono-3);
-    --sub-cipher-border-dark: var(--color-mono-4);
 
     --sub-cipher-title-color: var(--theme-color);
     --sub-cipher-subtitle-color: var(--color-mono-6);

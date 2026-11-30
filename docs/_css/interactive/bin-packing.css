@@ -12,13 +12,8 @@
     --bin-packing-label-color: var(--color-mono-7);
     --bin-packing-input-bg: var(--color-mono-0);
     --bin-packing-value-color: var(--theme-color);
-    --bin-packing-metric-color: color-mix(in srgb, var(--theme-color), var(--color-text) 55%);
     --bin-packing-muted: var(--color-mono-6);
 
-    --bin-packing-item-default: var(--color-mono-3);
-    --bin-packing-item-current: var(--highlight-color);
-    --bin-packing-remaining: var(--color-mono-2);
-    --bin-packing-text: var(--color-text);
     --bin-packing-comparison-equal: var(--theme-color);
     --bin-packing-comparison-different: var(--color-attention);
 

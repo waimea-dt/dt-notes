@@ -36,7 +36,6 @@
     /* Button colors */
     --butt-bg:                  var(--butt-bg);
     --butt-bg-hover:            var(--butt-bg-hover);
-    --butt-color:               var(--butt-text);
 
     /* Typography - base size for scaling */
     --convertor-base-font-size: 0.45rem;

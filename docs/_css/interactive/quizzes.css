@@ -17,7 +17,6 @@
 
     --quiz-question-back-color:         var(--color-mono-1);
 
-    --quiz-answer-color:                var(--theme-color);
     --quiz-answer-num-color:            var(--secondary-color-5);
     --quiz-answer-back-color:           var(--color-mono-3);
     --quiz-answer-back-color--bright:   var(--theme-color-2);
@@ -34,11 +33,9 @@
     --quiz-wrong-back-color--dark:      color-mix(in srgb, var(--quiz-wrong-color),   var(--color-mono-min) 90%);
 
     --quiz-star-color:                  var(--color-important);
-    --quiz-stamp-color:                 var(--color-mono-8);
 
     --quiz-padding:                     var(--space-s);
 
-    --quiz-shadow:                      var(--box-shadow-small);
 
     /* Layout */
     margin: var(--margin-block) 0 !important;

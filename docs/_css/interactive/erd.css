@@ -4,17 +4,12 @@
 
 /* ---- Design tokens ---- */
 .markdown-section erd {
-    --erd-button: var(--color-mono-4);
-    --erd-button-hover: var(--theme-color);
-    --erd-secondary: var(--palette-color-1);
-    --erd-tertiary: var(--palette-color-2);
 
     --erd-bg: var(--color-mono-1);
     --erd-bg-header: var(--color-mono-2);
     --erd-bg-sub-header: var(--color-mono-1);
     --erd-bg-section: var(--color-mono-0);
     --erd-border: var(--color-mono-3);
-    --erd-border-dark: var(--color-mono-4);
     --erd-label-color: var(--color-text);
     --erd-muted: var(--color-mono-6);
 

@@ -45,7 +45,6 @@
 
     --schema-link-size:                 4em;
     --schema-link-width:                var(--schema-border-width);
-    --schema-link-foot-size:            calc(12 * var(--schema-link-width));
 
     --schema-row-height:                calc(2.4em + var(--schema-link-width));
     --schema-link-rows:                 0;

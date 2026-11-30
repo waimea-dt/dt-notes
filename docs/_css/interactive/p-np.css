@@ -83,9 +83,6 @@
 
     .pnp-header-toggle {
         flex-shrink: 0;
-
-        .pnp-btn-toggle {
-        }
     }
 
     .pnp-header-tabs {

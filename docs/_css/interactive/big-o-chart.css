@@ -8,7 +8,6 @@
     /* ---- Design tokens ---- */
     --bigo-chart-bg:              var(--color-mono-0);
     --bigo-chart-border:          var(--color-mono-3);
-    --bigo-chart-section-bg:      var(--color-mono-1);
 
     /* Big-O line colors */
     --bigo-chart-line-color-1:    var(--palette-color-2);

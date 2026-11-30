@@ -38,7 +38,6 @@
     /* Status colors */
     --status-text-color:        var(--color-text);
     --status-secondary-color:   var(--color-mono-6);
-    --status-border-color:      var(--theme-color);
 
     /* Section header colors */
     --section-header-color:     var(--theme-color-6);

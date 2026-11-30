@@ -4,7 +4,6 @@
  */
 
 .markdown-section primm {
-    --primm-border-high: var(--color-mono-6);
     --primm-text: var(--color-text);
 
     --primm-code-bg: var(--code-bg-color);
@@ -12,7 +11,6 @@
 
     --primm-prediction-bg: var(--color-mono-0);
     --primm-prediction-border: var(--color-mono-4);
-    --primm-prediction-text-color: var(--color-mono-7);
 
 
     display: block;
