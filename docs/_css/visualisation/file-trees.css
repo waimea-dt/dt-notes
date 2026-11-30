@@ -20,9 +20,7 @@
     --file-tree-comment-gap:        3rem;
 
     --file-tree-icon-size:          1.2em;
-    --file-tree-indent:             var(--space-m);
     --file-tree-line-width:         2px;
-    --file-tree-line-radius:        var(--space-xs);
 
     /* Base styling */
     font-family: var(--font-family);
@@ -43,7 +41,7 @@
         margin-bottom: 0;
         padding: 0.1em 0;
         position: relative;
-        margin-left: var(--file-tree-indent);
+        margin-left: var(--space-m);
         transition: color 200ms, opacity 200ms;
 
         /* Root level items */
@@ -91,7 +89,7 @@
             outline-offset: 0;
             padding: 0.2em 0.45em 0.3em;
             border-radius: var(--border-radius);
-            margin-left: calc(var(--file-tree-indent) - 0.45em);
+            margin-left: calc(var(--space-m) - 0.45em);
             position: relative;
             z-index: 1;
 
@@ -102,7 +100,7 @@
 
             /* Adjust connecting line position for focused items */
             &::after {
-                left: calc(-1 * var(--file-tree-line-radius) - 0.45em);
+                left: calc(-1 * var(--space-xs) - 0.45em);
             }
         }
 
@@ -144,8 +142,8 @@
             left: calc(var(--file-tree-icon-size) * 0.5);
             top: 0.1em;
             bottom: 0.2em;
-            width: var(--file-tree-line-radius);
-            border-bottom-left-radius: var(--file-tree-line-radius);
+            width: var(--space-xs);
+            border-bottom-left-radius: var(--space-xs);
             border-width: var(--file-tree-line-width);
             border-color: var(--file-tree-line-color);
             border-left-style: solid;

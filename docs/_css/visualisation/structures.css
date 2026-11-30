@@ -23,7 +23,6 @@
     --structure-border-width: 2px;
     --structure-focus-width:  4px;
 
-    --structure-gap: var(--space-m);
     --structure-item-min-width: 30ch;
 
     margin: var(--margin-block) auto !important;
@@ -37,7 +36,7 @@
     margin-inline: 0 !important;
     display: flex;
     flex-wrap: wrap;
-    gap: var(--structure-gap);
+    gap: var(--space-m);
     padding: 0;
     list-style: none;
 
@@ -54,7 +53,7 @@
 /* Structure items */
 
 .markdown-section .structure .structure-item {
-    padding: var(--structure-gap);
+    padding: var(--space-m);
     margin: 0;
     position: relative;
     overflow: hidden;
@@ -74,11 +73,11 @@
 
     /* Adjust paragraph spacing */
     > p + * {
-        margin-top: var(--structure-gap) !important;
+        margin-top: var(--space-m) !important;
     }
 
     > p:first-child + * {
-        margin-top: calc(1.333em + var(--structure-gap)) !important;
+        margin-top: calc(1.333em + var(--space-m)) !important;
     }
 
     /* Headings - positioned absolutely at top */
@@ -87,7 +86,7 @@
         left: 0;
         top: 0;
         right: 0;
-        padding: calc(var(--structure-gap) / 2) var(--structure-gap);
+        padding: calc(var(--space-m) / 2) var(--space-m);
         font-weight: 500;
         line-height: 1.2;
         color: var(--structure-heading-color);
@@ -96,7 +95,7 @@
 
     /* Items without paragraphs (just heading) */
     &:not(:has(p)) {
-        padding-block: calc(var(--structure-gap) / 2);
+        padding-block: calc(var(--space-m) / 2);
         font-weight: 500;
         line-height: 1.2;
         color: var(--structure-heading-color);
@@ -117,25 +116,25 @@
 /* Level 2 items */
 .markdown-section .structure > .structure-item > .structure-container > .structure-item {
     border-radius: var(--border-radius-xs);
-    min-width: calc(var(--structure-item-min-width) - calc(2 * var(--structure-gap)));
+    min-width: calc(var(--structure-item-min-width) - calc(2 * var(--space-m)));
 }
 
 /* Level 3 items */
 .markdown-section .structure > .structure-item > .structure-container > .structure-item > .structure-container > .structure-item {
     border-radius: var(--border-radius-xs);
-    min-width: calc(var(--structure-item-min-width) - calc(4.2 * var(--structure-gap)));
+    min-width: calc(var(--structure-item-min-width) - calc(4.2 * var(--space-m)));
 }
 
 /* Level 4 items */
 .markdown-section .structure > .structure-item > .structure-container > .structure-item > .structure-container > .structure-item > .structure-container > .structure-item {
     border-radius: calc(var(--border-radius-xs) * 0.8);
-    min-width: calc(var(--structure-item-min-width) - calc(6.4 * var(--structure-gap)));
+    min-width: calc(var(--structure-item-min-width) - calc(6.4 * var(--space-m)));
 }
 
 /* Level 5 items */
 .markdown-section .structure > .structure-item > .structure-container > .structure-item > .structure-container > .structure-item > .structure-container > .structure-item > .structure-container > .structure-item {
     border-radius: calc(var(--border-radius-xs) * 0.4);
-    min-width: calc(var(--structure-item-min-width) - calc(8.6 * var(--structure-gap)));
+    min-width: calc(var(--structure-item-min-width) - calc(8.6 * var(--space-m)));
 }
 
 

@@ -236,7 +236,6 @@
 
 .markdown-section .recommendations-filter {
     --recommendations-filter-width: 8rem;
-    --recommendations-filter-size:  var(--font-size-s);
     --recommendations-filter-icon:  var(--secondary-color);
     --recommendations-filter-count: var(--color-mono-5);
     --recommendations-filter-off:   var(--color-mono-5);
@@ -247,7 +246,7 @@
     top: calc(-1 * var(--space-xs));
     z-index: 1;
     padding: var(--space-s) var(--space-m);
-    font-size: var(--recommendations-filter-size);
+    font-size: var(--font-size-s);
     margin-inline: clamp(0px, 5vw, 5vw);
     box-shadow: var(--box-shadow-small);
 

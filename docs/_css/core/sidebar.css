@@ -63,14 +63,9 @@
     --sidebar-sub-sub-link-color:           var(--theme-color-7);
 
     --sidebar-group-spacing:                var(--space-s);
-    --sidebar-group-indent:                 var(--space-m);
 
     --sidebar-link-spacing:                 0;
-    --sidebar-link-padding-block:           var(--space-xxxs);
-    --sidebar-link-padding-block-active:    var(--space-xs);
-    --sidebar-link-padding-inline:          var(--space-s);
 
-    --sidebar-sub-link-indent:              var(--space-l);
 
     --plugin-search-input-bg:                   var(--color-bg) !important;
     --plugin-search-kbd-bg:                     var(--color-mono-1) !important;
@@ -163,12 +158,12 @@
 
     /* Menu sub-headings / notes */
     > ul ul {
-        margin-left: var(--sidebar-group-indent);
+        margin-left: var(--space-m);
     }
 
     > ul ul li {
         &:not(:has(a)) {
-            padding-left: calc(var(--sidebar-link-padding-inline) + 0.1rem);
+            padding-left: calc(var(--space-s) + 0.1rem);
             font-size: var(--font-size-s);
             color: var(--sidebar-sub-link-color-muted);
             line-height: 1.2;
@@ -189,7 +184,7 @@
     li[aria-current] {
         background-color: var(--sidebar-link-color-active-bg);
         border-radius: var(--border-radius);
-        padding: var(--sidebar-link-padding-block-active) var(--sidebar-link-padding-inline);
+        padding: var(--space-xs) var(--space-s);
         margin-block: var(--space-xxs);
         font-weight: 600;
         font-size: var(--font-size-m);
@@ -203,11 +198,11 @@
     /* All main links */
     ul:not(.app-sub-sidebar) > li:not([aria-current]) > p > a[href],
     ul:not(.app-sub-sidebar) > li:not([aria-current]) > a[href] {
-        padding: var(--sidebar-link-padding-block) var(--sidebar-link-padding-inline);
+        padding: var(--space-xxxs) var(--space-s);
         color: inherit;
 
         &:hover {
-            padding-block: var(--sidebar-link-padding-block-active);
+            padding-block: var(--space-xs);
             background-color: var(--sidebar-link-color-hover-bg);
             text-decoration: none;
             color: inherit;
@@ -227,7 +222,7 @@
     > ul li:has(> p > a) > ul {
         margin-block: 0;
         padding-block: 0;
-        padding-left: calc(var(--sidebar-link-padding-inline) - 0.1rem);
+        padding-left: calc(var(--space-s) - 0.1rem);
     }
 
     /* Groups vert bars */
@@ -309,7 +304,7 @@
     /* ------------------------------------------------------- */
     /* Sub-links within page */
     > ul ul.app-sub-sidebar {
-        padding-left: var(--sidebar-sub-link-indent);
+        padding-left: var(--space-l);
         font-size: var(--font-size-s);
         line-height: 1.2;
         list-style: square;

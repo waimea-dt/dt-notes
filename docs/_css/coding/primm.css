@@ -15,12 +15,6 @@
     --primm-prediction-text-color: var(--color-mono-7);
 
 
-    --primm-gap: var(--space-m);
-    --primm-gap-med: var(--space-s);
-    --primm-gap-small: var(--space-xs);
-    --primm-padding: var(--space-m);
-    --primm-padding-med: var(--space-s);
-    --primm-padding-small: var(--space-xs);
     display: block;
     margin: var(--margin-block) 0;
 
@@ -34,7 +28,7 @@
     }
 
     .primm-header {
-        padding: var(--primm-padding);
+        padding: var(--space-m);
         background-color: var(--plugin-header-bg);
         border-bottom: 1px solid var(--plugin-wrapper-border);
 
@@ -52,10 +46,10 @@
     }
 
     .primm-body {
-        padding: var(--primm-padding);
+        padding: var(--space-m);
         display: grid;
         grid-template-columns: 1fr;
-        gap: var(--primm-gap);
+        gap: var(--space-m);
         grid-template-areas:
             "code"
             "predict"
@@ -86,7 +80,7 @@
     .primm-section {
         display: flex;
         flex-direction: column;
-        gap: var(--primm-gap-small);
+        gap: var(--space-xs);
     }
 
     /* Code Display Section */
@@ -104,7 +98,7 @@
 
             .primm-code {
                 margin: 0;
-                padding: var(--primm-padding);
+                padding: var(--space-m);
 
                 &:has([data-kotlin-playground-initialized]) {
                     padding: 0;
@@ -121,7 +115,7 @@
     .primm-observations-input {
         width: 100%;
         min-height: 100px;
-        padding: var(--primm-padding-small);
+        padding: var(--space-xs);
         border: 1px solid var(--primm-prediction-border);
         border-radius: var(--plugin-wrapper-radius);
         background-color: var(--primm-prediction-bg);
@@ -161,12 +155,12 @@
             font-size: var(--font-size-m);
             font-weight: 500;
             color: var(--plugin-header-subtitle);
-            margin-bottom: var(--primm-gap-small);
+            margin-bottom: var(--space-xs);
         }
 
         .primm-prediction-output {
             margin: 0;
-            padding: var(--primm-padding-small);
+            padding: var(--space-xs);
             background-color: var(--primm-code-bg);
             border: 1px solid var(--primm-code-border);
             border-radius: var(--plugin-wrapper-radius);
@@ -184,18 +178,18 @@
     .primm-actions {
         grid-area: controls;
         display: flex;
-        gap: var(--primm-gap-small);
+        gap: var(--space-xs);
         align-items: center;
         flex-direction: column;
 
         @container (min-width: 400px) {
             flex-direction: row;
-            gap: var(--primm-gap);
+            gap: var(--space-m);
         }
 
         @container (min-width: 900px) {
             flex-direction: column-reverse;
-            gap: var(--primm-gap-small);
+            gap: var(--space-xs);
             align-items: flex-start;
         }
 
@@ -227,7 +221,7 @@
         width: 100%;
         text-align: center;
         display: inline-flex;
-        gap: var(--primm-gap-small);
+        gap: var(--space-xs);
         align-items: center;
         justify-content: center;
 

@@ -19,9 +19,6 @@
     --trace-row-active-bg: color-mix(in srgb, var(--theme-color) 15%, transparent);
     --trace-cell-highlight: var(--theme-color);
 
-    --trace-padding: var(--space-m);
-    --trace-padding-small: var(--space-xs);
-    --trace-padding-tiny: var(--space-xxs);
 
     display: block;
     margin: var(--margin-block) 0;
@@ -40,7 +37,7 @@
     /* ---- Header ---- */
 
     .trace-table-header {
-        padding: var(--trace-padding);
+        padding: var(--space-m);
         background: var(--plugin-header-bg);
         border-bottom: 1px solid var(--plugin-wrapper-border);
 
@@ -63,9 +60,9 @@
     .trace-table-content {
         display: grid;
         grid-template-columns: 1fr;
-        gap: var(--trace-padding);
+        gap: var(--space-m);
         align-items: start;
-        padding: var(--trace-padding);
+        padding: var(--space-m);
         overflow: auto;
 
         @container (min-width: 768px) {
@@ -88,7 +85,7 @@
         overflow: auto;
         font-family: 'Courier New', monospace;
         font-size: var(--font-size-s);
-        padding: var(--trace-padding-small) var(--trace-padding);
+        padding: var(--space-xs) var(--space-m);
     }
 
     .trace-table-code-line {
@@ -104,7 +101,7 @@
             color: var(--trace-muted);
             text-align: right;
             user-select: none;
-            padding-top: var(--trace-padding-tiny);
+            padding-top: var(--space-xxs);
         }
 
         &:hover {
@@ -147,7 +144,7 @@
             color: inherit;
             font-size: inherit;
             white-space: pre;
-            padding: var(--trace-padding-tiny) var(--trace-padding-small) !important;
+            padding: var(--space-xxs) var(--space-xs) !important;
             min-height: 1.8rem;
         }
     }
@@ -183,7 +180,7 @@
                 font: inherit;
                 text-align: center;
                 border-radius: 0;
-                padding: var(--trace-padding-tiny) var(--trace-padding-small);
+                padding: var(--space-xxs) var(--space-xs);
 
                 &::placeholder {
                     color: var(--trace-muted);
@@ -299,7 +296,7 @@
     /* ---- Controls ---- */
 
     .trace-table-controls {
-        padding: 0 var(--trace-padding) var(--trace-padding);
+        padding: 0 var(--space-m) var(--space-m);
         /* background: var(--plugin-header-bg); */
         /* border-top: 1px solid var(--plugin-wrapper-border); */
         display: flex;
@@ -307,7 +304,7 @@
 
         .trace-table-button-group {
             display: flex;
-            gap: var(--trace-padding-small);
+            gap: var(--space-xs);
             flex-wrap: wrap;
         }
     }
@@ -315,11 +312,11 @@
     /* ---- Error Display ---- */
 
     .trace-table-error {
-        padding: var(--trace-padding);
+        padding: var(--space-m);
         background: var(--color-attention);
         color: white;
         border-radius: var(--border-radius);
-        margin: var(--trace-padding);
+        margin: var(--space-m);
 
         strong {
             display: block;
@@ -328,7 +325,7 @@
 
         pre {
             background: rgba(0, 0, 0, 0.2);
-            padding: var(--trace-padding-small);
+            padding: var(--space-xs);
             border-radius: 4px;
             overflow: auto;
             font-size: 0.8rem;

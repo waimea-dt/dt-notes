@@ -27,15 +27,15 @@
     .dh-public-params {
         display: flex;
         flex-direction: column;
-        gap: var(--exchange-gap-small);
-        padding: var(--exchange-padding-small) var(--exchange-padding);
+        gap: var(--space-xs);
+        padding: var(--space-xs) var(--space-m);
         background: color-mix(in srgb, var(--exchange-accent-public), var(--exchange-step-bg) 95%);
         border: 2px solid var(--exchange-step-border);
         border-radius: var(--border-radius-s);
         text-align: center;
 
         .dh-param-label {
-            font-size: var(--exchange-font-caption);
+            font-size: var(--font-size-xs);
             font-weight: 600;
             color: var(--exchange-accent-public);
             text-transform: uppercase;
@@ -45,22 +45,22 @@
         .dh-params-row {
             display: flex;
             justify-content: center;
-            gap: var(--exchange-gap);
+            gap: var(--space-m);
             flex-wrap: wrap;
         }
 
         .dh-param {
             display: inline-flex;
             align-items: center;
-            gap: var(--exchange-gap-small);
+            gap: var(--space-xs);
             font-family: var(--exchange-font-mono);
-            font-size: var(--exchange-font-code);
+            font-size: var(--font-size-m);
             font-weight: 700;
         }
 
         .dh-param-name {
             color: var(--exchange-accent-public);
-            font-size: var(--exchange-font-display);
+            font-size: var(--font-size-l);
         }
 
         .dh-param-equals {
@@ -69,11 +69,11 @@
 
         .dh-param-value {
             color: var(--exchange-text-primary);
-            font-size: var(--exchange-font-display);
+            font-size: var(--font-size-l);
         }
 
         .dh-param-desc {
-            font-size: var(--exchange-font-caption);
+            font-size: var(--font-size-xs);
             font-weight: 400;
             color: var(--exchange-text-secondary);
             font-family: var(--font-family);
@@ -89,8 +89,8 @@
 
         color: var(--dh-swatch-color-text);
         background-color: var(--dh-swatch-color);
-        padding: var(--exchange-padding-tiny);
-        font-size: var(--exchange-font-caption);
+        padding: var(--space-xxs);
+        font-size: var(--font-size-xs);
         font-family: var(--font-family-mono);
         font-weight: 500;
         border-radius: var(--border-radius-xs);
@@ -102,7 +102,7 @@
     /* ---- Calculation displays (formulas and steps) ---- */
 
     .dh-calculation {
-        padding: var(--exchange-padding-small);
+        padding: var(--space-xs);
         background: var(--dh-formula-bg);
         border-radius: var(--border-radius-xs);
         border: 1px solid var(--exchange-step-border);
@@ -112,13 +112,13 @@
         display: flex;
         flex-direction: column;
         font-family: var(--exchange-font-mono);
-        font-size: var(--exchange-font-body);
+        font-size: var(--font-size-s);
         width: fit-content;
         margin: 0 auto;
-        gap: var(--exchange-gap-tiny);
+        gap: var(--space-xxs);
 
         &:has(.dh-color-swatch) {
-            gap: var(--exchange-gap-small);
+            gap: var(--space-xs);
         }
     }
 
@@ -131,7 +131,7 @@
         }
 
         &:last-child {
-            font-size: var(--exchange-font-emphasis);
+            font-size: var(--font-size-l);
         }
 
         strong {

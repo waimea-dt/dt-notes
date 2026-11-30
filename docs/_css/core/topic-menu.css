@@ -9,8 +9,6 @@
     --topic-menu-icon-color:         var(--color-text);
     --topic-menu-min-width:          15rem;
     --topic-menu-icon-size:          3rem;
-    --topic-menu-spacing:            var(--space-m);
-    --topic-menu-gap:                var(--space-m);
 
     --topic-menu-easing: linear(
         0, 1.114 8.5%, 1.296, 1.37 12.9%, 1.364, 1.315 16.2%, 0.941 24%, 0.891,
@@ -20,7 +18,7 @@
 
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(var(--topic-menu-min-width), 1fr));
-    gap: var(--topic-menu-spacing);
+    gap: var(--space-m);
     margin: 2em auto;
     width: 100%;
 
@@ -98,9 +96,9 @@
     .menu-item > a {
         display: flex;
         flex-direction: column;
-        gap: var(--topic-menu-gap);
+        gap: var(--space-m);
         position: relative;
-        padding: var(--topic-menu-gap);
+        padding: var(--space-m);
         height: 100%;
         text-decoration: none;
 
@@ -127,14 +125,14 @@
             font-weight: 500;
             text-align: left;
             line-height: 1.2;
-            padding-right: calc(var(--topic-menu-gap) + var(--topic-menu-icon-size));
+            padding-right: calc(var(--space-m) + var(--topic-menu-icon-size));
             min-height: var(--topic-menu-icon-size);
         }
 
         > :has(svg.icon, i.si) {
             position: absolute;
-            top: var(--topic-menu-gap);
-            right: var(--topic-menu-gap);
+            top: var(--space-m);
+            right: var(--space-m);
 
             svg.icon,
             i.si::before {

@@ -13,13 +13,11 @@
     --details-summary-icon-color:       var(--color-mono-6);
     --details-summary-icon-color-high:  var(--color-mono-8);
 
-    --details-padding:                  var(--space-m);
-    --details-gap:                      var(--space-m);
 
     background-color: var(--details-back-color);
     border: 1px solid var(--details-border-color);
     border-bottom: none;
-    padding: var(--details-padding);
+    padding: var(--space-m);
     margin-block: 0;
     overflow: hidden;
 
@@ -27,8 +25,8 @@
         font-size: 1.1em;
         color: var(--details-summary-color);
         font-weight: 500;
-        margin: calc(-1 * var(--details-padding));
-        padding: var(--details-padding);
+        margin: calc(-1 * var(--space-m));
+        padding: var(--space-m);
         background-color: var(--details-summary-back-color);
 
         &::marker {

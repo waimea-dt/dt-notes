@@ -15,17 +15,9 @@
     --drag-drop-item-correct-border: color-mix(in srgb, var(--color-good), transparent 0%);
     --drag-drop-item-wrong-border: color-mix(in srgb, var(--color-attention), transparent 0%);
 
-    --drag-drop-gap: var(--space-m);
-    --drag-drop-gap-med: var(--space-s);
-    --drag-drop-gap-small: var(--space-xs);
-    --drag-drop-gap-tiny: var(--space-xxs);
-    --drag-drop-padding: var(--space-m);
-    --drag-drop-padding-med: var(--space-s);
-    --drag-drop-padding-small: var(--space-xs);
-    --drag-drop-padding-tiny: var(--space-xxs);
 
-    --drag-drop-list-gap: var(--drag-drop-gap-tiny);
-    --drag-drop-list-padding: var(--drag-drop-padding-med);
+    --drag-drop-list-gap: var(--space-xxs);
+    --drag-drop-list-padding: var(--space-s);
     --drag-drop-border-size: 1px;
     --drag-drop-border-radius: var(--border-radius);
 
@@ -42,7 +34,7 @@
 
         &.drag-drop-code {
             --drag-drop-list-gap: 0;
-            --drag-drop-list-padding: var(--drag-drop-padding-small);
+            --drag-drop-list-padding: var(--space-xs);
             --drag-drop-border-size: 0;
             --drag-drop-border-radius: 0;
 
@@ -55,13 +47,13 @@
             .drag-drop-list-area {
                 --drag-drop-bg-item: var(--code-bg-color);
 
-                padding-block: var(--drag-drop-padding-tiny);
+                padding-block: var(--space-xxs);
                 background-color: var(--drag-drop-bg-item);
                 border: 1px solid var(--plugin-wrapper-border);
                 border-radius: var(--border-radius);
 
                 &.drag-drop-list-area-has-reference {
-                    gap: var(--drag-drop-gap) 0;
+                    gap: var(--space-m) 0;
                 }
 
                 .drag-drop-reference-list,
@@ -73,7 +65,7 @@
         }
 
         .drag-drop-header {
-            padding: var(--drag-drop-padding);
+            padding: var(--space-m);
             background-color: var(--plugin-header-bg);
             border-bottom: 1px solid var(--plugin-wrapper-border);
 
@@ -92,9 +84,9 @@
         }
 
         .drag-drop-body {
-            padding: var(--drag-drop-padding);
+            padding: var(--space-m);
             display: grid;
-            gap: var(--drag-drop-gap);
+            gap: var(--space-m);
             grid-template-columns: 1fr;
             grid-template-areas:
                 "list"
@@ -121,7 +113,7 @@
                         display: flex;
                         flex-direction: column;
                         align-self: self-start;
-                        gap: var(--drag-drop-gap-small);
+                        gap: var(--space-xs);
                     }
                 }
             }
@@ -132,13 +124,13 @@
             margin: 0;
             display: flex;
             flex-direction: column;
-            gap: var(--drag-drop-gap);
+            gap: var(--space-m);
 
             &.drag-drop-list-area-has-reference {
                 @container (min-width: 700px) {
                     display: grid;
                     grid-template-columns: 1fr 1fr;
-                    gap: var(--drag-drop-gap);
+                    gap: var(--space-m);
                     align-items: start;
 
                     .drag-drop-item-content {
@@ -149,7 +141,7 @@
 
             .drag-drop-reference-item,
             .drag-drop-item {
-                --margin-block: var(--drag-drop-gap-med);
+                --margin-block: var(--space-s);
 
                 color: var(--drag-drop-text);
                 background-color: var(--drag-drop-bg-item);
@@ -173,7 +165,7 @@
                 }
 
                 code, pre {
-                    padding: var(--drag-drop-gap-tiny) var(--drag-drop-padding-small) !important;
+                    padding: var(--space-xxs) var(--space-xs) !important;
                 }
 
                 &[data-code-only] {
@@ -244,7 +236,7 @@
                     .drag-drop-item-shell {
                         display: grid;
                         grid-template-columns: auto 1fr auto;
-                        gap: var(--drag-drop-gap);
+                        gap: var(--space-m);
                         align-items: start;
                     }
 
@@ -285,7 +277,7 @@
                     .drag-drop-item-controls {
                         display: flex;
                         flex-direction: row;
-                        gap: var(--drag-drop-gap-tiny);
+                        gap: var(--space-xxs);
                         opacity: 0.4;
 
                         .drag-drop-move-btn {
@@ -316,7 +308,7 @@
             grid-area: actions;
             display: flex;
             flex-wrap: nowrap;
-            gap: var(--drag-drop-gap-small);
+            gap: var(--space-xs);
         }
 
         .drag-drop-feedback {
@@ -344,7 +336,7 @@
         }
 
         .drag-drop-error {
-            padding: var(--drag-drop-padding-small);
+            padding: var(--space-xs);
             border: 1px solid color-mix(in srgb, var(--color-attention), transparent 70%);
             border-radius: var(--border-radius);
             background-color: color-mix(in srgb, var(--color-attention), transparent 90%);

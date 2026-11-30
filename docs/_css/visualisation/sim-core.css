@@ -54,8 +54,6 @@
 
     /* Spacing */
     --sim-gap:              0.75em;
-    --sim-gap-lg:           var(--space-s);
-    --sim-padding:          var(--space-s);
     --sim-padding-cell:     0.25em 0.5em;
 
     /* Typography */
@@ -66,7 +64,7 @@
 
     container-type: inline-size;
     margin-block: var(--margin-block);
-    padding: var(--sim-padding);
+    padding: var(--space-s);
     background: var(--plugin-wrapper-bg);
     border: 1px solid var(--plugin-wrapper-border);
     border-radius: var(--border-radius);
@@ -80,7 +78,7 @@
 
     @media (max-width: 768px) {
         font-size: var(--font-size-xs);
-        padding: calc(var(--sim-padding) * 0.75);
+        padding: calc(var(--space-s) * 0.75);
     }
 
     /* ============================================================
@@ -90,14 +88,14 @@
     .sim-grid {
         display: grid;
         grid-template-columns: 1fr;
-        gap: var(--sim-gap-lg);
+        gap: var(--space-s);
     }
 
     .sim-panel {
         background: var(--plugin-panel-bg);
         border: 1px solid var(--border-color);
         border-radius: var(--border-radius-s);
-        padding: var(--sim-padding);
+        padding: var(--space-s);
 
         h4 {
             margin: 0 0 var(--sim-gap) 0;
@@ -114,7 +112,7 @@
     }
 
     .sim-empty {
-        padding: var(--sim-padding);
+        padding: var(--space-s);
         text-align: center;
         color: var(--sim-null-color);
         font-style: italic;
@@ -137,7 +135,7 @@
 
         code {
             background-color: transparent;
-            padding: var(--sim-padding) !important;
+            padding: var(--space-s) !important;
             color: var(--code-fg-color, var(--color-text));
             border: none !important;
             display: block;
@@ -270,7 +268,7 @@
     .sim-memory-view {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: var(--sim-gap-lg);
+        gap: var(--space-s);
     }
 
     .sim-section h5 {
@@ -387,7 +385,7 @@
         .class-constructor .constructor-name { color: var(--sim-classes-color); filter: brightness(1.15); }
 
         .class-field-member {
-            padding-left: calc(var(--sim-padding) * 0.75);
+            padding-left: calc(var(--space-s) * 0.75);
 
             .member-name {
                 font-weight: normal;
@@ -416,7 +414,7 @@
     .sim-status {
         display: flex;
         align-items: center;
-        padding: var(--sim-padding);
+        padding: var(--space-s);
         background: var(--plugin-panel-bg);
         border: 1px solid var(--border-color);
         border-radius: calc(var(--border-radius) / 2);
@@ -435,7 +433,7 @@
     .sim-controls {
         display: flex;
         gap: var(--sim-gap);
-        padding: var(--sim-padding);
+        padding: var(--space-s);
         background: var(--plugin-panel-bg);
         border: 1px solid var(--border-color);
         border-radius: calc(var(--border-radius) / 2);

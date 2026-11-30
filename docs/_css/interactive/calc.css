@@ -44,10 +44,6 @@
     --calc-font-size-row-label: 1.2em;
     --calc-font-size-carry-bit: 0.75em;
 
-    --calc-font-size-op-name: var(--font-size-l);
-    --calc-font-size-value-input: var(--font-size-xl);
-    --calc-font-size-op-label: var(--font-size-xxl);
-    --calc-font-size-steps: var(--font-size-s);
 
     /* Padding (em units - scale with font) */
     --calc-padding-wrapper: 1em;
@@ -98,14 +94,14 @@
         text-align: center;
 
         .calc-op-name {
-            font-size: var(--calc-font-size-op-name);
+            font-size: var(--font-size-l);
             font-weight: 600;
             color: var(--operation-color);
         }
     }
 
     .calc-op-symbol {
-        font-size: var(--calc-font-size-op-label);
+        font-size: var(--font-size-xxl);
         font-weight: 600;
         color: var(--operation-color);
         font-family: var(--calc-font-mono);
@@ -135,7 +131,7 @@
     }
 
     .calc-input-label {
-        font-size: var(--calc-font-size-op-label);
+        font-size: var(--font-size-xxl);
         font-weight: 600;
         color: var(--label-color);
         text-align: center;
@@ -160,7 +156,7 @@
         border: 2px solid var(--input-border);
         border-radius: var(--border-radius);
         font-family: var(--calc-font-mono);
-        font-size: var(--calc-font-size-value-input);
+        font-size: var(--font-size-xl);
         font-weight: 600;
         color: var(--input-color);
         transition: border-color 0.2s, box-shadow 0.2s;
@@ -504,7 +500,7 @@
 
     /* Steps explanation */
     .calc-steps {
-        font-size: var(--calc-font-size-steps);
+        font-size: var(--font-size-s);
         border-radius: var(--border-radius);
         border: 1px solid var(--wrapper-border);
         margin: 0;

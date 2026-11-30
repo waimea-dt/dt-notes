@@ -24,8 +24,6 @@
 
     --pnp-card-shadow: var(--box-shadow-small);
 
-    --pnp-padding: var(--space-m);
-    --pnp-padding-small: var(--space-xs);
 
     display: block;
     margin: var(--margin-block) 0;
@@ -61,12 +59,12 @@
     /* ---- Header ---- */
 
     .pnp-header {
-        padding: var(--pnp-padding);
+        padding: var(--space-m);
         background: var(--plugin-header-bg);
         border-bottom: 1px solid var(--plugin-wrapper-border);
         display: flex;
         flex-direction: column;
-        gap: var(--pnp-padding);
+        gap: var(--space-m);
 
         @container (min-width: 800px) {
             flex-direction: row;
@@ -111,11 +109,11 @@
     /* ---- Standalone controls (used when header="false") ---- */
 
     .pnp-standalone-selector {
-        padding: var(--pnp-padding);
+        padding: var(--space-m);
     }
 
     .pnp-standalone-tabs {
-        padding: var(--pnp-padding) var(--pnp-padding) 0;
+        padding: var(--space-m) var(--space-m) 0;
     }
 
     .pnp-title {
@@ -134,7 +132,7 @@
     /* ---- Content ---- */
 
     .pnp-content {
-        padding: var(--pnp-padding);
+        padding: var(--space-m);
     }
 
     /* ---- Venn Diagram Mode ---- */
@@ -142,7 +140,7 @@
     .pnp-venn-container {
         display: grid;
         grid-template-columns: 1fr;
-        gap: var(--pnp-padding);
+        gap: var(--space-m);
 
         @container (min-width: 900px) {
             grid-template-columns: 1fr 1fr;
@@ -155,7 +153,7 @@
         background: var(--pnp-bg-canvas);
         border: 1px solid var(--plugin-wrapper-border);
         border-radius: var(--border-radius);
-        /* padding: var(--pnp-padding); */
+        /* padding: var(--space-m); */
     }
 
     .pnp-venn-canvas {
@@ -221,7 +219,7 @@
     .pnp-legend {
         display: flex;
         flex-direction: column;
-        gap: var(--pnp-padding);
+        gap: var(--space-m);
 
         @container (min-width: 900px) {
             order: 1;
@@ -231,7 +229,7 @@
             display: flex;
             align-items: flex-start;
             gap: var(--space-s);
-            padding: var(--pnp-padding);
+            padding: var(--space-m);
             background: var(--pnp-card-bg);
             border: 1px solid var(--pnp-card-border);
             border-radius: var(--border-radius);
@@ -264,7 +262,7 @@
     .pnp-verify-container {
         display: flex;
         flex-direction: column;
-        gap: var(--pnp-padding);
+        gap: var(--space-m);
     }
 
     .pnp-problem-selector {
@@ -312,20 +310,20 @@
     }
 
     .pnp-comparison {
-        padding: var(--pnp-padding);
+        padding: var(--space-m);
         background: var(--pnp-card-bg);
         border-top: 5px solid var(--pnp-class-color);
         border-radius: var(--border-radius-xs);
         display: grid;
         grid-template-columns: 1fr;
-        gap: var(--pnp-padding);
+        gap: var(--space-m);
 
         @container (min-width: 900px) {
             grid-template-columns: 1fr 2fr;
         }
 
         .pnp-problem-details {
-            padding: var(--pnp-padding);
+            padding: var(--space-m);
             border: 1px solid var(--pnp-card-border);
             border-radius: var(--border-radius-xs);
             background: var(--plugin-wrapper-bg);
@@ -359,7 +357,7 @@
 
         .pnp-comparison-grid {
             background-color: var(--plugin-wrapper-bg);
-            padding: var(--pnp-padding);
+            padding: var(--space-m);
             border: 1px solid var(--plugin-wrapper-border);
             border-radius: var(--border-radius);
             display: grid;
@@ -368,7 +366,7 @@
                 "header"
                 "solve"
                 "verify";
-            gap: var(--pnp-padding);
+            gap: var(--space-m);
 
             @container (min-width: 600px) {
                 grid-template-columns: 1fr 1fr;
@@ -393,7 +391,7 @@
             }
 
             .pnp-comparison-card {
-                padding: var(--pnp-padding);
+                padding: var(--space-m);
                 background: var(--pnp-card-bg);
                 border: 1px solid var(--pnp-card-border);
                 border-radius: var(--border-radius-xs);
@@ -479,7 +477,7 @@
     .pnp-problems-container {
         display: flex;
         flex-direction: column;
-        gap: var(--pnp-padding);
+        gap: var(--space-m);
     }
 
     .pnp-tabs {
@@ -515,8 +513,8 @@
     }
 
     .pnp-category-header {
-        margin-bottom: var(--pnp-padding);
-        padding: var(--pnp-padding);
+        margin-bottom: var(--space-m);
+        padding: var(--space-m);
         background: var(--pnp-card-bg);
         border: 1px solid var(--pnp-card-border);
         border-radius: var(--border-radius-xs);
@@ -538,7 +536,7 @@
     .pnp-problems-grid {
         display: grid;
         grid-template-columns: 1fr;
-        gap: var(--pnp-padding);
+        gap: var(--space-m);
 
         @container (min-width: 600px) {
             grid-template-columns: repeat(2, 1fr);
@@ -550,7 +548,7 @@
     }
 
     .pnp-problem-card {
-        padding: var(--pnp-padding);
+        padding: var(--space-m);
         background: var(--pnp-card-bg);
         border: 1px solid var(--pnp-card-border);
         border-top: 4px solid var(--pnp-class-color, var(--pnp-card-border));

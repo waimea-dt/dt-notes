@@ -24,12 +24,7 @@
     --knapsack-comparison-equal: var(--theme-color);
     --knapsack-comparison-different: var(--color-attention);
 
-    --knapsack-padding: var(--space-m);
-    --knapsack-padding-small: var(--space-xs);
-    --knapsack-padding-tiny: var(--space-xxs);
 
-    --knapsack-gap: var(--space-m);
-    --knapsack-gap-small: var(--space-xs);
 
     --knapsack-status-bg: rgba(0, 0, 0, 0.5);
 
@@ -49,7 +44,7 @@
     /* ---- Header ---- */
 
     .knapsack-header {
-        padding: var(--knapsack-padding);
+        padding: var(--space-m);
         background: var(--plugin-header-bg);
         border-bottom: 1px solid var(--plugin-wrapper-border);
     }
@@ -70,10 +65,10 @@
     /* ---- Content ---- */
 
     .knapsack-content {
-        padding: var(--knapsack-padding);
+        padding: var(--space-m);
         display: grid;
         grid-template-columns: 1fr;
-        gap: 0 var(--knapsack-padding);
+        gap: 0 var(--space-m);
         grid-template-areas:
             "visual"
             "stats"
@@ -86,14 +81,14 @@
         .knapsack-visualization,
         .knapsack-stats,
         .knapsack-control-group,
-        .knapsack-button-group { margin-bottom: var(--knapsack-gap); }
+        .knapsack-button-group { margin-bottom: var(--space-m); }
 
         &:has(.knapsack-comparison) {
-            .knapsack-comparison { margin-top: var(--knapsack-padding); }
+            .knapsack-comparison { margin-top: var(--space-m); }
         }
 
         &:has(.knapsack-history) {
-            .knapsack-history { margin-top: var(--knapsack-padding); }
+            .knapsack-history { margin-top: var(--space-m); }
         }
 
         @container (min-width: 900px) {
@@ -105,7 +100,7 @@
                 "comparison comparison"
                 "history    history";
 
-            .knapsack-stats         { margin-bottom: var(--knapsack-padding); }
+            .knapsack-stats         { margin-bottom: var(--space-m); }
         }
     }
 
@@ -116,7 +111,7 @@
         display: grid;
         align-items: center;
         grid-template-columns: 1fr;
-        gap: var(--knapsack-gap-small) var(--knapsack-gap);
+        gap: var(--space-xs) var(--space-m);
 
         @container (min-width: 600px) {
             grid-template-columns: auto 1fr;
@@ -127,7 +122,7 @@
     .knapsack-items-inputs {
         width: 100%;
         display: flex;
-        gap: var(--knapsack-gap-small);
+        gap: var(--space-xs);
         align-items: center;
     }
 
@@ -149,7 +144,7 @@
     .knapsack-capacity-number,
     .knapsack-items-number {
         width: 4rem;
-        padding: var(--knapsack-padding-tiny);
+        padding: var(--space-xxs);
         border: 1px solid var(--plugin-wrapper-border);
         border-radius: var(--border-radius-xs);
         background: var(--knapsack-input-bg);
@@ -177,7 +172,7 @@
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
-        gap: var(--knapsack-gap-small);
+        gap: var(--space-xs);
 
         @container (min-width: 900px) {
             width: auto;
@@ -212,7 +207,7 @@
         grid-area: stats;
         display: grid;
         grid-template-columns: 1fr;
-        gap: var(--knapsack-gap-small);
+        gap: var(--space-xs);
 
         @container (min-width: 600px) {
             grid-template-columns: 1fr 1fr;
@@ -226,14 +221,14 @@
             background: var(--knapsack-bg-stat);
             border: 1px solid var(--plugin-wrapper-border);
             border-radius: var(--border-radius-xs);
-            padding: var(--knapsack-padding-small) var(--knapsack-padding);
+            padding: var(--space-xs) var(--space-m);
             min-width: 0;
             display: flex;
             flex-direction: row;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: var(--knapsack-gap-small);
+            gap: var(--space-xs);
         }
 
         .knapsack-stat-progress {
@@ -278,7 +273,7 @@
         .knapsack-sack-card {
             display: flex;
             flex-direction: column;
-            gap: var(--knapsack-gap-small);
+            gap: var(--space-xs);
         }
 
         .knapsack-sack-header {
@@ -412,7 +407,7 @@
 
     .knapsack-inventory {
         grid-area: inventory;
-        padding: var(--knapsack-padding);
+        padding: var(--space-m);
         background-color: var(--plugin-panel-bg);
         border: 1px solid var(--plugin-wrapper-border);
         border-radius: var(--border-radius-xs);
@@ -441,7 +436,7 @@
         flex-direction: row;
         align-items: center;
         justify-content: center;
-        gap: var(--knapsack-gap-small);
+        gap: var(--space-xs);
         position: relative;
         cursor: pointer;
         transition: all 0.2s;
@@ -525,7 +520,7 @@
 
     .knapsack-history {
         grid-area: history;
-        padding: var(--knapsack-padding);
+        padding: var(--space-m);
         border: 1px solid var(--plugin-wrapper-border);
         border-radius: var(--border-radius-xs);
     }
@@ -538,7 +533,7 @@
         background: var(--knapsack-bg-stat);
         border: 1px solid var(--plugin-wrapper-border);
         border-radius: var(--border-radius-xs);
-        padding: var(--knapsack-padding);
+        padding: var(--space-m);
 
         .knapsack-comparison-title {
             font-size: var(--font-size-m);
@@ -550,7 +545,7 @@
         .knapsack-comparison-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: var(--knapsack-gap-small);
+            gap: var(--space-xs);
 
             @container (min-width: 600px) {
                 grid-template-columns: repeat(3, 1fr);
@@ -561,7 +556,7 @@
             background: var(--plugin-panel-bg);
             border: 1px solid var(--plugin-wrapper-border);
             border-radius: var(--border-radius-xs);
-            padding: var(--knapsack-padding-small);
+            padding: var(--space-xs);
             transition: all 0.2s;
 
             &:hover {

@@ -50,21 +50,8 @@
     --exchange-eve-border:          color-mix(in srgb, var(--color-attention), transparent 10%);
 
     --exchange-font-mono:           var(--font-family-mono);
-    --exchange-font-caption:        var(--font-size-xs);
-    --exchange-font-body:           var(--font-size-s);
-    --exchange-font-code:           var(--font-size-m);
     --exchange-font-title:          1.3rem;
     --exchange-font-heading:        1.4rem;
-    --exchange-font-emphasis:       var(--font-size-l);
-    --exchange-font-display:        var(--font-size-l);
-    --exchange-gap-big:             var(--space-xl);
-    --exchange-gap-tiny:            var(--space-xxs);
-    --exchange-gap:                 var(--space-m);
-    --exchange-gap-small:           var(--space-xs);
-    --exchange-padding:             var(--space-m);
-    --exchange-padding-med:         var(--space-s);
-    --exchange-padding-small:       var(--space-xs);
-    --exchange-padding-tiny:        var(--space-xxs);
 
 
     /* ==================== Main Wrapper ==================== */
@@ -82,8 +69,8 @@
     .exchange-header {
         display: flex;
         flex-direction: column;
-        gap: var(--exchange-gap);
-        padding: var(--exchange-padding);
+        gap: var(--space-m);
+        padding: var(--space-m);
         border-bottom: 2px solid var(--plugin-wrapper-border);
         background-color: var(--plugin-header-bg);
 
@@ -100,7 +87,7 @@
             font-size: var(--exchange-font-title);
             font-weight: 700;
             color: var(--exchange-accent);
-            margin-bottom: var(--exchange-gap-small);
+            margin-bottom: var(--space-xs);
         }
 
         .exchange-subtitle {
@@ -115,8 +102,8 @@
     .exchange-grid {
         display: grid;
         grid-template-columns: 1fr;
-        gap: var(--exchange-gap-big) var(--exchange-gap);
-        padding: var(--exchange-padding);
+        gap: var(--space-xl) var(--space-m);
+        padding: var(--space-m);
         background: var(--plugin-wrapper-bg);
         grid-template-areas:
             "party1"
@@ -153,13 +140,13 @@
     .exchange-party {
         display: flex;
         flex-direction: column;
-        gap: var(--exchange-gap-small);
+        gap: var(--space-xs);
 
         .exchange-party-header {
             text-align: center;
-            padding-bottom: var(--exchange-padding-small);
+            padding-bottom: var(--space-xs);
             border-bottom: 2px solid var(--plugin-panel-border);
-            margin-bottom: var(--exchange-gap-small);
+            margin-bottom: var(--space-xs);
         }
 
         .exchange-party-name {
@@ -205,12 +192,12 @@
         background: var(--exchange-step-bg);
         border: 2px solid var(--exchange-step-border);
         border-radius: var(--border-radius-s);
-        padding: var(--exchange-padding-small);
+        padding: var(--space-xs);
         transition: all 300ms;
         opacity: 1;
 
         @container (min-width: 769px) {
-            padding: var(--exchange-padding-med);
+            padding: var(--space-s);
         }
 
         &.exchange-active {
@@ -224,10 +211,10 @@
         }
 
         .exchange-step-label {
-            font-size: var(--exchange-font-caption);
+            font-size: var(--font-size-xs);
             font-weight: 600;
             color: var(--exchange-text-secondary);
-            margin-bottom: var(--exchange-gap-small);
+            margin-bottom: var(--space-xs);
             text-transform: uppercase;
             letter-spacing: 0.05em;
 
@@ -240,7 +227,7 @@
         .exchange-step-content {
             display: flex;
             flex-direction: column;
-            gap: var(--exchange-gap-small);
+            gap: var(--space-xs);
         }
     }
 
@@ -252,7 +239,7 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: var(--exchange-gap-big);
+        gap: var(--space-xl);
         width: 100%;
         margin-inline: auto;
 
@@ -270,24 +257,24 @@
     /* ==================== Arrows ==================== */
 
     .exchange-arrow-grid {
-        margin-top: var(--exchange-gap);
+        margin-top: var(--space-m);
         display: grid;
         grid-template-columns: 1fr;
-        gap: calc(var(--exchange-gap) * 2);
+        gap: calc(var(--space-m) * 2);
     }
 
     .exchange-arrow-group {
         width: 100%;
         display: flex;
         flex-direction: column;
-        gap: var(--exchange-gap);
+        gap: var(--space-m);
     }
 
     .exchange-arrow {
         width: 100%;
         display: flex;
         align-items: center;
-        gap: var(--exchange-gap-small);
+        gap: var(--space-xs);
         opacity: 0;
         visibility: hidden;
         transition: all 300ms;
@@ -311,15 +298,15 @@
         }
 
         .exchange-arrow-icon {
-            font-size: var(--exchange-font-display);
+            font-size: var(--font-size-l);
         }
 
         .exchange-arrow-label {
-            font-size: var(--exchange-font-caption);
+            font-size: var(--font-size-xs);
             color: var(--exchange-text-secondary);
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            margin-top: var(--exchange-padding-tiny);
+            margin-top: var(--space-xxs);
         }
 
         &.exchange-arrow-right {
@@ -347,7 +334,7 @@
         &.exchange-show {
             opacity: 1;
             max-height: 500px;
-            padding: var(--exchange-padding-med);
+            padding: var(--space-s);
         }
 
         &.exchange-highlight {
@@ -355,21 +342,21 @@
         }
 
         .exchange-eve-icon {
-            font-size: var(--exchange-font-display);
+            font-size: var(--font-size-l);
             font-weight: 700;
-            margin-bottom: var(--exchange-gap-small);
+            margin-bottom: var(--space-xs);
             color: var(--color-attention);
         }
 
         .exchange-eve-text {
-            font-size: var(--exchange-font-body);
+            font-size: var(--font-size-s);
             line-height: 1.4;
-            margin-bottom: var(--exchange-gap-small);
+            margin-bottom: var(--space-xs);
             color: var(--exchange-text-primary);
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            gap: var(--exchange-gap-small);
+            gap: var(--space-xs);
 
             &:last-child {
                 margin-bottom: 0;
@@ -378,9 +365,9 @@
 
         .exchange-eve-warning,
         .exchange-eve-problem {
-            font-size: var(--exchange-font-body);
+            font-size: var(--font-size-s);
             font-weight: 500;
-            padding: var(--exchange-padding-tiny) var(--exchange-padding-small);
+            padding: var(--space-xxs) var(--space-xs);
             background-color: var(--exchange-eve-bg);
             border: 1px solid var(--color-attention);
             border-radius: var(--border-radius-xs);
@@ -397,13 +384,13 @@
     .exchange-value-group {
         display: inline-flex;
         align-items: center;
-        gap: var(--exchange-gap-tiny);
-        padding: var(--exchange-padding-tiny) var(--exchange-padding-med);
+        gap: var(--space-xxs);
+        padding: var(--space-xxs) var(--space-s);
         background: var(--exchange-value-bg);
         border: 2px solid var(--exchange-value-border);
         border-radius: var(--border-radius-xs);
         font-family: var(--exchange-font-mono);
-        font-size: var(--exchange-font-display);
+        font-size: var(--font-size-l);
 
         /* Value color variants */
         &.exchange-value-party1 {
@@ -446,8 +433,8 @@
 
     .exchange-badge {
         display: inline-block;
-        padding: var(--exchange-padding-tiny) var(--exchange-padding-small);
-        font-size: var(--exchange-font-caption);
+        padding: var(--space-xxs) var(--space-xs);
+        font-size: var(--font-size-xs);
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.05em;
@@ -502,7 +489,7 @@
         flex-wrap: wrap;
         align-items: center;
         justify-content: center;
-        gap: var(--exchange-gap);
+        gap: var(--space-m);
 
         &.exchange-show {
             opacity: 1;
@@ -534,11 +521,11 @@
 
         .exchange-status {
             min-height: 2.5rem;
-            padding: var(--exchange-padding);
+            padding: var(--space-m);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: var(--exchange-font-body);
+            font-size: var(--font-size-s);
             color: var(--exchange-text-secondary);
             line-height: 1.5;
 
@@ -567,8 +554,8 @@
 
         .exchange-controls {
             display: flex;
-            gap: var(--exchange-gap-small);
-            padding: var(--exchange-padding);
+            gap: var(--space-xs);
+            padding: var(--space-m);
             flex-wrap: wrap;
 
             @container (max-width: 480px) {
@@ -580,7 +567,7 @@
     /* ==================== Buttons ==================== */
 
     .exchange-btn {
-        gap: var(--exchange-gap-small);
+        gap: var(--space-xs);
         width: 100%;
 
         @container (min-width: 481px) {

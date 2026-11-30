@@ -11,22 +11,20 @@
     --demo-form-border-color:       var(--palette-color-5-dark);
     --demo-form-input-back-color:   color-mix(in srgb, var(--demo-form-accent-color), var(--color-mono-max) 90%);
 
-    --demo-form-padding:            var(--space-xs);
-    --demo-form-gap:                var(--space-m);
 
     color: var(--demo-form-text-color);
     background-color: var(--demo-form-back-color);
     border: 1px solid var(--demo-form-border-color);
-    padding: calc(3.5 * var(--demo-form-padding));
+    padding: calc(3.5 * var(--space-xs));
     margin: var(--margin-block) auto;
     width: fit-content;
     box-shadow:
-        inset 0 0 0 var(--demo-form-padding) var(--demo-form-back-color),
-        inset 0 0 0 calc(1px + var(--demo-form-padding)) var(--demo-form-border-color);
+        inset 0 0 0 var(--space-xs) var(--demo-form-back-color),
+        inset 0 0 0 calc(1px + var(--space-xs)) var(--demo-form-border-color);
 
     display: flex;
     flex-direction: column;
-    gap: var(--demo-form-gap);
+    gap: var(--space-m);
 
     pointer-events: none;
 
@@ -35,7 +33,7 @@
         font-weight: 500;
         display: flex;
         align-items: center;
-        gap: var(--demo-form-gap);
+        gap: var(--space-m);
     }
 
     input, textarea {

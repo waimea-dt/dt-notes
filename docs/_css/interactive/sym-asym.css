@@ -25,15 +25,15 @@
     .sa-mode-info {
         display: flex;
         align-items: center;
-        gap: var(--exchange-gap-small);
-        padding: var(--exchange-padding-small);
+        gap: var(--space-xs);
+        padding: var(--space-xs);
         background: color-mix(in srgb, var(--exchange-accent-shared), var(--exchange-step-bg) 90%);
         border: 2px solid var(--exchange-accent-shared);
         border-radius: var(--border-radius-xs);
 
         .sa-mode-label {
             font-weight: 600;
-            font-size: var(--exchange-font-body);
+            font-size: var(--font-size-s);
             color: var(--exchange-accent-shared);
             text-transform: uppercase;
             letter-spacing: 0.05em;
@@ -41,7 +41,7 @@
 
         .sa-mode-message {
             font-family: var(--exchange-font-mono);
-            font-size: var(--exchange-font-body);
+            font-size: var(--font-size-s);
             font-weight: 600;
             color: var(--exchange-text-primary);
         }
@@ -52,7 +52,7 @@
     .sa-keypair {
         display: flex;
         flex-direction: column;
-        gap: var(--exchange-gap);
+        gap: var(--space-m);
     }
 
     /* ---- Encryption operation display ---- */
@@ -65,14 +65,14 @@
 
     .sa-operation-formula {
         font-family: var(--exchange-font-mono);
-        font-size: var(--exchange-font-body);
+        font-size: var(--font-size-s);
         text-align: center;
     }
 
     /* ---- Ciphertext specific ---- */
 
     .sa-ciphertext {
-        font-size: var(--exchange-font-caption);
+        font-size: var(--font-size-xs);
         letter-spacing: 0.05em;
         max-width: 19ch;
         line-height: 1.1;
@@ -104,7 +104,7 @@
     /* ---- Operations/formulas (encryption/decryption) ---- */
 
     .sa-operation {
-        padding: var(--exchange-padding-small);
+        padding: var(--space-xs);
         background: var(--exchange-step-bg);
         border: 1px solid var(--exchange-step-border);
         border-radius: var(--border-radius-xs);
@@ -113,7 +113,7 @@
 
     .sa-operation-formula {
         font-family: var(--exchange-font-mono);
-        font-size: var(--exchange-font-body);
+        font-size: var(--font-size-s);
         line-height: 1.6;
     }
 }

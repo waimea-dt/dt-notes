@@ -6,7 +6,6 @@
     --sequence-block-border-color: var(--color-mono-3);
     --sequence-block-border-color--focus: var(--theme-color);
     --sequence-arrow-color: var(--theme-color);
-    --sequence-gap: var(--space-l);
 
     /* Base layout */
     display: flex !important;
@@ -14,7 +13,7 @@
     list-style: none;
     margin-block: var(--margin-block);
     margin-inline: auto !important;
-    gap: var(--sequence-gap) 0;
+    gap: var(--space-l) 0;
     min-width: 30%;
     max-width: 20rem;
     padding-left: 0;
@@ -62,7 +61,7 @@
 
 @media (min-width: 40rem) {
     .markdown-section .sequence.horizontal > li.sequence-item {
-        margin-right: var(--sequence-gap);
+        margin-right: var(--space-l);
     }
 }
 
@@ -87,16 +86,16 @@
 .markdown-section .sequence > li.sequence-item:not(:last-of-type)::after {
     content: "";
     position: absolute;
-    width: var(--sequence-gap);
-    height: var(--sequence-gap);
-    border: calc(0.5 * var(--sequence-gap)) solid transparent;
+    width: var(--space-l);
+    height: var(--space-l);
+    border: calc(0.5 * var(--space-l)) solid transparent;
 }
 
 /* Default (vertical on mobile) and explicit vertical: down arrow */
 .markdown-section .sequence.horizontal > li.sequence-item:not(:last-of-type)::after,
 .markdown-section .sequence.vertical > li.sequence-item:not(:last-of-type)::after {
-    bottom: calc(-1.3 * var(--sequence-gap));
-    left: calc(50% - (0.5 * var(--sequence-gap)));
+    bottom: calc(-1.3 * var(--space-l));
+    left: calc(50% - (0.5 * var(--space-l)));
     border-top-color: var(--sequence-arrow-color);
 }
 
@@ -105,8 +104,8 @@
     .markdown-section .sequence.horizontal > li.sequence-item:not(:last-of-type)::after {
         bottom: unset;
         left: unset;
-        right: calc(-1.3 * var(--sequence-gap));
-        top: calc(50% - (0.5 * var(--sequence-gap)));
+        right: calc(-1.3 * var(--space-l));
+        top: calc(50% - (0.5 * var(--space-l)));
         border-left-color: var(--sequence-arrow-color);
         border-top-color: transparent;
     }

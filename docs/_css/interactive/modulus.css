@@ -34,8 +34,6 @@
     --mod-clock-marker:     var(--theme-color-5);
     --mod-clock-high:       var(--highlight-color);
 
-    --mod-padding:          var(--space-m);
-    --mod-padding-small:    var(--space-xs);
 
 
     /* ---- Base element ---- */
@@ -75,7 +73,7 @@
 
     .mod-header {
         grid-area: header;
-        padding: var(--mod-padding);
+        padding: var(--space-m);
         text-align: center;
         border-bottom: 1px solid var(--mod-border);
         background: color-mix(in srgb, var(--mod-accent), transparent 92%);
@@ -100,7 +98,7 @@
         grid-area: controls;
         display: flex;
         gap: 2em;
-        padding: var(--mod-padding);
+        padding: var(--space-m);
         background: var(--mod-card-bg);
         border-bottom: 1px solid var(--mod-border-light);
 
@@ -191,7 +189,7 @@
 
     .mod-equation {
         grid-area: equation;
-        padding: var(--mod-padding);
+        padding: var(--space-m);
         background: var(--mod-card-bg);
         border-bottom: 1px solid var(--mod-border);
         text-align: center;
@@ -250,7 +248,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        padding: var(--mod-padding);
+        padding: var(--space-m);
         background: var(--mod-bg);
         min-height: 320px;
 
@@ -310,8 +308,8 @@
         flex-direction: column;
         align-items: center;
         justify-content: space-between;
-        gap: var(--mod-padding);
-        padding: var(--mod-padding);
+        gap: var(--space-m);
+        padding: var(--space-m);
         background: color-mix(in srgb, var(--mod-accent), transparent 90%);
         border-top: 1px solid var(--mod-border-light);
         border-bottom: 1px solid var(--mod-border-light);

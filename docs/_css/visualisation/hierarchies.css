@@ -15,11 +15,9 @@
     --hierarchy-border-color:  var(--color-mono-3);
     --hierarchy-border-width:  4px;
     --hierarchy-focus-width:   4px;
-    --hierarchy-border-radius: var(--border-radius);
-    --hierarchy-gap:           var(--space-m);
 
     --hierarchy-half-border:   calc(var(--hierarchy-border-width) / 2);
-    --hierarchy-spacing:       calc(var(--hierarchy-gap) + var(--hierarchy-half-border));
+    --hierarchy-spacing:       calc(var(--space-m) + var(--hierarchy-half-border));
     margin: var(--margin-block) auto;
     overflow-x: auto;
     overflow-y: visible;
@@ -34,21 +32,21 @@
 }
 
 .markdown-section .hierarchy .hierarchy-container {
-    margin: calc(2 * var(--hierarchy-gap)) 0 0 !important;
+    margin: calc(2 * var(--space-m)) 0 0 !important;
     padding: 0;
     list-style: none;
     display: flex !important;
     justify-content: center;
     align-items: flex-start;
-    gap: var(--hierarchy-gap);
+    gap: var(--space-m);
 
     &:has(.hierarchy-container) {
-        gap: calc(2 * var(--hierarchy-gap));
+        gap: calc(2 * var(--space-m));
     }
 }
 
 .markdown-section .hierarchy.horizontal .hierarchy-container {
-    margin: 0 0 0 calc(2 * var(--hierarchy-gap)) !important;
+    margin: 0 0 0 calc(2 * var(--space-m)) !important;
     flex-direction: column !important;
 }
 
@@ -76,7 +74,7 @@
     > p,
     &:not(:has(p)) {
         border-radius: var(--border-radius-xs);
-        padding: calc(var(--hierarchy-gap) / 3) calc(var(--hierarchy-gap) / 2);
+        padding: calc(var(--space-m) / 3) calc(var(--space-m) / 2);
         margin: 0;
         position: relative;
         font-weight: 500;
@@ -191,14 +189,14 @@
 .markdown-section .hierarchy.vertical .hierarchy-item .hierarchy-item {
     &:first-of-type::before,
     &:last-of-type::before {
-        width: calc(50% + (1.5 * var(--hierarchy-gap)));
+        width: calc(50% + (1.5 * var(--space-m)));
     }
 }
 
 .markdown-section .hierarchy.horizontal .hierarchy-item .hierarchy-item {
     &:first-of-type::before,
     &:last-of-type::before {
-        height: calc(50% + (1.5 * var(--hierarchy-gap)));
+        height: calc(50% + (1.5 * var(--space-m)));
     }
 }
 
@@ -208,13 +206,13 @@
 .markdown-section .hierarchy.vertical .hierarchy-item .hierarchy-item:first-of-type:not(:last-of-type)::before {
     left: calc(50% - var(--hierarchy-half-border));
     border-left-width: var(--hierarchy-border-width);
-    border-top-left-radius: var(--hierarchy-border-radius);
+    border-top-left-radius: var(--border-radius);
 }
 
 .markdown-section .hierarchy.horizontal .hierarchy-item .hierarchy-item:first-of-type:not(:last-of-type)::before {
     top: calc(50% - var(--hierarchy-half-border));
     border-top-width: var(--hierarchy-border-width);
-    border-top-left-radius: var(--hierarchy-border-radius);
+    border-top-left-radius: var(--border-radius);
 }
 
 
@@ -223,13 +221,13 @@
 .markdown-section .hierarchy.vertical .hierarchy-item .hierarchy-item:last-of-type:not(:first-of-type)::before {
     right: calc(50% - var(--hierarchy-half-border));
     border-right-width: var(--hierarchy-border-width);
-    border-top-right-radius: var(--hierarchy-border-radius);
+    border-top-right-radius: var(--border-radius);
 }
 
 .markdown-section .hierarchy.horizontal .hierarchy-item .hierarchy-item:last-of-type:not(:first-of-type)::before {
     bottom: calc(50% - var(--hierarchy-half-border));
     border-bottom-width: var(--hierarchy-border-width);
-    border-bottom-left-radius: var(--hierarchy-border-radius);
+    border-bottom-left-radius: var(--border-radius);
 }
 
 

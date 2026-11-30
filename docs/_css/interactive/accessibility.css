@@ -20,15 +20,6 @@
 
     --accessibility-accent: var(--theme-color);
 
-    --accessibility-gap: var(--space-m);
-    --accessibility-gap-med: var(--space-s);
-    --accessibility-gap-small: var(--space-xs);
-    --accessibility-gap-tint: var(--space-xxs);
-    --accessibility-padding: var(--space-m);
-    --accessibility-padding-med: var(--space-s);
-    --accessibility-padding-small: var(--space-xs);
-    --accessibility-padding-tiny: var(--space-xxs);
-    --accessibility-padding-micro: var(--space-xxxs);
     --accessibility-preview-min-height: 10rem;
 
     /* Component micro-geometry */
@@ -49,12 +40,12 @@
     }
 
     .accessibility-header {
-        padding: var(--accessibility-padding);
+        padding: var(--space-m);
         background-color: var(--accessibility-bg-header);
         border-bottom: 1px solid var(--accessibility-border);
 
         .accessibility-title {
-            margin: 0 0 var(--accessibility-gap-small) 0;
+            margin: 0 0 var(--space-xs) 0;
                 font-size: var(--font-size-l);
         }
 
@@ -67,9 +58,9 @@
 
     .accessibility-layout {
         display: grid;
-        gap: var(--accessibility-gap);
+        gap: var(--space-m);
         grid-template-columns: minmax(0, 1fr);
-        padding: var(--accessibility-padding);
+        padding: var(--space-m);
 
         .accessibility-preview {
             width: 100%;
@@ -150,13 +141,13 @@
         border: 1px solid var(--accessibility-border);
         border-radius: var(--border-radius);
         background-color: var(--accessibility-bg-panel);
-        padding: var(--accessibility-padding);
+        padding: var(--space-m);
         min-width: 0;
     }
 
     .accessibility-panel-title {
         grid-area: title;
-        margin: 0 0 var(--accessibility-gap-small) 0;
+        margin: 0 0 var(--space-xs) 0;
         font-weight: 600;
         color: var(--accessibility-text);
     }
@@ -178,7 +169,7 @@
         position: relative;
 
         display: grid;
-        gap: var(--accessibility-gap);
+        gap: var(--space-m);
         grid-template-columns: 1fr;
         grid-template-areas:
             "title"
@@ -209,14 +200,14 @@
             grid-area: controls;
             display: flex;
             flex-direction: column;
-            gap: var(--accessibility-gap-small);
+            gap: var(--space-xs);
         }
 
         .accessibility-simulation-control {
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: var(--accessibility-gap-small);
+            gap: var(--space-xs);
             font-size: var(--font-size-s);
             color: var(--accessibility-text);
 
@@ -307,14 +298,14 @@
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: var(--accessibility-gap-small);
+            gap: var(--space-xs);
         }
 
         .accessibility-checklist-wcag {
             display: inline-block;
             border: 1px solid var(--accessibility-border-high);
             border-radius: var(--border-radius-xs);
-            padding: var(--accessibility-padding-micro) var(--accessibility-padding-tiny);
+            padding: var(--space-xxxs) var(--space-xxs);
             font-size: var(--font-size-xxs);
             font-weight: 500;
             color: var(--accessibility-subtitle);
@@ -326,13 +317,13 @@
             margin: 0;
             padding: 0;
             display: grid;
-            gap: var(--accessibility-gap-small);
+            gap: var(--space-xs);
         }
 
         .accessibility-checklist-item {
             list-style: none;
             margin: 0;
-            padding: var(--accessibility-padding-tiny) var(--accessibility-padding-small);
+            padding: var(--space-xxs) var(--space-xs);
             border: 2px solid var(--accessibility-border);
             border-radius: var(--border-radius);
             background-color: var(--color-mono-1);
@@ -431,7 +422,7 @@
         border-radius: var(--border-radius);
         background-color: color-mix(in srgb, var(--accessibility-fail), transparent 90%);
         color: var(--accessibility-fail);
-        padding: var(--accessibility-padding);
+        padding: var(--space-m);
     }
 
     .accessibility-contrast-panel {
@@ -439,14 +430,14 @@
             margin: 0;
             padding: 0;
             display: grid;
-            gap: var(--accessibility-gap-small);
+            gap: var(--space-xs);
         }
 
         .accessibility-contrast-loading,
         .accessibility-contrast-empty {
             list-style: none;
             margin: 0;
-            padding: var(--accessibility-padding-small);
+            padding: var(--space-xs);
             font-size: var(--font-size-s);
             color: var(--accessibility-text-muted);
         }
@@ -454,12 +445,12 @@
         .accessibility-contrast-item {
             list-style: none;
             margin: 0;
-            padding: var(--accessibility-padding-tiny) var(--accessibility-padding-small) var(--accessibility-padding-tiny) var(--accessibility-padding-tiny);
+            padding: var(--space-xxs) var(--space-xs) var(--space-xxs) var(--space-xxs);
             border: 2px solid var(--accessibility-border);
             border-radius: var(--border-radius);
             background-color: var(--color-mono-1);
             display: grid;
-            gap: 0 var(--accessibility-gap-small);
+            gap: 0 var(--space-xs);
             grid-template-columns: 2.5rem 1fr;
             grid-template-areas:
                 "swatches label"
@@ -535,7 +526,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: var(--accessibility-gap-small);
+            gap: var(--space-xs);
             width: 100%;
         }
 

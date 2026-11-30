@@ -21,24 +21,19 @@
     --bigo-chart-line-color-8:    var(--palette-color-6);
 
     --bigo-chart-title-color:     var(--theme-color);
-    --bigo-chart-title-font-size: var(--font-size-s);
     --bigo-chart-label-color:     var(--theme-color-6);
     --bigo-chart-note-color:      var(--color-mono-6);
     --bigo-chart-muted:           var(--color-mono-4);
 
     --bigo-chart-axis-color:      var(--color-mono-5);
-    --bigo-chart-axis-font-size:  var(--font-size-xs);
     --bigo-chart-grid-color:      var(--color-mono-2);
     --bigo-chart-marker-color:    var(--color-mono-5);
 
     --bigo-chart-tick-color:      var(--color-mono-6);
-    --bigo-chart-tick-font-size:  var(--font-size-xxs);
 
-    --bigo-chart-info-font-size:  var(--font-size-s);
     --bigo-chart-slider-accent:   var(--theme-color);
     --bigo-chart-font-mono:       var(--font-family-mono);
 
-    --bigo-chart-legend-font-size: var(--font-size-s);
     --bigo-chart-legend-color:     var(--color-text);
 
     display: block;
@@ -98,21 +93,21 @@
 
                 .bigo-legend-label {
                     font-family:  var(--bigo-chart-font-mono);
-                    font-size:    var(--bigo-chart-legend-font-size);
+                    font-size:    var(--font-size-s);
                     font-weight:  600;
                     color:        var(--bigo-chart-legend-color);
                     white-space:  nowrap;
                 }
 
                 .bigo-legend-title {
-                    font-size:  var(--bigo-chart-legend-font-size);
+                    font-size:  var(--font-size-s);
                     color:      var(--bigo-chart-note-color);
                     white-space: nowrap;
                 }
 
                 .bigo-legend-value {
                     font-family:  var(--bigo-chart-font-mono);
-                    font-size:    var(--bigo-chart-legend-font-size);
+                    font-size:    var(--font-size-s);
                     color:        var(--bigo-chart-label-color);
                     margin-left:  0.25em;
                     min-width:    3.5ch;
@@ -128,7 +123,7 @@
             gap:         0.6em;
 
             .bigo-ctrl-label {
-                font-size:    var(--bigo-chart-info-font-size);
+                font-size:    var(--font-size-s);
                 font-weight:  600;
                 letter-spacing: 0.05em;
                 text-transform: uppercase;
@@ -145,7 +140,7 @@
 
             .bigo-n-display {
                 font-family:  var(--bigo-chart-font-mono);
-                font-size:    var(--bigo-chart-info-font-size);
+                font-size:    var(--font-size-s);
                 font-weight:  600;
                 color:        var(--color-text);
                 min-width:    2.5ch;
@@ -172,7 +167,7 @@
 
     .bigo-tick-y {
         font-family:  var(--bigo-chart-font-mono);
-        font-size:    var(--bigo-chart-tick-font-size);
+        font-size:    var(--font-size-xxs);
         fill:         var(--bigo-chart-tick-color);
         text-anchor:  end;
         dominant-baseline: middle;
@@ -180,7 +175,7 @@
 
     .bigo-tick-x {
         font-family:  var(--bigo-chart-font-mono);
-        font-size:    var(--bigo-chart-tick-font-size);
+        font-size:    var(--font-size-xxs);
         fill:         var(--bigo-chart-tick-color);
         text-anchor:  middle;
     }
@@ -240,7 +235,7 @@
     /* Chart title */
     .bigo-title {
         font-family: var(--font-family);
-        font-size: var(--bigo-chart-title-font-size);
+        font-size: var(--font-size-s);
         letter-spacing: 0.01em;
         font-weight: 400;
         fill: var(--bigo-chart-title-color);
@@ -251,7 +246,7 @@
     /* Axis labels */
     .bigo-axis-label {
         font-family: var(--font-family);
-        font-size: var(--bigo-chart-axis-font-size);
+        font-size: var(--font-size-xs);
         letter-spacing: 0.05em;
         font-weight: 400;
         fill: var(--bigo-chart-label-color);

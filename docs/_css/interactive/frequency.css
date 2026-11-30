@@ -22,8 +22,6 @@
     --frequency-bar-label-color: var(--color-text);
     --frequency-bar-inactive: var(--color-mono-3);
 
-    --frequency-padding: var(--space-m);
-    --frequency-padding-small: var(--space-xs);
 }
 
 .markdown-section frequency {
@@ -46,7 +44,7 @@
     /* ---- Header ---- */
 
     .frequency-header {
-        padding: var(--frequency-padding);
+        padding: var(--space-m);
         background: var(--plugin-header-bg);
         border-bottom: 1px solid var(--plugin-wrapper-border);
     }
@@ -67,10 +65,10 @@
     /* ---- Content Layout ---- */
 
     .frequency-content {
-        padding: var(--frequency-padding);
+        padding: var(--space-m);
         display: grid;
         grid-template-columns: 1fr;
-        gap: var(--frequency-padding);
+        gap: var(--space-m);
     }
 
     /* Responsive: side-by-side on wide screens */
@@ -85,12 +83,12 @@
     .frequency-input-section {
         display: flex;
         flex-direction: column;
-        gap: var(--frequency-padding-small);
+        gap: var(--space-xs);
     }
 
     .frequency-textarea {
         width: 100%;
-        padding: var(--frequency-padding-small);
+        padding: var(--space-xs);
         font-family: var(--font-family-mono);
         font-size: var(--font-size-s);
         line-height: 1.5;
@@ -116,12 +114,12 @@
 
     .frequency-stats {
         display: flex;
-        gap: var(--frequency-padding);
+        gap: var(--space-m);
     }
 
     .frequency-stat {
         flex: 1;
-        padding: var(--frequency-padding-small) var(--frequency-padding);
+        padding: var(--space-xs) var(--space-m);
         background: var(--frequency-bg-stat);
         border-radius: var(--border-radius);
         display: flex;
@@ -149,7 +147,7 @@
     @container (max-width: 500px) {
         .frequency-stats {
             flex-direction: column;
-            gap: var(--frequency-padding-small);
+            gap: var(--space-xs);
         }
     }
 }
@@ -167,7 +165,7 @@
 
     display: flex;
     flex-direction: column;
-    gap: var(--frequency-padding-small);
+    gap: var(--space-xs);
     height: var(--frequency-chart-height);
 
     /* ---- Chart Bars Container ---- */
@@ -274,7 +272,7 @@
     .frequency-controls {
         display: flex;
         align-items: center;
-        gap: var(--frequency-padding-small);
+        gap: var(--space-xs);
 
         .frequency-toggle {
             display: flex;
@@ -285,7 +283,7 @@
                 font-size: var(--font-size-xs);
                 font-weight: 600;
                 color: var(--frequency-label-color);
-                margin-right: var(--frequency-padding-small);
+                margin-right: var(--space-xs);
             }
 
             .frequency-toggle-btn {

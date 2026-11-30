@@ -22,12 +22,7 @@
     --bin-packing-comparison-equal: var(--theme-color);
     --bin-packing-comparison-different: var(--color-attention);
 
-    --bin-packing-padding: var(--space-m);
-    --bin-packing-padding-small: var(--space-xs);
-    --bin-packing-padding-tiny: var(--space-xxs);
 
-    --bin-packing-gap: var(--space-m);
-    --bin-packing-gap-small: var(--space-xs);
 
     --bin-width: 50px;
     --bin-height: 250px;
@@ -48,7 +43,7 @@
     /* ---- Header ---- */
 
     .bin-packing-header {
-        padding: var(--bin-packing-padding);
+        padding: var(--space-m);
         background: var(--plugin-header-bg);
         border-bottom: 1px solid var(--plugin-wrapper-border);
     }
@@ -70,7 +65,7 @@
     /* ---- Content Layout ---- */
 
     .bin-packing-content {
-        padding: var(--bin-packing-padding);
+        padding: var(--space-m);
         display: grid;
         grid-template-columns: 1fr;
         grid-template-areas:
@@ -80,15 +75,15 @@
             "stats"
             "inventory"
             "comparison";
-        gap: 0 var(--bin-packing-gap);
+        gap: 0 var(--space-m);
 
         .bin-packing-visualization,
         .bin-packing-stats,
         .bin-packing-control-group,
-        .bin-packing-button-group { margin-bottom: var(--bin-packing-gap); }
+        .bin-packing-button-group { margin-bottom: var(--space-m); }
 
         &:has(.bin-packing-comparison) {
-            .bin-packing-comparison { margin-top: var(--bin-packing-padding); }
+            .bin-packing-comparison { margin-top: var(--space-m); }
         }
 
         @container (min-width: 900px) {
@@ -99,7 +94,7 @@
                 "inventory  inventory"
                 "comparison comparison";
 
-            .bin-packing-stats { margin-bottom: var(--bin-packing-padding); }
+            .bin-packing-stats { margin-bottom: var(--space-m); }
         }
     }
 
@@ -110,7 +105,7 @@
         display: grid;
         align-items: center;
         grid-template-columns: 1fr;
-        gap: var(--bin-packing-gap-small) var(--bin-packing-gap);
+        gap: var(--space-xs) var(--space-m);
 
         @container (min-width: 600px) {
             grid-template-columns: auto 1fr;
@@ -121,7 +116,7 @@
     .bin-packing-items-inputs {
         width: 100%;
         display: flex;
-        gap: var(--bin-packing-gap-small);
+        gap: var(--space-xs);
         align-items: center;
     }
 
@@ -143,7 +138,7 @@
     .bin-packing-capacity-number,
     .bin-packing-items-number {
         width: 4rem;
-        padding: var(--bin-packing-padding-tiny);
+        padding: var(--space-xxs);
         border: 1px solid var(--plugin-wrapper-border);
         border-radius: var(--border-radius-xs);
         background: var(--bin-packing-input-bg);
@@ -173,7 +168,7 @@
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
-        gap: var(--bin-packing-gap-small);
+        gap: var(--space-xs);
 
         @container (min-width: 900px) {
             width: auto;
@@ -196,7 +191,7 @@
         background: var(--plugin-panel-bg);
         border: 1px solid var(--plugin-wrapper-border);
         border-radius: var(--border-radius-xs);
-        padding: var(--bin-packing-padding);
+        padding: var(--space-m);
         min-height: var(--bin-height);
         overflow-x: auto;
         overflow-y: hidden;
@@ -204,7 +199,7 @@
 
     .bin-packing-bins {
         display: flex;
-        gap: var(--bin-packing-gap);
+        gap: var(--space-m);
         align-items: flex-end;
         min-height: var(--bin-height);
     }
@@ -222,7 +217,7 @@
         flex-shrink: 0;
         display: flex;
         flex-direction: column;
-        gap: var(--bin-packing-gap-small);
+        gap: var(--space-xs);
         min-width: var(--bin-width);
 
         .bin-packing-bin-header {
@@ -273,7 +268,7 @@
         flex-direction: row;
         align-items: center;
         justify-content: center;
-        gap: var(--bin-packing-gap-small);
+        gap: var(--space-xs);
         padding: 0 var(--space-xxs);
         position: relative;
         border-bottom: 1px solid var(--plugin-wrapper-bg);
@@ -333,7 +328,7 @@
         grid-area: stats;
         display: grid;
         grid-template-columns: 1fr;
-        gap: var(--bin-packing-gap-small);
+        gap: var(--space-xs);
 
         @container (min-width: 600px) {
             grid-template-columns: 1fr 1fr;
@@ -347,14 +342,14 @@
             background: var(--bin-packing-bg-stat);
             border: 1px solid var(--plugin-wrapper-border);
             border-radius: var(--border-radius-xs);
-            padding: var(--bin-packing-padding-small) var(--bin-packing-padding);
+            padding: var(--space-xs) var(--space-m);
             min-width: 0;
             display: flex;
             flex-direction: row;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: var(--bin-packing-gap-small);
+            gap: var(--space-xs);
         }
 
         .bin-packing-stat-progress {
@@ -398,7 +393,7 @@
 
     .bin-packing-inventory {
         grid-area: inventory;
-        padding: var(--bin-packing-padding);
+        padding: var(--space-m);
         background-color: var(--plugin-panel-bg);
         border: 1px solid var(--plugin-wrapper-border);
         border-radius: var(--border-radius-xs);
@@ -424,7 +419,7 @@
         flex-direction: row;
         align-items: center;
         justify-content: center;
-        gap: var(--bin-packing-gap-small);
+        gap: var(--space-xs);
         padding: 0;
         border: 2px solid var(--plugin-wrapper-border);
         border-radius: var(--border-radius-xs);
@@ -462,7 +457,7 @@
 
     .bin-packing-comparison {
         grid-area: comparison;
-        padding: var(--bin-packing-padding);
+        padding: var(--space-m);
         background-color: var(--plugin-panel-bg);
         border: 1px solid var(--plugin-wrapper-border);
         border-radius: var(--border-radius-xs);
@@ -483,7 +478,7 @@
         .bin-packing-comparison-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: var(--bin-packing-gap-small);
+            gap: var(--space-xs);
 
             @container (min-width: 600px) {
                 grid-template-columns: repeat(3, 1fr);
@@ -494,7 +489,7 @@
             background: var(--bin-packing-bg-stat);
             border: 1px solid var(--plugin-wrapper-border);
             border-radius: var(--border-radius-xs);
-            padding: var(--bin-packing-padding-small) var(--bin-packing-padding);
+            padding: var(--space-xs) var(--space-m);
             display: flex;
             flex-direction: column;
             gap: 0.35rem;

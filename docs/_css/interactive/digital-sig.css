@@ -30,7 +30,7 @@
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: var(--exchange-gap);
+        gap: var(--space-m);
     }
 
     .ds-header-badge {
@@ -47,13 +47,13 @@
 
     .ds-header-filename {
         font-family: var(--exchange-font-mono);
-        font-size: var(--exchange-font-body);
+        font-size: var(--font-size-s);
         font-weight: 700;
         color: var(--exchange-text-primary);
     }
 
     .ds-tamper-badge {
-        font-size: var(--exchange-font-caption);
+        font-size: var(--font-size-xs);
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.05em;
@@ -68,7 +68,7 @@
 
     .ds-formula {
         font-family: var(--exchange-font-mono);
-        font-size: var(--exchange-font-caption);
+        font-size: var(--font-size-xs);
         color: var(--exchange-text-secondary);
         padding: 0.2em 0.4em;
         background: color-mix(in srgb, var(--ds-func-color), transparent 93%);
@@ -87,7 +87,7 @@
 
     .ds-hash {
         font-family: var(--exchange-font-mono);
-        font-size: var(--exchange-font-caption);
+        font-size: var(--font-size-xs);
         letter-spacing: 0.06em;
         background: var(--ds-hash-bg);
         padding: 0.1em 0.35em;
@@ -96,7 +96,7 @@
 
     .ds-key {
         font-family: var(--exchange-font-mono);
-        font-size: var(--exchange-font-caption);
+        font-size: var(--font-size-xs);
         letter-spacing: 0.06em;
         background: var(--ds-key-bg);
         padding: 0.1em 0.35em;
@@ -105,7 +105,7 @@
 
     .ds-content {
         font-family: var(--exchange-font-mono);
-        font-size: var(--exchange-font-body);
+        font-size: var(--font-size-s);
         background: var(--ds-content-bg);
         padding: 0.1em 0.35em;
         border-radius: var(--border-radius-xs);
@@ -127,7 +127,7 @@
 
     .ds-compare-label {
         font-family: var(--exchange-font-mono);
-        font-size: var(--exchange-font-caption);
+        font-size: var(--font-size-xs);
         padding: 0.25em 0.5em;
         border-radius: var(--border-radius-xs);
         margin-bottom: 0.4em;

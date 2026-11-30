@@ -25,8 +25,6 @@
     --tsp-canvas-city-current: var(--theme-color);
     --tsp-canvas-city-current-label: var(--color-bg);
 
-    --tsp-padding: var(--space-m);
-    --tsp-padding-small: var(--space-xs);
 
     --tsp-status-bg: rgba(0, 0, 0, 0.5);
 
@@ -46,7 +44,7 @@
     /* ---- Header ---- */
 
     .tsp-header {
-        padding: var(--tsp-padding);
+        padding: var(--space-m);
         background: var(--plugin-header-bg);
         border-bottom: 1px solid var(--plugin-wrapper-border);
     }
@@ -67,10 +65,10 @@
     /* ---- Content ---- */
 
     .tsp-content {
-        padding: var(--tsp-padding);
+        padding: var(--space-m);
         display: grid;
         grid-template-columns: 1fr;
-        gap: 0 var(--tsp-padding);
+        gap: 0 var(--space-m);
         grid-template-areas:
             "visual"
             "controls"
@@ -81,14 +79,14 @@
 
         .tsp-visualization,
         .tsp-control-group,
-        .tsp-button-group   { margin-bottom: var(--tsp-padding); }
+        .tsp-button-group   { margin-bottom: var(--space-m); }
 
         &:has(.tsp-comparison) {
-            .tsp-comparison { margin-top: var(--tsp-padding); }
+            .tsp-comparison { margin-top: var(--space-m); }
         }
 
         &:has(.tsp-history) {
-            .tsp-history    { margin-top: var(--tsp-padding); }
+            .tsp-history    { margin-top: var(--space-m); }
         }
 
         @container (min-width: 700px) {
@@ -108,7 +106,7 @@
                 "comparison comparison"
                 "history    history";
 
-            .tsp-stats         { margin-bottom: var(--tsp-padding); }
+            .tsp-stats         { margin-bottom: var(--space-m); }
             .tsp-control-group,
             .tsp-button-group  { margin-bottom: 0; }
         }
@@ -187,9 +185,9 @@
 
         .tsp-status {
             position: absolute;
-            top: var(--tsp-padding);
-            left: var(--tsp-padding);
-            padding: var(--tsp-padding-small);
+            top: var(--space-m);
+            left: var(--space-m);
+            padding: var(--space-xs);
             background: var(--tsp-status-bg);
             color: var(--color-text);
             font-size: var(--font-size-s);
@@ -205,7 +203,7 @@
         grid-area: stats;
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: var(--tsp-padding-small);
+        gap: var(--space-xs);
 
         @container (min-width: 500px) {
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -216,7 +214,7 @@
         }
 
         .tsp-stat {
-            padding: var(--tsp-padding-small);
+            padding: var(--space-xs);
             background: var(--tsp-bg-stat);
             border: 1px solid var(--plugin-wrapper-border);
             border-radius: var(--border-radius-xs);
@@ -249,7 +247,7 @@
 
         .tsp-history-list {
             margin: 0;
-            padding: var(--tsp-padding-small) var(--tsp-padding);
+            padding: var(--space-xs) var(--space-m);
             background: var(--plugin-panel-bg);
             border: 1px solid var(--plugin-wrapper-border);
             border-radius: var(--border-radius-xs);
@@ -339,23 +337,23 @@
 
     .tsp-comparison {
         grid-area: comparison;
-        margin-top: var(--tsp-padding);
+        margin-top: var(--space-m);
 
         .tsp-comparison-title {
             font-size: var(--font-size-s);
             font-weight: 600;
             color: var(--tsp-label-color);
-            margin-bottom: var(--tsp-padding-small);
+            margin-bottom: var(--space-xs);
         }
 
         .tsp-comparison-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: var(--tsp-padding-small);
+            gap: var(--space-xs);
         }
 
         .tsp-comparison-item {
-            padding: var(--tsp-padding-small);
+            padding: var(--space-xs);
             background: var(--tsp-bg-stat);
             border: 1px solid var(--plugin-wrapper-border);
             border-radius: var(--border-radius-xs);

@@ -18,11 +18,6 @@
     --erd-label-color: var(--color-text);
     --erd-muted: var(--color-mono-6);
 
-    --erd-padding: var(--space-m);
-    --erd-padding-small: var(--space-xs);
-    --erd-padding-tiny: var(--space-xxs);
-    --erd-gap: var(--space-m);
-    --erd-gap-small: var(--space-xs);
 
     display: block;
     margin: var(--margin-block) 0;
@@ -37,12 +32,12 @@
 
         /* ---- Header ---- */
         .erd-header {
-            padding: var(--erd-padding);
+            padding: var(--space-m);
             background: var(--erd-bg-header);
             border-bottom: 1px solid var(--erd-border);
             display: flex;
             flex-direction: column;
-            gap: var(--erd-gap);
+            gap: var(--space-m);
 
             @container (min-width: 600px) {
                 flex-direction: row;
@@ -71,7 +66,7 @@
 
             .erd-controls {
                 display: flex;
-                gap: var(--erd-gap-small);
+                gap: var(--space-xs);
                 align-items: center;
             }
         }
@@ -104,7 +99,7 @@
                 }
 
                 .erd-editor-label {
-                    padding: var(--erd-padding-small) var(--erd-padding);
+                    padding: var(--space-xs) var(--space-m);
                     font-size: 0.85rem;
                     font-weight: 600;
                     color: var(--erd-label-color);
@@ -118,7 +113,7 @@
                     height: 100%;
                     font-size: calc(var(--code-font-size) * 0.8) !important;
                     border: none;
-                    padding-inline: var(--erd-padding-small);
+                    padding-inline: var(--space-xs);
                 }
             }
 
@@ -126,7 +121,7 @@
                 background: var(--erd-bg-section);
 
                 .erd-diagram-label {
-                    padding: var(--erd-padding-small) var(--erd-padding);
+                    padding: var(--space-xs) var(--space-m);
                     font-size: 0.85rem;
                     font-weight: 600;
                     color: var(--erd-label-color);
@@ -138,7 +133,7 @@
 
                 .erd-diagram-container {
                     flex: 1;
-                    padding: var(--erd-padding);
+                    padding: var(--space-m);
                     overflow: auto;
                     display: flex;
                     align-items: center;
