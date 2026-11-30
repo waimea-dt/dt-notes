@@ -17,6 +17,7 @@ For files in `docs/_plugins` and `docs/_css`, plus their `docs/_tests` pages and
     - Don't override other plugins' behaviour. Use unique namespaces/prefixes for plugin-specific logic.
 - CSS:
     - Use the global vars in `docs/_css/core/theme.css` (colours, spacing, buttons, etc.) before plugin-specific styles.
+    - Build widgets from the shared parts in `docs/_css/core/plugin-parts.css`: `.plugin-wrapper`, `.plugin-header` / `.plugin-title` / `.plugin-subtitle` (markup from `DocsifyUtils.pluginHeader(prefix, title, subtitle)`), `.plugin-panel-title`, and `.plugin-stats` / `.plugin-stat` / `-label` / `-value` / `-status`. Put the shared class next to the plugin's own (`class="plugin-stat knapsack-stat"`); the plugin's CSS keeps only what differs (e.g. an `xl` title, a shadow). Buttons use `docs/_css/core/buttons.css`, errors `DocsifyUtils.renderErrorBox`. A pattern repeated across plugins belongs in plugin-parts.css, not copied. A family of related plugins shares a core file with its own shared classes: `interactive/exchange-core.css` (exchange plugins), `visualisation/sim-core.css` (simulators), `interactive/packing-core.css` (knapsack, bin-packing).
     - Use the tokens directly: `--space-xxxs/xxs/xs/s/m/l/xl` for any gap, padding or margin, `--font-size-xxs/xs/s/m/l/xl/xxl` (Docsify's names plus `xxs`), `--border-radius-xs/s` / `--border-radius`. No plugin-prefixed copies of them (`--x-gap-small: var(--space-xs)`), and never redefine a global token locally.
     - No hard-coded colours: `--color-on-fill` for text on coloured fills, `--shadow-color` (alpha via `color-mix`) for shadows and overlays, `--color-min` / `--color-mono-max` to mix towards the background / the text. A deliberately fixed look gets a `/* fixed look: ... */` comment.
     - Every CSS file starts with the standard header: `/** Title (folder/plugin.js)`, a one-line purpose, then `Scope:` (root selectors), `Features:`, `Vars:` (the plugin's own), `Gotchas:` (anything non-obvious, incl. why each `!important` exists), `Notes:`. Purpose and Scope are required; leave out empty sections. Every `!important` gets a comment saying why.
@@ -28,7 +29,7 @@ For files in `docs/_plugins` and `docs/_css`, plus their `docs/_tests` pages and
 
 ### Checklist for new plugins
 
-1. JS in `docs/_plugins`, CSS in `docs/_css`.
+1. JS in `docs/_plugins`, CSS in `docs/_css`, built from the shared plugin parts (wrapper, header, stats...).
 2. Script and stylesheet links in `docs/index.html`.
 3. Test/demo page in `docs/_tests`, listed in `docs/_tests/_sidebar.md`.
 4. Look for outdated or unused plugins and suggest removing them and their references (confirm first).
