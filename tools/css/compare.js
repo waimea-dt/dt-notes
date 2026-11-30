@@ -35,11 +35,12 @@ function loadPuppeteer() {
 }
 
 function parseArgs(argv) {
-  const opts = { ref: 'HEAD', themes: ['light', 'dark'], all: false, pages: [] }
+  const opts = { ref: 'HEAD', themes: ['light', 'dark'], all: false, detail: false, pages: [] }
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--ref') opts.ref = argv[++i]
     else if (argv[i] === '--themes') opts.themes = argv[++i].split(',')
     else if (argv[i] === '--all') opts.all = true
+    else if (argv[i] === '--detail') opts.detail = true
     else opts.pages.push(argv[i])
   }
   return opts
@@ -69,14 +70,15 @@ function serve(root) {
   return new Promise((resolve) => server.listen(0, () => resolve(server)))
 }
 
-// Runs in the page: computed styles of the content (and sidebar on README), keyed by DOM path
+// Runs in the page: computed styles of the content (and sidebar on README), keyed by DOM path.
+// Keys use tag and position only, so a change to an element's classes still compares it to itself.
 function fingerprint(props, withSidebar) {
   const roots = [document.querySelector('.markdown-section'), withSidebar && document.querySelector('.sidebar')].filter(Boolean)
   const keyOf = (el) => {
     const parts = []
     for (let n = el; n && n !== document.body; n = n.parentElement) {
       const i = n.parentElement ? [...n.parentElement.children].indexOf(n) : 0
-      parts.unshift(`${n.tagName.toLowerCase()}${n.classList[0] ? '.' + n.classList[0] : ''}:${i}`)
+      parts.unshift(`${n.tagName.toLowerCase()}:${i}`)
     }
     return parts.join('>')
   }
@@ -125,8 +127,10 @@ async function captureAll(browser, base, pages, themes, label, progress) {
 }
 
 // Per page: each changed property with its two most common before -> after values
-function summarise(before, after) {
+// (with detail, also the first few elements behind each property's change)
+function summarise(before, after, detail) {
   const short = (v) => (v.length > 44 ? v.slice(0, 44) + '…' : v)
+  const where = {}
   let changedPages = 0
   for (const key of Object.keys(after)) {
     const a = before[key], b = after[key]
@@ -141,6 +145,7 @@ function summarise(before, after) {
         const t = `${short(a[el][i])} -> ${short(b[el][i])}`
         tally[p] ??= {}
         tally[p][t] = (tally[p][t] || 0) + 1
+        ;(where[p] ??= []).push(el.split('>').slice(-3).join('>'))
       })
     }
     if (!Object.keys(tally).length && !added && !removed) continue
@@ -149,7 +154,9 @@ function summarise(before, after) {
     for (const [p, ts] of Object.entries(tally)) {
       const top = Object.entries(ts).sort((x, y) => y[1] - x[1]).slice(0, 2)
       console.log(`  ${p.padEnd(17)} ${top.map(([t, n]) => `${n}x ${t}`).join('  |  ')}`)
+      if (detail) console.log(`  ${' '.repeat(17)} at ${[...new Set(where[p])].slice(0, 4).join(', ')}`)
     }
+    for (const p in where) delete where[p]
   }
   return changedPages
 }
@@ -173,7 +180,7 @@ async function main() {
     const before = await captureAll(browser, `http://localhost:${refServer.address().port}`, pages, opts.themes, 'before', progress)
     const after = await captureAll(browser, `http://localhost:${workServer.address().port}`, pages, opts.themes, 'after', progress)
 
-    const changed = summarise(before.results, after.results)
+    const changed = summarise(before.results, after.results, opts.detail)
     const newErrors = after.errors.filter((e) => !before.errors.includes(e))
     if (newErrors.length) console.log(`\nNew page errors:\n  ${newErrors.join('\n  ')}`)
     console.log(`\n${changed} of ${Object.keys(after.results).length} page/theme captures changed${newErrors.length ? `, ${newErrors.length} new error(s)` : ''}`)
