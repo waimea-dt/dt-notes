@@ -58,9 +58,9 @@
         font-family: var(--code-font-family);
 
         & > * {
-            line-height: 1.2 !important;
-            margin-block: 0 !important;
-            color: inherit !important;
+            line-height: 1.2 !important;   /* beats code.css's code-block rules (same specificity, loads later) */
+            margin-block: 0 !important;   /* beats code.css's code-block rules (same specificity, loads later) */
+            color: inherit !important;   /* beats code.css's code-block rules (same specificity, loads later) */
             border: none;
             flex-shrink: 0;
             height: fit-content;
@@ -68,16 +68,16 @@
 
         :is(h1, h2, h3, h4, h5, h6) {
             font-weight: bold;
-            color: inherit !important;
+            color: inherit;
             text-wrap: wrap;
         }
 
-        h1 { font-size: 1.3em !important; }
-        h2 { font-size: 1.2em !important; }
-        h3 { font-size: 1.15em !important; }
-        h4 { font-size: 1.1em !important; }
-        h5 { font-size: 1.05em !important; }
-        h6 { font-size: 1.0em !important; }
+        h1 { font-size: 1.3em; }
+        h2 { font-size: 1.2em; }
+        h3 { font-size: 1.15em; }
+        h4 { font-size: 1.1em; }
+        h5 { font-size: 1.05em; }
+        h6 { font-size: 1.0em; }
 
         img {
             max-width: min(100%, 30ch);
@@ -102,21 +102,21 @@
         }
 
         input {
-            background-color: color-mix(in srgb, var(--computer-text-inv-color), transparent 80%) !important;
-            border: 1px solid currentColor !important;
+            background-color: color-mix(in srgb, var(--computer-text-inv-color), transparent 80%);
+            border: 1px solid currentColor;
             border-radius: var(--border-radius-xs);
             margin-block: 0.25em;
         }
 
         button {
-            background-color: color-mix(in srgb, var(--computer-text-color), transparent 80%) !important;
-            border: 1px solid currentColor !important;
+            background-color: color-mix(in srgb, var(--computer-text-color), transparent 80%);
+            border: 1px solid currentColor;
             border-radius: var(--border-radius-xs);
             padding-block: 0.25em;
             width: fit-content;
 
             &:hover {
-                background-color: color-mix(in srgb, var(--computer-text-inv-color), transparent 80%) !important;
+                background-color: color-mix(in srgb, var(--computer-text-inv-color), transparent 80%);
             }
         }
 
@@ -223,7 +223,7 @@
 
             pre[data-lang],
             pre[data-lang] > code {
-                background-color: transparent !important;
+                background-color: transparent;
                 padding-inline: 0 !important;   /* beats Docsify core's !important */
             }
 

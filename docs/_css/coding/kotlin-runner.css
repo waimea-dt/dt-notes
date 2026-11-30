@@ -13,26 +13,26 @@
     }
 
     .output-wrapper {
-        background-color: var(--code-bg-color) !important;
-        font-size: unset !important;
-        border-bottom: none !important;
+        background-color: var(--code-bg-color) !important;   /* output panel (shown after Run) over Kotlin Playground's styles: not yet tested without it */
+        font-size: unset !important;   /* output panel (shown after Run) over Kotlin Playground's styles: not yet tested without it */
+        border-bottom: none !important;   /* output panel (shown after Run) over Kotlin Playground's styles: not yet tested without it */
     }
 
     .js-code-output-executor {
         order: 3;
-        border-top: none !important;
+        border-top: none;
     }
 
     .js-code-output-executor:has(.output-wrapper) {
-        border-top: 1px solid var(--code-border-color) !important;
+        border-top: 1px solid var(--code-border-color) !important;   /* output panel (shown after Run) over Kotlin Playground's styles: not yet tested without it */
     }
 
     .executable-fragment-wrapper {
-        margin-bottom: 0 !important;
+        margin-bottom: 0;
 
         .executable-fragment {
-            border: none !important;
-            background-color: transparent !important;
+            border: none;
+            background-color: transparent;
             display: flex;
             flex-direction: column;
 
@@ -42,24 +42,24 @@
             }
 
             .code-output {
-                padding: var(--space-m) var(--space-l) !important;
+                padding: var(--space-m) var(--space-l) !important;   /* output panel (shown after Run) over Kotlin Playground's styles: not yet tested without it */
                 line-height: var(--code-output-line-height);
             }
 
             .standard-output {
-                color: var(--code-fg-color) !important;
+                color: var(--code-fg-color) !important;   /* output panel (shown after Run) over Kotlin Playground's styles: not yet tested without it */
             }
 
             .run-button {
                 order: 2;
-                position: static !important;
-                width: 100% !important;
-                height: 2.3rem !important;
+                position: static;
+                width: 100%;
+                height: 2.3rem;
                 border-top: 1px solid var(--code-border-color);
-                background-color: var(--code-control-back-color) !important;
-                background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'><polygon fill='transparent' stroke='%23777' stroke-width='2' stroke-linejoin='round' points='15,10 1,19 1,1'/></svg>") !important;
-                background-size: 16px 20px !important;
-                background-position: 1.2rem 0.5rem !important;
+                background-color: var(--code-control-back-color);
+                background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'><polygon fill='transparent' stroke='%23777' stroke-width='2' stroke-linejoin='round' points='15,10 1,19 1,1'/></svg>");
+                background-size: 16px 20px;
+                background-position: 1.2rem 0.5rem;
                 color: var(--code-control-color);
 
                 &::after {
@@ -70,7 +70,7 @@
                 }
 
                 &:hover {
-                    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'><polygon stroke='%2324a7ff' fill='%2324a7ff' stroke-width='2' stroke-linejoin='round' points='15,10 1,19 1,1'/></svg>") !important;
+                    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'><polygon stroke='%2324a7ff' fill='%2324a7ff' stroke-width='2' stroke-linejoin='round' points='15,10 1,19 1,1'/></svg>") !important;   /* output panel (shown after Run) over Kotlin Playground's styles: not yet tested without it */
 
                     &::after {
                         color: var(--code-control-color--high);
@@ -79,8 +79,8 @@
             }
 
             .console-close {
-                background-color: transparent !important;
-                right: 0.3em !important;
+                background-color: transparent !important;   /* output panel (shown after Run) over Kotlin Playground's styles: not yet tested without it */
+                right: 0.3em !important;   /* output panel (shown after Run) over Kotlin Playground's styles: not yet tested without it */
                 top: 0.3em;
                 cursor: pointer;
                 opacity: 0.7;
@@ -93,7 +93,7 @@
 
         .compiler-info,
         .compiler-info__open-editor {
-            display: none !important;
+            display: none;
         }
     }
 }

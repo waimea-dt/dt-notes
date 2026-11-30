@@ -111,46 +111,44 @@
 
 /* TABLES ==================================================================== */
 
-/* Table color variations */
-[data-table-num="1"] {
+/* Table color variations. .markdown-section makes these beat tables.css's
+   :is(.markdown-section table) defaults for the same --table-* vars. */
+.markdown-section [data-table-num="1"] {
     --schema-table-color:        var(--schema-table-color1);
     --schema-table-border-color: var(--schema-table-border-color1);
     --schema-table-color--dark:  var(--schema-table-color1--dark);
-    --table-hover-row-color:     var(--schema-table-color1--dark) !important;
-    --table-hover-cell-color:    var(--schema-table-color1) !important;
-    --table-border-color:        var(--schema-table-border-color1) !important;
+    --table-hover-row-color:     var(--schema-table-color1--dark);
+    --table-hover-cell-color:    var(--schema-table-color1);
+    --table-border-color:        var(--schema-table-border-color1);
 }
-[data-table-num="2"] {
-    --table-border-color:        var(--schema-table-border-color2) !important;
+.markdown-section [data-table-num="2"] {
     --schema-table-color:        var(--schema-table-color2);
     --schema-table-border-color: var(--schema-table-border-color2);
     --schema-table-color--dark:  var(--schema-table-color2--dark);
-    --table-hover-row-color:     var(--schema-table-color2--dark) !important;
-    --table-hover-cell-color:    var(--schema-table-color2) !important;
-    --table-border-color:        var(--schema-table-border-color2) !important;
+    --table-hover-row-color:     var(--schema-table-color2--dark);
+    --table-hover-cell-color:    var(--schema-table-color2);
+    --table-border-color:        var(--schema-table-border-color2);
 }
-[data-table-num="3"] {
-    --table-border-color:        var(--schema-table-border-color3) !important;
+.markdown-section [data-table-num="3"] {
     --schema-table-color:        var(--schema-table-color3);
     --schema-table-border-color: var(--schema-table-border-color3);
     --schema-table-color--dark:  var(--schema-table-color3--dark);
-    --table-hover-row-color:     var(--schema-table-color3--dark) !important;
-    --table-hover-cell-color:    var(--schema-table-color3) !important;
-    --table-border-color:        var(--schema-table-border-color3) !important;
+    --table-hover-row-color:     var(--schema-table-color3--dark);
+    --table-hover-cell-color:    var(--schema-table-color3);
+    --table-border-color:        var(--schema-table-border-color3);
 }
-[data-table-num="4"] {
-    --table-border-color:        var(--schema-table-border-color4) !important;
+.markdown-section [data-table-num="4"] {
     --schema-table-color:        var(--schema-table-color4);
     --schema-table-border-color: var(--schema-table-border-color4);
     --schema-table-color--dark:  var(--schema-table-color4--dark);
-    --table-hover-row-color:     var(--schema-table-color4--dark) !important;
-    --table-hover-cell-color:    var(--schema-table-color4) !important;
-    --table-border-color:        var(--schema-table-border-color4) !important;
+    --table-hover-row-color:     var(--schema-table-color4--dark);
+    --table-hover-cell-color:    var(--schema-table-color4);
+    --table-border-color:        var(--schema-table-border-color4);
 }
 
 /* Focussed */
 :is(table, .table).focus {
-    box-shadow: 0 0 0 var(--schema-focus-width) var(--schema-highlight-color), var(--box-shadow) !important;
+    box-shadow: 0 0 0 var(--schema-focus-width) var(--schema-highlight-color), var(--box-shadow) !important;   /* state override: not yet tested without it */
     z-index: 1;
 }
 
@@ -307,7 +305,7 @@ table.db-data {
     }
 
     td.focus-row.focus-col {
-        box-shadow: inset 0 0 0 var(--db-focus-width) var(--db-highlight-color) !important;
+        box-shadow: inset 0 0 0 var(--db-focus-width) var(--db-highlight-color) !important;   /* state override: not yet tested without it */
         background-color: var(--db-highlight-cell-color);
         font-weight: 600;
     }
@@ -315,7 +313,7 @@ table.db-data {
     td.focus-cell,
     td.focus-cell.focus-col,
     td.focus-cell.focus-row {
-        box-shadow: inset 0 0 0 var(--db-focus-width) var(--db-highlight-color) !important;
+        box-shadow: inset 0 0 0 var(--db-focus-width) var(--db-highlight-color) !important;   /* state override: not yet tested without it */
         background-color: var(--db-highlight-cell-color);
     }
 }
