@@ -28,6 +28,7 @@
     --computer-text-color-norm:     #eee;
     --computer-text-color-inv:      #111;
     --computer-text-color--vintage: #af7;
+    --computer-scanline-color:      #6661;   /* fixed look: faint grey CRT scanlines */
 
     --computer-text-color:     var(--computer-text-color-norm);
     --computer-text-inv-color: var(--computer-text-color-inv);
@@ -251,8 +252,8 @@
             pointer-events: none;
             background: repeating-linear-gradient(
                 to bottom,
-                #0003 0px,
-                #0003 2px,
+                color-mix(in srgb, var(--shadow-color) 20%, transparent) 0px,
+                color-mix(in srgb, var(--shadow-color) 20%, transparent) 2px,
                 transparent 2px,
                 transparent 4px
             );
@@ -307,8 +308,8 @@
     100% {
         background: repeating-linear-gradient(
             to bottom,
-            #6661 0px,
-            #6661 2px,
+            var(--computer-scanline-color) 0px,
+            var(--computer-scanline-color) 2px,
             transparent 2px,
             transparent 4px
         );

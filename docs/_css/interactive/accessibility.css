@@ -239,7 +239,7 @@
                 ellipse 30% 30% at 50% 50%,
                 transparent 0%,
                 transparent 50%,
-                rgba(0,0,0,0.92) 80%
+                color-mix(in srgb, var(--shadow-color) 92%, transparent) 80%
             );
             opacity: 0;
             transition: opacity 0.2s;
