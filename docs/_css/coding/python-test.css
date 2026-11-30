@@ -469,7 +469,7 @@
             margin-top: var(--space-xs);
 
             code {
-                background: rgba(0, 0, 0, 0.3);
+                background: color-mix(in srgb, var(--shadow-color) 30%, transparent);
                 padding: var(--python-test-padding-message);
                 border-radius: var(--python-test-border-radius-sm);
                 font-family: var(--font-family-mono);

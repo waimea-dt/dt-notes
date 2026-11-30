@@ -207,7 +207,7 @@
                 width: 1em;
                 height: 1em;
                 background-color: var(--stage-item-colour);
-                border: 1px solid #0008;
+                border: 1px solid color-mix(in srgb, var(--shadow-color) 53%, transparent);
                 border-radius: 1em;
             }
         }
@@ -324,7 +324,7 @@
 
     .error {
         color: var(--stage-error-color);
-        text-shadow: 0 0 0.1rem #0008;
+        text-shadow: 0 0 0.1rem color-mix(in srgb, var(--shadow-color) 53%, transparent);
     }
 }
 

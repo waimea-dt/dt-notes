@@ -2,6 +2,11 @@
  * Visual styling for scratchblocks library output
  */
 .markdown-section {
+    /* Fixed look: Scratch's own block colours, not themed */
+    --scratch-comment-text: #333;
+    --scratch-grey-fill: #666;
+    --scratch-grey-stroke: #444;
+
     /* Inline blocks */
     code.language-scratch,
     code.language-scratch-inline,
@@ -44,12 +49,12 @@
 
     /* Comment text color override for scratchblocks */
     .sb3-comment-label {
-        fill: #333;
+        fill: var(--scratch-comment-text);
     }
 
     .sb3-grey {
-        fill: #666;
-        stroke: #444;
+        fill: var(--scratch-grey-fill);
+        stroke: var(--scratch-grey-stroke);
     }
 
     /* Zebra stripes: a block is a richer, deeper colour unless it's straight inside such a block of

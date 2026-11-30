@@ -124,7 +124,7 @@
 
     &:hover {
         background: color-mix(in srgb, var(--butt-action-color) 33%, transparent) !important;
-        border-color: color-mix(in srgb, var(--butt-action-color), white 15%) !important;
+        border-color: color-mix(in srgb, var(--butt-action-color), var(--color-mono-max) 15%) !important;
         color: var(--butt-text) !important;
     }
 }

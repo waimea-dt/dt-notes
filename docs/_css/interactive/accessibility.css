@@ -20,6 +20,7 @@
     --accessibility-accent: var(--theme-color);
 
     --accessibility-preview-min-height: 10rem;
+    --accessibility-preview-page-bg: #fff;   /* fixed look: the simulated web page stays white */
 
     /* Component micro-geometry */
 
@@ -64,7 +65,7 @@
             height: auto;
             border: 1px solid var(--accessibility-border-high);
             border-radius: var(--border-radius-xs);
-            background: #ffffff;
+            background: var(--accessibility-preview-page-bg);
         }
     }
 
@@ -269,7 +270,7 @@
 
             svg {
                 display: block;
-                filter: drop-shadow(0 1px 2px rgba(0,0,0,0.4));
+                filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--shadow-color) 40%, transparent));
             }
         }
     }

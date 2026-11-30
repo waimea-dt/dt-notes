@@ -312,7 +312,7 @@
     .trace-table-error {
         padding: var(--space-m);
         background: var(--color-attention);
-        color: white;
+        color: var(--color-on-fill);
         border-radius: var(--border-radius);
         margin: var(--space-m);
 
@@ -322,7 +322,7 @@
         }
 
         pre {
-            background: rgba(0, 0, 0, 0.2);
+            background: color-mix(in srgb, var(--shadow-color) 20%, transparent);
             padding: var(--space-xs);
             border-radius: 4px;
             overflow: auto;

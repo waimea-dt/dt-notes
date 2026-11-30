@@ -249,7 +249,7 @@
         letter-spacing: 0.05em;
         font-weight: 400;
         fill: var(--bigo-chart-label-color);
-        text-shadow: 0 0 3px 2px #0008;
+        text-shadow: 0 0 3px 2px color-mix(in srgb, var(--shadow-color) 53%, transparent);
         opacity: 0.92;
         dominant-baseline: middle;
         pointer-events: none;

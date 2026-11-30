@@ -429,7 +429,7 @@
         position: absolute;
         inset: auto 0 0 0;
         block-size: 3px;
-        background-color: #0003;
+        background-color: color-mix(in srgb, var(--shadow-color) 20%, transparent);
         cursor: pointer;
 
         /* A taller invisible hit area for clicking */

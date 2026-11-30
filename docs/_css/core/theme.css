@@ -3,7 +3,8 @@
  *
  * Single source of truth: plugins use these tokens directly - no plugin-prefixed
  * copies (e.g. --x-gap-small). Docsify's own variables are set here on :root.
- *   Colour   --color-*, --theme-color(-N), --secondary-color(-N), --palette-color-N
+ *   Colour   --color-*, --theme-color(-N), --secondary-color(-N), --palette-color-N,
+ *            --color-on-fill (text on fills), --shadow-color (shadows / overlays)
  *   Size     --font-size-xxs/xs/s/m/l/xl/xxl (Docsify names + xxs), --space-xxxs/xxs/xs/s/m/l/xl
  *   Shape    --border-radius-xs/s, --border-radius, --box-shadow(-small/-large)
  *   Plugins  --plugin-wrapper-*, --plugin-panel-*, --plugin-header-*, --butt-*
@@ -128,6 +129,8 @@
 
     --highlight-color:            var(--color-important);
     --error-color:                var(--color-attention);
+    --color-on-fill:              #fff;   /* text and icons on coloured fills */
+    --shadow-color:               #000;   /* shadows and overlays; alpha via color-mix */
 
     /* Links */
     --link-color:                 var(--theme-color);

@@ -4,6 +4,7 @@
 .markdown-section .display-data {
     /* Colors */
     --num-table-back-color: var(--color-mono-0);
+    --num-pixels-back-color: black;   /* fixed look: the pixel "screen" */
     --num-headings-color:   var(--color-mono-6);
     --num-border-width:     2px;
     --num-color-inset:      5px;
@@ -169,7 +170,7 @@
 
         &.pixels {
             tr.values-pixels {
-                background-color: black;
+                background-color: var(--num-pixels-back-color);
 
                 td {
                     clip-path: circle(43%);

@@ -169,7 +169,7 @@
         padding: var(--space-s);
         border: 1px solid var(--pnp-card-border);
         border-radius: var(--border-radius-xs);
-        background: color-mix(in srgb, var(--pnp-card-bg) 92%, black);
+        background: color-mix(in srgb, var(--pnp-card-bg) 92%, var(--color-min));
         box-shadow: var(--box-shadow-large);
         color: var(--pnp-label-color);
         font-size: var(--font-size-s);

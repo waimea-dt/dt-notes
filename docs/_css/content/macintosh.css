@@ -14,8 +14,12 @@
 
 /* Macintosh chat screen */
 .markdown-section .macintosh-chat {
+    /* Fixed retro-Mac look: not themed */
     --mac-chat-border-color: #111;
     --mac-chat-panel-bg: #fff3;
+    --mac-chat-message-bg: #fff4;
+    --mac-chat-ascii-bg: #def;
+    --mac-chat-hangman-border-color: #1116;
 
     .mac-chat-centred-screen {
         display: flex;
@@ -46,7 +50,7 @@
         padding: 0.5em 1em;
         border: 2px solid var(--mac-chat-border-color) !important;
         border-radius: 0.25em !important;
-        background-color: #fff4;
+        background-color: var(--mac-chat-message-bg);
     }
 
     .mac-chat-comment {
@@ -59,8 +63,8 @@
         padding: 0.5em;
         border: 2px solid var(--mac-chat-border-color) !important;
         border-radius: 0 !important;
-        background-color: #def;
-        box-shadow: 0 0.1em 0.5em #0003;
+        background-color: var(--mac-chat-ascii-bg);
+        box-shadow: 0 0.1em 0.5em color-mix(in srgb, var(--shadow-color) 20%, transparent);
         text-align: center;
     }
 
@@ -166,14 +170,14 @@
             font-size: 0.9em;
             font-weight: bold;
             width: fit-content;
-            border: 2px solid #1116 !important;
+            border: 2px solid var(--mac-chat-hangman-border-color) !important;
             background-color: var(--mac-chat-panel-bg);
         }
     }
 
     .mac-chat-hangman-word {
         width: fit-content;
-        border: 2px solid #1116 !important;
+        border: 2px solid var(--mac-chat-hangman-border-color) !important;
         background-color: var(--mac-chat-panel-bg);
         margin: 0 auto !important;
         padding: 0.5em 0.8em;

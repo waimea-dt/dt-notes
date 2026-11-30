@@ -18,6 +18,8 @@ For files in `docs/_plugins` and `docs/_css`, plus their `docs/_tests` pages and
 - CSS:
     - Use the global vars in `docs/_css/core/theme.css` (colours, spacing, buttons, etc.) before plugin-specific styles.
     - Use the tokens directly: `--space-xxxs/xxs/xs/s/m/l/xl` for any gap, padding or margin, `--font-size-xxs/xs/s/m/l/xl/xxl` (Docsify's names plus `xxs`), `--border-radius-xs/s` / `--border-radius`. No plugin-prefixed copies of them (`--x-gap-small: var(--space-xs)`), and never redefine a global token locally.
+    - No hard-coded colours: `--color-on-fill` for text on coloured fills, `--shadow-color` (alpha via `color-mix`) for shadows and overlays, `--color-min` / `--color-mono-max` to mix towards the background / the text. A deliberately fixed look gets a `/* fixed look: ... */` comment.
+    - `em` only where the widget's own font size is responsive and its spacing should scale with it (say so in a comment); otherwise use the tokens.
     - If needed, scope local CSS vars to the plugin's root container, e.g. `.markdown-section diffie-hellman { ... }`. Local vars are for values the plugin genuinely owns (state colours, sizes of its own parts).
 - Content: complexity notation in HTML with uppercase N, not LaTeX - **O(N)**, **O(N<sup>2</sup>)**, **O(log N)**, **O(N log N)**, **O(2<sup>N</sup>)**, **O(N!)**.
 

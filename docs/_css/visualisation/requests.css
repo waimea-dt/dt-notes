@@ -157,7 +157,7 @@
 
     border-color: var(--endpoint-color);
     > * {
-        color: color-mix(in srgb, var(--endpoint-color) 50%, #fff);
+        color: color-mix(in srgb, var(--endpoint-color) 50%, var(--color-mono-max));
     }
 }
 
@@ -261,7 +261,7 @@
         max-width: 75%;
         padding-block: var(--space-xxs);
         background-color: color-mix(in srgb, var(--message-color) 25%, transparent);
-        --animation-text: color-mix(in srgb, var(--message-color) 25%, #fff);
+        --animation-text: color-mix(in srgb, var(--message-color) 25%, var(--color-mono-max));
     }
 
     &.info-left {
