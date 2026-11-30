@@ -51,12 +51,11 @@
     --calc-padding-digit: 0.05em 0.25em;
     --calc-padding-stack: 0.75em;
 
-    /* Gaps (em units - scale with base) */
+    /* em on purpose: this widget's font size is responsive, so its spacing scales with it */
+    /* Gaps */
     --calc-gap-tight: 0.2em;
     --calc-gap-small: 0.1em;
-    --calc-gap-normal: 1em;
-    --calc-gap-large: 1em;
-    --calc-gap-inputs: 1em;
+    --calc-gap: 1em;
 
     display: block;
     margin: var(--margin-block) 0;
@@ -81,13 +80,13 @@
     .calc-container {
         display: flex;
         flex-direction: column;
-        gap: var(--calc-gap-large);
+        gap: var(--calc-gap);
     }
 
     /* Header with operation display */
     .calc-header {
         display: flex;
-        gap: var(--calc-gap-normal);
+        gap: var(--calc-gap);
         align-items: center;
         justify-content: center;
         text-align: center;
@@ -111,11 +110,11 @@
     .calc-inputs {
         display: flex;
         flex-direction: column;
-        gap: var(--calc-gap-inputs);
+        gap: var(--calc-gap);
         justify-content: center;
         align-items: center;
         flex-wrap: wrap;
-        margin-block: var(--calc-gap-normal);
+        margin-block: var(--calc-gap);
 
         @container (min-width: 600px) {
             flex-direction: row;
@@ -125,7 +124,7 @@
     .calc-input-group {
         display: flex;
         align-items: center;
-        gap: var(--calc-gap-normal);
+        gap: var(--calc-gap);
 
     }
 

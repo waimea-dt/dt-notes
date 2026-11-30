@@ -49,8 +49,6 @@
     --exchange-eve-border:          color-mix(in srgb, var(--color-attention), transparent 10%);
 
     --exchange-font-mono:           var(--font-family-mono);
-    --exchange-font-title:          1.3rem;
-    --exchange-font-heading:        1.4rem;
 
 
     /* ==================== Main Wrapper ==================== */
@@ -83,7 +81,7 @@
         }
 
         .exchange-title {
-            font-size: var(--exchange-font-title);
+            font-size: var(--font-size-l);
             font-weight: 700;
             color: var(--exchange-accent);
             margin-bottom: var(--space-xs);
@@ -149,7 +147,7 @@
         }
 
         .exchange-party-name {
-            font-size: var(--exchange-font-heading);
+            font-size: var(--font-size-xl);
             font-weight: 600;
         }
 

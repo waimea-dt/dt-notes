@@ -41,7 +41,7 @@
     }
 
     .ds-file-icon {
-        font-size: var(--exchange-font-title);
+        font-size: var(--font-size-l);
         line-height: 1;
     }
 

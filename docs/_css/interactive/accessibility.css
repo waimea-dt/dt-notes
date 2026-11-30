@@ -22,9 +22,6 @@
     --accessibility-preview-min-height: 10rem;
 
     /* Component micro-geometry */
-    --accessibility-order-item-padding:  0.2rem 0.35rem;
-    --accessibility-contrast-label-gap: 0.35rem;
-    --accessibility-badge-padding:      0.1rem 0.4rem;
 
     display: block;
     margin: var(--margin-block) 0;
@@ -395,7 +392,7 @@
             font-size: var(--font-size-m);
             color: var(--secondary-color);
             border-radius: var(--border-radius-xs);
-            padding: var(--accessibility-order-item-padding);
+            padding: var(--space-xxs);
             transition: background-color 0.2s ease, color 0.2s ease;
 
             &.is-speaking {
@@ -509,7 +506,7 @@
             font-weight: 600;
             color: var(--accessibility-text);
             display: flex;
-            gap: var(--accessibility-contrast-label-gap);
+            gap: var(--space-xxs);
             align-items: center;
         }
 
@@ -540,7 +537,7 @@
 
         .accessibility-contrast-badge {
             flex: 0 0 auto;
-            padding: var(--accessibility-badge-padding);
+            padding: var(--space-xxxs) var(--space-xs);
             border-radius: var(--border-radius-xs);
             font-size: var(--font-size-xs);
             font-weight: 600;

@@ -7,11 +7,10 @@
     --card-back-color:   var(--color-mono-1);
     --card-border-color: var(--color-mono-3);
     --card-min-width:    20rem;
-    --card-gap:          1.5em;
 
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(var(--card-min-width), 1fr));
-    gap: var(--card-gap);
+    gap: var(--space-l);
     margin: 2em auto;
     width: 100%;
 

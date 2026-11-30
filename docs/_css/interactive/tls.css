@@ -9,10 +9,6 @@
     --tls-code-bg: color-mix(in srgb, var(--exchange-accent-public), transparent 88%);
     --tls-chip-bg: color-mix(in srgb, var(--exchange-accent-shared), var(--exchange-step-bg) 90%);
     --tls-chip-border: var(--exchange-accent-shared);
-    --tls-meta-gap: 0.35rem;
-    --tls-toggle-padding: 0.15rem;
-    --tls-toggle-btn-padding: 0.18rem 0.55rem;
-    --tls-chip-padding: 0.2rem 0.55rem;
 
     container-type: inline-size;
 
@@ -27,7 +23,7 @@
         display: inline-flex;
         align-items: center;
         gap: var(--space-xxs);
-        padding: var(--tls-toggle-padding);
+        padding: var(--space-xxxs);
         border-radius: 999px;
         border: 1px solid var(--exchange-step-border);
         background: var(--exchange-step-bg);
@@ -37,7 +33,7 @@
         appearance: none;
         border: 0;
         border-radius: 999px;
-        padding: var(--tls-toggle-btn-padding);
+        padding: var(--space-xxs) var(--space-xs);
         font-size: var(--font-size-xs);
         font-weight: 700;
         line-height: 1.2;
@@ -61,9 +57,9 @@
 
     .tls-chip {
         display: inline-flex;
-        gap: var(--tls-meta-gap);
+        gap: var(--space-xxs);
         align-items: center;
-        padding: var(--tls-chip-padding);
+        padding: var(--space-xxs) var(--space-xs);
         font-size: var(--font-size-xs);
         border-radius: 999px;
         border: 1px solid var(--tls-chip-border);

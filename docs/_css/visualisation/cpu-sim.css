@@ -43,7 +43,8 @@
     --section-header-color:     var(--theme-color-6);
     --directive-header-color:   var(--secondary-color-6);
 
-    /* Font sizes (em units relative to base) */
+    /* em on purpose: this widget's font size is responsive, so its spacing scales with it */
+    /* Font sizes */
     --cpu-sim-font-size-xs: 0.88em;   /* Extra small - labels, line numbers */
     --cpu-sim-font-size-sm: 0.94em;   /* Small - flags, stats, phase labels */
     --cpu-sim-font-size-base: 1em;    /* Base - buttons, controls, headers */
@@ -61,7 +62,7 @@
     --cpu-sim-gap-large: 0.5em;      /* Between major sections */
 
     /* Margin (rare cases where gap cannot be used) */
-    --margin-header: 0.75em; /* Panel headers */
+    --cpu-sim-margin-header: 0.75em; /* Panel headers */
 }
 
 
@@ -168,7 +169,7 @@
         overflow: auto;
 
         h4 {
-            margin: 0 0 var(--margin-header) 0;
+            margin: 0 0 var(--cpu-sim-margin-header) 0;
             font-size: var(--cpu-sim-font-size-base);
             font-weight: 600;
             text-transform: uppercase;
@@ -549,7 +550,7 @@
     .status-phase {
         display: flex;
         align-items: center;
-        gap: var(--margin-header);
+        gap: var(--cpu-sim-margin-header);
 
         .phase-label {
             font-weight: 600;

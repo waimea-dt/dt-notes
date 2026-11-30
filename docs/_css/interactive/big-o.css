@@ -25,8 +25,6 @@
     --bigo-color-intractable:       color-mix(in srgb, var(--color-attention), transparent 70%);
 
     /* Component micro-geometry */
-    --bigo-th-algo-padding:         0.8rem 0.2rem 0.4rem 0.2rem;
-    --bigo-cell-padding:            0.3rem 0.4rem;
 
 
     display: block;
@@ -239,7 +237,7 @@
             text-orientation: mixed;
             transform: rotate(180deg);
             min-width: 3rem;
-            padding: var(--bigo-th-algo-padding);
+            padding: var(--space-s) var(--space-xxs) var(--space-xs);
             text-align: left;
             vertical-align: middle;
         }
@@ -305,7 +303,7 @@
     }
 
     .bigo-td-n {
-        padding: var(--bigo-cell-padding);
+        padding: var(--space-xxs) var(--space-xs);
         border-right-width: 2px;
         font-weight: 600;
         text-align: center;
@@ -313,7 +311,7 @@
     }
 
     .bigo-td-effort {
-        padding: var(--bigo-cell-padding);
+        padding: var(--space-xxs) var(--space-xs);
         white-space: nowrap;
         text-align: center;
         font-family: var(--bigo-font-mono);

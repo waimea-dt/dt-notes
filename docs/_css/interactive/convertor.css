@@ -33,11 +33,7 @@
     --place-exponent-color:     var(--color-mono-6);
     --place-operator-color:     var(--color-mono-6);
 
-    /* Button colors */
-    --butt-bg:                  var(--butt-bg);
-    --butt-bg-hover:            var(--butt-bg-hover);
-
-    /* Typography - base size for scaling */
+    /* Typography - base size for scaling. em on purpose: this widget's font size is responsive, so its spacing scales with it */
     --convertor-base-font-size: 0.45rem;
     --convertor-note-font-size: var(--font-size-xs);
     --convertor-font-mono:      var(--font-family-mono);
@@ -61,7 +57,6 @@
 
     @container (min-width: 480px) {
         --convertor-base-font-size: var(--font-size-xxs);
-        --convertor-note-font-size: 0.8rem;
     }
 
     @container (min-width: 800px) {

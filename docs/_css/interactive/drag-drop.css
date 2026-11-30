@@ -141,7 +141,7 @@
 
             .drag-drop-reference-item,
             .drag-drop-item {
-                --margin-block: var(--space-s);
+                --margin-block: var(--space-s);   /* tighter Docsify / theme margins for content inside items */
 
                 color: var(--drag-drop-text);
                 background-color: var(--drag-drop-bg-item);

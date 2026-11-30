@@ -26,7 +26,6 @@
     --img-notes-tooltip-shadow:         var(--box-shadow);
 
     --img-notes-title-color:            var(--theme-color);
-    --img-notes-title-size:             1.2rem;
 
     --img-notes-error-border:           color-mix(in srgb, var(--color-attention), transparent 65%);
     --img-notes-error-bg:               color-mix(in srgb, var(--color-attention), transparent 90%);
@@ -128,7 +127,7 @@
 
                 .img-notes-current-title {
                     margin: 0;
-                    font-size: var(--img-notes-title-size);
+                    font-size: var(--font-size-l);
                     line-height: 1.2;
                     color: var(--img-notes-title-color);
                 }
