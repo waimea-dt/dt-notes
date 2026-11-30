@@ -8,6 +8,8 @@
  * a syntax error shows a message in place of the diagram.
  *
  * Mermaid itself is loaded on demand: only pages that contain a diagram download it.
+ * The site's diagram styles (_css/graphics/mermaid-diagram.css) are fetched once and passed
+ * as Mermaid's themeCSS, which Mermaid scopes to each diagram after its own styles.
  *
  * Usage in markdown:
  *   ```mermaid
@@ -24,13 +26,32 @@
     const sources = new WeakMap()
     let renderCount = 0
 
+    const THEME_CSS_URL = '_css/graphics/mermaid-diagram.css'
+
     const loadMermaid = () => loadLibrary('mermaid').then(module => module.default)
 
-    function configure(mermaid) {
+    // Fetched once; without it diagrams still render, in Mermaid's own colours
+    let themeCSSPromise
+    function loadThemeCSS() {
+        themeCSSPromise ??= fetch(THEME_CSS_URL)
+            .then(response => {
+                if (!response.ok) throw new Error(`${response.status} ${THEME_CSS_URL}`)
+                return response.text()
+            })
+            .catch(error => {
+                console.warn('Mermaid theme CSS not loaded', error)
+                themeCSSPromise = null   // retry on the next page
+                return ''
+            })
+        return themeCSSPromise
+    }
+
+    function configure(mermaid, themeCSS) {
         mermaid.initialize({
             startOnLoad: false,
             theme: MERMAID_THEME[getTheme() === 'light' ? 'light' : 'dark'],
             themeVariables: { fontSize: '18px', fontFamily: 'system-ui, sans-serif' },
+            themeCSS,
         })
     }
 
@@ -51,14 +72,14 @@
 
     async function renderAll(diagrams) {
         if (!diagrams.length) return
-        let mermaid
+        let mermaid, themeCSS
         try {
-            mermaid = await loadMermaid()
+            [mermaid, themeCSS] = await Promise.all([loadMermaid(), loadThemeCSS()])
         } catch (error) {
             console.error('Failed to load Mermaid', error)
             return
         }
-        configure(mermaid)
+        configure(mermaid, themeCSS)
         // One at a time - Mermaid's renderer shares global state between calls
         for (const el of diagrams) {
             if (el.isConnected) await renderDiagram(mermaid, el)

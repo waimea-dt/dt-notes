@@ -78,7 +78,7 @@
         const kotlinCodeBlocks = window.DocsifyUtils.processBlocks('kotlin', codeBlock => {
             codeBlock.dataset.kotlinRunnerInitialized = 'true'
             codeBlock.classList.add('kotlin-runner-target')
-            codeBlock.setAttribute('theme', 'darcula')
+            codeBlock.setAttribute('theme', 'dt-notes')   // the site's CodeMirror theme
             codeBlock.setAttribute('data-autocomplete', 'true')
             // codeBlock.setAttribute('lines', 'true')
             codeBlock.setAttribute('match-brackets', 'true')

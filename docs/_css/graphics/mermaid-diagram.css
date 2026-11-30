@@ -1,0 +1,195 @@
+/** Mermaid Diagram Theme
+ * Styles for the inside of Mermaid's SVGs. NOT linked in index.html: graphics/mermaid.js
+ * fetches this file and passes it to Mermaid as `themeCSS`. Mermaid prefixes every rule with
+ * the diagram's id and places it after its own styles, so these win without !important.
+ * Colours come from the --mermaid-* vars set on .mermaid in mermaid.css (inherited by the SVG).
+ */
+
+/* Error icons */
+.error-icon {
+    fill: var(--mermaid-tone-color--light);
+}
+
+.error-text {
+    fill: var(--mermaid-tone-color--dark);
+    stroke: var(--mermaid-tone-color--dark);
+}
+
+/* Markers */
+.marker {
+    fill: var(--mermaid-line-color);
+    stroke: var(--mermaid-line-color);
+
+    path {
+        stroke-width: var(--mermaid-line-width--normal);
+    }
+}
+
+/* Flowchart nodes */
+.node {
+    /* Default node styling */
+    rect,
+    circle,
+    ellipse,
+    polygon,
+    path {
+        fill: var(--mermaid-node-back-color);
+        stroke: var(--mermaid-node-color);
+        stroke-width: var(--mermaid-line-width--thick);
+    }
+
+    /* Terminators (start/end) */
+    .outer-path path {
+        fill: var(--mermaid-terminator-back-color);
+        stroke: var(--mermaid-terminator-color);
+    }
+
+    /* Decisions */
+    polygon {
+        fill: var(--mermaid-decision-back-color);
+        stroke: var(--mermaid-decision-color);
+
+        /* Function calls */
+        &.label-container[points^="0,0"] {
+            fill: var(--mermaid-func-call-back-color);
+            stroke: var(--mermaid-func-call-color);
+        }
+
+        /* Input/output */
+        &[points^="-"] {
+            fill: var(--mermaid-in-out-back-color);
+            stroke: var(--mermaid-in-out-color);
+        }
+    }
+
+    /* Join points */
+    circle {
+        fill: transparent;
+        stroke: var(--mermaid-join-color);
+
+        &:last-of-type {
+            fill: var(--mermaid-join-back-color);
+        }
+    }
+
+    /* Database */
+    path {
+        fill: var(--mermaid-data-back-color);
+        stroke: var(--mermaid-data-color);
+    }
+
+    /* FSA invisible start */
+    &.start {
+        display: none;
+    }
+
+    .label {
+        text-align: center;
+    }
+
+    &.clickable {
+        cursor: pointer;
+    }
+}
+
+/* Terminators (older Mermaid versions) */
+[id^="flowchart-start"] rect,
+[id^="flowchart-done"] rect {
+    fill: var(--mermaid-terminator-back-color);
+    stroke: var(--mermaid-terminator-color);
+}
+
+/* Labels */
+.label {
+    font-family: var(--font-family);
+}
+
+.label :is(text, span),
+span {
+    fill: var(--mermaid-node-text-color);
+    color: var(--mermaid-node-text-color);
+}
+
+/* Sequence diagrams */
+.actor-man :is(line, circle) {
+    fill: var(--mermaid-seq-man-back-color);
+    stroke: var(--mermaid-seq-man-color);
+}
+
+.actor-line {
+    stroke: var(--mermaid-seq-man-color);
+    stroke-width: var(--mermaid-line-width--thick);
+}
+
+.messageLine0 {
+    stroke: var(--mermaid-seq-request-color);
+}
+
+.messageText:has(+ .messageLine0) {
+    fill: var(--mermaid-seq-request-color);
+}
+
+.messageLine1 {
+    stroke: var(--mermaid-seq-response-color);
+}
+
+.messageText:has(+ .messageLine1) {
+    fill: var(--mermaid-seq-response-color);
+}
+
+/* Connection lines */
+.edgePath .path {
+    stroke: var(--mermaid-line-color);
+    stroke-width: var(--mermaid-line-width--thick);
+}
+
+.arrowheadPath {
+    fill: var(--mermaid-line-color);
+}
+
+.edge-thickness-normal { stroke-width: var(--mermaid-line-width--normal); }
+.edge-thickness-thick  { stroke-width: var(--mermaid-line-width--thick); }
+
+.edge-pattern-solid  { stroke-dasharray: 0; }
+.edge-pattern-dashed { stroke-dasharray: 3; }
+.edge-pattern-dotted { stroke-dasharray: 2; }
+
+.flowchart-link {
+    stroke: var(--mermaid-line-color);
+    stroke-width: var(--mermaid-line-width--normal);
+    fill: none;
+}
+
+#flowchart-pointEnd {
+    stroke: var(--mermaid-line-color);
+}
+
+/* Edge labels */
+.edgeLabel {
+    .labelBkg,
+    .edgeLabel {
+        background-color: transparent;
+    }
+
+    .edgeLabel > p {
+        background-color: transparent;
+        color: var(--mermaid-label-text-color);
+        font-weight: 500;
+        text-shadow:
+             0.1em  0.1em 0.1em var(--mermaid-label-back-color),
+             0.1em -0.1em 0.1em var(--mermaid-label-back-color),
+            -0.1em  0.1em 0.1em var(--mermaid-label-back-color),
+            -0.1em -0.1em 0.1em var(--mermaid-label-back-color);
+    }
+}
+
+/* Groups */
+.cluster rect {
+    fill: var(--mermaid-group-back-color);
+    stroke: var(--mermaid-group-color);
+    stroke-width: var(--mermaid-line-width--normal);
+}
+
+.cluster-label text {
+    fill: var(--mermaid-group-text-color);
+}

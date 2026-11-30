@@ -78,7 +78,6 @@
         codemirror: {
             styles: [
                 'lib/codemirror.css',
-                'theme/material-darker.css',
                 'addon/lint/lint.css'
             ].map(file => CODEMIRROR + file),
             scripts: [
@@ -716,7 +715,7 @@
     }
 
     const EDITOR_DEFAULTS = {
-        theme:             'material-darker',
+        theme:             'dt-notes',   // the site's theme: _css/coding/codemirror.css
         lineNumbers:       false,
         lineWrapping:      false,
         indentUnit:        4,
