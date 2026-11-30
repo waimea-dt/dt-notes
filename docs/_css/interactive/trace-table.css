@@ -116,7 +116,7 @@
             font-weight: 500;
 
             code {
-                outline: 2px solid var(--trace-line-active) !important;   /* state override: not yet tested without it */
+                outline: 2px solid var(--trace-line-active);
             }
         }
 
@@ -234,7 +234,7 @@
                 &.trace-table-cell-changed,
                 &.trace-table-output-active {
                     font-weight: 700;
-                    box-shadow: inset 0 0 0 2px var(--highlight-color) !important;   /* state override: not yet tested without it */
+                    box-shadow: inset 0 0 0 2px var(--highlight-color);
                 }
 
                 &.trace-table-line-number {
@@ -247,7 +247,7 @@
 
             tr.active,
             tr:focus-within {
-                background: var(--trace-row-active-bg) !important;   /* state override: not yet tested without it */
+                background: var(--trace-row-active-bg);
 
                 td {
                     font-weight: 500;

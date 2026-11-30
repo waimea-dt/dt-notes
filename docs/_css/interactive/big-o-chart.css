@@ -204,11 +204,11 @@
 
     .bigo-svg:hover {
         .bigo-curve {
-            stroke-width: 3 !important;   /* state override: not yet tested without it */
+            stroke-width: 3;
 
             &:hover {
-                stroke-width: 5 !important;   /* state override: not yet tested without it */
-                opacity: 1 !important;   /* state override: not yet tested without it */
+                stroke-width: 5;
+                opacity: 1;
             }
         }
     }

@@ -189,14 +189,14 @@
 
             /* Scanning - current row being checked */
             &.is-checking {
-                background: var(--rt-checking-bg) !important;   /* state override: not yet tested without it */
+                background: var(--rt-checking-bg);
                 outline: 2px solid var(--rt-checking-border);
                 outline-offset: -2px;
             }
 
             /* Match found */
             &.is-found {
-                background: var(--rt-found-bg) !important;   /* state override: not yet tested without it */
+                background: var(--rt-found-bg);
                 outline: 2px solid var(--rt-found-border);
                 outline-offset: -2px;
 

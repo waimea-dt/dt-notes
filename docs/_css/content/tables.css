@@ -102,7 +102,7 @@
         }
 
         &:hover {
-            background-color: var(--table-hover-cell-color) !important;   /* state override: not yet tested without it */
+            background-color: var(--table-hover-cell-color) !important;   /* state override: needed (tested: cell hover takes the row colour without it) */
         }
     }
 

@@ -313,7 +313,7 @@ table.db-data {
     }
 
     td.focus-row.focus-col {
-        box-shadow: inset 0 0 0 var(--db-focus-width) var(--db-highlight-color) !important;   /* state override: not yet tested without it */
+        box-shadow: inset 0 0 0 var(--db-focus-width) var(--db-highlight-color);
         background-color: var(--db-highlight-cell-color);
         font-weight: 600;
     }
@@ -321,7 +321,7 @@ table.db-data {
     td.focus-cell,
     td.focus-cell.focus-col,
     td.focus-cell.focus-row {
-        box-shadow: inset 0 0 0 var(--db-focus-width) var(--db-highlight-color) !important;   /* state override: not yet tested without it */
+        box-shadow: inset 0 0 0 var(--db-focus-width) var(--db-highlight-color);
         background-color: var(--db-highlight-cell-color);
     }
 }

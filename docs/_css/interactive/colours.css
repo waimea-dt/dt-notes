@@ -134,7 +134,7 @@
                 &.cp-linked {
                     .cp-colour-swatch:disabled,
                     .cp-hex-input:read-only {
-                        opacity: 1 !important;   /* state override: not yet tested without it */
+                        opacity: 1;
                     }
                 }
 
