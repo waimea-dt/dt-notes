@@ -278,85 +278,82 @@
         const showComparison = config.isComparison
 
         const wrapper = document.createElement('div')
-        wrapper.className = 'bin-packing-wrapper'
+        wrapper.className = 'plugin-wrapper bin-packing-wrapper'
         wrapper.dataset.method = method
 
         wrapper.innerHTML = `
-            <div class="bin-packing-header">
-                <h3 class="bin-packing-title">${config.title}</h3>
-                <p class="bin-packing-subtitle">${config.subtitle}</p>
-            </div>
-            <div class="bin-packing-content">
-                <div class="bin-packing-control-group">
-                    <label class="bin-packing-capacity-label">Bin Capacity</label>
-                    <div class="bin-packing-capacity-inputs">
-                        <input class="bin-packing-capacity-range" type="range" min="${CONFIG.MIN_CAPACITY}" max="${CONFIG.MAX_CAPACITY}" value="${capacity}">
-                        <input class="bin-packing-capacity-number" type="number" min="${CONFIG.MIN_CAPACITY}" max="${CONFIG.MAX_CAPACITY}" step="1" value="${capacity}">
+            ${window.DocsifyUtils.pluginHeader('bin-packing', config.title, config.subtitle)}
+            <div class="packing-content bin-packing-content">
+                <div class="packing-controls bin-packing-control-group">
+                    <label class="packing-input-label bin-packing-capacity-label">Bin Capacity</label>
+                    <div class="packing-inputs bin-packing-capacity-inputs">
+                        <input class="packing-range bin-packing-capacity-range" type="range" min="${CONFIG.MIN_CAPACITY}" max="${CONFIG.MAX_CAPACITY}" value="${capacity}">
+                        <input class="packing-number bin-packing-capacity-number" type="number" min="${CONFIG.MIN_CAPACITY}" max="${CONFIG.MAX_CAPACITY}" step="1" value="${capacity}">
                     </div>
-                    <label class="bin-packing-items-label">Items to Pack (N)</label>
-                    <div class="bin-packing-items-inputs">
-                        <input class="bin-packing-items-range" type="range" min="${CONFIG.MIN_GENERATED_ITEMS}" max="${CONFIG.MAX_GENERATED_ITEMS}" value="${items.length}" ${usesFixedItems ? 'disabled' : ''}>
-                        <input class="bin-packing-items-number" type="number" min="${CONFIG.MIN_GENERATED_ITEMS}" max="${CONFIG.MAX_GENERATED_ITEMS}" step="1" value="${items.length}" ${usesFixedItems ? 'disabled' : ''}>
+                    <label class="packing-input-label bin-packing-items-label">Items to Pack (N)</label>
+                    <div class="packing-inputs bin-packing-items-inputs">
+                        <input class="packing-range bin-packing-items-range" type="range" min="${CONFIG.MIN_GENERATED_ITEMS}" max="${CONFIG.MAX_GENERATED_ITEMS}" value="${items.length}" ${usesFixedItems ? 'disabled' : ''}>
+                        <input class="packing-number bin-packing-items-number" type="number" min="${CONFIG.MIN_GENERATED_ITEMS}" max="${CONFIG.MAX_GENERATED_ITEMS}" step="1" value="${items.length}" ${usesFixedItems ? 'disabled' : ''}>
                     </div>
-                    <span class="bin-packing-combo-label bin-packing-work-label">${config.workLabel}</span>
-                    <span class="bin-packing-combo-value bin-packing-work-value">${config.formatWork(config.calculateWork(items.length, capacity))}</span>
+                    <span class="packing-combo-label bin-packing-combo-label bin-packing-work-label">${config.workLabel}</span>
+                    <span class="packing-combo-value bin-packing-combo-value bin-packing-work-value">${config.formatWork(config.calculateWork(items.length, capacity))}</span>
                 </div>
 
-                <div class="bin-packing-button-group">
+                <div class="packing-buttons bin-packing-button-group">
                     <button class="bin-packing-btn bin-packing-btn-start btn-go">Start</button>
                     <button class="bin-packing-btn bin-packing-btn-stop btn-stop" disabled>Stop</button>
                     <button class="bin-packing-btn bin-packing-btn-secondary bin-packing-btn-reset btn-reset">Reset</button>
                     <button class="bin-packing-btn bin-packing-btn-secondary bin-packing-btn-randomise btn-shuffle" ${usesFixedItems ? 'disabled title="Uses fixed items from markdown"' : ''}></button>
                 </div>
 
-                <div class="bin-packing-visualization">
+                <div class="packing-visualization bin-packing-visualization">
                     <div class="bin-packing-bins"></div>
                 </div>
 
-                <div class="bin-packing-inventory">
-                    <div class="bin-packing-panel-title">Items to Pack</div>
-                    <div class="bin-packing-item-list"></div>
+                <div class="packing-inventory bin-packing-inventory">
+                    <div class="plugin-panel-title bin-packing-panel-title">Items to Pack</div>
+                    <div class="packing-item-list bin-packing-item-list"></div>
                 </div>
 
-                <div class="bin-packing-stats">
-                    <div class="bin-packing-stat bin-packing-stat-progress">
-                        <div class="bin-packing-stat-label">Progress</div>
-                        <div class="bin-packing-stat-value bin-packing-progress-value">0 / 0</div>
-                        <div class="bin-packing-stat-status bin-packing-progress-status">Ready</div>
+                <div class="plugin-stats packing-stats bin-packing-stats">
+                    <div class="plugin-stat bin-packing-stat bin-packing-stat-progress packing-stat-progress">
+                        <div class="plugin-stat-label bin-packing-stat-label">Progress</div>
+                        <div class="plugin-stat-value bin-packing-stat-value bin-packing-progress-value">0 / 0</div>
+                        <div class="plugin-stat-status bin-packing-stat-status bin-packing-progress-status">Ready</div>
                     </div>
-                    <div class="bin-packing-stat">
-                        <div class="bin-packing-stat-label">Compute time</div>
-                        <div class="bin-packing-stat-value bin-packing-time-value">0 ms</div>
+                    <div class="plugin-stat bin-packing-stat">
+                        <div class="plugin-stat-label bin-packing-stat-label">Compute time</div>
+                        <div class="plugin-stat-value bin-packing-stat-value bin-packing-time-value">0 ms</div>
                     </div>
-                    <div class="bin-packing-stat">
-                        <div class="bin-packing-stat-label">Estimated Remaining</div>
-                        <div class="bin-packing-stat-value bin-packing-remaining-value">...</div>
+                    <div class="plugin-stat bin-packing-stat">
+                        <div class="plugin-stat-label bin-packing-stat-label">Estimated Remaining</div>
+                        <div class="plugin-stat-value bin-packing-stat-value bin-packing-remaining-value">...</div>
                     </div>
-                    <div class="bin-packing-stat">
-                        <div class="bin-packing-stat-label">Bins used</div>
-                        <div class="bin-packing-stat-value bin-packing-bins-value">0</div>
+                    <div class="plugin-stat bin-packing-stat">
+                        <div class="plugin-stat-label bin-packing-stat-label">Bins used</div>
+                        <div class="plugin-stat-value bin-packing-stat-value bin-packing-bins-value">0</div>
                     </div>
-                    <div class="bin-packing-stat">
-                        <div class="bin-packing-stat-label">Wasted space</div>
-                        <div class="bin-packing-stat-value bin-packing-waste-value">0</div>
+                    <div class="plugin-stat bin-packing-stat">
+                        <div class="plugin-stat-label bin-packing-stat-label">Wasted space</div>
+                        <div class="plugin-stat-value bin-packing-stat-value bin-packing-waste-value">0</div>
                     </div>
                 </div>
 
-                <div class="bin-packing-comparison" ${showComparison ? '' : 'hidden'}>
-                    <div class="bin-packing-panel-title">Algorithm comparison</div>
-                    <div class="bin-packing-comparison-grid">
+                <div class="packing-comparison bin-packing-comparison" ${showComparison ? '' : 'hidden'}>
+                    <div class="plugin-panel-title bin-packing-panel-title">Algorithm comparison</div>
+                    <div class="packing-comparison-grid bin-packing-comparison-grid">
                         <div class="bin-packing-comparison-item">
-                            <div class="bin-packing-comparison-label bin-packing-left-label">Primary</div>
+                            <div class="plugin-stat-label bin-packing-comparison-label bin-packing-left-label">Primary</div>
                             <div class="bin-packing-comparison-value bin-packing-left-value">-</div>
                             <div class="bin-packing-comparison-meta bin-packing-left-meta">-</div>
                         </div>
                         <div class="bin-packing-comparison-item">
-                            <div class="bin-packing-comparison-label">Brute force</div>
+                            <div class="plugin-stat-label bin-packing-comparison-label">Brute force</div>
                             <div class="bin-packing-comparison-value bin-packing-right-value">-</div>
                             <div class="bin-packing-comparison-meta bin-packing-right-meta">-</div>
                         </div>
                         <div class="bin-packing-comparison-item is-summary">
-                            <div class="bin-packing-comparison-label">Difference</div>
+                            <div class="plugin-stat-label bin-packing-comparison-label">Difference</div>
                             <div class="bin-packing-comparison-value bin-packing-summary-value">-</div>
                             <div class="bin-packing-comparison-meta bin-packing-summary-meta">-</div>
                         </div>
@@ -795,7 +792,7 @@
             const tiles = items.map(item => {
                 const height = Math.max(CONFIG.MIN_SLICE_HEIGHT, (item.size / this.capacity) * binHeight)
                 return `
-                    <div class="bin-packing-item-tile" data-id="${item.id}" style="--slice-size: ${item.size}; --slice-max-size: ${maxItemSize}; height: ${height}px; min-height: ${height}px;" title="${item.name}: ${item.size}">
+                    <div class="packing-item-tile bin-packing-item-tile" data-id="${item.id}" style="--slice-size: ${item.size}; --slice-max-size: ${maxItemSize}; height: ${height}px; min-height: ${height}px;" title="${item.name}: ${item.size}">
                         <div class="bin-packing-item-tile-label">${item.label}</div>
                         <div class="bin-packing-item-tile-size">${item.size}</div>
                     </div>

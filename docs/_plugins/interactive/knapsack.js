@@ -281,38 +281,35 @@
         const showComparison = config.isComparison
 
         const wrapper = document.createElement('div')
-        wrapper.className = 'knapsack-wrapper'
+        wrapper.className = 'plugin-wrapper knapsack-wrapper'
         wrapper.dataset.solverMode = solverMode
 
         wrapper.innerHTML = `
-            <div class="knapsack-header">
-                <h3 class="knapsack-title">${config.title}</h3>
-                <p class="knapsack-subtitle">${config.subtitle}</p>
-            </div>
-            <div class="knapsack-content">
-                <div class="knapsack-control-group">
-                    <label class="knapsack-capacity-label">Backpack Capacity</label>
-                    <div class="knapsack-capacity-inputs">
-                        <input class="knapsack-capacity-range" type="range" min="${CONFIG.MIN_CAPACITY}" max="${CONFIG.MAX_CAPACITY}" value="${capacity}">
-                        <input class="knapsack-capacity-number" type="number" min="${CONFIG.MIN_CAPACITY}" max="${CONFIG.MAX_CAPACITY}" step="1" value="${capacity}">
+            ${window.DocsifyUtils.pluginHeader('knapsack', config.title, config.subtitle)}
+            <div class="packing-content knapsack-content">
+                <div class="packing-controls knapsack-control-group">
+                    <label class="packing-input-label knapsack-capacity-label">Backpack Capacity</label>
+                    <div class="packing-inputs knapsack-capacity-inputs">
+                        <input class="packing-range knapsack-capacity-range" type="range" min="${CONFIG.MIN_CAPACITY}" max="${CONFIG.MAX_CAPACITY}" value="${capacity}">
+                        <input class="packing-number knapsack-capacity-number" type="number" min="${CONFIG.MIN_CAPACITY}" max="${CONFIG.MAX_CAPACITY}" step="1" value="${capacity}">
                     </div>
-                    <label class="knapsack-items-label">Items Available (N)</label>
-                    <div class="knapsack-items-inputs">
-                        <input class="knapsack-items-range" type="range" min="${CONFIG.MIN_GENERATED_ITEMS}" max="${CONFIG.MAX_GENERATED_ITEMS}" value="${items.length}" ${usesFixedItems ? 'disabled' : ''}>
-                        <input class="knapsack-items-number" type="number" min="${CONFIG.MIN_GENERATED_ITEMS}" max="${CONFIG.MAX_GENERATED_ITEMS}" step="1" value="${items.length}" ${usesFixedItems ? 'disabled' : ''}>
+                    <label class="packing-input-label knapsack-items-label">Items Available (N)</label>
+                    <div class="packing-inputs knapsack-items-inputs">
+                        <input class="packing-range knapsack-items-range" type="range" min="${CONFIG.MIN_GENERATED_ITEMS}" max="${CONFIG.MAX_GENERATED_ITEMS}" value="${items.length}" ${usesFixedItems ? 'disabled' : ''}>
+                        <input class="packing-number knapsack-items-number" type="number" min="${CONFIG.MIN_GENERATED_ITEMS}" max="${CONFIG.MAX_GENERATED_ITEMS}" step="1" value="${items.length}" ${usesFixedItems ? 'disabled' : ''}>
                     </div>
-                    <span class="knapsack-combo-label knapsack-combinations-label">${config.workLabel}</span>
-                    <span class="knapsack-combo-value knapsack-combinations-value">${config.formatWork(config.calculateWork(items.length, capacity))}</span>
+                    <span class="packing-combo-label knapsack-combo-label knapsack-combinations-label">${config.workLabel}</span>
+                    <span class="packing-combo-value knapsack-combo-value knapsack-combinations-value">${config.formatWork(config.calculateWork(items.length, capacity))}</span>
                 </div>
 
-                <div class="knapsack-button-group">
+                <div class="packing-buttons knapsack-button-group">
                     <button class="knapsack-btn knapsack-btn-start btn-go">Start</button>
                     <button class="knapsack-btn knapsack-btn-stop btn-stop" disabled>Stop</button>
                     <button class="knapsack-btn knapsack-btn-secondary knapsack-btn-reset btn-reset">Reset</button>
                     <button class="knapsack-btn knapsack-btn-secondary knapsack-btn-randomise btn-shuffle" ${usesFixedItems ? 'disabled title="Uses fixed items from markdown"' : ''}></button>
                 </div>
 
-                <div class="knapsack-visualization">
+                <div class="packing-visualization knapsack-visualization">
                     <div class="knapsack-sacks">
                         <div class="knapsack-sack-card">
                             <div class="knapsack-sack-header">
@@ -331,47 +328,47 @@
                     </div>
                 </div>
 
-                <div class="knapsack-inventory">
-                    <div class="knapsack-panel-title">Items to Select from</div>
-                    <div class="knapsack-item-list"></div>
+                <div class="packing-inventory knapsack-inventory">
+                    <div class="plugin-panel-title knapsack-panel-title">Items to Select from</div>
+                    <div class="packing-item-list knapsack-item-list"></div>
                 </div>
 
-                <div class="knapsack-stats">
-                    <div class="knapsack-stat knapsack-stat-progress">
-                        <div class="knapsack-stat-label">Progress</div>
-                        <div class="knapsack-stat-value knapsack-progress-value">0 / 0</div>
-                        <div class="knapsack-stat-status knapsack-progress-status">Ready</div>
+                <div class="plugin-stats packing-stats knapsack-stats">
+                    <div class="plugin-stat knapsack-stat knapsack-stat-progress packing-stat-progress">
+                        <div class="plugin-stat-label knapsack-stat-label">Progress</div>
+                        <div class="plugin-stat-value knapsack-stat-value knapsack-progress-value">0 / 0</div>
+                        <div class="plugin-stat-status knapsack-stat-status knapsack-progress-status">Ready</div>
                     </div>
-                    <div class="knapsack-stat">
-                        <div class="knapsack-stat-label">Compute time</div>
-                        <div class="knapsack-stat-value knapsack-time-value">0 ms</div>
+                    <div class="plugin-stat knapsack-stat">
+                        <div class="plugin-stat-label knapsack-stat-label">Compute time</div>
+                        <div class="plugin-stat-value knapsack-stat-value knapsack-time-value">0 ms</div>
                     </div>
-                    <div class="knapsack-stat">
-                        <div class="knapsack-stat-label">Best value</div>
-                        <div class="knapsack-stat-value knapsack-best-value">0</div>
+                    <div class="plugin-stat knapsack-stat">
+                        <div class="plugin-stat-label knapsack-stat-label">Best value</div>
+                        <div class="plugin-stat-value knapsack-stat-value knapsack-best-value">0</div>
                     </div>
-                    <div class="knapsack-stat">
-                        <div class="knapsack-stat-label">Best weight</div>
-                        <div class="knapsack-stat-value knapsack-weight-value">0 / ${capacity}</div>
+                    <div class="plugin-stat knapsack-stat">
+                        <div class="plugin-stat-label knapsack-stat-label">Best weight</div>
+                        <div class="plugin-stat-value knapsack-stat-value knapsack-weight-value">0 / ${capacity}</div>
                     </div>
                 </div>
 
 
-                <div class="knapsack-comparison" ${showComparison ? '' : 'hidden'}>
-                    <div class="knapsack-panel-title">Algorithm comparison</div>
-                    <div class="knapsack-comparison-grid">
+                <div class="packing-comparison knapsack-comparison" ${showComparison ? '' : 'hidden'}>
+                    <div class="plugin-panel-title knapsack-panel-title">Algorithm comparison</div>
+                    <div class="packing-comparison-grid knapsack-comparison-grid">
                         <div class="knapsack-comparison-item">
-                            <div class="knapsack-comparison-label knapsack-left-label">Primary</div>
+                            <div class="plugin-stat-label knapsack-comparison-label knapsack-left-label">Primary</div>
                             <div class="knapsack-comparison-value knapsack-left-value">-</div>
                             <div class="knapsack-comparison-meta knapsack-left-meta">-</div>
                         </div>
                         <div class="knapsack-comparison-item">
-                            <div class="knapsack-comparison-label">Brute force</div>
+                            <div class="plugin-stat-label knapsack-comparison-label">Brute force</div>
                             <div class="knapsack-comparison-value knapsack-right-value">-</div>
                             <div class="knapsack-comparison-meta knapsack-right-meta">-</div>
                         </div>
                         <div class="knapsack-comparison-item is-summary">
-                            <div class="knapsack-comparison-label">Difference</div>
+                            <div class="plugin-stat-label knapsack-comparison-label">Difference</div>
                             <div class="knapsack-comparison-value knapsack-summary-value">-</div>
                             <div class="knapsack-comparison-meta knapsack-summary-meta">-</div>
                         </div>
@@ -379,7 +376,7 @@
                 </div>
 
                 <div class="knapsack-history" style="${showHistory ? '' : 'display:none;'}">
-                    <div class="knapsack-panel-title">History</div>
+                    <div class="plugin-panel-title knapsack-panel-title">History</div>
                     <div class="knapsack-history-list"></div>
                 </div>
             </div>
@@ -1023,6 +1020,7 @@
                 if (order != null) indicators.push(`${order + 1}`)
 
                 const classes = [
+                    'packing-item-tile',
                     'knapsack-item-tile',
                     isBest && 'is-best',
                     isCandidate && 'is-candidate',

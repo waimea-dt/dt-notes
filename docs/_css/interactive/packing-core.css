@@ -1,0 +1,156 @@
+/** Packing Core (interactive/knapsack.js, interactive/bin-packing.js)
+ * Shared layout and controls for the packing-problem visualisers (knapsack, bin packing)
+ *
+ * Scope:    .markdown-section :is(knapsack, bin-packing) .packing-*
+ * Features: Content spacing, capacity / items controls (label, range, number), work estimate,
+ *           button group, stats grid, inventory panel and item list, comparison grid, item tile
+ *           hover
+ * Gotchas:  Elements carry the shared class next to the plugin's own (class="packing-controls
+ *           knapsack-control-group"); each plugin's CSS keeps its own visuals and grid areas.
+ *           Rules are scoped under :is(knapsack, bin-packing) so they have the same specificity
+ *           the plugins' own nested rules had: their state rules (is-current...) still win over
+ *           tile hover by coming later. Slice hover stays in each plugin: knapsack's hover has to
+ *           beat its is-current rule, which only coming later in the same file does.
+ *           Wrapper, header, panel titles and stat panels come from core/plugin-parts.css.
+ */
+
+.markdown-section :is(knapsack, bin-packing) {
+    .packing-content {
+        :is(.packing-visualization, .packing-stats, .packing-controls, .packing-buttons) {
+            margin-bottom: var(--space-m);
+        }
+
+        &:has(.packing-comparison) .packing-comparison {
+            margin-top: var(--space-m);
+        }
+    }
+
+    /* Capacity and item-count controls */
+    .packing-controls {
+        display: grid;
+        grid-area: controls;
+        grid-template-columns: 1fr;
+        gap: var(--space-xs) var(--space-m);
+        align-items: center;
+
+        @container (min-width: 600px) {
+            grid-template-columns: auto 1fr;
+        }
+    }
+
+    .packing-inputs {
+        display: flex;
+        align-items: center;
+        gap: var(--space-xs);
+        width: 100%;
+    }
+
+    .packing-input-label {
+        display: block;
+        font-size: var(--font-size-s);
+        color: var(--plugin-label-color);
+        text-wrap: nowrap;
+    }
+
+    .packing-range {
+        flex: 1;
+        width: 100%;
+        accent-color: var(--plugin-value-color);
+    }
+
+    .packing-number {
+        width: 4rem;
+        padding: var(--space-xxs);
+        border: 1px solid var(--plugin-wrapper-border);
+        border-radius: var(--border-radius-xs);
+        background: var(--form-element-bg);
+        color: var(--theme-color);
+        font: inherit;
+        font-weight: 600;
+        font-size: var(--font-size-m);
+        text-align: center;
+    }
+
+    /* Work estimate (combinations / steps) */
+    .packing-combo-label {
+        font-size: var(--font-size-s);
+        color: var(--plugin-label-color);
+    }
+
+    .packing-combo-value {
+        font-size: var(--font-size-l);
+        font-weight: 650;
+        color: var(--plugin-value-color);
+    }
+
+    .packing-buttons {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: var(--space-xs);
+        grid-area: buttons;
+        align-self: start;
+
+        @container (min-width: 900px) {
+            width: auto;
+        }
+
+        > button {
+            flex: 1;
+        }
+    }
+
+    /* Stats: one column, two side by side, then one again beside the visual */
+    .packing-stats {
+        grid-area: stats;
+        grid-template-columns: 1fr;
+
+        @container (min-width: 600px) {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        @container (min-width: 900px) {
+            grid-template-columns: 1fr;
+        }
+
+        .packing-stat-progress {
+            display: grid;
+            grid-template-columns: auto 1fr;
+        }
+
+        .plugin-stat-value {
+            text-align: right;
+        }
+    }
+
+    .packing-inventory {
+        grid-area: inventory;
+        padding: var(--space-m);
+        background-color: var(--plugin-panel-bg);
+        border: 1px solid var(--plugin-wrapper-border);
+        border-radius: var(--border-radius-xs);
+
+        .packing-item-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+            align-items: flex-end;
+        }
+    }
+
+    .packing-item-tile:hover {
+        box-shadow: var(--box-shadow);
+        transform: scale(1.15);
+        z-index: 10;
+    }
+
+    .packing-comparison-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+
+        @container (min-width: 600px) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+}
