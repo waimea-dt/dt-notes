@@ -260,7 +260,7 @@
         color: var(--recommendations-filter-off);
 
         &::marker {
-            color: inherit !important;
+            color: inherit;
         }
 
         [open]>&:hover,

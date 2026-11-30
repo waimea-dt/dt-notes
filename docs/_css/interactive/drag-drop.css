@@ -218,7 +218,7 @@
 
                     &.drag-drop-dragging {
                         border-color: var(--drag-drop-border-high);
-                        opacity: 0.5 !important;
+                        opacity: 0.5 !important;   /* state override: not yet tested without it */
                     }
 
                     &.drag-drop-item-correct-place {

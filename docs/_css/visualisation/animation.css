@@ -32,7 +32,7 @@
     touch-action: manipulation; /* a double tap plays / pauses (animation.js), not zooms */
 
     [hidden] {
-        display: none !important;
+        display: none !important;   /* needed: the page changes without it (checked) */
     }
 
     /* Subtle highlight while the animation (or one of its buttons) has focus, i.e. when the

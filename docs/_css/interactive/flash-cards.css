@@ -37,10 +37,10 @@
     --flash-card-shadow:            0 0 0.8rem #0006;
 
     /* Layout */
-    margin: var(--margin-block) 0 !important;
+    margin: var(--margin-block) 0;
     padding: 0;
     width: 100%;
-    display: grid !important;
+    display: grid;
     gap: 1em;
     align-content: center;
     font-size: var(--flash-text-size);
@@ -201,7 +201,7 @@
     &.zoomed {
         position: fixed;
         inset: 0;
-        margin: 0 !important;
+        margin: 0;
         z-index: 9999;
         background-color: var(--flash-overlay-color);
 

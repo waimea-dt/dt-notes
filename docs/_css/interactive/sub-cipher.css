@@ -78,7 +78,7 @@
             }
 
             .sub-cipher-subtitle {
-                margin: 0 !important;
+                margin: 0;
                 font-size: var(--font-size-s);
                 color: var(--sub-cipher-subtitle-color);
             }
@@ -438,7 +438,7 @@
                             &[data-plain="A"]:not([data-cipher]),
                             &[data-cipher="A"] {
                                 /* Always wins over row-swapped colour overrides */
-                                color: var(--sub-cipher-grid-a-color) !important;
+                                color: var(--sub-cipher-grid-a-color) !important;   /* needed: the page changes without it (checked) */
                                 font-weight: 700;
                                 font-size: 1.05em;
                             }

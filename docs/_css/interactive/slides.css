@@ -102,7 +102,7 @@ html.slides-receiver {
 
         &:not(.stack) {
             text-align: left;
-            display: flex !important;
+            display: flex !important;   /* beats reveal.js's own styles */
             flex-direction: column;
             height: 100%;
             padding: 1em;
@@ -110,7 +110,7 @@ html.slides-receiver {
             justify-content: center;
 
             > .fragment {
-                display: flex !important;
+                display: flex !important;   /* beats reveal.js's own styles */
                 flex-direction: column;
                 gap: 1em;
                 justify-content: center;
@@ -223,8 +223,8 @@ html.slides-receiver {
         }
 
         code {
-            font-size: inherit !important;
-            line-height: inherit !important;
+            font-size: inherit !important;   /* beats reveal.js's own styles */
+            line-height: inherit !important;   /* beats reveal.js's own styles */
 
             &:not([class*="language-"]) {
                 color: var(--theme-color);
@@ -244,11 +244,11 @@ html.slides-receiver {
             overflow: visible;
 
             svg {
-                width: 90% !important;
-                height: 90% !important;
-                max-width: 90% !important;
-                max-height: 90% !important;
-                margin: 0 auto !important;
+                width: 90% !important;   /* beats reveal.js's own styles */
+                height: 90% !important;   /* beats reveal.js's own styles */
+                max-width: 90% !important;   /* beats reveal.js's own styles */
+                max-height: 90% !important;   /* beats reveal.js's own styles */
+                margin: 0 auto !important;   /* beats reveal.js's own styles */
                 overflow: visible;
             }
         }

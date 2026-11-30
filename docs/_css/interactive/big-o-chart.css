@@ -87,7 +87,7 @@
                 }
 
                 &.is-disabled .bigo-legend-swatch {
-                    background: var(--bigo-chart-muted) !important;
+                    background: var(--bigo-chart-muted) !important;   /* needed: the page changes without it (checked) */
                 }
 
                 .bigo-legend-label {
@@ -197,11 +197,11 @@
 
     .bigo-svg:hover {
         .bigo-curve {
-            stroke-width: 3 !important;
+            stroke-width: 3 !important;   /* state override: not yet tested without it */
 
             &:hover {
-                stroke-width: 5 !important;
-                opacity: 1 !important;
+                stroke-width: 5 !important;   /* state override: not yet tested without it */
+                opacity: 1 !important;   /* state override: not yet tested without it */
             }
         }
     }

@@ -118,13 +118,13 @@
 /* Bordered button variant - uses --butt-action-color set by semantic button class
    Border = action color; background = translucent 10% opaque; hover increases to 33% */
 :where(.markdown-section .btn-bordered:not(:disabled)) {
-    background: color-mix(in srgb, var(--butt-action-color) 10%, transparent) !important;
-    border-color: var(--butt-action-color) !important;
-    color: var(--butt-text) !important;
+    background: color-mix(in srgb, var(--butt-action-color) 10%, transparent) !important;   /* modifier class: must beat plugins' own button styles */
+    border-color: var(--butt-action-color) !important;   /* modifier class: must beat plugins' own button styles */
+    color: var(--butt-text) !important;   /* modifier class: must beat plugins' own button styles */
 
     &:hover {
-        background: color-mix(in srgb, var(--butt-action-color) 33%, transparent) !important;
-        border-color: color-mix(in srgb, var(--butt-action-color), var(--color-mono-max) 15%) !important;
-        color: var(--butt-text) !important;
+        background: color-mix(in srgb, var(--butt-action-color) 33%, transparent) !important;   /* modifier class: must beat plugins' own button styles */
+        border-color: color-mix(in srgb, var(--butt-action-color), var(--color-mono-max) 15%) !important;   /* modifier class: must beat plugins' own button styles */
+        color: var(--butt-text) !important;   /* modifier class: must beat plugins' own button styles */
     }
 }

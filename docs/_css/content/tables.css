@@ -94,7 +94,7 @@
         }
 
         &:hover {
-            background-color: var(--table-hover-cell-color) !important;
+            background-color: var(--table-hover-cell-color) !important;   /* state override: not yet tested without it */
         }
     }
 
@@ -214,7 +214,7 @@
     td.highlight-cell,
     td.highlight-cell.highlight-col,
     tr.highlight-row td.highlight-col {
-        box-shadow: inset 0 0 0 3px var(--table-highlight-color) !important;
+        box-shadow: inset 0 0 0 3px var(--table-highlight-color) !important;   /* needed: the page changes without it (checked) */
     }
 
     tr.highlight-row td.highlight-col {

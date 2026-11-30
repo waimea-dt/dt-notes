@@ -32,8 +32,8 @@
     /* Container styling */
     margin-block: var(--margin-block);
     padding: 0;
-    background: none !important;
-    border: none !important;
+    background: none !important;   /* needed: the page changes without it (checked) */
+    border: none !important;   /* needed: the page changes without it (checked) */
 
     &::after {
         display: none;

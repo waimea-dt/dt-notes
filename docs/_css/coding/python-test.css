@@ -107,7 +107,7 @@
                 border-radius: var(--python-test-border-radius-sm);
                 border: 1px solid var(--plugin-panel-border);
                 overflow-x: auto;
-                max-width: 100% !important;
+                max-width: 100%;
                 background-color: var(--code-bg-color);
 
                 code {
@@ -427,7 +427,7 @@
 
     /* Hide original markdown code */
     .python-test-original {
-        display: none !important;
+        display: none;
     }
 
 

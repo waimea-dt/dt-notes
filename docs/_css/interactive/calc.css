@@ -365,13 +365,13 @@
 
     /* Make 1-bits pop with highlight color when active - needs higher specificity */
     .calc-stack-digit.calc-stack-bit-one {
-        color: var(--highlight-color) !important;
+        color: var(--highlight-color) !important;   /* needed: the page changes without it (checked) */
         font-weight: 600;
     }
 
     /* Unknown/pending result digit during animation */
     .calc-stack-unknown {
-        color: var(--color-mono-5) !important;
+        color: var(--color-mono-5) !important;   /* needed: the page changes without it (checked) */
         opacity: 0.4;
     }
 

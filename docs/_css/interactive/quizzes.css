@@ -38,7 +38,7 @@
 
 
     /* Layout */
-    margin: var(--margin-block) 0 !important;
+    margin: var(--margin-block) 0;
     padding: var(--quiz-padding);
     display: flex;
     flex-direction: column;

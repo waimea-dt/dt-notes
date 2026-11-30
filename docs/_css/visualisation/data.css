@@ -40,7 +40,7 @@
         font-style: normal;
         white-space: nowrap;
         color: var(--num-headings-color);
-        margin: 1.2em 0 0.1em !important;
+        margin: 1.2em 0 0.1em !important;   /* needed: the page changes without it (checked) */
 
         &:first-child {
             margin-top: 0;

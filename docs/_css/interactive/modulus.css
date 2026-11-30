@@ -238,7 +238,7 @@
     }
 
     .mod-equation-final.animate {
-        animation: mod-pop 600ms ease-out forwards !important;
+        animation: mod-pop 600ms ease-out forwards !important;   /* state override: not yet tested without it */
     }
 
     /* ---- Clock visualization ---- */

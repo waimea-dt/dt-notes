@@ -16,8 +16,8 @@
         line-height: 1.1;
         vertical-align: middle;
         padding: unset !important;   /* beats Docsify core's !important */
-        background-color: transparent !important;
-        border: none !important;
+        background-color: transparent !important;   /* needed: the page changes without it (checked) */
+        border: none !important;   /* needed: the page changes without it (checked) */
 
         .scratchblocks {
             > svg {
@@ -30,8 +30,8 @@
     pre[data-lang="scratch"]:not([data-lang="scratch-inline"]) {
         margin: var(--margin-block) 0;
         padding: unset !important;   /* beats Docsify core's !important */
-        background-color: transparent !important;
-        border: none !important;
+        background-color: transparent !important;   /* needed: the page changes without it (checked) */
+        border: none !important;   /* needed: the page changes without it (checked) */
 
         &::after {
             display: none;

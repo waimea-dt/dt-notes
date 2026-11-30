@@ -252,7 +252,7 @@
 .markdown-section pre[data-line] .line-highlight {
     /* margin-top: 1.5em; */
     /* padding-block: 0.1em; */
-    width: 100% !important;
+    width: 100% !important;   /* needed: the page changes without it (checked) */
     backdrop-filter: brightness(1.2) saturate(1.5);
     background: linear-gradient(
         90deg,

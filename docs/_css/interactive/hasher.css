@@ -244,8 +244,8 @@
                 color: var(--hasher-hash-color);
                 display: flex;
                 flex-wrap: wrap;
-                gap: var(--space-xs) var(--space-m) !important;
-                padding: var(--space-xs) !important;
+                gap: var(--space-xs) var(--space-m);
+                padding: var(--space-xs);
                 justify-content: center;
                 align-items: center;
                 min-height: 5em;

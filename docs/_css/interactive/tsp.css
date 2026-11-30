@@ -328,7 +328,7 @@
             .tsp-history-message {
                 font-style: italic;
                 color: var(--tsp-muted);
-                opacity: 0.7 !important;
+                opacity: 0.7 !important;   /* state override: not yet tested without it */
             }
         }
     }
