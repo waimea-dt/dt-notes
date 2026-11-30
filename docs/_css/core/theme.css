@@ -193,6 +193,12 @@
     --plugin-header-title:        var(--theme-color);
     --plugin-header-subtitle:     var(--color-mono-6);
 
+    /* Shared plugin parts (core/plugin-parts.css) */
+    --plugin-muted:               var(--color-mono-6);
+    --plugin-label-color:         var(--color-mono-7);
+    --plugin-value-color:         var(--theme-color);
+    --plugin-stat-bg:             var(--color-mono-2);
+
     --butt-bg:                     var(--theme-color-3);
     --butt-bg-hover:               var(--theme-color-4);
     --butt-bg-disabled:            var(--color-mono-4);

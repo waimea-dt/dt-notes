@@ -280,7 +280,7 @@
             this.container.innerHTML = ''
 
             const wrapper = document.createElement('div')
-            wrapper.className = 'sub-cipher-wrapper'
+            wrapper.className = 'plugin-wrapper sub-cipher-wrapper'
 
             const schemeTitle = this.state.scheme === 'caesar' ? 'Caesar Cipher' : 'Vigenère Cipher'
             const titleHTML = this.isDecrypt
@@ -321,10 +321,10 @@
                 </div>`
 
             wrapper.innerHTML = `
-                <div class="sub-cipher-header">
+                <div class="plugin-header sub-cipher-header">
                     <div class="sub-cipher-header-text">
-                        <h3 class="sub-cipher-title">${titleHTML}</h3>
-                        <p class="sub-cipher-subtitle">Interactive substitution cipher with ${this.state.scheme === 'caesar' ? 'simple shift' : 'repeating keystream'}</p>
+                        <h3 class="plugin-title sub-cipher-title">${titleHTML}</h3>
+                        <p class="plugin-subtitle sub-cipher-subtitle">Interactive substitution cipher with ${this.state.scheme === 'caesar' ? 'simple shift' : 'repeating keystream'}</p>
                     </div>
                     <div class="sub-cipher-controls">
                         <div class="sub-cipher-control-group">

@@ -64,7 +64,7 @@
 
     function buildUI(domain, showIntercept, tlsVersion) {
         const wrapper = document.createElement('div')
-        wrapper.className = 'exchange-wrapper'
+        wrapper.className = 'plugin-wrapper exchange-wrapper'
 
         const isTls13 = tlsVersion === '1.3'
         const modeText = isTls13 ? 'TLS 1.3 (ECDHE)' : 'TLS 1.2 (RSA key exchange)'

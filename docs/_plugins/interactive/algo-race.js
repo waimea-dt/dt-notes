@@ -583,7 +583,7 @@
 
     function buildUI(mode, initialSize, instanceId, initialTarget, headerConfig = { show: true, title: null, subtitle: null }) {
         const wrapper = document.createElement('div')
-        wrapper.className = 'ar-wrapper'
+        wrapper.className = 'plugin-wrapper ar-wrapper'
 
         // Generate array based on mode
         // Search mode: sorted (so binary search works)
@@ -601,9 +601,9 @@
         const defaultSubtitle = mode === 'sort' ? UI_TEXT.sortSubtitle : UI_TEXT.searchSubtitle
         const titleText = headerConfig.title ?? defaultTitle
         const subtitleText = headerConfig.subtitle !== null ? headerConfig.subtitle : (headerConfig.title !== null ? '' : defaultSubtitle)
-        const subtitleHtml = subtitleText ? `<p class="ar-subtitle">${subtitleText}</p>` : ''
+        const subtitleHtml = subtitleText ? `<p class="plugin-subtitle ar-subtitle">${subtitleText}</p>` : ''
         const headerHtml = headerConfig.show
-            ? `<div class="ar-header"><div class="ar-header-text"><h3 class="ar-title">${SVG_ICONS.race} ${titleText}</h3>${subtitleHtml}</div></div>`
+            ? `<div class="plugin-header ar-header"><div class="ar-header-text"><h3 class="plugin-title ar-title">${SVG_ICONS.race} ${titleText}</h3>${subtitleHtml}</div></div>`
             : ''
 
         // Target input row (only for search mode)

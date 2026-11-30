@@ -110,7 +110,7 @@
 
     function buildUI(p, g, mode = 'numeric', baseColor = '#9370DB', showIntercept = true) {
         const wrapper = document.createElement('div')
-        wrapper.className = 'exchange-wrapper'
+        wrapper.className = 'plugin-wrapper exchange-wrapper'
 
         // Build public params section based on mode
         const publicParamsHTML = mode === 'color' ? `

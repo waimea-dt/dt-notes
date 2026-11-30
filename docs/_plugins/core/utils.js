@@ -22,6 +22,7 @@
  *   extractMarker(text, marker)         - Remove marker prefix and report match
  *   extractTrailingMarker(text, marker) - Remove marker suffix and report match
  *   renderErrorBox(container, msg, cls) - Render a standard inline error box
+ *   pluginHeader(prefix, title, sub)    - Markup for the shared plugin header (core/plugin-parts.css)
  *   processBlocks(lang, fn, options)    - Iterate docsify language blocks safely
  *   processVisualBlocks(lang, fn, opts) - Process visual blocks with mode flags
  *   randomItem(arr)                     - Return a random item from an array
@@ -414,6 +415,23 @@
         error.textContent = String(message || '')
         container.appendChild(error)
         return error
+    }
+
+    // -------------------------------------------------------------------------
+    // Shared plugin parts (styles in _css/core/plugin-parts.css)
+    // -------------------------------------------------------------------------
+
+    /**
+     * Markup for the standard plugin header: a title and an optional subtitle, each with the shared
+     * class and the plugin's own (prefix-header, prefix-title, prefix-subtitle) for local tweaks.
+     * @param {string} prefix   - The plugin's class prefix, e.g. 'knapsack'.
+     * @param {string} title    - Title HTML.
+     * @param {string} subtitle - Subtitle HTML; left out when empty.
+     * @param {string} tag      - Title element (default h3).
+     */
+    function pluginHeader(prefix, title, subtitle = '', tag = 'h3') {
+        const sub = subtitle ? `<p class="plugin-subtitle ${prefix}-subtitle">${subtitle}</p>` : ''
+        return `<div class="plugin-header ${prefix}-header"><${tag} class="plugin-title ${prefix}-title">${title}</${tag}>${sub}</div>`
     }
 
     // -------------------------------------------------------------------------
@@ -973,6 +991,7 @@
         extractMarker,
         extractTrailingMarker,
         renderErrorBox,
+        pluginHeader,
         processBlocks,
         processVisualBlocks,
         randomItem,

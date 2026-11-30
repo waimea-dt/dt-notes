@@ -59,7 +59,7 @@
 
     function buildUI(entries) {
         const wrapper = document.createElement('div')
-        wrapper.className = 'rt-wrapper'
+        wrapper.className = 'plugin-wrapper rt-wrapper'
         wrapper.innerHTML = `
             <div class="rt-input-section">
                 <label class="rt-label">Stolen hash to crack</label>

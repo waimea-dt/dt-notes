@@ -1,0 +1,93 @@
+/** Plugin Parts (core/utils.js: DocsifyUtils.pluginHeader)
+ * Shared building blocks for plugin widgets: wrapper, header, title, subtitle, panel title and stats
+ *
+ * Scope:    .markdown-section .plugin-wrapper, .plugin-header, .plugin-title, .plugin-subtitle,
+ *           .plugin-panel-title, .plugin-stats, .plugin-stat (+ -label, -value, -status)
+ * Features: Wrapper box, header bar with title and subtitle, small uppercase panel titles,
+ *           stat panels (label, value, optional status line)
+ * Gotchas:  Use the shared class next to the plugin's own, e.g. class="plugin-header knapsack-header":
+ *           the plugin's rule keeps only what differs. Shared rules are .markdown-section .plugin-x
+ *           (0,2,0), enough to beat Docsify's heading styles (titles are often <h3>); plugin rules
+ *           nested under their root (0,2,1+) override them.
+ *           Colours come from the --plugin-* tokens in theme.css.
+ */
+
+.markdown-section {
+    .plugin-wrapper {
+        background: var(--plugin-wrapper-bg);
+        border: 1px solid var(--plugin-wrapper-border);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+    }
+
+    .plugin-header {
+        padding: var(--space-m);
+        background: var(--plugin-header-bg);
+        border-bottom: 1px solid var(--plugin-wrapper-border);
+    }
+
+    .plugin-title {
+        margin: 0 0 var(--space-xxs);
+        font-size: var(--font-size-l);
+        font-weight: 600;
+        color: var(--plugin-header-title);
+    }
+
+    .plugin-subtitle {
+        margin: 0;
+        font-size: var(--font-size-s);
+        color: var(--plugin-header-subtitle);
+    }
+
+    /* Small uppercase heading for a panel inside a widget */
+    .plugin-panel-title {
+        margin-bottom: var(--space-s);
+        font-size: var(--font-size-s);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--plugin-muted);
+    }
+
+    /* Stat panels: label and value side by side, wrapping when narrow */
+    .plugin-stats {
+        display: grid;
+        gap: var(--space-xs);
+    }
+
+    .plugin-stat {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--space-xs);
+        min-width: 0;
+        padding: var(--space-xs) var(--space-m);
+        background: var(--plugin-stat-bg);
+        border: 1px solid var(--plugin-wrapper-border);
+        border-radius: var(--border-radius-xs);
+    }
+
+    .plugin-stat-label {
+        font-size: var(--font-size-xs);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--plugin-muted);
+    }
+
+    .plugin-stat-value {
+        font-size: var(--font-size-l);
+        font-weight: 600;
+        color: var(--plugin-value-color);
+        overflow-wrap: break-word;
+    }
+
+    .plugin-stat-status {
+        flex: 1;
+        grid-column: 1 / -1;
+        font-size: var(--font-size-xs);
+        font-style: italic;
+        line-height: 1.3;
+        color: var(--plugin-label-color);
+    }
+}

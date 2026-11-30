@@ -1303,7 +1303,7 @@ ${html}
         const headerPanel = renderHeaderPanel(title, subtitle, headerEnabled)
 
         el.innerHTML = `
-            <div class="accessibility-wrapper accessibility-wrapper--contrast">
+            <div class="plugin-wrapper accessibility-wrapper accessibility-wrapper--contrast">
 ${headerPanel}
 
                 <div class="accessibility-layout accessibility-layout--contrast">
@@ -1446,13 +1446,7 @@ ${headerPanel}
 
     function renderHeaderPanel(title, subtitle, isEnabled) {
         if (!isEnabled) return ''
-        const subtitleHtml = subtitle ? `<p class="accessibility-subtitle">${escapeHtml(subtitle)}</p>` : ''
-        return `
-            <div class="accessibility-header">
-                <p class="accessibility-title">${escapeHtml(title)}</p>
-                ${subtitleHtml}
-            </div>
-        `
+        return window.DocsifyUtils.pluginHeader('accessibility', escapeHtml(title), subtitle ? escapeHtml(subtitle) : '')
     }
 
     function resolveHeaderStrings(block, defaultTitle, defaultSubtitle) {
@@ -1521,7 +1515,7 @@ ${headerPanel}
             : ''
 
         el.innerHTML = `
-            <div class="accessibility-wrapper accessibility-screen-reader">
+            <div class="plugin-wrapper accessibility-wrapper accessibility-screen-reader">
 ${headerPanel}
 
                 <div class="${layoutClass}">
@@ -1966,7 +1960,7 @@ ${auditPanels}
         const layoutClass = 'accessibility-layout accessibility-layout--simulation'
 
         el.innerHTML = `
-            <div class="accessibility-wrapper accessibility-wrapper--${escapeHtml(mode)}">
+            <div class="plugin-wrapper accessibility-wrapper accessibility-wrapper--${escapeHtml(mode)}">
 ${headerPanel}
 
                 <div class="${layoutClass}">

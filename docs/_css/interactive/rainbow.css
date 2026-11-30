@@ -46,11 +46,7 @@
     /* ---- Outer wrapper ---- */
 
     .rt-wrapper {
-        background: var(--plugin-wrapper-bg);
-        border: 2px solid var(--plugin-wrapper-border);
-        border-radius: var(--border-radius);
         box-shadow: var(--box-shadow);
-        overflow: hidden;
         display: flex;
         flex-direction: column;
     }

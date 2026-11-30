@@ -3,15 +3,13 @@
  *
  * Scope:    .markdown-section erd, .erd-diagram
  * Features: Foreign Key highlighting, Hover highlights for non-exported SVGs
- * Vars:     --erd-bg, --erd-bg-header, --erd-bg-sub-header, --erd-bg-section, --erd-border,
- *           … (15 in all)
+ * Vars:     --erd-bg-sub-header, --erd-bg-section, --erd-border, --erd-label-color,
+ *           … (13 in all)
  */
 
 /* ---- Design tokens ---- */
 .markdown-section erd {
 
-    --erd-bg: var(--color-mono-1);
-    --erd-bg-header: var(--color-mono-2);
     --erd-bg-sub-header: var(--color-mono-1);
     --erd-bg-section: var(--color-mono-0);
     --erd-border: var(--color-mono-3);
@@ -25,16 +23,10 @@
 
     /* ---- Wrapper ---- */
     .erd-wrapper {
-        background: var(--erd-bg);
-        border: 1px solid var(--erd-border);
         border-radius: var(--border-radius) var(--border-radius) 0 0;
-        overflow: hidden;
 
         /* ---- Header ---- */
         .erd-header {
-            padding: var(--space-m);
-            background: var(--erd-bg-header);
-            border-bottom: 1px solid var(--erd-border);
             display: flex;
             flex-direction: column;
             gap: var(--space-m);
@@ -52,16 +44,8 @@
 
                 .erd-title {
                     margin: 0;
-                    font-size: var(--font-size-l);
-                    font-weight: 600;
-                    color: var(--plugin-header-title);
                 }
 
-                .erd-subtitle {
-                    margin: 0;
-                    font-size: var(--font-size-s);
-                    color: var(--plugin-header-subtitle);
-                }
             }
 
             .erd-controls {

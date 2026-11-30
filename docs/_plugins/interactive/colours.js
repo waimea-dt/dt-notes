@@ -362,7 +362,7 @@
 
         render() {
             const wrapper = document.createElement('div')
-            wrapper.className = 'cp-wrapper'
+            wrapper.className = 'plugin-wrapper cp-wrapper'
 
             // Header
             const header = this.renderHeader()
@@ -392,14 +392,14 @@
             if (!this.headerConfig.show) return null
             const titleText = this.headerConfig.title ?? UI_TEXT.title
             const subtitleText = this.headerConfig.subtitle !== null ? this.headerConfig.subtitle : UI_TEXT.subtitle
-            const subtitleHtml = subtitleText ? `<p class="cp-subtitle">${subtitleText}</p>` : ''
+            const subtitleHtml = subtitleText ? `<p class="plugin-subtitle cp-subtitle">${subtitleText}</p>` : ''
 
             const header = document.createElement('div')
-            header.className = 'cp-header'
+            header.className = 'plugin-header cp-header'
 
             header.innerHTML = `
                 <div class="cp-header-text">
-                    <h3 class="cp-title">${SVG_ICONS.palette} ${titleText}</h3>
+                    <h3 class="plugin-title cp-title">${SVG_ICONS.palette} ${titleText}</h3>
                     ${subtitleHtml}
                 </div>
             `

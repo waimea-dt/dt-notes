@@ -30,18 +30,12 @@
     /* ---- Wrapper ---- */
 
     .cp-wrapper {
-        background: var(--plugin-wrapper-bg);
-        border: 1px solid var(--plugin-wrapper-border);
-        border-radius: var(--border-radius);
         overflow: visible;
     }
 
     /* ---- Header ---- */
 
     .cp-header {
-        padding: var(--space-m);
-        background: var(--plugin-header-bg);
-        border-bottom: 1px solid var(--plugin-wrapper-border);
 
         .cp-header-text {
             display: flex;
@@ -52,8 +46,6 @@
         .cp-title {
             margin: 0;
             font-size: var(--font-size-xl);
-            font-weight: 600;
-            color: var(--plugin-header-title);
             display: flex;
             align-items: center;
             gap: var(--space-xs);
@@ -63,11 +55,6 @@
             }
         }
 
-        .cp-subtitle {
-            margin: 0;
-            font-size: var(--font-size-s);
-            color: var(--plugin-header-subtitle);
-        }
     }
 
     /* ---- Content ---- */

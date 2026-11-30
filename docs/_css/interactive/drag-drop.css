@@ -32,10 +32,6 @@
     container-type: inline-size;
 
     .drag-drop-wrapper {
-        background-color: var(--plugin-wrapper-bg);
-        border: 1px solid var(--plugin-wrapper-border);
-        border-radius: var(--border-radius);
-        overflow: hidden;
         box-shadow: var(--box-shadow-small);
 
         &.drag-drop-code {
@@ -71,22 +67,7 @@
         }
 
         .drag-drop-header {
-            padding: var(--space-m);
-            background-color: var(--plugin-header-bg);
-            border-bottom: 1px solid var(--plugin-wrapper-border);
 
-            .drag-drop-title {
-                margin: 0 0 0.2rem 0;
-                font-size: 1.3rem;
-                font-weight: 600;
-                color: var(--plugin-header-title);
-            }
-
-            .drag-drop-subtitle {
-                margin: 0;
-                font-size: var(--font-size-s);
-                color: var(--plugin-header-subtitle);
-            }
         }
 
         .drag-drop-body {

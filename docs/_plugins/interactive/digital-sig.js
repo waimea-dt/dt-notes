@@ -67,7 +67,7 @@
 
     function buildUI(filename, showTamper) {
         const wrapper = document.createElement('div')
-        wrapper.className = 'exchange-wrapper'
+        wrapper.className = 'plugin-wrapper exchange-wrapper'
 
         // Fixed sample content + tamper variant
         const originalContent = `Score: 85 / 100`

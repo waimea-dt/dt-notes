@@ -68,7 +68,7 @@
         const saltHidden  = saltMode === null
         const saltChecked = saltMode === true
         const wrapper = document.createElement('div')
-        wrapper.className = 'hasher-wrapper'
+        wrapper.className = 'plugin-wrapper hasher-wrapper'
         wrapper.innerHTML = `
             <div class="hasher-input-section">
                 <div class="hasher-label">Input text</div>

@@ -49,17 +49,10 @@
        ======================================================================== */
 
     .ar-wrapper {
-        background: var(--plugin-wrapper-bg);
-        border: 2px solid var(--plugin-wrapper-border);
-        border-radius: var(--border-radius);
-        overflow: hidden;
         box-shadow: var(--plugin-wrapper-shadow);
 
         /* Header */
         .ar-header {
-            padding: var(--space-m);
-            background: var(--plugin-header-bg);
-            border-bottom: 1px solid var(--plugin-wrapper-border);
 
             .ar-header-text {
                 display: flex;
@@ -69,8 +62,6 @@
                 .ar-title {
                     margin: 0;
                     font-size: var(--font-size-xl);
-                    font-weight: 600;
-                    color: var(--plugin-header-title);
                     display: flex;
                     align-items: center;
                     gap: var(--space-xs);
@@ -81,10 +72,8 @@
                 }
 
                 .ar-subtitle {
-                    margin: 0;
                     font-size: var(--font-size-m);
                     font-weight: 400;
-                    color: var(--plugin-header-subtitle);
                 }
             }
         }

@@ -141,11 +141,10 @@
 
             const titleText = this.headerConfig.title ?? UI_TEXT.title
             const subtitleText = this.headerConfig.subtitle !== null ? this.headerConfig.subtitle : UI_TEXT.subtitle
-            const subtitleHtml = subtitleText ? `<p class="primm-subtitle">${subtitleText}</p>` : ''
 
             const html = `
-                <div class="primm-wrapper">
-                    ${this.headerConfig.show ? `<div class="primm-header"><h3 class="primm-title">${titleText}</h3>${subtitleHtml}</div>` : ''}
+                <div class="plugin-wrapper primm-wrapper">
+                    ${this.headerConfig.show ? window.DocsifyUtils.pluginHeader('primm', titleText, subtitleText) : ''}
 
                     <div class="primm-body">
                         <!-- Code Display Section -->

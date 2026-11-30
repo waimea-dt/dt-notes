@@ -234,14 +234,13 @@
             const defaultSubtitle = 'Counting the number of times each letter appears in a block of text.'
             const titleText = this.headerConfig.title ?? defaultTitle
             const subtitleText = this.headerConfig.subtitle !== null ? this.headerConfig.subtitle : (this.headerConfig.title !== null ? '' : defaultSubtitle)
-            const subtitleHtml = subtitleText ? `<p class="frequency-subtitle">${subtitleText}</p>` : ''
             const headerHtml = this.headerConfig.show
-                ? `<div class="frequency-header"><h3 class="frequency-title">${titleText}</h3>${subtitleHtml}</div>`
+                ? window.DocsifyUtils.pluginHeader('frequency', titleText, subtitleText)
                 : ''
 
             // Create wrapper
             const wrapper = document.createElement('div')
-            wrapper.className = 'frequency-wrapper'
+            wrapper.className = 'plugin-wrapper frequency-wrapper'
             wrapper.innerHTML = `
                 ${headerHtml}
                 <div class="frequency-content">

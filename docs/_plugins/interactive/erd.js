@@ -464,11 +464,11 @@
 
         render() {
             this.element.innerHTML = `
-                <div class="erd-wrapper">
-                    <div class="erd-header">
+                <div class="plugin-wrapper erd-wrapper">
+                    <div class="plugin-header erd-header">
                         <div class="erd-header-text">
-                            <h3 class="erd-title">Entity-Relationship Diagram</h3>
-                            <p class="erd-subtitle">Edit SQL to update diagram</p>
+                            <h3 class="plugin-title erd-title">Entity-Relationship Diagram</h3>
+                            <p class="plugin-subtitle erd-subtitle">Edit SQL to update diagram</p>
                         </div>
                         <div class="erd-controls">
                             <button class="erd-btn erd-save-svg-btn btn-save" title="Save as SVG">

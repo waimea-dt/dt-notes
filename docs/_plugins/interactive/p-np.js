@@ -424,7 +424,7 @@
 
         render() {
             const wrapper = document.createElement('div')
-            wrapper.className = 'pnp-wrapper'
+            wrapper.className = 'plugin-wrapper pnp-wrapper'
 
             const header = this.headerConfig.show ? this.renderHeader() : null
             if (header) {
@@ -486,7 +486,7 @@
 
         renderHeader() {
             const header = document.createElement('div')
-            header.className = 'pnp-header'
+            header.className = 'plugin-header pnp-header'
 
             if (this.headerConfig.show) {
                 const headerText = document.createElement('div')
@@ -497,14 +497,14 @@
                 const subtitleText = this.headerConfig.subtitle !== null ? this.headerConfig.subtitle : (this.headerConfig.title !== null ? '' : defaultSubtitle)
 
                 const title = document.createElement('h3')
-                title.className = 'pnp-title'
+                title.className = 'plugin-title pnp-title'
                 title.textContent = titleText
 
                 headerText.appendChild(title)
 
                 if (subtitleText) {
                     const subtitle = document.createElement('p')
-                    subtitle.className = 'pnp-subtitle'
+                    subtitle.className = 'plugin-subtitle pnp-subtitle'
                     subtitle.textContent = subtitleText
                     headerText.appendChild(subtitle)
                 }

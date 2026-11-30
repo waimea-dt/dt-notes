@@ -518,7 +518,7 @@
 
     function buildUI(initialCities = DEFAULT_CITIES, showHistory = false, solverMode = 'brute') {
         const wrapper = document.createElement('div')
-        wrapper.className = 'tsp-wrapper'
+        wrapper.className = 'plugin-wrapper tsp-wrapper'
         wrapper.dataset.solverMode = solverMode
 
         // Customize title/subtitle based on solver mode
@@ -562,27 +562,24 @@
                     <div class="tsp-comparison-title">Algorithm Comparison</div>
                     <div class="tsp-comparison-grid">
                         <div class="tsp-comparison-item">
-                            <div class="tsp-comparison-label">${solverMode === 'compare-2opt' ? '2-Opt (NN + refinement)' : 'Nearest Neighbour'}</div>
+                            <div class="plugin-stat-label tsp-comparison-label">${solverMode === 'compare-2opt' ? '2-Opt (NN + refinement)' : 'Nearest Neighbour'}</div>
                             <div class="tsp-comparison-distance tsp-nn-distance">-</div>
                             <div class="tsp-comparison-time tsp-nn-time">-</div>
                         </div>
                         <div class="tsp-comparison-item">
-                            <div class="tsp-comparison-label">Brute Force</div>
+                            <div class="plugin-stat-label tsp-comparison-label">Brute Force</div>
                             <div class="tsp-comparison-distance tsp-brute-distance">-</div>
                             <div class="tsp-comparison-time tsp-brute-time">-</div>
                         </div>
                         <div class="tsp-comparison-item tsp-comparison-summary">
-                            <div class="tsp-comparison-label">Difference</div>
+                            <div class="plugin-stat-label tsp-comparison-label">Difference</div>
                             <div class="tsp-comparison-diff">-</div>
                         </div>
                     </div>
                 </div>` : ''
 
         wrapper.innerHTML = `
-            <div class="tsp-header">
-                <h3 class="tsp-title">${title}</h3>
-                <p class="tsp-subtitle">${subtitle}</p>
-            </div>
+            ${window.DocsifyUtils.pluginHeader('tsp', title, subtitle)}
             <div class="tsp-content">
                 <div class="tsp-control-group">
                     <label class="tsp-label">
@@ -600,22 +597,22 @@
                     <canvas class="tsp-canvas"></canvas>
                     <div class="tsp-status">Ready</div>
                 </div>
-                <div class="tsp-stats">
-                    <div class="tsp-stat">
-                        <div class="tsp-stat-label">${progressLabel}</div>
-                        <div class="tsp-stat-value tsp-progress-value">0 / 0</div>
+                <div class="plugin-stats tsp-stats">
+                    <div class="plugin-stat tsp-stat">
+                        <div class="plugin-stat-label tsp-stat-label">${progressLabel}</div>
+                        <div class="plugin-stat-value tsp-stat-value tsp-progress-value">0 / 0</div>
                     </div>
-                    <div class="tsp-stat">
-                        <div class="tsp-stat-label">Current Best</div>
-                        <div class="tsp-stat-value tsp-best-value">-</div>
+                    <div class="plugin-stat tsp-stat">
+                        <div class="plugin-stat-label tsp-stat-label">Current Best</div>
+                        <div class="plugin-stat-value tsp-stat-value tsp-best-value">-</div>
                     </div>
-                    <div class="tsp-stat">
-                        <div class="tsp-stat-label">${timeLabel}</div>
-                        <div class="tsp-stat-value tsp-elapsed-value">0s</div>
+                    <div class="plugin-stat tsp-stat">
+                        <div class="plugin-stat-label tsp-stat-label">${timeLabel}</div>
+                        <div class="plugin-stat-value tsp-stat-value tsp-elapsed-value">0s</div>
                     </div>
-                    <div class="tsp-stat">
-                        <div class="tsp-stat-label">Estimated Remaining</div>
-                        <div class="tsp-stat-value tsp-remaining-value">...</div>
+                    <div class="plugin-stat tsp-stat">
+                        <div class="plugin-stat-label tsp-stat-label">Estimated Remaining</div>
+                        <div class="plugin-stat-value tsp-stat-value tsp-remaining-value">...</div>
                     </div>
                 </div>
                 ${comparisonHTML}

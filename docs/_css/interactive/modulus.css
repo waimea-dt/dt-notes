@@ -48,12 +48,6 @@
     /* ---- Main wrapper ---- */
 
     .mod-wrapper {
-        background: var(--mod-bg);
-        border: 2px solid var(--mod-border);
-        border-radius: var(--border-radius);
-        box-shadow: var(--box-shadow);
-        overflow: hidden;
-
         display: grid;
         grid-template-columns: 1fr;
         grid-template-areas:
@@ -77,23 +71,6 @@
 
     .mod-header {
         grid-area: header;
-        padding: var(--space-m);
-        text-align: center;
-        border-bottom: 1px solid var(--mod-border);
-        background: color-mix(in srgb, var(--mod-accent), transparent 92%);
-
-        .mod-title {
-            font-size: 1.4em;
-            font-weight: 700;
-            color: var(--mod-accent-dark);
-            margin-bottom: 0.3em;
-        }
-
-        .mod-subtitle {
-            font-size: 0.85em;
-            color: var(--mod-text-secondary);
-            line-height: 1.4;
-        }
     }
 
     /* ---- Controls ---- */

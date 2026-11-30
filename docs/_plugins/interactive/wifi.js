@@ -85,7 +85,7 @@
             : '4-Way Handshake: both sides prove they know the password without ever sending it'
 
         const wrapper = document.createElement('div')
-        wrapper.className = 'exchange-wrapper'
+        wrapper.className = 'plugin-wrapper exchange-wrapper'
 
         wrapper.innerHTML = `
             <div class="exchange-header">

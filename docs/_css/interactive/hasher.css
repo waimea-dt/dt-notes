@@ -42,9 +42,6 @@
     }
 
     .hasher-wrapper {
-        background: var(--plugin-wrapper-bg);
-        border: 2px solid var(--plugin-wrapper-border);
-        border-radius: var(--border-radius);
         padding: var(--space-m);
         box-shadow: var(--box-shadow);
         display: flex;
@@ -338,6 +335,7 @@
                 width: 100%;
             }
         }
+        overflow: visible;
     }
 
 }

@@ -49,7 +49,7 @@
 
     function buildUI(startCounter, windowSize, drift, showIntercept) {
         const wrapper = document.createElement('div')
-        wrapper.className = 'exchange-wrapper'
+        wrapper.className = 'plugin-wrapper exchange-wrapper'
 
         wrapper.innerHTML = `
             <div class="exchange-header">

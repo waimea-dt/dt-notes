@@ -266,8 +266,8 @@
                 : ''
 
             const wrapperClass = this.mode === 'code'
-                ? 'drag-drop-wrapper drag-drop-code'
-                : 'drag-drop-wrapper'
+                ? 'plugin-wrapper drag-drop-wrapper drag-drop-code'
+                : 'plugin-wrapper drag-drop-wrapper'
 
             const hasCustomTitle = this.customTitle != null
             const titleText = hasCustomTitle ? this.customTitle : UI_TEXT.title
@@ -275,12 +275,12 @@
                 ? this.customSubtitle
                 : (hasCustomTitle ? '' : UI_TEXT.subtitle)
             const subtitleHtml = subtitleText
-                ? `<p class="drag-drop-subtitle">${subtitleText}</p>`
+                ? `<p class="plugin-subtitle drag-drop-subtitle">${subtitleText}</p>`
                 : ''
 
             const headerHtml = this.showHeader
-                ? `<div class="drag-drop-header">
-                        <p class="drag-drop-title">${titleText}</p>
+                ? `<div class="plugin-header drag-drop-header">
+                        <p class="plugin-title drag-drop-title">${titleText}</p>
                         ${subtitleHtml}
                     </div>`
                 : ''

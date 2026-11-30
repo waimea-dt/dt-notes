@@ -39,33 +39,7 @@
 
     /* ---- Wrapper ---- */
 
-    .frequency-wrapper {
-        background: var(--plugin-wrapper-bg);
-        border: 1px solid var(--plugin-wrapper-border);
-        border-radius: var(--border-radius);
-        overflow: hidden;
-    }
-
     /* ---- Header ---- */
-
-    .frequency-header {
-        padding: var(--space-m);
-        background: var(--plugin-header-bg);
-        border-bottom: 1px solid var(--plugin-wrapper-border);
-    }
-
-    .frequency-title {
-        margin: 0 0 0.25rem 0;
-        font-size: var(--font-size-l);
-        font-weight: 600;
-        color: var(--plugin-header-title);
-    }
-
-    .frequency-subtitle {
-        margin: 0;
-        font-size: var(--font-size-s);
-        color: var(--plugin-header-subtitle);
-    }
 
     /* ---- Content Layout ---- */
 

@@ -89,7 +89,7 @@
 
     function buildUI(mode, message, showIntercept, showInterceptKey) {
         const wrapper = document.createElement('div')
-        wrapper.className = 'exchange-wrapper'
+        wrapper.className = 'plugin-wrapper exchange-wrapper'
 
         const isSymmetric = mode === 'symmetric'
         const titleText = isSymmetric ? 'Symmetric Encryption (AES)' : 'Asymmetric Encryption (RSA)'

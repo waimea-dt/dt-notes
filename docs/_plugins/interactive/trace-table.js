@@ -1621,7 +1621,7 @@
     function renderTraceTable(container, originalLines, variableOrder, tableRows, options = {}) {
         const adapter = options.adapter || getLanguageAdapter(options.sourceLanguage)
         const wrapper = document.createElement('div')
-        wrapper.className = 'trace-table-wrapper'
+        wrapper.className = 'plugin-wrapper trace-table-wrapper'
         if (options.hideUntilRun) {
             wrapper.classList.add(TRACE_TABLE_CONFIG.cssClasses.hideUntilRun)
         }
@@ -1630,13 +1630,13 @@
         }
 
         const header = document.createElement('div')
-        header.className = 'trace-table-header'
+        header.className = 'plugin-header trace-table-header'
         const headerConfig = options.headerConfig || { show: true, title: null, subtitle: null }
         if (headerConfig.show) {
             const titleText = headerConfig.title ?? TRACE_TABLE_CONFIG.uiText.title
             const subtitleText = headerConfig.subtitle !== null ? headerConfig.subtitle : TRACE_TABLE_CONFIG.uiText.subtitle
-            const subtitleHtml = subtitleText ? `<p class="trace-table-subtitle">${escapeHtml(subtitleText)}</p>` : ''
-            header.innerHTML = `<h3 class="trace-table-title">${escapeHtml(titleText)}</h3>${subtitleHtml}`
+            const subtitleHtml = subtitleText ? `<p class="plugin-subtitle trace-table-subtitle">${escapeHtml(subtitleText)}</p>` : ''
+            header.innerHTML = `<h3 class="plugin-title trace-table-title">${escapeHtml(titleText)}</h3>${subtitleHtml}`
             wrapper.appendChild(header)
         }
 

@@ -22,28 +22,17 @@
 
 
     .primm-wrapper {
-        background-color: var(--plugin-wrapper-bg);
-        border: 1px solid var(--plugin-wrapper-border);
-        border-radius: var(--plugin-wrapper-radius);
-        overflow: hidden;
         box-shadow: var(--plugin-wrapper-shadow);
     }
 
     .primm-header {
-        padding: var(--space-m);
-        background-color: var(--plugin-header-bg);
-        border-bottom: 1px solid var(--plugin-wrapper-border);
 
         .primm-title {
             margin: 0;
-            font-size: var(--font-size-l);
-            font-weight: 600;
-            color: var(--plugin-header-title);
         }
 
         .primm-subtitle {
-            margin: 0;
-            color: var(--plugin-header-subtitle);
+            font-size: inherit;
         }
     }
 

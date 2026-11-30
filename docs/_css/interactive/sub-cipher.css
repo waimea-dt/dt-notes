@@ -2,8 +2,8 @@
  * Interactive substitution cipher visualizer
  *
  * Scope:    .markdown-section sub-cipher, .sub-cipher-wrapper
- * Vars:     --sub-cipher-accent, --sub-cipher-secondary, --sub-cipher-bg,
- *           --sub-cipher-bg-header, --sub-cipher-bg-textarea, … (23 in all)
+ * Vars:     --sub-cipher-accent, --sub-cipher-secondary, --sub-cipher-bg-textarea,
+ *           --sub-cipher-border, … (19 in all)
  * Gotchas:  1× !important is needed: the page changes without it
  */
 
@@ -12,13 +12,9 @@
     --sub-cipher-accent: var(--theme-color);
     --sub-cipher-secondary: var(--palette-color-1);
 
-    --sub-cipher-bg: var(--color-mono-1);
-    --sub-cipher-bg-header: var(--color-mono-2);
     --sub-cipher-bg-textarea: var(--color-mono-0);
     --sub-cipher-border: var(--color-mono-3);
 
-    --sub-cipher-title-color: var(--theme-color);
-    --sub-cipher-subtitle-color: var(--color-mono-6);
     --sub-cipher-label-color: var(--color-text);
     --sub-cipher-muted: var(--color-mono-6);
 
@@ -46,16 +42,9 @@
 
 /* ---- Wrapper ---- */
 .sub-cipher-wrapper {
-    background: var(--sub-cipher-bg);
-    border: 1px solid var(--sub-cipher-border);
-    border-radius: var(--border-radius);
-    overflow: hidden;
 
     /* ---- Header ---- */
     .sub-cipher-header {
-        padding: var(--space-m);
-        background: var(--sub-cipher-bg-header);
-        border-bottom: 1px solid var(--sub-cipher-border);
         display: flex;
         flex-direction: column;
         gap: var(--space-m);
@@ -73,19 +62,10 @@
 
             .sub-cipher-title {
                 margin: 0;
-                font-size: var(--font-size-l);
-                font-weight: 600;
-                color: var(--sub-cipher-title-color);
 
                 .sub-cipher-title-decrypt {
                     color: var(--sub-cipher-highlight-color);
                 }
-            }
-
-            .sub-cipher-subtitle {
-                margin: 0;
-                font-size: var(--font-size-s);
-                color: var(--sub-cipher-subtitle-color);
             }
         }
 

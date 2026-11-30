@@ -39,33 +39,7 @@
 
     /* ---- Wrapper ---- */
 
-    .tsp-wrapper {
-        background: var(--plugin-wrapper-bg);
-        border: 1px solid var(--plugin-wrapper-border);
-        border-radius: var(--border-radius);
-        overflow: hidden;
-    }
-
     /* ---- Header ---- */
-
-    .tsp-header {
-        padding: var(--space-m);
-        background: var(--plugin-header-bg);
-        border-bottom: 1px solid var(--plugin-wrapper-border);
-    }
-
-    .tsp-title {
-        margin: 0 0 0.25rem 0;
-        font-size: var(--font-size-l);
-        font-weight: 600;
-        color: var(--plugin-header-title);
-    }
-
-    .tsp-subtitle {
-        margin: 0;
-        font-size: var(--font-size-s);
-        color: var(--plugin-header-subtitle);
-    }
 
     /* ---- Content ---- */
 
@@ -206,9 +180,7 @@
 
     .tsp-stats {
         grid-area: stats;
-        display: grid;
         grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: var(--space-xs);
 
         @container (min-width: 500px) {
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -220,27 +192,17 @@
 
         .tsp-stat {
             padding: var(--space-xs);
-            background: var(--tsp-bg-stat);
-            border: 1px solid var(--plugin-wrapper-border);
-            border-radius: var(--border-radius-xs);
             text-align: center;
-            display: flex;
             flex-direction: column;
             justify-content: center;
+            gap: 0;
         }
 
         .tsp-stat-label {
-            font-size: var(--font-size-xs);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--tsp-muted);
             margin-bottom: 0.25rem;
         }
 
         .tsp-stat-value {
-            font-size: var(--font-size-l);
-            font-weight: 600;
-            color: var(--tsp-value-color);
             font-variant-numeric: tabular-nums;
         }
     }
@@ -384,11 +346,7 @@
         }
 
         .tsp-comparison-label {
-            font-size: var(--font-size-xs);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--tsp-muted);
-            margin-bottom: 0.25rem;
+            margin-bottom: var(--space-xxs);
         }
 
         .tsp-comparison-distance {

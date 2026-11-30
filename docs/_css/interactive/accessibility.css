@@ -2,14 +2,12 @@
  * Accessibility teaching widgets: screen-reader, low-vision, colour-blind, motor-impairment and contrast modes
  *
  * Scope:    .markdown-section accessibility
- * Vars:     --accessibility-bg, --accessibility-bg-header, --accessibility-bg-panel,
- *           --accessibility-border, --accessibility-border-high, … (14 in all)
+ * Vars:     --accessibility-bg-panel, --accessibility-border, --accessibility-border-high,
+ *           --accessibility-subtitle, … (12 in all)
  * Gotchas:  some colours are a deliberately fixed look (named vars, not themed)
  */
 
 .markdown-section accessibility {
-    --accessibility-bg: var(--color-mono-1);
-    --accessibility-bg-header: var(--color-mono-2);
     --accessibility-bg-panel: var(--color-mono-0);
     --accessibility-border: var(--color-mono-3);
     --accessibility-border-high: var(--color-mono-6);
@@ -34,28 +32,7 @@
     container-type: inline-size;
 
     .accessibility-wrapper {
-        background-color: var(--accessibility-bg);
-        border: 1px solid var(--accessibility-border);
-        border-radius: var(--border-radius);
-        overflow: hidden;
         box-shadow: var(--box-shadow-small);
-    }
-
-    .accessibility-header {
-        padding: var(--space-m);
-        background-color: var(--accessibility-bg-header);
-        border-bottom: 1px solid var(--accessibility-border);
-
-        .accessibility-title {
-            margin: 0 0 var(--space-xs) 0;
-                font-size: var(--font-size-l);
-        }
-
-        .accessibility-subtitle {
-            margin: 0;
-            font-size: var(--font-size-s);
-            color: var(--accessibility-subtitle);
-        }
     }
 
     .accessibility-layout {
