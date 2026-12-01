@@ -123,7 +123,7 @@ figure.speech {
         align-items: flex-end;
 
         figcaption {
-            margin: 0 0 3em 0.75em;
+            margin: 0 0 2em 0.75em;
             order: 3;
 
             &::before {
@@ -154,7 +154,7 @@ figure.speech {
         align-items: flex-end;
 
         figcaption {
-            margin: 0 0 3em 0.75em;
+            margin: 0 0 2em 0.75em;
             order: 3;
 
             &::before {
