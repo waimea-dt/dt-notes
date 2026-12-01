@@ -8,9 +8,8 @@
  *     Menu list. Reordering a sidebar reassigns the colours: there is no list to keep up to date.
  *
  * Sets on <body>:  --topic-color (the topic's colour), --topic-shade (the sub-topic's shade),
- *                  --topic-ink (text / icons on either), and as CSS strings for content:
- *                  --topic-name (the topic's menu label) and --topic-section (the sub-topic's,
- *                  else the topic's).
+ *                  --topic-ink (text / icons on either), and --topic-section: the sub-topic's
+ *                  menu label, else the topic's, as a CSS string for content.
  * Sets on links:   --topic-color and --topic-ink on each sidebar / content link to a topic's root
  *                  folder (#/cs/), so lists of topics can show each one in its own colour. Links to
  *                  a topic in the menu also get the class topic-link.
@@ -25,13 +24,10 @@
 
     const folders = path => path.split('/').filter(Boolean)
 
-    // A menu label's text, without its icon or markdown emphasis
-    const plainText = label => label.replace(/<[^>]*>/g, '').replace(/[*_]/g, '').trim()
-
     // { cs: { slot: 2, name: 'Computer Science' }, ... }: each topic folder, in root menu order
     async function topicsByFolder() {
         const menu = await fetchSidebarMenu()
-        return new Map(menu.map((item, i) => [folders(item.path)[0], { slot: i + 1, name: plainText(item.label) }]))
+        return new Map(menu.map((item, i) => [folders(item.path)[0], { slot: i + 1, name: item.text }]))
     }
 
     // A sub-topic's name and hue shift: n sub-topics spread evenly across ±SHADE_SPREAD
@@ -40,7 +36,7 @@
         const index = menu.findIndex(item => folders(item.path)[1]?.replace(/\.md$/, '') === subtopic)
         if (index < 0) return { shift: 0 }
         const shift = menu.length < 2 ? 0 : -SHADE_SPREAD + (2 * SHADE_SPREAD * index) / (menu.length - 1)
-        return { shift, name: plainText(menu[index].label) }
+        return { shift, name: menu[index].text }
     }
 
     // The slot's colour, and the text colour that reads on it (most slots share --topic-fill-ink)
@@ -58,7 +54,6 @@
     function colourPage(topic, subtopic) {
         paint(document.body, topic?.slot)
         document.body.style.setProperty('--topic-shade', `oklch(from var(--topic-color) l c calc(h + ${subtopic.shift}))`)
-        setText('--topic-name', topic?.name)
         setText('--topic-section', subtopic.name ?? topic?.name)
     }
 
