@@ -121,7 +121,7 @@
 
         &.is-sticking {
             width: calc(100% + 10rem);
-            padding: var(--space-xxs) 5rem var(--space-xs);
+            padding: var(--space-xxs) calc(2.5 * var(--space-xl)) var(--space-xs);
             margin-inline: -5rem;
             border-radius: 0;
 
@@ -194,7 +194,7 @@
                 background-color: var(--quiz-answer-back-color);
                 border-radius: calc(var(--border-radius) * 0.5);
                 box-shadow: var(--box-shadow-small);
-                padding: 0.5em 2.5em 0.5em 2em;
+                padding: var(--space-xs) var(--space-xl);
                 margin: 0;
                 transition: all 150ms;
                 position: relative;
@@ -306,7 +306,7 @@
         /* --- FEEDBACK --- */
         .feedback {
             padding: 0;
-            margin: 0.5rem 0 0;
+            margin: var(--space-xs) 0 0;
             list-style: none;
             display: none;
 
@@ -318,7 +318,7 @@
                 border: var(--quiz-border-width) solid var(--quiz-border-color);
                 background-color: var(--quiz-answer-back-color);
                 border-radius: calc(var(--border-radius) * 0.5);
-                padding: 1em;
+                padding: var(--space-m);
                 margin: 0;
                 position: relative;
                 z-index: 2;

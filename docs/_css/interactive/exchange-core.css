@@ -422,7 +422,7 @@
         white-space: nowrap;
 
         &::before {
-            font-size: 1.3em;
+            font-size: var(--font-size-l);
             line-height: 1;
         }
 

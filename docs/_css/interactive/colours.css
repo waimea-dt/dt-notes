@@ -157,7 +157,7 @@
                     min-width: 0;
                     max-width: 10ch;
                     margin-right: auto;
-                    padding: var(--space-xs) var(--space-xs);
+                    padding: var(--space-xs);
                     border: none;
                     background: transparent;
                     color: var(--cp-label-color);
@@ -492,7 +492,7 @@
                     font-weight: 800;
 
                     @container (min-width: 500px) {
-                        font-size: 2.5rem;
+                        font-size: var(--font-size-xxl);
                     }
                 }
 

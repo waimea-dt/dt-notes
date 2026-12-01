@@ -84,7 +84,7 @@
 
                 .erd-editor-label {
                     padding: var(--space-xs) var(--space-m);
-                    font-size: 0.85rem;
+                    font-size: var(--font-size-s);
                     font-weight: 600;
                     color: var(--erd-label-color);
                     text-transform: uppercase;
@@ -106,7 +106,7 @@
 
                 .erd-diagram-label {
                     padding: var(--space-xs) var(--space-m);
-                    font-size: 0.85rem;
+                    font-size: var(--font-size-s);
                     font-weight: 600;
                     color: var(--erd-label-color);
                     text-transform: uppercase;
@@ -125,9 +125,9 @@
 
                     .erd-empty {
                         color: var(--erd-muted);
-                        font-size: 0.9rem;
+                        font-size: var(--font-size-s);
                         text-align: center;
-                        padding: 2rem;
+                        padding: var(--space-xl);
                     }
                 }
             }
@@ -188,7 +188,7 @@
 
     .erd-table-name {
         fill: var(--erd-table-header-text);
-        font-size: 20px;
+        font-size: 20px;   /* SVG units: table boxes are sized around it */
         font-weight: 700;
         letter-spacing: 0.02em;
     }
@@ -205,18 +205,18 @@
     }
 
     .erd-field-icon {
-        font-size: 16px;
+        font-size: 16px;   /* SVG units: table boxes are sized around it */
     }
 
     .erd-field-name {
         fill: var(--erd-field-color);
-        font-size: 18px;
+        font-size: 18px;   /* SVG units: table boxes are sized around it */
         font-weight: 500;
     }
 
     .erd-field-type {
         fill: var(--erd-type-color);
-        font-size: 14px;
+        font-size: 14px;   /* SVG units: table boxes are sized around it */
         font-weight: 400;
         /* font-style: italic; */
     }

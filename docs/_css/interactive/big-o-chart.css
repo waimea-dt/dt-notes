@@ -110,7 +110,7 @@
                     font-family:  var(--bigo-chart-font-mono);
                     font-size:    var(--font-size-s);
                     color:        var(--bigo-chart-label-color);
-                    margin-left:  0.25em;
+                    margin-left:  var(--space-xxs);
                     min-width:    3.5ch;
                     text-align:   right;
                     flex: 1;
@@ -121,7 +121,7 @@
         .bigo-controls {
             display:     flex;
             align-items: center;
-            gap:         0.6em;
+            gap:         var(--space-xs);
 
             .bigo-ctrl-label {
                 font-size:    var(--font-size-s);

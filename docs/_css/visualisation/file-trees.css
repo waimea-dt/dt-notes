@@ -44,7 +44,7 @@
         list-style: none;
         line-height: 1;
         margin-bottom: 0;
-        padding: 0.1em 0;
+        padding: var(--space-xxxs) 0;
         position: relative;
         margin-left: var(--space-m);
         transition: color 200ms, opacity 200ms;
@@ -79,7 +79,7 @@
             width: var(--file-tree-icon-size);
             height: var(--file-tree-icon-size);
             vertical-align: bottom;
-            margin-right: 0.5em;
+            margin-right: var(--space-xs);
             display: inline-block;
             background-color: currentColor;
             mask-size: contain;
@@ -92,9 +92,9 @@
         &.focus {
             outline: var(--file-tree-focus-width) solid var(--file-tree-focus-color);
             outline-offset: 0;
-            padding: 0.2em 0.45em 0.3em;
+            padding: var(--space-xxs) var(--space-xs) var(--space-xxs);
             border-radius: var(--border-radius);
-            margin-left: calc(var(--space-m) - 0.45em);
+            margin-left: var(--space-xs);
             position: relative;
             z-index: 1;
 
@@ -114,7 +114,7 @@
         & .comment {
             color: var(--file-tree-comment-color);
             font-style: italic;
-            font-size: 0.9em;
+            font-size: var(--font-size-s);
             font-weight: 300;
             margin-left: var(--file-tree-comment-gap);
             position: relative;
@@ -136,8 +136,8 @@
     & .file-tree-folder {
         position: relative;
         margin: 0;
-        padding-top: 0.2em;
-        padding-left: 0.7em;
+        padding-top: var(--space-xxs);
+        padding-left: var(--space-s);
 
         /* CONNECTING LINES */
 

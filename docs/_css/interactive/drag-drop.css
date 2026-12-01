@@ -301,14 +301,14 @@
             grid-area: feedback;
             margin: 0;
             min-height: 1.2rem;
-            font-size: 1rem;
+            font-size: var(--font-size-m);
             line-height: 1.2;
             font-weight: 500;
             align-self: center;
             color: var(--drag-drop-feedback);
 
             &[data-result="correct"] {
-                font-size: 1.2rem;
+                font-size: var(--font-size-l);
                 color: var(--drag-drop-feedback-correct);
             }
 

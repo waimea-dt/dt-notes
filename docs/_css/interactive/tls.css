@@ -42,7 +42,7 @@
         font-size: var(--font-size-xs);
         letter-spacing: 0.05em;
         background: var(--tls-code-bg);
-        padding: 0.1em 0.32em;
+        padding: var(--space-xxxs) var(--space-xxs);
         border-radius: var(--border-radius-xs);
         line-height: 1.3;
     }

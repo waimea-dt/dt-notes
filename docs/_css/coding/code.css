@@ -105,7 +105,7 @@
 
 .markdown-section code[class*="language-"] {
     border-radius: var(--border-radius);
-    padding: 0.1em 0.3em 0.2em;
+    padding: 0.1em 0.3em 0.2em;   /* inline code: scales with the text */
 }
 
 :is(.markdown-section pre[data-lang]) > code {
@@ -117,9 +117,9 @@
    so it never reaches code inside <pre> and any plugin selector beats it without !important. */
 .markdown-section :where(:not(pre)) > code,
 .markdown-section :not(pre) > code[class*="language-"] {
-    padding: 0.1em 0.3em 0.15em;
+    padding: 0.1em 0.3em 0.15em;   /* inline code: scales with the text */
     border: 1px solid var(--code-border-color);
-    border-radius: 0.3em;
+    border-radius: 0.3em;   /* inline code: scales with the text */
 }
 
 /* Remove ligatures for clarity */

@@ -134,7 +134,7 @@
                     line-height: var(--code-line-height);
                     width: max-content;
                     min-width: 100%;
-                    padding-left: 4em;
+                    padding-left: 4em;   /* line-number gutter, in code ems */
 
                     &.python-test-hit {
                         background: var(--python-test-coverage-hit-bg);
@@ -152,7 +152,7 @@
                         align-items: center;
                         justify-content: space-between;
                         min-width: 3.5em;
-                        padding: 0 0.5em;
+                        padding: 0 var(--space-xs);
                         background: var(--python-test-gutter-bg);
                         border-right: 1px solid var(--code-color-dark);
                         flex-shrink: 0;
@@ -178,7 +178,7 @@
                         color: var(--code-color-muted);
                         min-width: 1.5em;
                         text-align: right;
-                        margin-right: 0.5em;
+                        margin-right: var(--space-xs);
                     }
 
                     .python-test-gutter-marker {
@@ -202,13 +202,13 @@
 
                     .python-test-boundary-indicator {
                         color: var(--color-important);
-                        font-size: 0.7em;
+                        font-size: var(--font-size-xs);
                         opacity: 0.8;
                     }
 
                     .python-test-code {
                         flex: 1;
-                        padding-left: 0.5em;
+                        padding-left: var(--space-xs);
                         white-space: pre;
                     }
                 }
@@ -266,7 +266,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 0.25em;
+            gap: var(--space-xxs);
 
             .python-test-stat-label {
                 font-size: var(--font-size-xs);
@@ -276,13 +276,13 @@
             }
 
             .python-test-stat-percentage {
-                font-size: 1.5em;
+                font-size: var(--font-size-xl);
                 font-weight: 600;
                 font-family: var(--font-family-mono);
             }
 
             .python-test-stat-fraction {
-                font-size: 1em;
+                font-size: var(--font-size-m);
                 font-weight: 500;
                 font-family: var(--font-family-mono);
                 opacity: 0.8;
@@ -359,7 +359,7 @@
         .python-test-list {
             li {
                 code {
-                    padding: 0.1em 0.3em 0.2em;
+                    padding: 0.1em 0.3em 0.2em;   /* inline code: scales with the text */
                 }
 
                 .test-content {
@@ -479,7 +479,7 @@
                 padding: var(--python-test-padding-message);
                 border-radius: var(--python-test-border-radius-sm);
                 font-family: var(--font-family-mono);
-                font-size: 0.95em;
+                font-size: var(--font-size-s);
                 color: var(--color-text);
             }
         }

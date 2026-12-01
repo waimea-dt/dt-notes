@@ -107,7 +107,7 @@
     .CodeMirror-guttermarker-subtle { color: var(--code-color-normal); }
 
     .CodeMirror-linenumber {
-        padding-right: 6px;
+        padding-right: var(--space-xxs);
         color: var(--code-color-muted);
         text-align: right;
     }
@@ -115,7 +115,7 @@
     /* Lint markers in the gutter and the code */
     .ERRORgutter,
     .WARNINGgutter {
-        margin-top: 0.4em;
+        margin-top: var(--space-xs);
         border-radius: 50%;
         cursor: help;
     }
@@ -128,10 +128,10 @@
 
     /* Code lines */
     .CodeMirror-lines {
-        padding: 0 0 0.1em;
+        padding: 0 0 var(--space-xxxs);
 
         &:last-of-type {
-            padding-bottom: 0.5em;
+            padding-bottom: var(--space-xs);
         }
     }
 

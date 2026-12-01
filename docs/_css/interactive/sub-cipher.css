@@ -238,7 +238,7 @@
                 background-color: var(--sub-cipher-chart-bg);
 
                 @container (min-width: 768px) {
-                    margin-top: 1.6rem;
+                    margin-top: var(--space-l);
                 }
 
                 .sub-cipher-frequency-title {
@@ -282,12 +282,12 @@
 
                 &::-webkit-scrollbar-track {
                     background: var(--color-mono-4);
-                    border-radius: 3px;
+                    border-radius: var(--border-radius-xs);
                 }
 
                 &::-webkit-scrollbar-thumb {
                     background: var(--color-mono-2);
-                    border-radius: 3px;
+                    border-radius: var(--border-radius-xs);
 
                     &:hover {
                         background: var(--color-mono-1);
@@ -324,7 +324,7 @@
 
                             .sub-cipher-grid-keystream-char {
                                 display: inline-block;
-                                padding: 0.2rem var(--space-xs);
+                                padding: var(--space-xxs) var(--space-xs);
                                 background: var(--color-mono-0);
                                 border-radius: var(--border-radius-xs);
                                 font-family: var(--font-family-mono);
@@ -353,7 +353,7 @@
 
                     .sub-cipher-grid-row {
                         display: flex;
-                        gap: min(1%, 0.15rem);
+                        gap: min(1%, 0.15rem);   /* responsive: tightens with many cells */
                         align-items: center;
 
                         &.sub-cipher-grid-row-header {
@@ -396,7 +396,7 @@
                         .sub-cipher-grid-cell {
                             flex: 1;
                             height: 2rem;
-                            padding: 0.1em;
+                            padding: var(--space-xxxs);
                             display: flex;
                             align-items: center;
                             justify-content: center;
@@ -425,7 +425,7 @@
                                 /* Always wins over row-swapped colour overrides */
                                 color: var(--sub-cipher-grid-a-color) !important;   /* needed: the page changes without it (checked) */
                                 font-weight: 700;
-                                font-size: 1.05em;
+                                font-size: var(--font-size-m);
                             }
 
                             @container (max-width: 600px) {

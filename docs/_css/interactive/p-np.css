@@ -54,7 +54,7 @@
         transition: opacity 0.15s ease, transform 0.15s ease;
 
         p {
-            margin: 0.35rem 0 0 0;
+            margin: var(--space-xxs) 0 0 0;
         }
 
         strong {
@@ -76,7 +76,7 @@
     }
 
     .pnp-marker-class {
-        margin-top: 0.3rem;
+        margin-top: var(--space-xxs);
         font-size: var(--font-size-xs);
 
         strong {
@@ -112,7 +112,7 @@
             .pnp-legend-color {
                 width: 24px;
                 height: 24px;
-                margin-top: 0.2em;
+                margin-top: var(--space-xxs);
                 border-radius: 50%;
                 border: 2px solid currentColor;
                 flex-shrink: 0;

@@ -41,7 +41,7 @@
     .ds-header-badge {
         display: flex;
         align-items: center;
-        gap: 0.4em;
+        gap: var(--space-xs);
         flex-wrap: wrap;
     }
 
@@ -62,7 +62,7 @@
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.05em;
-        padding: 0.2em 0.55em;
+        padding: var(--space-xxs) var(--space-xs);
         border-radius: 99px;
         background: var(--ds-tamper-bg);
         border: 1px solid var(--ds-tamper-color);
@@ -75,11 +75,11 @@
         font-family: var(--exchange-font-mono);
         font-size: var(--font-size-xs);
         color: var(--exchange-text-secondary);
-        padding: 0.2em 0.4em;
+        padding: var(--space-xxs) var(--space-xs);
         background: color-mix(in srgb, var(--ds-func-color), transparent 93%);
         border-left: 2px solid var(--ds-func-color);
         border-radius: 0 var(--border-radius-xs) var(--border-radius-xs) 0;
-        margin: 0.3em 0 0.15em;
+        margin: var(--space-xxs) 0 var(--space-xxxs);
         line-height: 1.5;
     }
 
@@ -95,7 +95,7 @@
         font-size: var(--font-size-xs);
         letter-spacing: 0.06em;
         background: var(--ds-hash-bg);
-        padding: 0.1em 0.35em;
+        padding: var(--space-xxxs) var(--space-xxs);
         border-radius: var(--border-radius-xs);
     }
 
@@ -104,7 +104,7 @@
         font-size: var(--font-size-xs);
         letter-spacing: 0.06em;
         background: var(--ds-key-bg);
-        padding: 0.1em 0.35em;
+        padding: var(--space-xxxs) var(--space-xxs);
         border-radius: var(--border-radius-xs);
     }
 
@@ -112,7 +112,7 @@
         font-family: var(--exchange-font-mono);
         font-size: var(--font-size-s);
         background: var(--ds-content-bg);
-        padding: 0.1em 0.35em;
+        padding: var(--space-xxxs) var(--space-xxs);
         border-radius: var(--border-radius-xs);
     }
 
@@ -125,7 +125,7 @@
     /* ==================== Public key second row ==================== */
 
     .ds-pubkey-row {
-        margin-top: 0.4em;
+        margin-top: var(--space-xs);
     }
 
     /* ==================== Compare label ==================== */
@@ -133,9 +133,9 @@
     .ds-compare-label {
         font-family: var(--exchange-font-mono);
         font-size: var(--font-size-xs);
-        padding: 0.25em 0.5em;
+        padding: var(--space-xxs) var(--space-xs);
         border-radius: var(--border-radius-xs);
-        margin-bottom: 0.4em;
+        margin-bottom: var(--space-xs);
         line-height: 1.5;
 
         &.ds-compare-match {

@@ -106,12 +106,12 @@
         border-radius: var(--border-radius);
         display: flex;
         /* flex-direction: column; */
-        gap: 0.5rem;
+        gap: var(--space-xs);
         align-items: center;
     }
 
     .frequency-stat-label {
-        font-size: 0.75rem;
+        font-size: var(--font-size-xs);
         text-transform: uppercase;
         letter-spacing: 0.5px;
         color: var(--frequency-muted);
@@ -156,7 +156,7 @@
         display: flex;
         flex-direction: row;
         align-items: flex-end;
-        gap: min(1%, 0.35rem);
+        gap: min(1%, 0.35rem);   /* responsive: tightens with many bars */
         flex: 1;
         min-height: 0;
         width: 100%;
@@ -169,12 +169,12 @@
 
         &::-webkit-scrollbar-track {
             background: var(--frequency-bar-track);
-            border-radius: 4px;
+            border-radius: var(--border-radius-xs);
         }
 
         &::-webkit-scrollbar-thumb {
             background: var(--frequency-bar-inactive);
-            border-radius: 4px;
+            border-radius: var(--border-radius-xs);
 
             &:hover {
                 background: var(--frequency-bar-count-color);
@@ -190,7 +190,7 @@
             justify-content: flex-end;
             flex: 1;
             height: 100%;
-            gap: 0.25rem;
+            gap: var(--space-xxs);
             opacity: 0.4;
             transition: opacity 0.2s;
 
@@ -211,14 +211,14 @@
                 align-items: stretch;
                 position: relative;
                 min-height: 0;
-                padding-top: 1.5rem;
+                padding-top: var(--space-l);
                 background: var(--frequency-bar-track);
                 border-radius: var(--border-radius);
                 order: 1;
 
                 .frequency-bar-count {
                     font-family: var(--font-family-mono);
-                    font-size: 0.6rem;
+                    font-size: var(--font-size-xxs);
                     font-weight: 600;
                     text-align: center;
                     position: absolute;
@@ -240,7 +240,7 @@
 
             .frequency-bar-label {
                 font-family: var(--font-family-mono);
-                font-size: 0.8rem;
+                font-size: var(--font-size-xs);
                 font-weight: 600;
                 color: var(--frequency-bar-label-color);
                 text-align: center;
@@ -255,11 +255,11 @@
     @media (max-width: 500px) {
         .frequency-bars .frequency-bar-container {
             .frequency-bar-label {
-                font-size: 0.7rem;
+                font-size: var(--font-size-xs);
             }
 
             .frequency-bar-track .frequency-bar-count {
-                font-size: 0.65rem;
+                font-size: var(--font-size-xxs);
             }
         }
     }

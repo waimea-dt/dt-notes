@@ -112,14 +112,14 @@ html.slides-receiver {
             display: flex !important;   /* beats reveal.js's own styles */
             flex-direction: column;
             height: 100%;
-            padding: 1em;
-            gap: 1em;
+            padding: var(--space-m);
+            gap: var(--space-m);
             justify-content: center;
 
             > .fragment {
                 display: flex !important;   /* beats reveal.js's own styles */
                 flex-direction: column;
-                gap: 1em;
+                gap: var(--space-m);
                 justify-content: center;
             }
 
@@ -167,14 +167,14 @@ html.slides-receiver {
                 display: grid;
                 grid-template-columns: var(--cols, repeat(auto-fit, minmax(0, 1fr)));
                 grid-template-rows: minmax(0, 1fr);
-                gap: 1em;
+                gap: var(--space-m);
 
                 > div {
                     min-width: 0;
                     min-height: 0;
                     display: flex;
                     flex-direction: column;
-                    gap: 1em;
+                    gap: var(--space-m);
                     justify-content: center;
                     align-items: center;
 
@@ -226,7 +226,7 @@ html.slides-receiver {
             background-color: var(--code-bg-color);
 
             code[class*="language-"] {
-                padding: 1em;
+                padding: var(--space-m);
                 overflow: visible;
                 max-height: 500px;
             }

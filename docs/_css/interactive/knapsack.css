@@ -98,7 +98,7 @@
             justify-content: space-between;
             align-items: center;
             font-size: var(--font-size-s);
-            margin-bottom: 0.35rem;
+            margin-bottom: var(--space-xxs);
 
             span:first-child {
                 font-weight: 600;
@@ -116,7 +116,7 @@
             display: flex;
             height: 3.5rem;
             border: 2px solid var(--knapsack-track-border);
-            border-radius: 0.5rem;
+            border-radius: var(--border-radius);
             overflow: hidden;
             background: color-mix(in srgb, var(--knapsack-bg-stat), transparent 50%);
             position: relative;
@@ -224,7 +224,7 @@
 
     .knapsack-item-tile {
         height: 3.5rem;
-        border-radius: 0.4rem;
+        border-radius: var(--border-radius-s);
         display: flex;
         flex-direction: row;
         align-items: center;
@@ -296,8 +296,8 @@
             color: var(--color-on-fill);
             font-size: var(--font-size-xxs);
             font-weight: 600;
-            padding: 0.15rem 0.35rem;
-            border-radius: 0.3rem;
+            padding: var(--space-xxxs) var(--space-xxs);
+            border-radius: var(--border-radius-xs);
             line-height: 1;
             box-shadow: var(--box-shadow-small);
         }
@@ -326,7 +326,7 @@
             font-size: var(--font-size-m);
             font-weight: 600;
             color: var(--knapsack-label-color);
-            margin-bottom: 0.75rem;
+            margin-bottom: var(--space-s);
         }
 
         .knapsack-comparison-item {
@@ -360,7 +360,7 @@
             font-size: var(--font-size-m);
             font-weight: 600;
             color: var(--knapsack-value-color);
-            margin-bottom: 0.25rem;
+            margin-bottom: var(--space-xxs);
         }
 
         .knapsack-comparison-time {

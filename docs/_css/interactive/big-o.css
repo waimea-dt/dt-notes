@@ -130,7 +130,7 @@
         user-select: none;
         transition: all 120ms;
         display: flex;
-        gap: 1em;
+        gap: var(--space-m);
         color: var(--color-text);
 
         &:hover {
@@ -170,7 +170,7 @@
         &[title]::before {
             content: "";
             color: var(--bigo-note-color);
-            margin-right: 0.2em;
+            margin-right: var(--space-xxs);
             display: inline-block;
             width: 0.8em;
             height: 0.8em;
@@ -312,7 +312,7 @@
 
         .exponent {
             sup {
-                font-size: 0.8em;
+                font-size: var(--font-size-xs);
                 font-weight: bold;
             }
         }

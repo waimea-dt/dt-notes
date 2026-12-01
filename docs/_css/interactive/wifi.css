@@ -36,8 +36,8 @@
     .wifi-network-info {
         display: flex;
         align-items: center;
-        gap: 0.4em;
-        padding: 0.35em 0.75em;
+        gap: var(--space-xs);
+        padding: var(--space-xxs) var(--space-s);
         background: color-mix(in srgb, var(--exchange-accent-shared), var(--exchange-step-bg) 88%);
         border: 1px solid var(--exchange-accent-shared);
         border-radius: var(--border-radius);
@@ -60,7 +60,7 @@
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.06em;
-        padding: 0.15em 0.5em;
+        padding: var(--space-xxxs) var(--space-xs);
         border-radius: 99px;
         border: 1px solid;
     }
@@ -83,11 +83,11 @@
         font-family: var(--exchange-font-mono);
         font-size: var(--font-size-s);
         color: var(--exchange-text-secondary);
-        padding: 0.25em 0.4em;
+        padding: var(--space-xxs) var(--space-xs);
         background: color-mix(in srgb, var(--wifi-func-color), transparent 92%);
         border-left: 2px solid var(--wifi-func-color);
         border-radius: 0 var(--border-radius-xs) var(--border-radius-xs) 0;
-        margin-bottom: 0.35em;
+        margin-bottom: var(--space-xxs);
         line-height: 1.6;
     }
 
@@ -111,8 +111,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 0.6em;
-        padding: 0.75em 1.2em;
+        gap: var(--space-xs);
+        padding: var(--space-s) var(--space-m);
         margin-top: var(--space-m);
         background: var(--wifi-banner-bg);
         border: 2px solid var(--wifi-banner-border);
@@ -139,8 +139,8 @@
         &.exchange-show {
             max-height: 6em;
             opacity: 1;
-            padding-top: 0.75em;
-            padding-bottom: 0.75em;
+            padding-top: var(--space-s);
+            padding-bottom: var(--space-s);
             margin-top: var(--space-m);
             border-width: 2px;
         }

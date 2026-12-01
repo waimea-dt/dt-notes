@@ -80,7 +80,7 @@
 
     .pnp-problem-name {
         margin: 0;
-        font-size: 1.3rem;
+        font-size: var(--font-size-l);
         font-weight: 600;
         color: var(--pnp-label-color);
         text-align: center;
@@ -102,7 +102,7 @@
     .pnp-problem-complexity {
         display: flex;
         gap: var(--space-m);
-        padding-top: 0.75rem;
+        padding-top: var(--space-s);
         margin-top: auto;
         border-top: 1px solid var(--plugin-wrapper-border);
 

@@ -47,7 +47,7 @@
     padding: 0;
     width: 100%;
     display: grid;
-    gap: 1em;
+    gap: var(--space-m);
     align-content: center;
     font-size: var(--flash-text-size);
     perspective: 90rem;
@@ -99,7 +99,7 @@
 
             display: flex;
             flex-direction: column;
-            gap: 1em;
+            gap: var(--space-m);
             align-items: center;
             justify-content: center;
 
@@ -154,7 +154,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 2em;
+        gap: var(--space-xl);
 
         color: var(--flash-control-color);
         font-size: var(--font-size);
@@ -165,14 +165,14 @@
 
         .card-instructions {
             color: inherit;
-            font-size: 0.8em;
+            font-size: var(--font-size-xs);
             font-style: italic;
         }
 
         .card-controls {
             display: flex;
             align-items: center;
-            gap: 1em;
+            gap: var(--space-m);
             line-height: 1;
         }
 

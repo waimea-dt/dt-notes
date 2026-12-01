@@ -131,7 +131,7 @@
                     height: 100%;
                     border-radius: 0;
                     margin: 0;
-                    padding-left: 0.5em;
+                    padding-left: var(--space-xs);
                 }
             }
 

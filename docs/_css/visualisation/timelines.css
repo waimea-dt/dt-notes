@@ -41,19 +41,19 @@
             flex-shrink: 0;
             border: var(--timeline-border-width) solid var(--timeline-marker-color);
             background-color: var(--timeline-marker-bg-color);
-            border-radius: 3em;
+            border-radius: 3em;   /* circle */
             transition: background-color 250ms, border-color 250ms;
         }
 
         .date {
             display: block;
-            font-size: 1.25em;
+            font-size: var(--font-size-l);
             color: var(--timeline-date-fg-color);
             white-space: nowrap;
         }
 
         .title {
-            font-size: 1.1em;
+            font-size: var(--font-size-m);
             line-height: 1;
             color: var(--timeline-title-fg-color);
         }
@@ -63,11 +63,11 @@
 
     dd {
         width: 100%;
-        margin: 0 0 0 calc((1.5em - var(--timeline-border-width)) / 2);
-        padding: 0.5em 0 2em 2em;
+        margin: 0 0 0 calc((1.5em - var(--timeline-border-width)) / 2);   /* centres the line under the 1.5em markers */
+        padding: var(--space-xs) 0 var(--space-xl);
 
         &:empty {
-            padding-block: 0.8em;
+            padding-block: var(--space-s);
         }
 
         &:last-child {

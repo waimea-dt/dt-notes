@@ -241,11 +241,11 @@
                         justify-content: center;
                         background: var(--plugin-panel-bg);
                         border: 2px solid var(--ar-value-color);
-                        border-radius: 3px;
+                        border-radius: var(--border-radius-xs);
                         transition: all 250ms ease-out;
                         position: relative;
                         font-family: var(--ar-font-mono);
-                        font-size: clamp(0.45rem, 1.2cqw, 0.8rem);
+                        font-size: clamp(0.45rem, 1.2cqw, 0.8rem);   /* responsive: scales with the track width */
                         font-weight: 500;
                         color: var(--ar-muted);
 
@@ -353,7 +353,7 @@
                     .ar-legend-swatch {
                         width: 1rem;
                         height: 1rem;
-                        border-radius: 3px;
+                        border-radius: var(--border-radius-xs);
                         border: 2px solid currentColor;
                         flex-shrink: 0;
                     }

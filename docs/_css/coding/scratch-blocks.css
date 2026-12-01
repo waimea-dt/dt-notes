@@ -20,7 +20,7 @@
     code.language-scratch-inline,
     pre[data-lang="scratch-inline"] {
         display: inline-block;
-        margin-inline: 0.5em;
+        margin-inline: var(--space-xs);
         line-height: 1.1;
         vertical-align: middle;
         padding: unset !important;   /* beats Docsify core's !important */

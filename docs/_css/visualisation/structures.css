@@ -83,7 +83,7 @@
     }
 
     > p:first-child + * {
-        margin-top: calc(1.333em + var(--space-m));
+        margin-top: calc(1.333em + var(--space-m));   /* clears the heading above, in its ems */
     }
 
     /* Headings - positioned absolutely at top */

@@ -60,7 +60,7 @@
 
         button {
             margin-right: var(--space-m);
-            padding-left: 30px;
+            padding-left: 30px;   /* room for the run icon */
             flex: 1;
             height: 1.3em;
             line-height: 1;

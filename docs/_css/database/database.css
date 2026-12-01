@@ -84,12 +84,12 @@
 
     &::-webkit-scrollbar-track {
         background: var(--color-mono-4);
-        border-radius: 4px;
+        border-radius: var(--border-radius-xs);
     }
 
     &::-webkit-scrollbar-thumb {
         background: var(--color-mono-2);
-        border-radius: 4px;
+        border-radius: var(--border-radius-xs);
 
         &:hover {
             background: var(--color-mono-1);
@@ -182,13 +182,13 @@ table.db-schema {
 
     th {
         font-weight: normal;
-        padding: 0.3em 0.6em;
+        padding: var(--space-xxs) var(--space-xs);
         vertical-align: middle;
         text-align: center;
 
         em {
             font-size: var(--font-size-s);
-            margin-left: 0.5em;
+            margin-left: var(--space-xs);
             color: var(--table-border-color);
             color: var(--schema-heading-text-color);
             opacity: 0.5;
@@ -197,7 +197,7 @@ table.db-schema {
     }
 
     td {
-        padding: 0.4em 0.6em;
+        padding: var(--space-xs);
         vertical-align: middle;
         white-space: nowrap;
     }
@@ -248,7 +248,7 @@ table.db-data {
     --db-focus-width: 3px;
 
     td {
-        padding: 0.2em 0.5em;
+        padding: var(--space-xxs) var(--space-xs);
         font-size: var(--font-size-s);
     }
 
@@ -496,7 +496,7 @@ table.db-schema .icon.foreign svg {
         font-size: var(--font-size-l);
         text-align: center;
         min-width: 6em;
-        padding: 1.5em 0.75em;
+        padding: var(--space-l) var(--space-s);
         background-color: var(--schema-table-color);
         box-shadow: var(--box-shadow-small);
         color: var(--schema-heading-text-color);

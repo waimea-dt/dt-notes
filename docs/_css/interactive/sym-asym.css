@@ -62,7 +62,7 @@
     .sa-operation {
         display: flex;
         flex-direction: column;
-        gap: 0.5em;
+        gap: var(--space-xs);
     }
 
     .sa-operation-formula {
@@ -80,7 +80,7 @@
         line-height: 1.1;
         display: flex;
         flex-wrap: wrap;
-        gap: 0.1em 0.25em;
+        gap: var(--space-xxxs) var(--space-xxs);
     }
 
     .sa-func {

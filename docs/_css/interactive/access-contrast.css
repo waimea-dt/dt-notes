@@ -45,7 +45,7 @@
         .access-contrast-item {
             list-style: none;
             margin: 0;
-            padding: var(--space-xxs) var(--space-xs) var(--space-xxs) var(--space-xxs);
+            padding: var(--space-xxs) var(--space-xs) var(--space-xxs);
             border: 2px solid var(--access-border);
             border-radius: var(--border-radius);
             background-color: var(--color-mono-1);
@@ -75,7 +75,7 @@
         .access-contrast-swatches {
             grid-area: swatches;
             display: flex;
-            gap: 2px;
+            gap: var(--space-xxxs);
             flex: 0 0 auto;
             position: relative;
         }

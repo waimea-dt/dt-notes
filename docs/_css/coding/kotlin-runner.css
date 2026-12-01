@@ -67,7 +67,7 @@
                 color: var(--code-control-color);
 
                 &::after {
-                    padding-left: 2.8rem;
+                    padding-left: calc(1.5 * var(--space-xl));
                     content: "Run";
                     line-height: 2;
                     color: var(--code-control-color);

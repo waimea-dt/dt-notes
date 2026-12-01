@@ -8,7 +8,8 @@
  * Vars:     --computer-text-color-norm, --computer-text-color-inv,
  *           --computer-text-color--vintage, --computer-text-color,
  *           --computer-text-inv-color
- * Gotchas:  2× !important beat Docsify core's own !important code-block rules
+ * Gotchas:  em on purpose: the screen content scales with its responsive font size
+ *           2× !important beat Docsify core's own !important code-block rules
  *            3× !important beat code.css's code-block rules
  */
 

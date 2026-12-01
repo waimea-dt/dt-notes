@@ -8,6 +8,7 @@
  *           adjustments per gate type
  * Vars:     --logic-gate-body-size, --logic-gate-line-width, --logic-gate-text-color,
  *           --logic-gate-line-color, --logic-gate-back-color, … (17 in all)
+ * Gotchas:  em on purpose: the gates scale with their responsive font size
  */
 
 .display-logic {

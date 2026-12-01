@@ -276,7 +276,7 @@
 
     /* Chevrons drawn from two rounded bars, as reveal.js's controls arrows */
     button.anim-chevron {
-        font-size: 8px;
+        font-size: 8px;   /* SVG grid units */
         inline-size: 3.6em;
         block-size: 3.6em;
 
@@ -288,7 +288,7 @@
             left: 0.55em;
             inline-size: 2.6em;
             block-size: 0.5em;
-            border-radius: 0.25em;
+            border-radius: var(--border-radius-xs);
             background-color: currentColor;
             transform-origin: 0.2em;
             transition: transform 0.15s;
@@ -307,7 +307,7 @@
             top: 0.1em;
             inline-size: 0.5em;
             block-size: 3.4em;
-            border-radius: 0.25em;
+            border-radius: var(--border-radius-xs);
             background-color: currentColor;
         }
     }
@@ -339,7 +339,7 @@
     /* Rewind: the back chevron plus a bar at its point ("skip to start"), a little smaller than
        back so the main arrows stand out */
     button.anim-rewind {
-        font-size: 6.75px;
+        font-size: 6.75px;   /* SVG grid units */
 
         &::before,
         &::after { left: 1.25em; }
@@ -379,7 +379,7 @@
             right: var(--space-xs);
             display: inline-flex;
             align-items: center;
-            gap: 0.4em;
+            gap: var(--space-xs);
             padding: var(--space-xxs) var(--space-xs);
             border: 0;
             background: transparent;
@@ -389,7 +389,7 @@
 
             &::after {
                 content: "\2715";
-                font-size: 1.3em;
+                font-size: var(--font-size-l);
             }
 
             &:hover {
@@ -478,7 +478,7 @@
 
     .anim-messages {
         margin: 0;
-        padding: var(--space-xs) var(--space-l) var(--space-xs) calc(var(--space-l) + 1em);
+        padding: var(--space-xs) var(--space-l) var(--space-xs) calc(var(--space-l) + 1em);   /* left: room for the step number */
         border-top: 1px solid var(--anim-line);
         font-size: var(--font-size-xs);
         font-family: var(--font-family-mono);
@@ -516,7 +516,7 @@
         border: 0;
         border-radius: 0;
         box-shadow: none;
-        font-size: clamp(1rem, 1.6vmin, 1.6rem);
+        font-size: clamp(1rem, 1.6vmin, 1.6rem);   /* responsive: scales with the viewport */
 
         .anim-stage {
             flex: 1;

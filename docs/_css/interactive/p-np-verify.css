@@ -40,7 +40,7 @@
     }
 
     .pnp-select {
-        padding: 0.5em 1em;
+        padding: var(--space-xs) var(--space-m);
         border: 1px solid var(--plugin-wrapper-border);
         border-radius: var(--border-radius-xs);
         background: var(--butt-bg);
@@ -71,12 +71,12 @@
             background: var(--plugin-wrapper-bg);
 
             h4 {
-                margin: 0 0 0.85rem 0;
-                font-size: 1.4rem;
+                margin: 0 0 var(--space-s) 0;
+                font-size: var(--font-size-xl);
                 color: var(--pnp-class-color, var(--pnp-label-color));
                 color: var(--pnp-label-color);
                 display: flex;
-                gap: 0.5em;
+                gap: var(--space-xs);
                 align-items: center;
 
                 svg {
@@ -86,13 +86,13 @@
             }
 
             .pnp-description {
-                margin-block: 0.75em;
+                margin-block: var(--space-s);
                 font-size: var(--font-size-s);
                 color: var(--pnp-label-color);
             }
 
             .pnp-example {
-                margin-block: 0.75em;
+                margin-block: var(--space-s);
                 font-size: var(--font-size-s);
             }
         }

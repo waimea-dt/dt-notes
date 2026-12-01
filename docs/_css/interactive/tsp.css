@@ -199,7 +199,7 @@
         }
 
         .tsp-stat-label {
-            margin-bottom: 0.25rem;
+            margin-bottom: var(--space-xxs);
         }
 
         .tsp-stat-value {
@@ -241,7 +241,7 @@
 
             &::-webkit-scrollbar-thumb {
                 background: var(--plugin-wrapper-border);
-                border-radius: 3px;
+                border-radius: var(--border-radius-xs);
 
                 &:hover {
                     background: var(--tsp-muted);
@@ -359,7 +359,7 @@
         .tsp-comparison-time {
             font-size: var(--font-size-s);
             color: var(--tsp-muted);
-            margin-top: 0.25rem;
+            margin-top: var(--space-xxs);
         }
 
         .tsp-comparison-diff {
@@ -372,7 +372,7 @@
             font-size: var(--font-size-s);
             font-weight: 700;
             color: var(--highlight-color);
-            margin-top: 0.25rem;
+            margin-top: var(--space-xxs);
         }
     }
 }

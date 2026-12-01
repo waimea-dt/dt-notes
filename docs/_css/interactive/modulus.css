@@ -77,14 +77,14 @@
     .mod-controls {
         grid-area: controls;
         display: flex;
-        gap: 2em;
+        gap: var(--space-xl);
         padding: var(--space-m);
         background: var(--mod-card-bg);
         border-bottom: 1px solid var(--mod-border-light);
 
         @media (max-width: 600px) {
             flex-direction: column;
-            gap: 1.2em;
+            gap: var(--space-m);
         }
     }
 
@@ -92,28 +92,28 @@
         flex: 1;
         display: flex;
         flex-direction: column;
-        gap: 0.6em;
+        gap: var(--space-xs);
     }
 
     .mod-control-label {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        font-size: 0.95em;
+        font-size: var(--font-size-s);
         font-weight: 600;
         color: var(--mod-text-primary);
     }
 
     .mod-control-name {
         color: var(--mod-text-secondary);
-        font-size: 0.9em;
+        font-size: var(--font-size-s);
         text-transform: uppercase;
         letter-spacing: 0.05em;
     }
 
     .mod-control-value {
         font-family: var(--mod-font-mono);
-        font-size: 1.8em;
+        font-size: var(--font-size-xxl);
         color: var(--mod-accent-dark);
         font-weight: 600;
     }
@@ -121,7 +121,7 @@
     .mod-slider {
         width: 100%;
         height: 6px;
-        border-radius: 3px;
+        border-radius: var(--border-radius-xs);
         background: var(--mod-border-light);
         outline: none;
         -webkit-appearance: none;
@@ -173,12 +173,12 @@
         background: var(--mod-card-bg);
         border-bottom: 1px solid var(--mod-border);
         text-align: center;
-        font-size: 1.05em;
+        font-size: var(--font-size-m);
         line-height: 1.2;
         color: var(--mod-text-primary);
         display: flex;
         flex-direction: column;
-        gap: 0.5rem;
+        gap: var(--space-xs);
         align-items: center;
         min-height: 6rem;
 
@@ -192,7 +192,7 @@
             color: var(--mod-accent);
             font-weight: 600;
             font-family: var(--mod-font-mono);
-            font-size: 1.2em;
+            font-size: var(--font-size-l);
 
             &.high {
                 color: var(--highlight-color);
@@ -208,7 +208,7 @@
         opacity: 0;
         overflow: hidden;
         white-space: nowrap;
-        font-size: 1.8rem;
+        font-size: var(--font-size-xxl);
 
         --mod-message-gap: 0;
 
@@ -260,7 +260,7 @@
         .mod-clock-label {
             fill: var(--mod-text-primary);
             font-family: var(--mod-font-mono);
-            font-size: 20px;
+            font-size: 20px;   /* SVG units: the clock face is laid out around it */
             font-weight: 600;
         }
 
@@ -301,7 +301,7 @@
 
     .mod-description {
         flex: 1;
-        font-size: 0.9em;
+        font-size: var(--font-size-s);
         color: var(--mod-text-secondary);
         line-height: 1.6;
     }
@@ -313,7 +313,7 @@
     /* ---- Error display ---- */
 
     .mod-error {
-        padding: 1em;
+        padding: var(--space-m);
         background: color-mix(in srgb, var(--color-attention), transparent 85%);
         border: 2px solid var(--color-attention);
         border-radius: var(--border-radius);

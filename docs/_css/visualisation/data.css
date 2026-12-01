@@ -29,7 +29,7 @@
     display: grid;
     grid-template-columns: min-content;
     align-items: center;
-    gap: 1em;
+    gap: var(--space-m);
     margin: var(--margin-block) auto;
     width: fit-content;
 
@@ -43,7 +43,7 @@
     /* Info headings */
 
     .number-info {
-        font-size: 0.7em;
+        font-size: var(--font-size-xs);
         font-weight: normal;
         font-style: normal;
         white-space: nowrap;
@@ -57,7 +57,7 @@
         @container (min-width: 40ch) {
             &,
             &:first-child {
-                margin-top: 1em;
+                margin-top: var(--space-m);
                 text-align: right;
             }
 
@@ -81,8 +81,8 @@
         /* Headings */
 
         th {
-            font-size: 0.6em;
-            padding: 0.3em 0.1em;
+            font-size: var(--font-size-xxs);
+            padding: var(--space-xxs) var(--space-xxxs);
             text-align: center;
             color: var(--num-headings-color);
         }
@@ -92,10 +92,10 @@
         ----------------------------------------------------------------------- */
 
         td {
-            font-size: 1.7em;
+            font-size: var(--font-size-xl);
             line-height: 1.2;
             font-family: var(--font-family-mono);
-            padding: 0.1em 0.3em;
+            padding: var(--space-xxxs) var(--space-xxs);
             background-color: var(--num-table-back-color);
             border: var(--num-border-width) solid var(--num-border-color);
             border-width: var(--num-border-width) 1px;

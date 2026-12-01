@@ -53,11 +53,11 @@
     /* ---- Input section (top) ---- */
 
     .rt-input-section {
-        padding: 1.25em 1.5em;
+        padding: var(--space-m) var(--space-l);
         border-bottom: 2px solid var(--plugin-wrapper-border);
         display: flex;
         flex-direction: column;
-        gap: 0.6em;
+        gap: var(--space-xs);
     }
 
     .rt-label {
@@ -70,7 +70,7 @@
 
     .rt-input-row {
         display: flex;
-        gap: 0.5em;
+        gap: var(--space-xs);
         align-items: stretch;
     }
 
@@ -80,7 +80,7 @@
         background: var(--rt-input-bg);
         border: 2px solid var(--rt-input-border);
         border-radius: calc(var(--border-radius) * 0.75);
-        padding: 0.5em 0.75em;
+        padding: var(--space-xs) var(--space-s);
         color: var(--color-text);
         font-family: var(--rt-font-mono);
         font-size: var(--font-size-xs);
@@ -107,16 +107,16 @@
     /* ---- Section label (table header) ---- */
 
     .rt-table-section {
-        padding: 1.25em 1.5em;
+        padding: var(--space-m) var(--space-l);
         display: flex;
         flex-direction: column;
-        gap: 0.75em;
+        gap: var(--space-s);
         flex: 1;
         width: fit-content;
     }
 
     .rt-section-label {
-        font-size: 0.72rem;
+        font-size: var(--font-size-xs);
         font-weight: 600;
         letter-spacing: 0.07em;
         text-transform: uppercase;
@@ -141,7 +141,7 @@
     .rt-table {
         width: auto;
         border-collapse: collapse;
-        font-size: 0.95rem;
+        font-size: var(--font-size-s);
         table-layout: auto;
 
         thead tr {
@@ -151,9 +151,9 @@
             z-index: 1;
 
             th {
-                padding: 0.25em 0.75em;
+                padding: var(--space-xxs) var(--space-s);
                 text-align: left;
-                font-size: 0.8rem;
+                font-size: var(--font-size-xs);
                 font-weight: 600;
                 letter-spacing: 0.05em;
                 text-transform: uppercase;
@@ -174,7 +174,7 @@
             }
 
             td {
-                padding: 0.225em 0.75em;
+                padding: var(--space-xxs) var(--space-s);
                 border-bottom: 1px solid var(--rt-table-border);
                 vertical-align: middle;
                 overflow: hidden;
@@ -247,14 +247,14 @@
     /* ---- Result panel ---- */
 
     .rt-result {
-        margin: 0.4em 1.5em 1.25em;
-        padding: 0.65em 1em;
+        margin: var(--space-xs) var(--space-l) var(--space-m);
+        padding: var(--space-s) var(--space-m);
         border-radius: calc(var(--border-radius) * 0.75);
         font-size: var(--font-size-s);
         display: none;
         align-items: center;
         flex-wrap: wrap;
-        gap: 0.5em;
+        gap: var(--space-xs);
 
         &.is-found,
         &.is-not-found,
