@@ -2,6 +2,10 @@
 
 Docsify site in `docs/`. Work directly on `main`.
 
+## Current work
+
+The site redesign is on the `fresh-theme` branch (work there, not on `main`, until it's merged). Read `dev/fresh-theme.md` first: the decisions made, what's done and what's next. Delete this section and that file once the branch is merged.
+
 ## Plugin conventions
 
 For files in `docs/_plugins` and `docs/_css`, plus their `docs/_tests` pages and `docs/_tests/_sidebar.md` entries.
