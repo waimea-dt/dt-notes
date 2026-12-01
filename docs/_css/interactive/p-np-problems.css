@@ -1,0 +1,141 @@
+/** P vs NP Problems (interactive/p-np-problems.js)
+ * Problem examples by complexity class: class tabs and problem cards
+ *
+ * Scope:    .markdown-section p-np-problems
+ * Notes:    Tokens, class colours, time badges and category titles in p-np-core.css.
+ */
+
+.markdown-section p-np-problems {
+    /* ---- Standalone tabs (used when header="false") ---- */
+
+    .pnp-standalone-tabs {
+        padding: var(--space-m) var(--space-m) 0;
+    }
+
+    /* ---- Problems Explorer Mode ---- */
+
+    .pnp-problems-container {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-m);
+    }
+
+    /* Each tab fills with its complexity class's colour when selected */
+    .pnp-tab-btn {
+        --butt-segment-color: var(--pnp-class-color, var(--butt-bg));
+    }
+
+    .pnp-tab-content {
+        min-height: 300px;
+    }
+
+    .pnp-category-header {
+        margin-bottom: var(--space-m);
+        padding: var(--space-m);
+        background: var(--pnp-card-bg);
+        border: 1px solid var(--pnp-card-border);
+        border-radius: var(--border-radius-xs);
+    }
+
+    .pnp-problems-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-m);
+
+        @container (min-width: 600px) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @container (min-width: 900px) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    .pnp-problem-card {
+        padding: var(--space-m);
+        background: var(--pnp-card-bg);
+        border: 1px solid var(--pnp-card-border);
+        border-top: 4px solid var(--pnp-class-color, var(--pnp-card-border));
+        border-radius: var(--border-radius-xs);
+        box-shadow: var(--pnp-card-shadow);
+        transition: all 0.2s;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--box-shadow);
+        }
+    }
+
+    .pnp-problem-icon {
+        text-align: center;
+
+        svg {
+            width: 2.5rem;
+            height: 2.5rem;
+        }
+    }
+
+    .pnp-problem-name {
+        margin: 0;
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: var(--pnp-label-color);
+        text-align: center;
+    }
+
+    .pnp-problem-description {
+        margin: 0;
+        font-size: var(--font-size-s);
+        color: var(--pnp-label-color);
+        line-height: 1.4;
+        text-align: center;
+    }
+
+    .pnp-problem-example {
+        color: var(--pnp-muted);
+        font-style: italic;
+    }
+
+    .pnp-problem-complexity {
+        display: flex;
+        gap: var(--space-m);
+        padding-top: 0.75rem;
+        margin-top: auto;
+        border-top: 1px solid var(--plugin-wrapper-border);
+
+        .pnp-complexity-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+            align-items: center;
+            font-size: var(--font-size-s);
+
+            .pnp-complexity-label {
+                font-weight: 500;
+                color: var(--pnp-muted);
+            }
+
+            &.pnp-solving-poly,
+            &.pnp-verify-poly {
+                .pnp-time-badge {
+                    border-color: var(--pnp-color-tract);
+                    color: var(--pnp-color-tract-high);
+                }
+            }
+
+            &.pnp-solving-exp,
+            &.pnp-solving-unknown,
+            &.pnp-verify-exp,
+            &.pnp-verify-unknown {
+                .pnp-time-badge {
+                    border-color: var(--pnp-color-intract);
+                    color: var(--pnp-color-intract-high);
+                }
+            }
+
+        }
+    }}

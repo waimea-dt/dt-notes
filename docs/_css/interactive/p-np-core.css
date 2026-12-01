@@ -1,0 +1,85 @@
+/** P vs NP Core (interactive/p-np-core.js)
+ * Shared tokens and parts for the P vs NP plugins (p-np, p-np-problems, p-np-verify)
+ *
+ * Scope:    .markdown-section :is(p-np, p-np-problems, p-np-verify)
+ * Notes:    Class colours (.pnp-class-*), content padding, time badges and category titles.
+ *           Each plugin's own CSS keeps its view.
+ */
+
+.markdown-section :is(p-np, p-np-problems, p-np-verify) {
+
+    /* ---- Design tokens ---- */
+    --pnp-label-color:      var(--color-text);
+    --pnp-muted:            var(--color-mono-7);
+
+    --pnp-bg-canvas:        var(--color-min);
+    --pnp-color-p:          var(--palette-color-4);
+    --pnp-color-np:         var(--palette-color-8);
+    --pnp-color-npc:        var(--palette-color-9);
+    --pnp-color-nph:        var(--color-attention);
+
+    --pnp-color-tract:      var(--color-good);
+    --pnp-color-intract:    var(--color-attention);
+    --pnp-color-tract-high:    color-mix(in srgb, var(--pnp-color-tract), var(--color-mono-max) 10%);
+    --pnp-color-intract-high:  color-mix(in srgb, var(--pnp-color-intract), var(--color-mono-max) 10%);
+
+    --pnp-card-bg:          var(--color-mono-0);
+    --pnp-card-border:      var(--color-mono-3);
+
+    --pnp-card-shadow: var(--box-shadow-small);
+
+
+    display: block;
+    margin: var(--margin-block) 0;
+    container-type: inline-size;
+
+    /* ---- Reusable class colours ---- */
+
+    .pnp-class-p {
+        --pnp-class-color: var(--pnp-color-p);
+    }
+
+    .pnp-class-np {
+        --pnp-class-color: var(--pnp-color-np);
+    }
+
+    .pnp-class-npc {
+        --pnp-class-color: var(--pnp-color-npc);
+    }
+
+    .pnp-class-nph {
+        --pnp-class-color: var(--pnp-color-nph);
+    }
+
+    /* ---- Content ---- */
+
+    .pnp-content {
+        padding: var(--space-m);
+    }
+
+    .pnp-time-badge {
+        display: inline-block;
+        padding: var(--space-xs) var(--space-m);
+        background: var(--color-mono-1);
+        border: 1px solid var(--plugin-wrapper-border);
+        border-radius: var(--border-radius-xs);
+        font-size: var(--font-size-xl);
+        font-weight: 600;
+        width: fit-content;
+        color: var(--theme-color);
+        white-space: nowrap;
+    }
+
+    .pnp-category-title {
+        margin: 0 0 0.35rem 0;
+        font-size: 1.2rem;
+        color: var(--pnp-class-color, var(--secondary-color));
+    }
+
+    .pnp-category-description {
+        margin: 0;
+        color: var(--pnp-label-color);
+        font-size: 0.92rem;
+        line-height: 1.5;
+    }
+}

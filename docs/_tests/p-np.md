@@ -37,7 +37,7 @@ Show markers on the same diagram:
 
 The fundamental difference between P and NP-Complete problems is the gap between **verifying** a solution and **finding** it:
 
-<p-np mode="verify">
+<p-np-verify>
 
 ### Why This Matters
 
@@ -69,7 +69,7 @@ But most experts believe this won't happen—P ≠ NP is almost certainly true.
 
 Explore examples of problems in each complexity class:
 
-<p-np mode="problems">
+<p-np-problems>
 
 ## Header Customisation
 

@@ -105,6 +105,8 @@
         - [Big-O Growth Curves](/_tests/big-o-chart.md)
         - [Big-O Algorithm Explorer](/_tests/big-o.md)
         - [P vs NP Visualizer](/_tests/p-np.md)
+        - [P vs NP Problems](/_tests/p-np-problems.md)
+        - [P vs NP Verify vs Solve](/_tests/p-np-verify.md)
         - [Algorithm Race](/_tests/algo-race.md)
         - [TSP Visualizer](/_tests/tsp.md)
         - [Knapsack Solver](/_tests/knapsack.md)

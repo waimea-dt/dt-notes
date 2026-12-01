@@ -101,13 +101,13 @@ Problems that are **hard to solve** (assumed to be **intractable**), but which a
 
 Explore examples of problems in each complexity class:
 
-<p-np mode="problems">
+<p-np-problems>
 
 ### Solving vs Verifying
 
 See why each problem fits into a particular class by looking at finding a solution vs verifying a solution:
 
-<p-np mode="verify">
+<p-np-verify>
 
 
 ## Key Terms

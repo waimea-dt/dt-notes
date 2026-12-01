@@ -1,0 +1,216 @@
+/** P vs NP Verify vs Solve (interactive/p-np-verify.js)
+ * Problem picker and solving vs verifying comparison
+ *
+ * Scope:    .markdown-section p-np-verify
+ * Notes:    Tokens, class colours, time badges and category titles in p-np-core.css.
+ */
+
+.markdown-section p-np-verify {
+    /* ---- Standalone controls (used when header="false") ---- */
+
+    .pnp-standalone-selector {
+        padding: var(--space-m);
+    }
+
+    /* ---- Verification Comparison Mode ---- */
+
+    .pnp-verify-container {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-m);
+    }
+
+    .pnp-problem-selector {
+        display: flex;
+        flex-direction: row;
+        gap: var(--space-xs);
+        align-items: center;
+        flex-wrap: wrap;
+
+        @container (min-width: 600px) {
+            flex-wrap: nowrap;
+        }
+    }
+
+    .pnp-label {
+        font-size: var(--font-size-s);
+        font-weight: 500;
+        color: var(--pnp-label-color);
+        white-space: nowrap;
+    }
+
+    .pnp-select {
+        padding: 0.5em 1em;
+        border: 1px solid var(--plugin-wrapper-border);
+        border-radius: var(--border-radius-xs);
+        background: var(--butt-bg);
+        font-size: var(--font-size-m);
+        cursor: pointer;
+        flex: 1;
+        min-width: 180px;
+        accent-color: var(--theme-color);
+    }
+
+    .pnp-comparison {
+        padding: var(--space-m);
+        background: var(--pnp-card-bg);
+        border-top: 5px solid var(--pnp-class-color);
+        border-radius: var(--border-radius-xs);
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-m);
+
+        @container (min-width: 900px) {
+            grid-template-columns: 1fr 2fr;
+        }
+
+        .pnp-problem-details {
+            padding: var(--space-m);
+            border: 1px solid var(--pnp-card-border);
+            border-radius: var(--border-radius-xs);
+            background: var(--plugin-wrapper-bg);
+
+            h4 {
+                margin: 0 0 0.85rem 0;
+                font-size: 1.4rem;
+                color: var(--pnp-class-color, var(--pnp-label-color));
+                color: var(--pnp-label-color);
+                display: flex;
+                gap: 0.5em;
+                align-items: center;
+
+                svg {
+                    width: 1.5em;
+                    height: 1.5em;
+                }
+            }
+
+            .pnp-description {
+                margin-block: 0.75em;
+                font-size: var(--font-size-s);
+                color: var(--pnp-label-color);
+            }
+
+            .pnp-example {
+                margin-block: 0.75em;
+                font-size: var(--font-size-s);
+            }
+        }
+
+        .pnp-comparison-grid {
+            background-color: var(--plugin-wrapper-bg);
+            padding: var(--space-m);
+            border: 1px solid var(--plugin-wrapper-border);
+            border-radius: var(--border-radius);
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-template-areas:
+                "header"
+                "solve"
+                "verify";
+            gap: var(--space-m);
+
+            @container (min-width: 600px) {
+                grid-template-columns: 1fr 1fr;
+                grid-template-areas:
+                    "header header"
+                    "solve  verify";
+            }
+
+            .pnp-comparison-header {
+                grid-area: header;
+                display: flex;
+                flex-direction: column;
+                gap: var(--space-xxs);
+
+                .pnp-category-title {
+                    margin: 0;
+                }
+
+                .pnp-category-description {
+                    margin: 0;
+                }
+            }
+
+            .pnp-comparison-card {
+                padding: var(--space-m);
+                background: var(--pnp-card-bg);
+                border: 1px solid var(--pnp-card-border);
+                border-radius: var(--border-radius-xs);
+                box-shadow: var(--pnp-card-shadow);
+                display: flex;
+                flex-direction: column;
+                gap: var(--space-s);
+                text-align: center;
+
+                h5 {
+                    margin: 0;
+                    font-size: var(--font-size-l);
+                    color: var(--pnp-label-color);
+                    display: flex;
+                    gap: var(--space-xs);
+                    text-align: center;
+                    justify-content: center;
+                }
+
+                p {
+                    font-size: var(--font-size-s);
+                    color: var(--pnp-muted);
+                    margin: 0;
+                }
+
+                &.pnp-solving {
+                    grid-area: solve;
+                    border-color: var(--pnp-color-npc);
+                }
+
+                &.pnp-verifying {
+                    grid-area: verify;
+                    border-color: var(--pnp-color-tract);
+                }
+
+                &.pnp-solving,
+                &.pnp-verifying {
+                    &.pnp-solving-poly,
+                    &.pnp-verify-poly {
+                        border-color: var(--pnp-color-tract);
+
+                        .pnp-time-badge {
+                            border-color: var(--pnp-color-tract);
+                            color: var(--pnp-color-tract-high);
+                        }
+                    }
+
+                    &.pnp-solving-exp,
+                    &.pnp-solving-unknown,
+                    &.pnp-verify-exp,
+                    &.pnp-verify-unknown {
+                        border-color: var(--pnp-color-intract);
+                        border-width: 2px;
+                        background: color-mix(in srgb, var(--pnp-color-intract) 5%, var(--pnp-card-bg));
+
+                        .pnp-time-badge {
+                            border-color: var(--pnp-color-intract);
+                            color: var(--pnp-color-intract-high);
+                        }
+                    }
+                }
+
+                .pnp-time-badge {
+                    margin: auto;
+
+                }
+
+                .pnp-note {
+                    color: var(--color-text);
+                    font-size: var(--font-size-s);
+                    margin: 0;
+
+                    svg {
+                        vertical-align: center;
+                    }
+                }
+            }
+        }
+    }
+}
