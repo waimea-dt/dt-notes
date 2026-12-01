@@ -41,8 +41,8 @@
 
     width: 100%;
     margin-block: var(--margin-block);
-    padding: 1rem;
-    font-size: 0.9rem;
+    padding: var(--space-m);
+    font-size: var(--font-size-s);
 
     background-color: color-mix(in srgb, var(--aside-color) 8%, transparent);
     border: var(--aside-border-width) solid color-mix(in srgb, var(--aside-color) 30%, transparent);

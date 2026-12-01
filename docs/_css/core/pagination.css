@@ -33,7 +33,7 @@
     display: block;
     width: 90%;
     max-width: var(--pagination-max-width);
-    padding-top: calc(6em);
+    padding-top: calc(3 * var(--space-xl));
     margin-bottom: var(--space-xl);
 
     font-size: min(var(--font-size), 5cqi);
@@ -117,7 +117,7 @@
 
     &.bottom {
         padding-top: 0;
-        padding-bottom: calc(6em);
+        padding-bottom: calc(3 * var(--space-xl));
         margin-top: var(--space-xl);
         margin-left: 1.5cqi;
 

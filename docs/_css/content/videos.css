@@ -60,7 +60,7 @@
             border: 2px solid var(--video-thumb-border-color);
             border-radius: var(--border-radius);
             overflow: hidden;
-            padding-bottom: 0.25em;
+            padding-bottom: var(--space-xxs);
             transition: all 250ms ease;
             background: var(--video-thumb-back-color);
             box-shadow: var(--box-shadow-small);
@@ -78,7 +78,7 @@
             }
 
             .playlist-grid-title {
-                padding: 0.5em 0.75em;
+                padding: var(--space-xs) var(--space-s);
                 font-size: var(--font-size-s);
                 line-height: 1.4;
                 font-weight: 500;

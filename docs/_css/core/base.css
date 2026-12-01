@@ -1,0 +1,152 @@
+/** Base Element Styles
+ * Site-wide element defaults: page content layout, headings, paragraphs, lists, images, block
+ * quotes, rules, keyboard keys, text formatting and the cover page
+ *
+ * Scope:    .content, .markdown-section, em, .cover-main, iframe
+ * Gotchas:  Values come from the tokens in theme.css; this file holds no theme values of its own.
+ *           Headings use @scope (.markdown-section) to (.reveal) so they stop at slide decks.
+ */
+.content {
+    overflow-x: hidden;
+}
+
+
+.markdown-section {
+    margin: var(--content-margin-block) auto 0 auto;
+    container-type: inline-size;
+
+    /* Suppress heading anchor links inside specific containers.
+    Apply .no-heading-links to any wrapper, or add selectors here. */
+    :is(
+        aside,
+        details,
+        .quiz,
+        .flash-cards,
+        .reveal,
+        .no-heading-links
+    ) :is(h1, h2, h3, h4, h5, h6) a {
+        pointer-events: none;
+        cursor: default;
+        color: inherit;
+        text-decoration: none;
+    }
+
+
+    /* Paragraphs */
+    p + p {
+        margin-top: calc(0.5 * var(--margin-block));
+    }
+
+    p:has(+ p) {
+        margin-bottom: calc(0.5 * var(--margin-block));
+    }
+
+    p:has(+ :is(ol, ul)) {
+        margin-bottom: calc(0.5 * var(--margin-block));
+    }
+
+    /* Lists */
+    ul {
+        margin-bottom: var(--margin-block);
+    }
+
+    /* Images */
+    p:has(img:first-child:last-child),
+    img,
+    figure {
+        max-width: 100%;
+        display: block;
+        margin: var(--margin-block) auto;
+
+        &:first-child { margin-top: 0; }
+        &:last-child { margin-bottom: 0; }
+
+        @container (min-width: 640px) {
+            max-width: 90%;
+        }
+    }
+
+    /* Superscript */
+    sup {
+        font-size: 0.8em;   /* relative to the surrounding text */
+        vertical-align: super;
+    }
+
+    /* Block quote */
+    blockquote {
+        overflow: hidden;
+
+        &:not(.callout) {
+            font-size: var(--font-size-l);
+            font-style: italic;
+        }
+    }
+
+    /* Rules */
+    hr {
+        margin-block: calc(2 * var(--space-xl));
+        border-bottom-color: var(--rule-color);
+    }
+
+    /* Keyboard key */
+    kbd {
+        font-size: 0.9em;   /* relative to the surrounding text */
+    }
+}
+
+/* Content section - theme styles stop at embedded Reveal decks */
+@scope (.markdown-section) to (.reveal) {
+    :scope {
+
+        /* Headings */
+        :is(h1, h2, h3, h4, h5, h6) {
+            text-wrap: balance;
+            font-weight: var(--font-weight-heading);
+
+            a:hover {
+                text-decoration: none;
+            }
+
+            &:is(h1, h2) {
+                margin-top: calc(2 * var(--space-xl));
+            }
+
+            &:is(h2) {
+                padding-bottom: var(--space-xxs);
+                border-bottom: 1px solid var(--secondary-color-3);
+            }
+
+            &:is(h1) {
+                font-weight: 600;
+                /* text-align: center; */
+            }
+
+            &:is(h1) { color: var(--theme-color); }
+            &:is(h2) { color: var(--secondary-color); }
+            &:is(h3) { color: var(--theme-color-5); }
+            &:is(h4) { color: var(--secondary-color-5); }
+            &:is(h5) { color: var(--theme-color-6); }
+            &:is(h6) { color: var(--secondary-color-6); }
+        }
+
+    }
+}
+
+/* Text formatting */
+em {
+    color: var(--em-color);
+}
+
+/* Cover page */
+.cover-main a.button.secondary {
+    color: var(--color-text);
+    border-color: color-mix(in srgb, var(--color-text) 50%, transparent);
+}
+
+/* Force light mode for iframes */
+iframe,
+iframe *,
+iframe[src],
+iframe[src] * {
+  color-scheme: light;
+}

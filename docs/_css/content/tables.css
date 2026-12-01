@@ -27,12 +27,12 @@
 
     &::-webkit-scrollbar-track {
         background: var(--color-mono-4);
-        border-radius: 4px;
+        border-radius: var(--border-radius-xs);
     }
 
     &::-webkit-scrollbar-thumb {
         background: var(--color-mono-2);
-        border-radius: 4px;
+        border-radius: var(--border-radius-xs);
 
         &:hover {
             background: var(--color-mono-1);

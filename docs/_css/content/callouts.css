@@ -42,14 +42,14 @@
     background-color: var(--callout-back-color);
     border-left: 4px solid color-mix(in srgb, var(--callout-color), var(--color-mono-min) 0%);
     border-radius: 0;
-    padding: 0.9em 1.1em;
+    padding: var(--space-m);
     margin: var(--margin-block) 0;
     color: var(--color-text);
 
     .callout-title {
         display: flex;
         align-items: center;
-        gap: 0.5em;
+        gap: var(--space-xs);
         margin: 0;
         padding: 0;
         font-weight: 600;
@@ -67,7 +67,7 @@
     }
 
     & > p.callout-title + p {
-        margin-top: 0.7em;
+        margin-top: var(--space-s);
     }
 
     & > :last-child {

@@ -19,8 +19,8 @@
     }
 
     figcaption {
-        margin-top: 1em;
-        padding: 0 1em;
+        margin-top: var(--space-m);
+        padding: 0 var(--space-m);
         font-style: italic;
         font-size: var(--font-size-xs);
         color: var(--theme-color-6);

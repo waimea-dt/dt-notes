@@ -168,7 +168,7 @@
 
     > ul ul li {
         &:not(:has(a)) {
-            padding-left: calc(var(--space-s) + 0.1rem);
+            padding-left: var(--space-s);
             font-size: var(--font-size-s);
             color: var(--sidebar-sub-link-color-muted);
             line-height: 1.2;
@@ -221,7 +221,7 @@
     > ul li:has(> p > a) > ul {
         margin-block: 0;
         padding-block: 0;
-        padding-left: calc(var(--space-s) - 0.1rem);
+        padding-left: var(--space-s);
     }
 
     /* Groups vert bars */
@@ -345,7 +345,7 @@
     /* ------------------------------------------------------- */
     /* Linking Arrows */
     p:has(.lucide-arrow-down) {
-        margin: 0 0 0 1.35rem;
+        margin: 0 0 0 1.35rem;   /* lines the arrow up under the link icons */
         line-height: 0.8;
         color: var(--sidebar-group-border-color);
 

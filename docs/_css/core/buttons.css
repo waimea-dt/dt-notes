@@ -19,7 +19,7 @@
 
     display: inline-flex;
     align-items: center;
-    gap: 0.5em;
+    gap: var(--space-xs);
 
     padding: var(--butt-padding-block) var(--butt-padding-inline);
     border: 1px solid var(--butt-border);
@@ -82,7 +82,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.45em;
+    gap: var(--space-xs);
     min-block-size: calc((var(--line-height) * 1em) + (2 * var(--butt-padding-block)));
 }
 

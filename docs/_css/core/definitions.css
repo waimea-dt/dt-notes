@@ -34,7 +34,7 @@ abbr.glossary-term {
     &:focus {
         outline: 2px solid var(--theme-color);
         outline-offset: 2px;
-        border-radius: 2px;
+        border-radius: var(--border-radius-xs);
     }
 }
 

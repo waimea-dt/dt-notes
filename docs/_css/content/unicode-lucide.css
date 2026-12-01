@@ -10,7 +10,7 @@
         display: inline-flex;
         width: 1em;
         height: 1em;
-        margin-inline: 0.1em;
+        margin-inline: 0.1em;   /* inline icon: scales with the text */
         vertical-align: -0.12em;
     }
 }

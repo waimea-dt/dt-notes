@@ -16,7 +16,7 @@
     position: fixed;
     top: 0;
     left: 0;
-    padding: var(--space-xs) 0.7rem var(--space-xs) 2.2rem;
+    padding: var(--space-xs) var(--space-s) var(--space-xs) 2.2rem;   /* left: room for the icon */
 
     background: var(--tooltip-back-color);
     color: var(--tooltip-text-color);

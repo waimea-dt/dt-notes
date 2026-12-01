@@ -16,7 +16,7 @@
         left: 0;
         display: inline-flex;
         align-items: center;
-        padding: 0 0.1em;
+        padding: 0 0.1em;   /* inline field: scales with the text */
         gap: var(--space-xxs);
         font-size: var(--font-size-s);
         opacity: 0.3;

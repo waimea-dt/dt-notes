@@ -65,13 +65,13 @@
        Monospace + pre-wrap keep Mermaid's '^' pointer lined up under the error. */
     .mermaid-error {
         margin-block: var(--margin-block);
-        padding: 0.75em 1em;
+        padding: var(--space-s) var(--space-m);
         border-left: 4px solid var(--color-attention);
         border-radius: var(--border-radius);
         background: color-mix(in srgb, var(--color-attention), transparent 90%);
         color: var(--color-text);
         font-family: var(--font-family-mono);
-        font-size: 0.85em;
+        font-size: var(--font-size-s);
         white-space: pre-wrap;
         overflow-x: auto;
     }

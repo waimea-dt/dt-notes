@@ -1,7 +1,8 @@
 /** Macintosh
  * The smiling Mac on the home page, and the retro Mac "chat" screen on mac.md
  *
- * Scope:    .markdown-section .home-mac, .markdown-section .macintosh-chat
+ * Scope:    .markdown-section .home-mac, .markdown-section .macintosh-chat,
+ *           .markdown-section figure img[src*="macintosh"]
  * Features: Home-page Mac (hover animation), chat screen: messages, ASCII art, video, GUI and PC
  *           screens, hangman
  * Vars:     --mac-home-easing, --mac-chat-border-color, --mac-chat-panel-bg,
@@ -203,4 +204,9 @@
         align-items: center;
         justify-content: space-between;
     }
+}
+
+/* Macintosh display images */
+.markdown-section figure img[src*="macintosh"] {
+    max-width: 8rem;
 }

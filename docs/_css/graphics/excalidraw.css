@@ -15,8 +15,8 @@
         border-radius: var(--border-radius);
         background: var(--plugin-panel-bg);
         color: var(--color-text);
-        padding: 0.9rem 1rem;
-        font-size: 0.95rem;
+        padding: var(--space-m);
+        font-size: var(--font-size-s);
     }
 
     .excalidraw-error {

@@ -153,18 +153,18 @@
                 }
 
                 .img-notes-body-warning {
-                    padding: 0.75rem;
+                    padding: var(--space-s);
                     border: 1px solid var(--img-notes-warning-border);
                     border-radius: var(--border-radius);
                     background: var(--img-notes-warning-bg);
                     color: var(--img-notes-warning-color);
 
                     p {
-                        margin: 0 0 0.5rem 0;
+                        margin: 0 0 var(--space-xs) 0;
                     }
 
                     p:last-of-type {
-                        margin-bottom: 0.75rem;
+                        margin-bottom: var(--space-s);
                     }
 
                     pre {

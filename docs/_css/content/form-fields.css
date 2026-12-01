@@ -35,13 +35,13 @@
     input[type=checkbox].persist-edited {
         outline: 2px solid var(--highlight-color);
         outline-offset: 2px;
-        border-radius: 3px;
+        border-radius: var(--border-radius-xs);
     }
 
     li:has(input[type=checkbox][data-persist-bound]:first-child) {
         list-style: none;
         position: relative;
-        padding-left: 0.5em;
+        padding-left: var(--space-xs);
 
         input[type=checkbox] {
             display: inline-block;

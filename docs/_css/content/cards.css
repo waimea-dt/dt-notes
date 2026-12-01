@@ -15,7 +15,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(var(--card-min-width), 1fr));
     gap: var(--space-l);
-    margin: 2em auto;
+    margin: var(--space-xl) auto;
     width: 100%;
 
     /* Narrow variant - smaller minimum width */
@@ -34,14 +34,14 @@
         border: 1px solid var(--card-border-color);
         border-radius: var(--border-radius);
         box-shadow: var(--box-shadow-small);
-        padding: 1.2em;
+        padding: var(--space-m);
         transition: box-shadow 250ms, transform 250ms;
 
         > :first-child {
             margin-top: 0;
 
             &:is(h1, h2, h3) {
-                padding-bottom: 0.2em;
+                padding-bottom: var(--space-xxs);
                 border-bottom: 1px solid var(--card-border-color);
             }
         }
