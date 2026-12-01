@@ -500,7 +500,7 @@ console.log("Smoke!")
 <colours>
 
 
-### accessibility.js ([tests](/_tests/accessibility.md))
+### access-reader.js ([tests](/_tests/access-reader.md))
 
 <access-reader>
 
@@ -511,6 +511,32 @@ console.log("Smoke!")
 ```
 
 </access-reader>
+
+
+### access-contrast.js ([tests](/_tests/access-contrast.md))
+
+<access-contrast>
+
+```html
+<main>
+    <h1>Smoke!</h1>
+</main>
+```
+
+</access-contrast>
+
+
+### access-sim.js ([tests](/_tests/access-sim.md))
+
+<access-sim type="colour-blind">
+
+```html
+<main>
+    <h1>Smoke!</h1>
+</main>
+```
+
+</access-sim>
 
 
 
@@ -593,6 +619,16 @@ show dec 255 as hex-bytes
 ### p-np.js ([tests](/_tests/p-np.md))
 
 <p-np markers>
+
+
+### p-np-problems.js ([tests](/_tests/p-np-problems.md))
+
+<p-np-problems>
+
+
+### p-np-verify.js ([tests](/_tests/p-np-verify.md))
+
+<p-np-verify>
 
 
 ### tsp.js ([tests](/_tests/tsp.md))
