@@ -1,17 +1,3 @@
-- [<i data-lucide="home"></i> Home](/)
-<i data-lucide="arrow-down"></i>
-
-- [<i data-lucide="globe"></i> Web Development](/web/)
-<i data-lucide="arrow-down"></i>
-
-- [<i data-lucide="server"></i> Back-End Web Dev](/web/back-end.md)
-<i data-lucide="arrow-down"></i>
-
-- [<i class="si si-docker"></i> Docker](/web/docker/)
-<i data-lucide="arrow-down"></i>
-
-<!-- -------------------------- -->
-
 #### Menu
 
 - <i class="si si-docker"></i> Docker

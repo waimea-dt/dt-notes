@@ -1,17 +1,3 @@
-- [<i data-lucide="home"></i> Home](/)
-<i data-lucide="arrow-down"></i>
-
-- [<i data-lucide="graduation-cap"></i> DT Courses](/courses/)
-<i data-lucide="arrow-down"></i>
-
-- [<i data-lucide="plane"></i> Level 2 DT Dev & Coding](/courses/200dtd/)
-<i data-lucide="arrow-down"></i>
-
-- [<i data-lucide="database"></i> Databases with **SQLite**](/courses/200dtd/sqlite/)
-<i data-lucide="arrow-down"></i>
-
-<!-- -------------------------- -->
-
 #### Menu
 
 - [<i data-lucide="search"></i> Week 1: **Asking Questions**](/courses/200dtd/sqlite/week1-intro.md)

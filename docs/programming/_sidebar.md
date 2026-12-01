@@ -1,11 +1,3 @@
-- [<i data-lucide="home"></i> Home](/)
-<i data-lucide="arrow-down"></i>
-
-- [<i data-lucide="cpu"></i> Programming](/programming/)
-<i data-lucide="arrow-down"></i>
-
-<!-- -------------------------- -->
-
 #### Menu
 
 - [<i class="si si-kotlin"></i> Kotlin](/programming/kotlin/)

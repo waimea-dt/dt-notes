@@ -1,17 +1,3 @@
-- [<i data-lucide="home"></i> Home](/)
-<i data-lucide="arrow-down"></i>
-
-- [<i data-lucide="globe"></i> Web Development](/web/)
-<i data-lucide="arrow-down"></i>
-
-- [<i data-lucide="layout-template"></i> Front-End Web Dev](/web/front-end.md)
-<i data-lucide="arrow-down"></i>
-
-- [<i data-lucide="sparkles"></i> Cookbook](/web/cookbook/)
-<i data-lucide="arrow-down"></i>
-
-<!-- -------------------------- -->
-
 #### Menu
 
 - <i data-lucide="sparkles"></i> Web Cookbook

@@ -1,13 +1,3 @@
-<!-- - [<i data-lucide="smile"></i> Welcome!](/) -->
-<!-- - [<i data-lucide="home"></i> Home](/) -->
-
----
-
-- [<i data-lucide="home"></i> Home](/)
-<i data-lucide="arrow-down"></i>
-
-<!-- -------------------------- -->
-
 #### Menu
 
 - [<i data-lucide="graduation-cap"></i> DT Courses](/courses/)

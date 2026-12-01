@@ -1,14 +1,3 @@
-- [<i data-lucide="home"></i> Home](/)
-<i data-lucide="arrow-down"></i>
-
-- [<i data-lucide="binary"></i> Computer Science](/cs/)
-<i data-lucide="arrow-down"></i>
-
-- [<i data-lucide="chart-spline"></i> Complexity & Tractability](/cs/complexity/)
-<i data-lucide="arrow-down"></i>
-
-<!-- -------------------------- -->
-
 #### Menu
 
 - <i data-lucide="chart-spline"></i> Algorithmic Complexity

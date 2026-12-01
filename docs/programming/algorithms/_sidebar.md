@@ -1,7 +1,4 @@
-- [<i data-lucide="home"></i> Home](/)
-<i data-lucide="arrow-down"></i>
-
-<!-- -------------------------- -->
+#### Menu
 
 - <i data-lucide="workflow"></i> Algorithm Introduction
     - [<i data-lucide="circle-question-mark"></i> Algorithm Introduction](/programming/algorithms/)

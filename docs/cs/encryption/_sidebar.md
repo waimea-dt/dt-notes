@@ -1,14 +1,3 @@
-- [<i data-lucide="home"></i> Home](/)
-<i data-lucide="arrow-down"></i>
-
-- [<i data-lucide="binary"></i> Computer Science](/cs/)
-<i data-lucide="arrow-down"></i>
-
-- [<i data-lucide="lock"></i> Encryption](/cs/encryption/)
-<i data-lucide="arrow-down"></i>
-
-<!-- -------------------------- -->
-
 #### Menu
 
 - <i data-lucide="lock"></i> Encryption Basics

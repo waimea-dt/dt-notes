@@ -1,11 +1,3 @@
-- [<i data-lucide="home"></i> Home](/)
-<i data-lucide="arrow-down"></i>
-
-- [<i data-lucide="rotate-ccw-clock"></i> Computing History](/history/)
-<i data-lucide="arrow-down"></i>
-
-<!-- -------------------------- -->
-
 #### Menu
 
 - [<i data-lucide="hourglass"></i> Pre Digital](/history/pre.md)

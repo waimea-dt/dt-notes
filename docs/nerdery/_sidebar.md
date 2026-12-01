@@ -1,11 +1,3 @@
-- [<i data-lucide="home"></i> Home](/)
-<i data-lucide="arrow-down"></i>
-
-- [<i data-lucide="brain"></i> Nerdy Brain Food](/nerdery/)
-<i data-lucide="arrow-down"></i>
-
-<!-- -------------------------- -->
-
 #### Menu
 
 - [<i data-lucide="book"></i> Nerdy Books](/nerdery/books.md)

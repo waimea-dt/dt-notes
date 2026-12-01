@@ -1,17 +1,3 @@
-- [<i data-lucide="home"></i> Home](/)
-<i data-lucide="arrow-down"></i>
-
-- [<i data-lucide="globe"></i> Web Development](/web/)
-<i data-lucide="arrow-down"></i>
-
-- [<i data-lucide="layout-template"></i> Front-End Web Dev](/web/front-end.md)
-<i data-lucide="arrow-down"></i>
-
-- [<i class="si si-css3"></i> CSS](/web/css/)
-<i data-lucide="arrow-down"></i>
-
-<!-- -------------------------- -->
-
 #### Menu
 
 - <i class="si si-css3"></i> Cascading Style Sheets (CSS)

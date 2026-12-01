@@ -1,7 +1,4 @@
-- [<i data-lucide="home"></i> Home](/)
-<i data-lucide="arrow-down"></i>
-
-<!-- -------------------------- -->
+#### Menu
 
 - <i data-lucide="boxes"></i> Minecraft Coding
     - [<i data-lucide="circle-question-mark"></i> You Can Code in Minecraft?](/programming/minecraft/)
