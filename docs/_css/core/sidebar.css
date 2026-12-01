@@ -255,7 +255,7 @@ body.sticky :is(.sidebar) {
             background: var(--color-mono-1);
         }
 
-        :is(svg, i.si) {
+        :is(svg, i.ti) {
             flex-shrink: 0;
             box-sizing: content-box;
             padding: var(--space-xxs);   /* the same box as a topic tile, so link text lines up */
@@ -276,7 +276,7 @@ body.sticky :is(.sidebar) {
     }
 
     /* Pages (links not to a folder) in a list: no icon - the current one gets a dot instead */
-    li li > a.page-link:not([href$="/"]) :is(svg, i.si) {
+    li li > a.page-link:not([href$="/"]) :is(svg, i.ti) {
         display: none;
     }
 
@@ -288,12 +288,17 @@ body.sticky :is(.sidebar) {
         font-weight: 700;
     }
 
-    /* Topic links: the icon on a tile in the topic's colour (core/topic.js), and a chevron */
+    /* Topic links: the icon on a tile in the topic's colour (core/topic.js), and a chevron.
+       Tabler icons (a font) get the same tile, the glyph at the Lucide icons' size. */
     li > a.topic-link[href] {
-        svg {
+        :is(svg, i.ti) {
             border-radius: var(--border-radius-s);
             background: var(--topic-color);
             color: var(--topic-ink);
+        }
+
+        i.ti::before {
+            --icon-size: 1.2em;   /* as .lucide.icon (icons.css) */
         }
 
         &::after {

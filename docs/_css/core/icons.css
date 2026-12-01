@@ -1,12 +1,12 @@
 /** Icon Sizing
- * Size utilities for Lucide icons and simple-icons
+ * Size utilities for Lucide and Tabler icons
  *
- * Scope:    .lucide.icon, i.si::before
+ * Scope:    .lucide.icon, i.ti::before
  * Vars:     --icon-size
  */
 
 .lucide.icon,
-i.si::before {
+i.ti::before {
     --icon-size: 1.2em;
 
     display: inline-block;
@@ -25,7 +25,7 @@ i.si::before {
     &.xx-small { --icon-size: 0.6em; }
 }
 
-i.si::before {
+i.ti::before {
     --icon-size: 1em;
 
     text-align: center;

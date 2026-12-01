@@ -56,13 +56,13 @@
         }
 
         /* Icon, top right */
-        > :has(svg.icon, i.si) {
+        > :has(svg.icon, i.ti) {
             position: absolute;
             top: var(--space-m);
             right: var(--space-m);
 
             svg.icon,
-            i.si::before {
+            i.ti::before {
                 width: var(--topic-menu-icon-size);
                 height: var(--topic-menu-icon-size);
                 font-size: var(--topic-menu-icon-size);
@@ -72,7 +72,7 @@
         }
 
         /* Description */
-        > p:not(:has(svg.icon, i.si)) {
+        > p:not(:has(svg.icon, i.ti)) {
             font-size: var(--font-size-s);
             line-height: 1.45;
         }
@@ -92,7 +92,7 @@
             transform: translateY(calc(0px - var(--space-xs)));
 
             svg.icon,
-            i.si::before {
+            i.ti::before {
                 transform: rotate(5deg) scale(1.15);
             }
         }

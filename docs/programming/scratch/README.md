@@ -18,7 +18,7 @@ Scratch lets you build games, animations and stories by snapping together blocks
 
 ### Scratch
 
-<i class="si si-scratch"></i>
+<i class="ti ti-cat"></i>
 
 [Link](/programming/scratch/scratch.md)
 

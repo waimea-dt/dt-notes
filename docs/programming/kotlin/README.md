@@ -18,7 +18,7 @@ Kotlin is a concise, null-safe language created by JetBrains that runs anywhere 
 
 ### Kotlin
 
-<i class="si si-kotlin"></i>
+<i class="ti ti-brand-kotlin"></i>
 
 [Link](/programming/kotlin/kotlin.md)
 

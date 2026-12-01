@@ -18,7 +18,7 @@ Flask handles everything on the server side of a web app: routing URLs, generati
 
 ### Flask
 
-<i class="si si-flask"></i>
+<i class="ti ti-flask"></i>
 
 [Link](/web/flask/flask.md)
 

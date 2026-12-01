@@ -18,7 +18,7 @@ Docker packages an app and everything it needs to run into a single container, s
 
 ### Docker
 
-<i class="si si-docker"></i>
+<i class="ti ti-brand-docker"></i>
 
 [Link](/web/docker/docker.md)
 
@@ -28,7 +28,7 @@ Find out what Docker is and why containers are useful
 
 ### Docker Compose
 
-<i class="si si-octopusdeploy"></i>
+<i class="ti ti-brand-docker"></i>
 
 [Link](/web/docker/compose.md)
 

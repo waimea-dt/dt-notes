@@ -17,7 +17,7 @@ Discover some of the technology that makes computers work
 
 ### Basic Python Programming
 
-<i class="si si-python"></i>
+<i class="ti ti-brand-python"></i>
 
 [Link](/courses/9dt/python/)
 

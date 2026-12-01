@@ -38,7 +38,7 @@ HTML is not a programming language - it's a **markup language**. It tells the br
 
 ### HTML
 
-<i class="si si-html5"></i>
+<i class="ti ti-brand-html5"></i>
 
 [Link](/web/html/intro/about.md)
 

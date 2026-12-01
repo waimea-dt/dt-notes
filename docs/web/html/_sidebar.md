@@ -1,6 +1,6 @@
 #### Menu
 
-- <i class="si si-html5"></i> HTML
+- <i class="ti ti-brand-html5"></i> HTML
     - [<i data-lucide="circle-question-mark"></i> What is HTML?](/web/html/intro/about.md)
     - [<i data-lucide="code-xml"></i> HTML Example](/web/html/intro/example.md)
 

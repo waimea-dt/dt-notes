@@ -18,7 +18,7 @@ Jinja mixes normal HTML with data from Python, so you can define a page's struct
 
 ### Jinja Templates
 
-<i class="si si-jinja"></i>
+<i class="ti ti-file-code"></i>
 
 [Link](/web/jinja/jinja.md)
 

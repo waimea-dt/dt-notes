@@ -1,6 +1,6 @@
 #### Menu
 
-- [<i class="si si-kotlin"></i> Kotlin](/programming/kotlin/)
+- [<i class="ti ti-brand-kotlin"></i> Kotlin](/programming/kotlin/)
     - <i data-lucide="flag"></i> Getting Started
         - [<i data-lucide="circle-question-mark"></i> The Kotlin Language](/programming/kotlin/kotlin.md)
         - [<i data-lucide="file-text"></i> Cheatsheet](/programming/kotlin/cheatsheet.md)
@@ -50,7 +50,7 @@
         - [<i data-lucide="pencil-ruler"></i> Graphics](/programming/kotlin/gui/drawing.md)
         - [<i data-lucide="rocket"></i> Starter GUI App Code](/programming/kotlin/gui/starter.md)
 
-- [<i class="si si-python"></i> Python](/programming/python/)
+- [<i class="ti ti-brand-python"></i> Python](/programming/python/)
     - <i data-lucide="flag"></i> Getting Started
         - [<i data-lucide="circle-question-mark"></i> The Python Language](/programming/python/python.md)
         - [<i data-lucide="info"></i> Python Cheatsheet](/programming/python/cheatsheet.md)
@@ -83,7 +83,7 @@
     - <i data-lucide="app-window"></i> Python GUIs
         - [<i data-lucide="blocks"></i> EasyGUI](/programming/python/gui/easygui.md)
 
-- [<i class="si si-scratch"></i> Scratch](/programming/scratch/)
+- [<i class="ti ti-cat"></i> Scratch](/programming/scratch/)
     - <i data-lucide="flag"></i> Getting Started
         - [<i data-lucide="circle-question-mark"></i> What is Scratch?](/programming/scratch/scratch.md)
         - [<i data-lucide="blocks"></i> Project Structure](/programming/scratch/structure.md)

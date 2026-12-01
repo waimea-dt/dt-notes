@@ -18,7 +18,7 @@ CSS separates how a page looks from what it contains, so you can restyle an enti
 
 ### Cascading Style Sheets (CSS)
 
-<i class="si si-css3"></i>
+<i class="ti ti-brand-css3"></i>
 
 [Link](/web/css/css.md)
 
@@ -28,7 +28,7 @@ Find out what CSS is and how selectors target HTML elements
 
 ### CSS Properties
 
-<i class="si si-css3"></i>
+<i class="ti ti-brand-css3"></i>
 
 [Link](/web/css/props.md)
 

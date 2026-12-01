@@ -1,6 +1,6 @@
 #### Menu
 
-- <i class="si si-flask"></i> Flask
+- <i class="ti ti-flask"></i> Flask
     - [<i data-lucide="circle-question-mark"></i> What is Flask?](/web/flask/flask.md)
     - [<i data-lucide="arrow-right-left"></i> How Does Flask Work?](/web/flask/request.md)
 

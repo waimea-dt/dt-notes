@@ -20,7 +20,7 @@ I don't have a clue what to do unless you give me some **instructions**!
 
 ### Kotlin
 
-<i class="si si-kotlin"></i>
+<i class="ti ti-brand-kotlin"></i>
 
 [Link](/programming/kotlin/)
 
@@ -30,7 +30,7 @@ Kotlin is the recommended language for Android app development
 
 ### Python
 
-<i class="si si-python"></i>
+<i class="ti ti-brand-python"></i>
 
 [Link](/programming/python/)
 
@@ -40,7 +40,7 @@ Python is great for learning and one of the most widely used in the real world
 
 ### Scratch
 
-<i class="si si-scratch"></i>
+<i class="ti ti-cat"></i>
 
 [Link](/programming/scratch/)
 

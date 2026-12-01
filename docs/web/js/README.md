@@ -38,7 +38,7 @@ JavaScript is the only programming language that runs natively in web browsers. 
 
 ### JavaScript
 
-<i class="si si-javascript"></i>
+<i class="ti ti-brand-javascript"></i>
 
 [Link](/web/js/intro/about.md)
 

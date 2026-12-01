@@ -1,11 +1,11 @@
 #### Menu
 
-- <i class="si si-css3"></i> Cascading Style Sheets (CSS)
+- <i class="ti ti-brand-css3"></i> Cascading Style Sheets (CSS)
     - [<i data-lucide="circle-question-mark"></i> What is CSS?](/web/css/css.md)
     - [<i data-lucide="circle-question-mark"></i> CSS Selectors](/web/css/selectors.md)
     - [<i data-lucide="crosshair"></i> Specificity](/web/css/specificity.md)
 
-- <i class="si si-css3"></i> CSS Properties
+- <i class="ti ti-brand-css3"></i> CSS Properties
     - [<i data-lucide="circle-question-mark"></i> CSS Properties](/web/css/props.md)
     - [<i data-lucide="circle-question-mark"></i> Colour Properties](/web/css/colour.md)
     - [<i data-lucide="circle-question-mark"></i> Text Properties](/web/css/text.md)

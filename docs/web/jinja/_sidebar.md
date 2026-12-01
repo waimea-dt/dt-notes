@@ -1,6 +1,6 @@
 #### Menu
 
-- <i class="si si-jinja"></i> Jinja Templates
+- <i class="ti ti-file-code"></i> Jinja Templates
     - [<i data-lucide="circle-question-mark"></i> What is Jinja?](/web/jinja/jinja.md)
     - [<i data-lucide="layout-template"></i> How Do Templates Work?](/web/jinja/templates.md)
 

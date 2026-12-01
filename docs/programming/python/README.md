@@ -18,7 +18,7 @@ Python's clean, readable syntax makes it one of the best languages to learn prog
 
 ### Python
 
-<i class="si si-python"></i>
+<i class="ti ti-brand-python"></i>
 
 [Link](/programming/python/python.md)
 

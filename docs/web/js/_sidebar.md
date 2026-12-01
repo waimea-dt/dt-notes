@@ -1,6 +1,6 @@
 #### Menu
 
-- <i class="si si-javascript"></i> JavaScript
+- <i class="ti ti-brand-javascript"></i> JavaScript
     - [<i data-lucide="circle-question-mark"></i> What is JavaScript?](/web/js/intro/about.md)
 
 - <i data-lucide="scooter"></i> JavaScript Basics
