@@ -11,6 +11,9 @@
  */
 
 .CodeMirror.cm-s-dt-notes {
+    /* Fit the code (viewportMargin: Infinity) instead of CodeMirror's own 300px. Set here, not left to
+       other libraries' CSS, because which stylesheet wins otherwise depends on load order */
+    height: auto;
     font-size: var(--code-font-size);
     font-family: var(--code-font-family);
     line-height: var(--code-line-height);
@@ -97,10 +100,11 @@
         background-color: var(--code-active-line-back);
     }
 
-    /* Line numbers and gutters */
+    /* Gutters: no background or divider, so the gutter (lint markers) blends into the code and
+       doesn't paint over the edited outline */
     .CodeMirror-gutters {
-        background: var(--code-bg-color);
-        border-right: 1px solid var(--code-border-color);
+        background: transparent;
+        border-right: none;
     }
 
     .CodeMirror-guttermarker        { color: var(--code-color-yellow); }
@@ -126,13 +130,10 @@
     .cm__WARNING   { border-bottom: 2px dotted var(--code-warning-color); }
     .cm__ERROR     { border-bottom: 2px dotted var(--code-error-color); }
 
-    /* Code lines */
+    /* Code lines: the same padding as the plain code block shown before the editor loads, so the
+       swap doesn't jump and every load looks the same */
     .CodeMirror-lines {
-        padding: 0 0 var(--space-xxxs);
-
-        &:last-of-type {
-            padding-bottom: var(--space-xs);
-        }
+        padding-block: var(--space-m);
     }
 
     pre:is(.CodeMirror-line, .CodeMirror-line-like) {
