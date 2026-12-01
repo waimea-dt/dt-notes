@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Check internal links and images
         run: python3 .github/scripts/check-links.py
@@ -38,10 +38,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       # Full page list for search (runs before dev files are removed; it skips them anyway)
       - name: Build search page list
@@ -57,14 +57,14 @@ jobs:
           rm -rf docs/courses/_assets
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: './docs'
 
       # Attempt 1 - allow failure so we can retry if needed
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         continue-on-error: true
 
       # Retry up to 2 times if the first attempt fails
@@ -75,7 +75,7 @@ jobs:
       - name: Retry deploy (attempt 2)
         id: deployment-retry-1
         if: steps.deployment.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         continue-on-error: true
 
       - name: Wait before second retry
@@ -86,7 +86,7 @@ jobs:
       - name: Retry deploy (attempt 3)
         id: deployment-retry-2
         if: steps.deployment-retry-1.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
       # Capture the URL from whichever attempt succeeded
       - name: Set deployment URL
