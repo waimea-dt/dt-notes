@@ -29,8 +29,6 @@
         width: auto;
         height: auto;
         max-width: 100%;
-        border-radius: var(--border-radius);
-        border: 1px solid var(--border-color);
         background: transparent;
     }
 }
