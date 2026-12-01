@@ -1,22 +1,23 @@
 /** Sidebar Navigation
- * Layout, branding, and navigation structure
+ * The sidebar panel: branding, search, the page's menu and its headings ("On this page")
  *
- * Scope:    :root, .sidebar-toggle, :is(.sidebar), …
- * Features: Fix mobile toggle button sizing, Panel inset from the window edges, Flexbox layout,
- *           Section ordering, Branding, Navigation links, Navigation groups and icons
- * Vars:     --sidebar-width-mobile, --sidebar-width-desktop, --sidebar-width, --sidebar-bg,
- *           --sidebar-border-color, … (18 in all)
+ * Scope:    :root, .sidebar-toggle, :is(.sidebar), :is(.sidebar-nav),
+ *           body:has(.sidebar.show …) main > .content
+ * Features: Fix mobile toggle button sizing, Panel inset from the window edges, Section ordering,
+ *           Branding, Search box, Menu label, Links and the current page, Topic icon tiles,
+ *           Groups (the current page's group tinted in its topic shade), Headings list (under the
+ *           current page; its own panel on the right on wide screens)
+ * Vars:     --sidebar-toc-width (the headings panel); Docsify's --sidebar-* and --plugin-search-*
+ * Gotchas:  Docsify shows and hides the sidebar with translate, which makes it the containing block
+ *           for fixed children: on wide screens the shown sidebar gets translate: none so the
+ *           headings panel pins to the window.
+ *           Topic tiles use --topic-color / --topic-ink, set on each topic link by core/topic.js.
+ *           The "Home ↓ Topic ↓" arrows stay styled until the breadcrumb replaces them.
  */
 
 :root {
-    --sidebar-width-mobile:  320px;
-    --sidebar-width-desktop: 400px;
-
-    --sidebar-width: var(--sidebar-width-mobile);
-
-    @media screen and (min-width: 480px) {
-        --sidebar-width: var(--sidebar-width-desktop);
-    }
+    --sidebar-width:     320px;
+    --sidebar-toc-width: 16rem;   /* on :root: main > .content makes room for it */
 }
 
 /* Fix mobile toggle button sizing */
@@ -50,43 +51,27 @@
 
 
 :is(.sidebar) {
-    --sidebar-bg:                           var(--color-bg);
-    --sidebar-border-color:                 transparent;
+    --sidebar-bg:                          var(--color-bg);
+    --sidebar-border-color:                transparent;
+    --sidebar-link-color:                  var(--color-text);
+    --sidebar-link-spacing:                0;
 
-    --sidebar-group-border-color:           var(--color-mono-4);
-
-    --sidebar-link-color:                   var(--color-mono-7);
-    --sidebar-link-color-hover:             var(--color-text);
-    --sidebar-link-color-hover-bg:          var(--color-mono-0);
-    --sidebar-link-color-active:            var(--color-text);
-    --sidebar-link-color-active-bg:         var(--color-mono-0);
-
-    --sidebar-sub-link-color:               var(--color-mono-7);
-    --sidebar-sub-link-color-hover:         var(--color-text);
-    --sidebar-sub-link-color-active:        var(--secondary-color-5);
-    --sidebar-sub-link-color-muted:         var(--color-mono-5);
-    --sidebar-sub-sub-link-color:           var(--theme-color-7);
-
-    --sidebar-group-spacing:                var(--space-s);
-
-    --sidebar-link-spacing:                 0;
-
-
-    --plugin-search-input-bg:                   var(--color-bg);
-    --plugin-search-kbd-bg:                     var(--color-mono-1);
-    --plugin-search-input-border-color:         var(--color-mono-3);
-    --plugin-search-input-border-color-hover:   var(--color-mono-4);   /* ours: hover variant of the search plugin's var */
+    --plugin-search-margin:                0;
+    --plugin-search-input-bg:              var(--color-mono-1);
+    --plugin-search-input-border-color:    transparent;
+    --plugin-search-input-border-radius:   100vh;
+    --plugin-search-kbd-bg:                var(--color-bg);
 
     /* Panel, inset from the window edges by the shell gap (base.css) */
     inset-block: var(--space-m);
     left: var(--space-m);
+    padding: var(--space-m) var(--space-s);
     border-radius: var(--border-radius-l);
     translate: calc(0px - var(--sidebar-width) - var(--space-m));   /* hidden: fully off-screen, gap included */
 
-    /* Flexbox layout */
     display: flex;
     flex-direction: column;
-    gap: var(--space-s);
+    gap: var(--space-m);
 
     scrollbar-width: thin;
     scrollbar-color: var(--color-mono-4) transparent;
@@ -94,266 +79,172 @@
     /* Section ordering */
     .app-name {
         order: 1;
-        margin: var(--space-l) var(--space-m) 0;
+        margin: 0;
     }
 
     .search {
         order: 2;
-
-        input:hover {
-            border-color: var(--plugin-search-input-border-color-hover);
-        }
     }
 
     .sidebar-nav {
         order: 3;
     }
 
-
     /* Branding */
     a.app-name-link {
-        width: 100%;
         display: flex;
         align-items: center;
-        justify-content: center;
-        gap: var(--space-m);
+        gap: var(--space-s);
+        padding-inline: var(--space-xs);
 
         img {
-            max-height: 5rem;
+            max-height: 3.5rem;
         }
 
         &::after {
             content: "Digital Tech.\A@ Waimea College";
-            font-size: var(--font-size-xl);
+            font-size: var(--font-size-l);
+            font-weight: 700;
+            line-height: 1.15;
             text-align: left;
-            font-weight: 300;
             white-space: pre-wrap;
         }
     }
 
-    /* Navigation links */
     a[href] {
         text-decoration: none;
-        transition: all 150ms;
-
-        &:hover {
-            color: var(--sidebar-link-color-hover);
-            text-decoration: none;
-        }
-
-        em {
-            color: var(--sidebar-sub-link-color-muted);
-        }
-    }
-
-    /* Gaps */
-    hr {
-        margin-block: var(--space-xs);
     }
 }
 
-/* Navigation groups and icons */
-:is(.app-nav-merged, .sidebar-nav) {
 
-    /* ------------------------------------------------------- */
-    /* Overall menu spacing */
-    margin-right: var(--_sidebar-list-inset);
-
-    > ul:last-child {
-        margin-bottom: calc(2 * var(--margin-block));
+/* Menu */
+:is(.sidebar-nav) {
+    ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
     }
 
-    > ul > li {
-        margin-left: var(--space-xs);
+    li {
+        margin-left: 0;   /* Docsify indents every item; nesting comes from li > ul below */
     }
 
-    /* Menu sub-headings / notes */
-    > ul ul {
-        margin-left: var(--space-m);
+    li > ul {
+        padding-left: var(--space-m);
     }
 
-    > ul ul li {
-        &:not(:has(a)) {
-            padding-left: var(--space-s);
-            font-size: var(--font-size-s);
-            color: var(--sidebar-sub-link-color-muted);
-            line-height: 1.2;
-            text-wrap: balance;
-        }
-    }
-
-    > ul ul ul ul li {
-        margin-left: 0;
-    }
-
-    > ul ul {
-        padding-left: 0;
-    }
-
-    /* ------------------------------------------------------- */
-    /* Current page */
-    li[aria-current] {
-        background-color: var(--sidebar-link-color-active-bg);
-        border-radius: var(--border-radius);
-        padding: var(--space-xs) var(--space-s);
-        margin-block: var(--space-xxs);
+    /* The markdown's "#### Menu" heading, as a small label */
+    > h4 {
+        margin: var(--space-m) var(--space-s) var(--space-xxs);
+        font-size: var(--font-size-xs);
         font-weight: 600;
-        font-size: var(--font-size-m);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--color-mono-6);
 
-        a[href] {
-           padding-inline: 0;
+        a {
+            color: inherit;
+            pointer-events: none;
         }
     }
 
-    /* ------------------------------------------------------- */
-    /* All main links */
-    ul:not(.app-sub-sidebar) > li:not([aria-current]) > p > a[href],
-    ul:not(.app-sub-sidebar) > li:not([aria-current]) > a[href] {
-        padding: var(--space-xxxs) var(--space-s);
-        color: inherit;
+    hr {
+        margin: var(--space-s) var(--space-xs);
+        border-top: 1px solid var(--color-mono-2);
+    }
+
+    /* Links: one row each */
+    li > a[href] {
+        display: flex;
+        align-items: center;
+        gap: var(--space-s);
+        padding: var(--space-xs) var(--space-s);
+        border-radius: var(--border-radius);
+        color: var(--color-text);
+        transition: background-color 150ms;
 
         &:hover {
-            padding-block: var(--space-xs);
-            background-color: var(--sidebar-link-color-hover-bg);
-            text-decoration: none;
+            background: var(--color-mono-1);
+        }
+
+        :is(svg, i.si) {
+            flex-shrink: 0;
+            box-sizing: content-box;
+            padding: var(--space-xxs);   /* the same box as a topic tile, so link text lines up */
+            color: var(--color-mono-5);
+        }
+
+        em {
+            color: var(--color-mono-5);
+        }
+    }
+
+    /* Notes under a link (list items without one) */
+    li:not(.group):not(:has(a)) {
+        padding: 0 var(--space-s) var(--space-xs);
+        font-size: var(--font-size-s);
+        line-height: 1.2;
+        color: var(--color-mono-6);
+    }
+
+    /* Current page: an inverted pill. a.page-link[href] matches the specificity of Docsify's
+       ".active > a.page-link:only-child" rule, which otherwise clears the background. */
+    li[aria-current] > a.page-link[href] {
+        background: var(--color-text);
+        color: var(--color-bg);
+        font-weight: 600;
+
+        :is(svg, i.si) {
             color: inherit;
-            font-weight: 600;
         }
     }
 
-    /* ------------------------------------------------------- */
-    /* Group spacing */
-    > ul li.group,
-    > ul li:has(> p > a) > ul {
-        margin-block: 0;
-        padding-block: 0;
-        padding-left: var(--space-s);
+    /* Topic links: the icon on a tile in the topic's colour (core/topic.js) */
+    li > a.topic-link[href] svg {
+        border-radius: var(--border-radius-s);
+        background: var(--topic-color);
+        color: var(--topic-ink);
     }
 
-    /* Groups vert bars */
-    > ul li.group,
-    > ul li:has(> p > a) {
-        position: relative;
+    /* Groups: a label (unlinked list item) and its pages */
+    li.group {
+        margin-top: var(--space-xs);
+        padding: var(--space-xxs);
+        border-radius: var(--border-radius);
 
-        &::before {
-            content: "";
-            position: absolute;
-            top: 2rem;
-            left: 1.25rem;
-            bottom: 0.2rem;
-            border-left: 1px solid var(--sidebar-group-border-color);
-        }
-    }
+        > p {
+            display: flex;
+            align-items: center;
+            gap: var(--space-s);
+            margin: 0;
+            padding: var(--space-xs);
+            font-weight: 700;
 
-    /* Top-level groups and top-level links */
-    > ul > li.group,
-    > ul > li:has(> p > a) {
-        margin-block: 0;
-        padding-block: 0;
-        border: none;
-        font-size: var(--font-size-m);
-        font-weight: 500;
-        margin-bottom: var(--space-xxs);
-
-        &:not(:last-of-type) {
-            padding-bottom: var(--sidebar-group-spacing);
-        }
-
-        &:last-child {
-            border: none;
+            svg {
+                flex-shrink: 0;
+                box-sizing: content-box;
+                padding: var(--space-xxs);
+                border-radius: var(--border-radius-s);
+                background: var(--topic-shade);
+                color: var(--topic-ink);
+            }
         }
 
         > ul {
-            font-size: var(--font-size);
-            font-weight: var(--font-weight);
+            padding-left: 0;
+        }
+
+        /* The group holding the current page */
+        &:has(li[aria-current]) {
+            background: color-mix(in srgb, var(--topic-shade) 18%, var(--color-bg));
         }
     }
 
-    /* Top-level groups */
-    > h4 {
-        display: none;
-    }
-
-    > h4 + ul > li.group,
-    > h4 + ul > li:has(> a),
-    > h4 + ul > li:has(> p > a) {
-        color: inherit;
-
-        &:nth-child(10n + 1)  { color: var(--palette-color-1-light); }
-        &:nth-child(10n + 2)  { color: var(--palette-color-2-light); }
-        &:nth-child(10n + 3)  { color: var(--palette-color-3-light); }
-        &:nth-child(10n + 4)  { color: var(--palette-color-4-light); }
-        &:nth-child(10n + 5)  { color: var(--palette-color-5-light); }
-        &:nth-child(10n + 6)  { color: var(--palette-color-6-light); }
-        &:nth-child(10n + 7)  { color: var(--palette-color-7-light); }
-        &:nth-child(10n + 8)  { color: var(--palette-color-8-light); }
-        &:nth-child(10n + 9)  { color: var(--palette-color-9-light); }
-        &:nth-child(10n + 10) { color: var(--palette-color-10-light); }
-
-        &:nth-child(10n + 1)  strong { color: var(--palette-color-1); }
-        &:nth-child(10n + 2)  strong { color: var(--palette-color-2); }
-        &:nth-child(10n + 3)  strong { color: var(--palette-color-3); }
-        &:nth-child(10n + 4)  strong { color: var(--palette-color-4); }
-        &:nth-child(10n + 5)  strong { color: var(--palette-color-5); }
-        &:nth-child(10n + 6)  strong { color: var(--palette-color-6); }
-        &:nth-child(10n + 7)  strong { color: var(--palette-color-7); }
-        &:nth-child(10n + 8)  strong { color: var(--palette-color-8); }
-        &:nth-child(10n + 9)  strong { color: var(--palette-color-9); }
-        &:nth-child(10n + 10) strong { color: var(--palette-color-10); }
-
-        > p > a {
-            color: inherit;
-        }
-    }
-
-    /* ------------------------------------------------------- */
-    /* Sub-links within page */
-    > ul ul.app-sub-sidebar {
-        padding-left: var(--space-l);
-        font-size: var(--font-size-s);
-        line-height: 1.2;
-        list-style: square;
-        margin-top: var(--space-xxs);
-        margin-bottom: var(--space-xs);
-        color: var(--sidebar-sub-link-color);
-
-        a {
-            color: var(--sidebar-sub-link-color);
-            padding-block: var(--space-xxxs);
-            font-weight: normal;
-
-            &:hover {
-                color: var(--sidebar-sub-link-color-hover);
-                text-decoration-color: var(--sidebar-sub-link-color-hover);
-            }
-        }
-
-        li.active a {
-            color: var(--sidebar-sub-link-color-active);
-            font-weight: 600;
-            font-size: inherit;
-
-            &:hover {
-                text-decoration-color: var(--sidebar-sub-link-color-active);
-            }
-        }
-    }
-
-    > ul ul ul.app-sub-sidebar ul {
-        a {
-            color: var(--sidebar-sub-sub-link-color);
-            font-style: italic;
-            font-size: var(--font-size-xs);
-            font-weight: 300;
-        }
-    }
-
-    /* ------------------------------------------------------- */
-    /* Linking Arrows */
+    /* "Home ↓ Topic ↓" arrows (until the breadcrumb replaces them) */
     p:has(.lucide-arrow-down) {
-        margin: 0 0 0 1.35rem;   /* lines the arrow up under the link icons */
+        margin: 0 0 0 var(--space-m);
         line-height: 0.8;
-        color: var(--sidebar-group-border-color);
+        color: var(--color-mono-4);
 
         .lucide.icon {
             height: 1rem;
@@ -361,24 +252,64 @@
         }
     }
 
+    /* Headings on this page: under the current page */
+    .app-sub-sidebar {
+        margin: var(--space-xxs) 0 var(--space-xs) var(--space-l);
+        padding-left: var(--space-s);
+        border-left: 2px solid var(--color-mono-2);
+        font-size: var(--font-size-s);
+        line-height: 1.25;
 
-    /* ------------------------------------------------------- */
-    /* Icons */
-    li.group > p,
-    li a:has(img, svg, i.si) {
-        display: flex;
-        gap: var(--space-xs);
-        align-items: center;
+        li > a[href] {
+            display: block;
+            padding: var(--space-xxs) var(--space-xs);
+            color: var(--color-mono-6);
+        }
 
-        :is(img, svg, i.si) {
-            flex-shrink: 0;
+        li.active > a[href] {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        ul a[href] {
+            font-size: var(--font-size-xs);
         }
     }
+}
 
-    /* Icons inherit their topic colour */
-    :is(li a, li.group) :is(.lucide.icon, i.si) {
-        vertical-align: middle;
-        display: inline-block;
-        opacity: 0.5;
+
+/* Wide screens: the headings get their own panel on the right */
+@media screen and (min-width: 1280px) {
+    body:has(.sidebar.show) .sidebar {
+        translate: none;   /* lets the fixed headings panel pin to the window (Gotchas) */
+    }
+
+    body:has(.sidebar.show .app-sub-sidebar) main > .content {
+        right: calc(var(--sidebar-toc-width) + var(--space-m));
+    }
+
+    :is(.sidebar.show) .app-sub-sidebar {
+        position: fixed;
+        top: var(--space-m);
+        right: var(--space-m);
+        width: var(--sidebar-toc-width);
+        max-height: calc(100vh - var(--space-xl));
+        overflow-y: auto;
+        margin: 0;
+        padding: var(--space-m);
+        border: 0;
+        border-radius: var(--border-radius-l);
+        background: var(--color-bg);
+
+        &::before {
+            content: "On this page";
+            display: block;
+            padding: 0 var(--space-xs) var(--space-xs);
+            font-size: var(--font-size-xs);
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-mono-6);
+        }
     }
 }

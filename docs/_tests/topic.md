@@ -6,18 +6,18 @@ Colours come from the order of the sidebar menus (`core/topic.js`): reorder `_si
 
 Topics take these in the order of the root `_sidebar.md` Menu list.
 
-| Slot | Colour |
+| Slot | Colour, with its ink |
 |---|---|
-| 1 | <span class="topic-test-swatch" style="background: var(--topic-1)"></span> |
-| 2 | <span class="topic-test-swatch" style="background: var(--topic-2)"></span> |
-| 3 | <span class="topic-test-swatch" style="background: var(--topic-3)"></span> |
-| 4 | <span class="topic-test-swatch" style="background: var(--topic-4)"></span> |
-| 5 | <span class="topic-test-swatch" style="background: var(--topic-5)"></span> |
-| 6 | <span class="topic-test-swatch" style="background: var(--topic-6)"></span> |
-| 7 | <span class="topic-test-swatch" style="background: var(--topic-7)"></span> |
-| 8 | <span class="topic-test-swatch" style="background: var(--topic-8)"></span> |
-| 9 | <span class="topic-test-swatch" style="background: var(--topic-9)"></span> |
-| Neutral | <span class="topic-test-swatch" style="background: var(--topic-neutral)"></span> |
+| 1 | <span class="topic-test-swatch" style="background: var(--topic-1); color: var(--topic-1-ink)">Aa</span> |
+| 2 | <span class="topic-test-swatch" style="background: var(--topic-2); color: var(--topic-fill-ink)">Aa</span> |
+| 3 | <span class="topic-test-swatch" style="background: var(--topic-3); color: var(--topic-fill-ink)">Aa</span> |
+| 4 | <span class="topic-test-swatch" style="background: var(--topic-4); color: var(--topic-fill-ink)">Aa</span> |
+| 5 | <span class="topic-test-swatch" style="background: var(--topic-5); color: var(--topic-fill-ink)">Aa</span> |
+| 6 | <span class="topic-test-swatch" style="background: var(--topic-6); color: var(--topic-fill-ink)">Aa</span> |
+| 7 | <span class="topic-test-swatch" style="background: var(--topic-7); color: var(--topic-fill-ink)">Aa</span> |
+| 8 | <span class="topic-test-swatch" style="background: var(--topic-8); color: var(--topic-fill-ink)">Aa</span> |
+| 9 | <span class="topic-test-swatch" style="background: var(--topic-9); color: var(--topic-fill-ink)">Aa</span> |
+| Neutral | <span class="topic-test-swatch" style="background: var(--topic-neutral); color: var(--color-text)">Aa</span> |
 
 ## This Page
 
@@ -25,7 +25,7 @@ A test page is not in the root menu, so both are neutral here. On a topic page t
 
 | `--topic-color` | `--topic-shade` |
 |---|---|
-| <span class="topic-test-swatch" style="background: var(--topic-color)"></span> | <span class="topic-test-swatch" style="background: var(--topic-shade)"></span> |
+| <span class="topic-test-swatch" style="background: var(--topic-color); color: var(--topic-ink)">Aa</span> | <span class="topic-test-swatch" style="background: var(--topic-shade); color: var(--topic-ink)">Aa</span> |
 
 ## Topic Links
 
@@ -58,5 +58,7 @@ Try these: each is a sub-topic of Computer Science, so the shade shifts across Â
         height: 1.5rem;
         border-radius: var(--border-radius-xs);
         vertical-align: middle;
+        text-align: center;
+        font-weight: 700;
     }
 </style>

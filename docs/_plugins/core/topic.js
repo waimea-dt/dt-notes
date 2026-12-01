@@ -7,9 +7,11 @@
  *   - Sub-topics shift the topic hue across ±12°, in the order of the topic's own _sidebar.md
  *     Menu list. Reordering a sidebar reassigns the colours: there is no list to keep up to date.
  *
- * Sets on <body>:  --topic-color (the topic's colour) and --topic-shade (the sub-topic's shade).
- * Sets on links:   --topic-color on each sidebar / content link to a topic's root folder (#/cs/),
- *                  so lists of topics can show each one in its own colour.
+ * Sets on <body>:  --topic-color (the topic's colour), --topic-shade (the sub-topic's shade) and
+ *                  --topic-ink (text / icons on either).
+ * Sets on links:   --topic-color and --topic-ink on each sidebar / content link to a topic's root
+ *                  folder (#/cs/), so lists of topics can show each one in its own colour. Links to
+ *                  a topic in the menu also get the class topic-link.
  *
  * Usage in markdown:
  *   No markdown syntax. Style with var(--topic-color) / var(--topic-shade).
@@ -36,19 +38,25 @@
         return -SHADE_SPREAD + (2 * SHADE_SPREAD * index) / (menu.length - 1)
     }
 
-    const slotColour = slot => slot ? `var(--topic-${slot})` : 'var(--topic-neutral)'
+    // The slot's colour, and the text colour that reads on it (most slots share --topic-fill-ink)
+    function paint(el, slot) {
+        el.style.setProperty('--topic-color', slot ? `var(--topic-${slot})` : 'var(--topic-neutral)')
+        el.style.setProperty('--topic-ink', slot ? `var(--topic-${slot}-ink, var(--topic-fill-ink))` : 'var(--color-text)')
+    }
 
     function colourPage(slot, shift) {
-        const colour = slotColour(slot)
-        document.body.style.setProperty('--topic-color', colour)
-        document.body.style.setProperty('--topic-shade', `oklch(from ${colour} l c calc(h + ${shift}))`)
+        paint(document.body, slot)
+        document.body.style.setProperty('--topic-shade', `oklch(from var(--topic-color) l c calc(h + ${shift}))`)
     }
 
     // Links to a topic's root folder (#/cs/) show that topic's colour, wherever they appear
     function colourTopicLinks(slots) {
         for (const link of document.querySelectorAll('.sidebar-nav a[href^="#/"], .markdown-section a[href^="#/"]')) {
             const parts = folders(link.getAttribute('href').slice(1).split('?')[0])
-            if (parts.length === 1) link.style.setProperty('--topic-color', slotColour(slots.get(parts[0])))
+            if (parts.length !== 1) continue
+            const slot = slots.get(parts[0])
+            paint(link, slot)
+            link.classList.toggle('topic-link', Boolean(slot))
         }
     }
 
