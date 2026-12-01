@@ -66,7 +66,7 @@
     const UNPKG      = 'https://unpkg.com/'
 
     const CODEMIRROR = `${JSDELIVR}codemirror@5.65.21/`
-    const CODAPI     = `${UNPKG}@antonz/codapi@0.20.0/dist/`
+    const CODAPI     = `${UNPKG}@antonz/codapi@0.20.1/dist/`
     const REVEAL     = `${JSDELIVR}reveal.js@6.0.2/dist/`
 
     /**
@@ -112,7 +112,7 @@
         },
         sortable: {
             scripts: [
-                `${JSDELIVR}sortablejs@1.15.2/Sortable.min.js`
+                `${JSDELIVR}sortablejs@1.15.7/Sortable.min.js`
             ]
         },
         reveal: {
@@ -132,7 +132,7 @@
         },
         scratchblocks: {
             scripts: [
-                `${JSDELIVR}scratchblocks@3.7.1/build/scratchblocks.min.js`
+                `${JSDELIVR}scratchblocks@3.7.2/build/scratchblocks.min.js`
             ]
         },
         mermaid: {
