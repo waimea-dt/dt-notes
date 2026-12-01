@@ -30,8 +30,11 @@
     - [<i class="si si-scratch"></i> Scratch](/programming/scratch/)
     <!-- - [<i data-lucide="boxes"></i> Minecraft Coding](/minecraft/) -->
 
-- [<i data-lucide="blocks"></i> The Design Process](/process/)
-    - [<i data-lucide="clipboard-list"></i> Project Requirements](/process/requirements.md)
+- [<i data-lucide="gamepad-2"></i> Game Development](/games/)
+
+- [<i data-lucide="globe"></i> Web Development](/web/)
+    - [<i data-lucide="layout-template"></i> Front-End *(HTML, CSS, JS)*](/web/front-end.md)
+    - [<i data-lucide="server"></i> Back-End *(Flask, Jinja)*](/web/back-end.md)
 
 - [<i data-lucide="pencil-ruler"></i> UI Design](/ui/)
     <!-- - [<i data-lucide="paintbrush"></i> UI Mockups & Prototypes](/ui/mockups.md) -->
@@ -40,9 +43,10 @@
 - [<i data-lucide="database"></i> Databases](/db/)
     - [<i data-lucide="database-search"></i> SQLite](/db/sql/)
 
-- [<i data-lucide="globe"></i> Web Development](/web/)
-    - [<i data-lucide="layout-template"></i> Front-End *(HTML, CSS, JS)*](/web/front-end.md)
-    - [<i data-lucide="server"></i> Back-End *(Flask, Jinja)*](/web/back-end.md)
+- [<i data-lucide="clapperboard"></i> Digital Media](/media/)
+
+- [<i data-lucide="blocks"></i> The Design Process](/process/)
+    - [<i data-lucide="clipboard-list"></i> Project Requirements](/process/requirements.md)
 
 ---
 
