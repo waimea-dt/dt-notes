@@ -65,6 +65,8 @@
         width: 100%;
         margin: 0 0 0 calc((1.5em - var(--timeline-border-width)) / 2);   /* centres the line under the 1.5em markers */
         padding: var(--space-xs) 0 var(--space-xl);
+        padding-left: calc(0.75em + var(--space-s) - var(--timeline-border-width) / 2);   /* text lines up with the date: half a marker + the row gap, past the line */
+        border-left: var(--timeline-border-width) solid transparent;   /* the last entry keeps the line's width, so its text lines up too */
 
         &:empty {
             padding-block: var(--space-s);
@@ -79,7 +81,7 @@
         }
 
         &:not(:last-of-type) {
-            border-left: var(--timeline-border-width) solid var(--timeline-line-color);
+            border-left-color: var(--timeline-line-color);
         }
 
         :first-child {
