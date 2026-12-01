@@ -4,10 +4,10 @@
  * Scope:    :root, .sidebar-toggle, :is(.sidebar), body.sticky :is(.sidebar), :is(.sidebar-nav),
  *           body:has(.sidebar.show …) main > .content
  * Features: Fix mobile toggle button sizing, Panel inset from the window edges, Section ordering,
- *           Branding (name over school), Search box with icon, Section label, Links (no icons on
- *           pages), Current page (a dot in the topic shade), Topic icon tiles and chevrons,
- *           Collapsible groups (the current page's label as a card), Headings list (under the
- *           current page; its own panel on the right on wide screens)
+ *           Branding (name over school), Search box with icon, Topic name header, Links (no icons
+ *           on pages), Current page (the ink pill), Topic icon tiles and chevrons, Sections that
+ *           open and close (core/sidebar-sections.js), Group headings, Headings list (under the
+ *           current page; its own panel on the right on very wide screens)
  * Vars:     --sidebar-toc-width (the headings panel), --sidebar-chevron / --sidebar-search-icon
  *           (masks); Docsify's --sidebar-* and --plugin-search-*
  * Gotchas:  Docsify shows and hides the sidebar with translate, which makes it the containing block
@@ -220,17 +220,15 @@ body.sticky :is(.sidebar) {
         padding-left: var(--space-m);
     }
 
-    /* The markdown's "#### Menu" heading, as a small label naming the section (core/topic.js) */
+    /* The markdown's "#### Menu" heading, as the panel's header naming the topic (core/topic.js) */
     > h4 {
-        margin: var(--space-m) var(--space-s) var(--space-xxs);
-        font-size: var(--font-size-xs);
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--color-mono-6);
+        margin: var(--space-xs) var(--space-s) var(--space-s);
+        font-size: var(--font-size-l);
+        font-weight: 800;
+        color: var(--color-text);
 
         &::before {
-            content: var(--topic-section);
+            content: var(--topic-name);
         }
 
         a {
@@ -282,20 +280,12 @@ body.sticky :is(.sidebar) {
         display: none;
     }
 
-    /* Current page: bold on a tint, with a dot in the topic shade. a.page-link[href] matches the
+    /* Current page: the ink pill (text colour fill, page colour text). a.page-link[href] matches the
        specificity of Docsify's ".active > a.page-link:only-child" rule, which clears backgrounds. */
     li[aria-current] > a.page-link[href] {
-        background: var(--color-mono-2);
+        background: var(--color-text);
+        color: var(--color-bg);
         font-weight: 700;
-
-        &:not([href$="/"])::before {
-            content: "";
-            flex-shrink: 0;
-            width: var(--space-xs);
-            height: var(--space-xs);
-            border-radius: 50%;
-            background: var(--topic-shade);
-        }
     }
 
     /* Topic links: the icon on a tile in the topic's colour (core/topic.js), and a chevron */
@@ -317,10 +307,63 @@ body.sticky :is(.sidebar) {
         }
     }
 
-    /* Groups: a label (unlinked list item) that opens and closes its pages (Docsify's
-       collapsibleSidebarGroups; core/sidebar-groups.js keeps the current page's open) */
+    /* Sections: a link to the section's README with its groups under it. core/sidebar-sections.js
+       opens the current page's, closes the rest and adds the chevron button that toggles them. */
+    li.section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+
+        > a.topic-link[href]::after {
+            display: none;   /* the toggle button is the chevron */
+        }
+
+        > ul {
+            grid-column: 1 / -1;
+        }
+
+        &:not(.open) > ul:not(.app-sub-sidebar) {
+            display: none;
+        }
+
+        /* Bold while you're anywhere inside it */
+        &.section-current > a[href] {
+            font-weight: 700;
+        }
+    }
+
+    .section-toggle {
+        display: grid;
+        place-items: center;
+        padding: var(--space-xs);
+        border: 0;
+        border-radius: var(--border-radius);
+        background: none;
+        color: var(--color-mono-5);
+        cursor: pointer;
+
+        &:hover {
+            background: var(--color-mono-1);
+        }
+
+        /* Chevron: points down when open */
+        &::before {
+            content: "";
+            width: 1em;   /* the chevron scales with the link text */
+            height: 1em;
+            background: currentColor;
+            mask: var(--sidebar-chevron) center / contain no-repeat;
+            transition: rotate 150ms;
+        }
+
+        &[aria-expanded="true"]::before {
+            rotate: 90deg;
+        }
+    }
+
+    /* Groups: a bold heading (unlinked list item) over its pages, always open */
     li.group {
-        margin-top: var(--space-xxs);
+        margin-top: var(--space-xs);
 
         > p {
             display: flex;
@@ -328,65 +371,13 @@ body.sticky :is(.sidebar) {
             gap: var(--space-s);
             margin: 0;
             padding: var(--space-xs) var(--space-s);
-            border-radius: var(--border-radius);
-            font-weight: 600;
-
-            &:hover {
-                background: var(--color-mono-1);
-            }
+            font-weight: 700;
 
             svg {
                 flex-shrink: 0;
                 box-sizing: content-box;
                 padding: var(--space-xxs);
-                border-radius: var(--border-radius-s);
                 color: var(--color-mono-5);
-            }
-
-            /* Chevron: points down when open */
-            &.group-toggle::after {
-                content: "";
-                flex-shrink: 0;
-                width: 1em;   /* the chevron scales with the label text */
-                height: 1em;
-                margin-left: auto;
-                background: var(--color-mono-5);
-                mask: var(--sidebar-chevron) center / contain no-repeat;
-                transition: rotate 150ms;
-            }
-
-            &[aria-expanded="true"]::after {
-                rotate: 90deg;
-            }
-        }
-
-        /* Its pages: indented under the label's text, a guide line down from the label's icon
-           (--space-l reaches the icon's centre: label padding + icon padding + half the icon) */
-        > ul {
-            margin: var(--space-xxs) 0 var(--space-xs) var(--space-l);
-            padding-left: var(--space-s);
-            border-left: 2px solid var(--color-mono-2);
-        }
-
-        /* The current page's group: its label as a card, its guide line in the topic shade
-           (only "you are here" gets colour - other open groups just get the structure above) */
-        &:has(li[aria-current]) {
-            > p {
-                margin-bottom: var(--space-xxs);
-                padding: var(--space-s) var(--space-s) var(--space-s) var(--space-xs);   /* the bigger tile centres on the guide line */
-                background: color-mix(in srgb, var(--topic-shade) 18%, var(--color-bg));
-                font-weight: 700;
-                line-height: 1.2;
-
-                svg {
-                    padding: var(--space-xs);
-                    background: var(--topic-shade);
-                    color: var(--topic-ink);
-                }
-            }
-
-            > ul {
-                border-left-color: var(--topic-shade);
             }
         }
     }
@@ -417,8 +408,8 @@ body.sticky :is(.sidebar) {
 }
 
 
-/* Wide screens: the headings get their own panel on the right */
-@media screen and (min-width: 1280px) {
+/* Very wide screens: the headings get their own panel on the right */
+@media screen and (min-width: 1600px) {
     body:has(.sidebar.show) .sidebar {
         translate: none;   /* lets the fixed headings panel pin to the window (Gotchas) */
     }

@@ -12,7 +12,7 @@ Redesign of the site on the `fresh-theme` branch. Read this before carrying on. 
 - **Brand:** `--brand-color` #2d5ddc (home hero, h1), `--brand-accent` lime (hero only).
 - **Headings:** text colour; h1 brand blue; h2 underline in `--border-color`. **Bold:** `--theme-color-5` (dark theme blue).
 - **Topic colours by position:** the root `_sidebar.md` Menu items (before its `---`) take `--topic-1…9` in order - DT Courses (grey), CS (orange), Programming (lime), Game Dev (aqua), Web Dev (violet), UI Design (amber), Databases (sky), Digital Media (pink), Design Process (green). Items after the `---` are neutral. Sub-topics shift the hue from 0° (the topic colour) to +24° in the order of the topic's own menu. No hand-kept lists: reorder a sidebar and the colours follow (`core/topic.js`).
-- **Sidebar:** drill-down. Docsify's collapsible groups (the current page's group opened by `core/sidebar-groups.js`), the section name as the menu label, a dot for the current page, no icons on page links, guide lines under open groups, colour only for "you are here". Only the menu scrolls.
+- **Sidebar:** one per topic (phase 8): sections open and close in place, bold group headings, the ink pill for the current page, no icons on page links. Only the menu scrolls.
 - **Breadcrumb** (`core/breadcrumb.js`) built from the route and the parent sidebars - the manual "Home ↓ Topic ↓" chains are gone from every `_sidebar.md`.
 - **Home:** "My class" chips, brand hero, topic cards in their colours, "More to Explore" neutral cards.
 - **Code:** light palette in the light theme, dark in the dark theme.
@@ -55,7 +55,7 @@ Replaces the drill-down sidebar. Docsify's own features wherever they fit; new c
     - Nested linked sections do **not** collapse in 5.1: every section shows open. A few lines of JS must close the sections off the current path and toggle them (repurpose `sidebar-groups.js`).
     - The page's headings already fold in under the current page (`subMaxLevel`), and the breadcrumb still works unchanged.
 2. One `_sidebar.md` each for CS and Programming; delete the sub-folder ones.
-3. Panel styles: group headings, section chevrons, ink pill, header. Remove `sidebar-groups.js` + config.
+3. ~~Panel styles~~ (done): group headings, section chevrons (`core/sidebar-sections.js`, was `sidebar-groups.js`), ink pill, the topic's name as the header (`--topic-name`, was `--topic-section`), headings panel from 1600px. The hide button moves into the header with step 4.
 4. Rail plugin + CSS (`core/rail.js`, `core/rail.css`), links in `index.html`, a `_tests` page. `fetchSidebarMenu` also returns the items after `---`.
 5. Phone drawer.
 6. Breadcrumb from the sidebar.

@@ -9,8 +9,8 @@
  *     there is no list to keep up to date.
  *
  * Sets on <body>:  --topic-color (the topic's colour), --topic-shade (the sub-topic's shade),
- *                  --topic-ink (text / icons on either), and --topic-section: the sub-topic's
- *                  menu label, else the topic's, as a CSS string for content.
+ *                  --topic-ink (text / icons on either), and --topic-name: the topic's menu
+ *                  label, as a CSS string for content.
  * Sets on links:   --topic-color and --topic-ink on each sidebar / content link to a topic's folder
  *                  (#/cs/) or a sub-topic's (#/cs/complexity/, in its shade), so lists of topics
  *                  show each one in its own colour; these links also get the class topic-link.
@@ -57,7 +57,7 @@
     function colourPage(topic, subtopic) {
         paint(document.body, topic?.slot)
         document.body.style.setProperty('--topic-shade', `oklch(from var(--topic-color) l c calc(h + ${subtopic.shift}))`)
-        setText('--topic-section', subtopic.name ?? topic?.name)
+        setText('--topic-name', topic?.name)
     }
 
     // Links to a topic's folder (#/cs/) or a sub-topic's (#/cs/complexity/) show its colour,
