@@ -69,7 +69,7 @@
   // Skipped with everything inside: code, existing abbr tags, menu cards, navigation, quiz/flashcard content
   // (would leak answers via tooltips), and plugin content marked up as plain HTML before its
   // plugin runs (animation.js: step/beat captions and teacher notes)
-  const SKIP = 'code, pre, abbr, script, style, quiz, flashcards, drag-drop, menu, nav, .anim-source'
+  const SKIP = 'h1, h2, code, pre, abbr,script, style, quiz, flashcards, drag-drop, menu, nav, .anim-source'
 
   // Two patterns for all terms, built once when the glossary loads: terms with a capital letter
   // match exactly, all-lowercase terms match in any case. Each allows a plural 's'.
