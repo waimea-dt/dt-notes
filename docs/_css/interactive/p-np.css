@@ -44,7 +44,7 @@
         border: 1px solid var(--pnp-card-border);
         border-radius: var(--border-radius-xs);
         background: color-mix(in srgb, var(--pnp-card-bg) 92%, var(--color-min));
-        box-shadow: var(--box-shadow-large);
+        box-shadow: var(--box-shadow-l);
         color: var(--pnp-label-color);
         font-size: var(--font-size-s);
         line-height: 1.4;

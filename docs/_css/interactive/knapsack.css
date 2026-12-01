@@ -160,7 +160,7 @@
             font-size: var(--font-size-l);
             font-weight: 700;
             color: var(--color-on-fill);
-            text-shadow: 0 1px 3px color-mix(in srgb, var(--shadow-color) 40%, transparent);
+            text-shadow: var(--text-shadow);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -266,7 +266,7 @@
             font-size: var(--font-size-l);
             font-weight: 700;
             color: var(--color-text);
-            text-shadow: 0 1px 3px color-mix(in srgb, var(--shadow-color) 40%, transparent);
+            text-shadow: var(--text-shadow);
             user-select: none;
             line-height: 1;
         }
@@ -275,7 +275,7 @@
             font-size: var(--font-size-xxs);
             font-weight: 500;
             color: var(--knapsack-label-color);
-            text-shadow: 0 1px 2px color-mix(in srgb, var(--shadow-color) 40%, transparent);
+            text-shadow: var(--text-shadow);
             user-select: none;
             white-space: nowrap;
             display: flex;
@@ -299,7 +299,7 @@
             padding: var(--space-xxxs) var(--space-xxs);
             border-radius: var(--border-radius-xs);
             line-height: 1;
-            box-shadow: var(--box-shadow-small);
+            box-shadow: var(--box-shadow-s);
         }
     }
 
@@ -338,7 +338,7 @@
 
             &:hover {
                 border-color: var(--knapsack-value-color);
-                box-shadow: var(--box-shadow-small);
+                box-shadow: var(--box-shadow-s);
             }
 
             &.knapsack-comparison-summary {

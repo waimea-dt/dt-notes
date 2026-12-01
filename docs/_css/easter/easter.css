@@ -643,7 +643,7 @@ body.effect-antigravity :is(.markdown-section>h1,
                 background-color: var(--color-mono-5);
                 color: var(--color-mono-0);
                 border-radius: 2em;
-                box-shadow: var(--box-shadow-small);
+                box-shadow: var(--box-shadow-s);
                 transform: rotate(-5deg);
             }
 
@@ -700,7 +700,7 @@ body.effect-antigravity :is(.markdown-section>h1,
         padding: var(--space-s);
         border-radius: var(--border-radius);
         background-color: var(--color-mono-0);
-        box-shadow: var(--box-shadow);
+        box-shadow: var(--box-shadow-m);
         border: 2px solid var(--border-color);
 
         h4 {

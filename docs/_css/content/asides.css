@@ -48,7 +48,7 @@
     border: var(--aside-border-width) solid color-mix(in srgb, var(--aside-color) 30%, transparent);
     /* border-left: 4px solid var(--aside-color); */
     border-radius: var(--border-radius);
-    box-shadow: var(--box-shadow-small);
+    box-shadow: var(--box-shadow-s);
 
     > :first-child {
         margin-top: 0;

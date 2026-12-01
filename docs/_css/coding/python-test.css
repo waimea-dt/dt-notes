@@ -56,7 +56,7 @@
     background: var(--plugin-wrapper-bg);
     border: 1px solid var(--plugin-wrapper-border);
     border-radius: var(--border-radius);
-    box-shadow: var(--box-shadow);
+    box-shadow: var(--box-shadow-m);
     font-family: var(--python-test-font-family);
     font-size: var(--font-size-s);
 

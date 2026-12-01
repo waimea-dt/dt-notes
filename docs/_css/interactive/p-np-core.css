@@ -26,8 +26,6 @@
     --pnp-card-bg:          var(--color-mono-0);
     --pnp-card-border:      var(--color-mono-3);
 
-    --pnp-card-shadow: var(--box-shadow-small);
-
 
     display: block;
     margin: var(--margin-block) 0;

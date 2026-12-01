@@ -52,7 +52,7 @@
     justify-content: flex-start;
     position: relative;
     transition: all 250ms;
-    box-shadow: var(--box-shadow-small);
+    box-shadow: var(--box-shadow-s);
 
     /* Center single-line content */
     &:not(:has(> :nth-child(2))) {
@@ -123,7 +123,7 @@
 
 .markdown-section .sequence > li.sequence-item:hover {
     border-color: var(--sequence-block-border-color--focus);
-    box-shadow: var(--box-shadow);
+    box-shadow: var(--box-shadow-m);
 }
 
 

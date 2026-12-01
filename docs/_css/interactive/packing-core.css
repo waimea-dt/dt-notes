@@ -139,7 +139,7 @@
     }
 
     .packing-item-tile:hover {
-        box-shadow: var(--box-shadow);
+        box-shadow: var(--box-shadow-m);
         transform: scale(1.15);
         z-index: 10;
     }

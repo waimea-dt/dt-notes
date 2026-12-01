@@ -32,7 +32,7 @@
     background: var(--anim-bg);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
-    box-shadow: var(--box-shadow);
+    box-shadow: var(--box-shadow-m);
     overflow: hidden;
     color: var(--anim-fg);
     touch-action: manipulation; /* a double tap plays / pauses (animation.js), not zooms */
@@ -143,12 +143,12 @@
         fill: var(--color-important);
         stroke: var(--anim-bg);
         stroke-width: 3px;
-        filter: drop-shadow(var(--box-shadow-small));
+        filter: drop-shadow(var(--box-shadow-s));
     }
 
     /* highlight number: a numbered disc on a shape's corner */
     .anim-highlight-number {
-        filter: drop-shadow(var(--box-shadow-small));
+        filter: drop-shadow(var(--box-shadow-s));
 
         circle {
             fill: var(--color-important);

@@ -252,14 +252,14 @@
                         &.is-target {
                             border-color: var(--ar-target-color);
                             background: color-mix(in srgb, var(--ar-target-color), var(--plugin-panel-bg) 85%);
-                            box-shadow: 0 0 8px color-mix(in srgb, var(--ar-target-color), transparent 70%);
+                            box-shadow: 0 0 8px color-mix(in srgb, var(--ar-target-color), transparent 70%);   /* state glow in its own colour, not a shadow */
                         }
 
                         &.is-inspecting {
                             border-color: var(--ar-inspecting-color);
                             background: color-mix(in srgb, var(--ar-inspecting-color), var(--plugin-panel-bg) 70%);
                             transform: scale(1.15);
-                            box-shadow: 0 0 12px color-mix(in srgb, var(--ar-inspecting-color), transparent 50%);
+                            box-shadow: 0 0 12px color-mix(in srgb, var(--ar-inspecting-color), transparent 50%);   /* state glow in its own colour, not a shadow */
                             z-index: 1;
 
                             &.is-access {
@@ -286,7 +286,7 @@
                             border-color: var(--ar-found-color);
                             background: color-mix(in srgb, var(--ar-found-color), var(--plugin-panel-bg) 70%);
                             transform: scale(1.2);
-                            box-shadow: 0 0 16px color-mix(in srgb, var(--ar-found-color), transparent 30%);
+                            box-shadow: 0 0 16px color-mix(in srgb, var(--ar-found-color), transparent 30%);   /* state glow in its own colour, not a shadow */
                             z-index: 2;
                             animation: ar-found-pulse 600ms ease-out;
                         }
@@ -296,7 +296,7 @@
                             border-color: var(--ar-inspecting-color);
                             background: color-mix(in srgb, var(--ar-inspecting-color), var(--plugin-panel-bg) 70%);
                             transform: scale(1.1);
-                            box-shadow: 0 0 10px color-mix(in srgb, var(--ar-inspecting-color), transparent 50%);
+                            box-shadow: 0 0 10px color-mix(in srgb, var(--ar-inspecting-color), transparent 50%);   /* state glow in its own colour, not a shadow */
                             z-index: 1;
                         }
 
@@ -304,7 +304,7 @@
                             border-color: var(--palette-color-3);
                             background: color-mix(in srgb, var(--palette-color-3), var(--plugin-panel-bg) 65%);
                             transform: scale(1.15);
-                            box-shadow: 0 0 12px color-mix(in srgb, var(--palette-color-3), transparent 40%);
+                            box-shadow: 0 0 12px color-mix(in srgb, var(--palette-color-3), transparent 40%);   /* state glow in its own colour, not a shadow */
                             z-index: 2;
                             animation: ar-swap-pulse 400ms ease-out;
                         }

@@ -8,8 +8,9 @@
  *                    --color-on-fill (text on fills), --shadow-color (shadows / overlays),
  *                    --code-color-* (syntax highlighting palette)
  *           Size     --font-size-xxs/xs/s/m/l/xl/xxl (Docsify names + xxs),
- *                    --space-xxxs/xxs/xs/s/m/l/xl
- *           Shape    --border-radius-xs/s, --border-radius, --box-shadow(-small/-large)
+ *                    --space-xxxs/xxs/xs/s/m/l/xl/xxl/xxxl
+ *           Shape    --border-radius-xs/s, --border-radius, --box-shadow-s/m/l,
+ *                    --text-shadow (all from --shadow: --shadow-color at 25%)
  *           Plugins  --plugin-wrapper-*, --plugin-panel-*, --plugin-header-*, --butt-*
  * Gotchas:  Single source of truth: plugins use these tokens directly - no plugin-prefixed
  *           copies (e.g. --x-gap-small) and no local redefinitions.
@@ -199,6 +200,8 @@
     --space-m:                    1rem;
     --space-l:                    1.5rem;
     --space-xl:                   2rem;
+    --space-xxl:                  3rem;     /* large: section breaks, gutters */
+    --space-xxxl:                 4rem;
 
     /* Layout */
     --border-color:               var(--color-mono-2);
@@ -240,7 +243,7 @@
     --butt-padding-block:          var(--space-xs);
     --butt-padding-inline:         var(--space-xs);
     --butt-transition:             all 0.16s ease;
-    --butt-shadow-hover:           var(--box-shadow-small);
+    --butt-shadow-hover:           var(--box-shadow-s);
 
     --butt-go-bg:                  color-mix(in srgb, var(--color-good),      var(--color-mono-min) 35%);
     --butt-reset-bg:               color-mix(in srgb, var(--color-warning),   var(--color-mono-min) 35%);
@@ -277,10 +280,12 @@
     --cover-bg-overlay:           var(--color-bg);
     --cover-title-color:          var(--strong-color);
 
-    /* Effects */
-    --box-shadow:                 0 0.3rem 0.8rem #0006;
-    --box-shadow-small:           0 0.1rem 0.3rem #0006;
-    --box-shadow-large:           0 0.5rem 1rem #0008;
+    /* Effects: one shadow colour and strength, three elevations */
+    --shadow:                     color-mix(in srgb, var(--shadow-color) 25%, transparent);
+    --box-shadow-s:               0 0.1rem 0.3rem var(--shadow);
+    --box-shadow-m:               0 0.3rem 0.8rem var(--shadow);
+    --box-shadow-l:               0 0.5rem 1.2rem var(--shadow);
+    --text-shadow:                0 1px 2px var(--shadow);   /* legibility of text on coloured fills */
 
     /* Elements */
     --button-bg:                  var(--theme-color-3);

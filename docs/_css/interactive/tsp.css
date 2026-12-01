@@ -331,7 +331,7 @@
                 background: color-mix(in srgb, var(--theme-color), transparent 92%);
                 border-color: var(--theme-color);
                 transform: translateY(-2px);
-                box-shadow: 0 2px 8px color-mix(in srgb, var(--theme-color), transparent 80%);
+                box-shadow: var(--box-shadow-s);
             }
 
             &.tsp-comparison-summary {

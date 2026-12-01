@@ -109,7 +109,7 @@
         background-color: var(--topic-menu-back-color);
         border: 3px solid var(--topic-menu-border-color);
         border-radius: var(--border-radius);
-        box-shadow: var(--box-shadow-small);
+        box-shadow: var(--box-shadow-s);
 
         transition:
             transform  800ms var(--topic-menu-easing),
@@ -168,7 +168,7 @@
         }
 
         &:hover {
-            box-shadow: var(--box-shadow);
+            box-shadow: var(--box-shadow-m);
             transform: translateY(calc(-1 * var(--space-xs)));
             --topic-menu-text-color: var(--color-text);
             filter: brightness(1.2);

@@ -14,7 +14,6 @@
 
 
     --img-notes-stage-bg:               var(--color-mono-0);
-    --img-notes-stage-shadow:           var(--box-shadow);
 
     --img-notes-accent:                 var(--palette-color-4);
 
@@ -31,7 +30,6 @@
     --img-notes-tooltip-width:          24rem;
     --img-notes-tooltip-max-size:       calc(100% - var(--img-notes-margin));
     --img-notes-tooltip-bg:             var(--color-mono-0);
-    --img-notes-tooltip-shadow:         var(--box-shadow);
 
     --img-notes-title-color:            var(--theme-color);
 
@@ -51,7 +49,7 @@
         border: 1px solid var(--img-notes-border);
         border-radius: var(--border-radius);
         background: var(--img-notes-stage-bg);
-        box-shadow: var(--img-notes-stage-shadow);
+        box-shadow: var(--box-shadow-m);
 
         .img-notes-image {
             display: block;
@@ -124,7 +122,7 @@
             border: 1px solid var(--img-notes-border);
             border-radius: var(--border-radius-xs);
             background: var(--img-notes-tooltip-bg);
-            box-shadow: var(--img-notes-tooltip-shadow);
+            box-shadow: var(--box-shadow-m);
             text-align: left;
             font-size: var(--font-size-s);
             line-height: 1.2;

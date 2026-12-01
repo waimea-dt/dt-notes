@@ -84,7 +84,7 @@
 
     /* Rules */
     hr {
-        margin-block: calc(2 * var(--space-xl));
+        margin-block: var(--space-xxxl);
         border-bottom-color: var(--rule-color);
     }
 
@@ -108,7 +108,7 @@
             }
 
             &:is(h1, h2) {
-                margin-top: calc(2 * var(--space-xl));
+                margin-top: var(--space-xxxl);
             }
 
             &:is(h2) {

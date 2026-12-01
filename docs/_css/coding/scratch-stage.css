@@ -20,7 +20,7 @@
     --stage-speech-back-color:   #fff;
     --stage-speech-text-color:   #333;
     --stage-speech-border-color: #0004;
-    --stage-shadow:              var(--box-shadow-small);
+    --stage-shadow:              var(--box-shadow-s);
     --stage-ques-back-color:     #fff;
     --stage-ques-border-color:   #0008;
     --stage-ques-accent-color:   #b4f;
@@ -78,7 +78,7 @@
         background-position: center;
         background-size: cover;
         overflow: hidden;
-        box-shadow: var(--box-shadow);
+        box-shadow: var(--box-shadow-m);
 
         header,
         footer {

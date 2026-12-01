@@ -19,9 +19,6 @@
     --cp-input-border:      var(--color-mono-3);
 
     /* Shadows */
-    --cp-shadow-sm:         var(--box-shadow-small);
-    --cp-shadow-md:         var(--box-shadow);
-    --cp-shadow-lg:         var(--box-shadow-large);
 
     display: block;
     margin: var(--margin-block) 0;
@@ -277,7 +274,7 @@
             margin: calc(var(--space-m) * -1);
             margin-bottom: var(--space-xs);
             border-bottom: 1px solid var(--plugin-wrapper-border);
-            box-shadow: 0 0.5rem 1rem var(--plugin-wrapper-bg);
+            box-shadow: 0 0.5rem 1rem var(--plugin-wrapper-bg);   /* fades content out under the sticky bar, not a shadow */
         }
 
         .cp-shades-grid {
@@ -320,14 +317,14 @@
                 padding-bottom: var(--space-xxs);
                 gap: 0;
                 transition: transform 0.2s ease, box-shadow 0.2s ease;
-                box-shadow: var(--cp-shadow-md);
+                box-shadow: var(--box-shadow-m);
                 cursor: pointer;
                 border: 2px solid var(--plugin-wrapper-border);
                 overflow: hidden;
 
                 &:hover {
                     transform: translateY(-4px) scale(1.05);
-                    box-shadow: var(--cp-shadow-lg);
+                    box-shadow: var(--box-shadow-l);
                     border-color: var(--cp-border-hover);
                     z-index: 10;
 
@@ -341,7 +338,7 @@
 
                 &.cp-shade-highlighted {
                     transform: translateY(-4px) scale(1.1);
-                    box-shadow: var(--cp-shadow-lg);
+                    box-shadow: var(--box-shadow-l);
                     border-color: var(--highlight-color);
                     border-width: 3px;
                     z-index: 20;
@@ -428,7 +425,7 @@
 
         .cp-website-mockup {
             overflow: hidden;
-            box-shadow: var(--cp-shadow-lg);
+            box-shadow: var(--box-shadow-l);
             font-size: var(--font-size-s);
 
             .cp-color-preview {
@@ -511,11 +508,11 @@
                 font-size: var(--font-size-m);
                 font-weight: 600;
                 transition: all 0.2s ease;
-                box-shadow: var(--cp-shadow-md);
+                box-shadow: var(--box-shadow-m);
 
                 &:hover {
                     transform: translateY(-2px);
-                    box-shadow: var(--cp-shadow-lg);
+                    box-shadow: var(--box-shadow-l);
                 }
 
                 &:active {
@@ -542,7 +539,7 @@
                 padding: var(--space-l);
                 border-radius: var(--border-radius);
                 border: 1px solid;
-                box-shadow: var(--cp-shadow-sm);
+                box-shadow: var(--box-shadow-s);
                 display: flex;
                 flex-direction: column;
                 gap: var(--space-xs);
@@ -550,7 +547,7 @@
 
                 &:hover {
                     transform: translateY(-4px);
-                    box-shadow: var(--cp-shadow-md);
+                    box-shadow: var(--box-shadow-m);
                 }
 
                 h3 {

@@ -15,7 +15,7 @@
     max-width: 45rem;
     aspect-ratio: 16 / 9;
     border: 1px solid var(--border-color);
-    box-shadow: var(--box-shadow);
+    box-shadow: var(--box-shadow-m);
 }
 
 
@@ -63,7 +63,7 @@
             padding-bottom: var(--space-xxs);
             transition: all 250ms ease;
             background: var(--video-thumb-back-color);
-            box-shadow: var(--box-shadow-small);
+            box-shadow: var(--box-shadow-s);
 
             .playlist-grid-thumbnail {
                 width: 100%;
@@ -103,7 +103,7 @@
 
             &:not(.active):hover {
                 border-color: var(--video-thumb-hover-color);
-                box-shadow: var(--box-shadow);
+                box-shadow: var(--box-shadow-m);
 
                 .playlist-grid-thumbnail {
                     opacity: 1;

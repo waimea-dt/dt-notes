@@ -137,7 +137,7 @@
                 background: var(--pnp-card-bg);
                 border: 1px solid var(--pnp-card-border);
                 border-radius: var(--border-radius-xs);
-                box-shadow: var(--pnp-card-shadow);
+                box-shadow: var(--box-shadow-s);
                 display: flex;
                 flex-direction: column;
                 gap: var(--space-s);

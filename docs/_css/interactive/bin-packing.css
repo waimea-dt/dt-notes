@@ -175,7 +175,7 @@
             font-size: var(--font-size-m);
             font-weight: 700;
             color: var(--color-on-fill);
-            text-shadow: 0 1px 2px color-mix(in srgb, var(--shadow-color) 40%, transparent);
+            text-shadow: var(--text-shadow);
             user-select: none;
         }
 
@@ -183,7 +183,7 @@
             font-size: var(--font-size-xs);
             font-weight: 600;
             color: color-mix(in srgb, var(--color-on-fill) 80%, transparent);
-            text-shadow: 0 1px 2px color-mix(in srgb, var(--shadow-color) 30%, transparent);
+            text-shadow: var(--text-shadow);
             user-select: none;
         }
     }
@@ -238,7 +238,7 @@
             font-size: var(--font-size-m);
             font-weight: 700;
             color: var(--color-on-fill);
-            text-shadow: 0 1px 2px color-mix(in srgb, var(--shadow-color) 40%, transparent);
+            text-shadow: var(--text-shadow);
             user-select: none;
             line-height: 1;
         }
@@ -247,7 +247,7 @@
             font-size: var(--font-size-xs);
             font-weight: 600;
             color: color-mix(in srgb, var(--color-on-fill) 85%, transparent);
-            text-shadow: 0 1px 2px color-mix(in srgb, var(--shadow-color) 30%, transparent);
+            text-shadow: var(--text-shadow);
             user-select: none;
             line-height: 1;
         }

@@ -25,7 +25,7 @@
     line-height: 1.4;
     border: 2px solid var(--tooltip-border-color);
     border-radius: var(--border-radius);
-    box-shadow: var(--box-shadow);
+    box-shadow: var(--box-shadow-m);
 
     /* Text wrapping with viewport constraint */
     max-width: min(25ch, calc(100vw - var(--space-xl)));
