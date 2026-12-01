@@ -2,7 +2,7 @@
 
 Redesign of the site on the `fresh-theme` branch. Read this before carrying on. Delete it (and its line in `.claude/CLAUDE.md`) once the branch is merged.
 
-- Design canvas: https://claude.ai/artifact/4sG8aShiMVTzEgM2DPuc3Q (artboards Home8d, LessonDrill, Mobile*)
+- Design canvas: https://claude.ai/artifact/4sG8aShiMVTzEgM2DPuc3Q (artboards Home8d, Mobile*; the rail: https://claude.ai/artifact/4sG8aShiMVTzEgM2DPuc3Q#page-rail-design)
 - Palette explorer: https://claude.ai/artifact/Fvf1HGnivfH1gR6oJLbdpE
 
 ## Decisions
@@ -29,6 +29,38 @@ Redesign of the site on the `fresh-theme` branch. Read this before carrying on. 
 6. Home page
 7. Content sweep - **in progress**
 
+## Phase 8: topic rail (planned, CS and Programming first)
+
+Replaces the drill-down sidebar. Docsify's own features wherever they fit; new code only for the rail.
+
+**Decisions**
+
+- **Rail** on every page: mascot (home), search, the topic tiles, plain icons for the items after the root menu's `---`, theme toggle at the bottom. Ring on the current topic's tile. Built from the root `_sidebar.md` (no hand-kept list).
+- **Panel** = Docsify's `.sidebar`: one `_sidebar.md` per topic, holding the whole topic. Sub-folders have no sidebar of their own (Docsify falls back to the parent folder's).
+    - Sections (Kotlin, Python...) = linked items with their groups nested under them: Docsify opens the current one and toggles them; the link goes to the section's README (its landing page).
+    - Group headings = unlinked items, bold, never fold (`collapsibleSidebarGroups` off, `sidebar-groups.js` removed). Pages indented, no side line.
+    - Current page = ink pill. A section stays bold while you're inside it.
+    - Header: topic name + hide button (Docsify's own toggle, `body.close`; the page widens).
+- **Tiles:** the current topic's tile shows / hides the panel; any other tile goes to that topic's home page. Search opens the panel and focuses the search box.
+- **Home:** panel closed, tiles are plain links (the topic cards are already there).
+- **"On this page":** its own panel only on very wide screens; narrower, folded back under the current page in the panel.
+- **Phones:** Docsify's drawer holds the rail and the panel side by side. Home shows the root menu ("pick a topic").
+- **Breadcrumb:** read from the sidebar (topic / section / group) instead of fetching parent sidebars.
+- `programming/algorithms/` and `programming/minecraft/` become Programming sections.
+
+**Steps**
+
+1. ~~Spike~~ (done, Programming + Python merged, served from the test script):
+    - The parent-sidebar fallback works. Each page first asks for the missing sub-folder sidebars (small 404s, not cached); kept as plain Docsify. If deep pages ever lag, Docsify's `alias` can point them at the topic's sidebar in one regex (keep `courses/` out: its courses have their own sidebars).
+    - Nested linked sections do **not** collapse in 5.1: every section shows open. A few lines of JS must close the sections off the current path and toggle them (repurpose `sidebar-groups.js`).
+    - The page's headings already fold in under the current page (`subMaxLevel`), and the breadcrumb still works unchanged.
+2. One `_sidebar.md` each for CS and Programming; delete the sub-folder ones.
+3. Panel styles: group headings, section chevrons, ink pill, header. Remove `sidebar-groups.js` + config.
+4. Rail plugin + CSS (`core/rail.js`, `core/rail.css`), links in `index.html`, a `_tests` page. `fetchSidebarMenu` also returns the items after `---`.
+5. Phone drawer.
+6. Breadcrumb from the sidebar.
+7. Screenshots (CS, Programming, both themes, desktop + phone), then the other topics.
+
 ## Next
 
 - **Check the flat widgets** (`node` puppeteer screenshots of `_tests/_smoke`, both themes): the last commit removed resting shadows and darkened the widget tint. Plugins that draw their own box (slides, animation, flash cards, cpu-sim, `sim-block`, quizzes, cards) may now need a hairline border too - not yet checked.
@@ -38,9 +70,7 @@ Redesign of the site on the `fresh-theme` branch. Read this before carrying on. 
 - Persist trophy icon overlaps the top-right corner of the "On this page" panel / home chips panel.
 - Course chips on phones: one row that scrolls sideways (as the mobile artboard) instead of wrapping.
 - DT Courses sub-topics: grey tonal variants (the hue shift does nothing on grey).
-- `programming/algorithms/` and `programming/minecraft/` aren't in `programming/_sidebar.md`'s menu: no breadcrumb crumb or sub-topic shade until they are (Steve's call - it shifts the other shades).
-- Skipped, ask before doing: topic switcher grid in the sidebar.
-- **Phase 8, clean-up** (confirm each removal): the old `--palette-color-*` and `--secondary-color` (tan) still used by em, pagination and some plugins; anything else the new layout replaced.
+- **Phase 9, clean-up** (confirm each removal): the old `--palette-color-*` and `--secondary-color` (tan) still used by em, pagination and some plugins; anything else the new layout replaced.
 
 ## Checks
 
