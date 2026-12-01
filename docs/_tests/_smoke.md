@@ -502,7 +502,7 @@ console.log("Smoke!")
 
 ### accessibility.js ([tests](/_tests/accessibility.md))
 
-<accessibility mode="screen-reader">
+<access-reader>
 
 ```html
 <main>
@@ -510,7 +510,7 @@ console.log("Smoke!")
 </main>
 ```
 
-</accessibility>
+</access-reader>
 
 
 

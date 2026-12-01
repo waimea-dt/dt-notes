@@ -1,0 +1,160 @@
+/** Colour Contrast Audit (interactive/access-contrast.js)
+ * Preview and contrast results panels
+ *
+ * Scope:    .markdown-section access-contrast
+ * Notes:    Tokens, layout grid, panels and errors in access-core.css.
+ */
+
+.markdown-section access-contrast {
+    .access-layout--contrast {
+        grid-template-areas:
+            "preview"
+            "analysis";
+
+        .access-preview-panel {
+            grid-area: preview;
+        }
+
+        .access-contrast-panel {
+            grid-area: analysis;
+        }
+
+        @container (min-width: 900px) {
+            grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
+            grid-template-areas: "analysis preview";
+        }
+    }
+
+    .access-contrast-panel {
+        .access-contrast-list {
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: var(--space-xs);
+        }
+
+        .access-contrast-loading,
+        .access-contrast-empty {
+            list-style: none;
+            margin: 0;
+            padding: var(--space-xs);
+            font-size: var(--font-size-s);
+            color: var(--access-text-muted);
+        }
+
+        .access-contrast-item {
+            list-style: none;
+            margin: 0;
+            padding: var(--space-xxs) var(--space-xs) var(--space-xxs) var(--space-xxs);
+            border: 2px solid var(--access-border);
+            border-radius: var(--border-radius);
+            background-color: var(--color-mono-1);
+            display: grid;
+            gap: 0 var(--space-xs);
+            grid-template-columns: 2.5rem 1fr;
+            grid-template-areas:
+                "swatches label"
+                "swatches stats";
+            align-items: start;
+            font-size: var(--font-size-s);
+            line-height: 1.25;
+
+            &[data-status="pass"] {
+                border-color: var(--access-pass);
+            }
+
+            &[data-status="warn"] {
+                border-color: var(--access-warn);
+            }
+
+            &[data-status="fail"] {
+                border-color: var(--access-fail);
+            }
+        }
+
+        .access-contrast-swatches {
+            grid-area: swatches;
+            display: flex;
+            gap: 2px;
+            flex: 0 0 auto;
+            position: relative;
+        }
+
+        .access-contrast-swatch {
+            display: inline-block;
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: var(--border-radius-xs);
+            /* border: 1px solid var(--access-border-high); */
+            flex: 0 0 auto;
+
+            &:last-child {
+                width: 2.5rem;
+                height: 2.5rem;
+                top: 0.5rem;
+                left: 0.5rem;
+                border: 1px solid var(--access-border);
+            }
+
+            &:first-child {
+                position: absolute;
+                top: 0.5rem;
+                left: 0.5rem;
+                z-index: 1;
+            }
+        }
+
+        .access-contrast-label {
+            grid-area: label;
+            flex: 1 1 auto;
+            font-weight: 600;
+            color: var(--access-text);
+            display: flex;
+            gap: var(--space-xxs);
+            align-items: center;
+        }
+
+        .access-contrast-note {
+            font-size: var(--font-size-xs);
+            font-weight: 400;
+            color: var(--access-text-muted);
+        }
+
+        .access-contrast-stats {
+            grid-area: stats;
+            justify-self: end;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-xs);
+            width: 100%;
+        }
+
+        .access-contrast-ratio {
+            flex: 1;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: var(--theme-color);
+            min-width: 3.5rem;
+            text-align: left;
+        }
+
+        .access-contrast-badge {
+            flex: 0 0 auto;
+            padding: var(--space-xxxs) var(--space-xs);
+            border-radius: var(--border-radius-xs);
+            font-size: var(--font-size-xs);
+            font-weight: 600;
+
+            &.access-contrast-badge--pass {
+                background-color: color-mix(in srgb, var(--access-pass), transparent 50%);
+                color: color-mix(in srgb, var(--access-pass), var(--color-text) 30%);
+            }
+
+            &.access-contrast-badge--fail {
+                background-color: color-mix(in srgb, var(--access-fail), transparent 50%);
+                color: color-mix(in srgb, var(--access-fail), var(--color-text) 30%);
+            }
+        }
+    }
+}

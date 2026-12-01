@@ -67,7 +67,7 @@ Test your colours with accessibility checkers (you can find these in browser **d
 
 In this example, the colour palette has poor contrast between text and background colours, resulting in poor accessibility for users with vision impairments...
 
-<accessibility mode="contrast" header="false" theme="lowcontrast">
+<access-contrast header="false" theme="lowcontrast">
 
 ```html
 <header>
@@ -101,14 +101,14 @@ In this example, the colour palette has poor contrast between text and backgroun
 </main>
 ```
 
-</accessibility>
+</access-contrast>
 
 
 ### Example of Excellent Contrast
 
 In this example, the colours have been chosen so that they provide excellent contrast between text and backgrounds...
 
-<accessibility mode="contrast" header="false" theme="blue">
+<access-contrast header="false" theme="blue">
 
 ```html
 <header>
@@ -142,14 +142,14 @@ In this example, the colours have been chosen so that they provide excellent con
 </main>
 ```
 
-</accessibility>
+</access-contrast>
 
 
 ### Impact on Users with Colour-Blindness
 
 A small but significant number of your users will have colour-blindness of some sort. Your colour choices can really impact these users - colours that might have good contrast with normal vision can have very low contrast for colour-blind users...
 
-<accessibility mode="colour-blind" header="false" theme="colourful2">
+<access-sim type="colour-blind" header="false" theme="colourful2">
 
 ```html
 <header>
@@ -178,5 +178,5 @@ A small but significant number of your users will have colour-blindness of some 
 </main>
 ```
 
-</accessibility>
+</access-sim>
 

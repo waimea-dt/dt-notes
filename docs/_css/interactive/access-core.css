@@ -1,0 +1,85 @@
+/** Accessibility Core (interactive/access-core.js)
+ * Shared tokens and layout for the accessibility widgets (access-reader, access-contrast, access-sim)
+ *
+ * Scope:    .markdown-section :is(access-reader, access-contrast, access-sim)
+ * Vars:     --access-bg-panel, --access-border, --access-border-high, --access-subtitle, … (12 in all)
+ * Gotchas:  some colours are a deliberately fixed look (named vars, not themed)
+ * Notes:    Each widget's own CSS keeps its layout and panels.
+ */
+
+.markdown-section :is(access-reader, access-contrast, access-sim) {
+    --access-bg-panel: var(--color-mono-0);
+    --access-border: var(--color-mono-3);
+    --access-border-high: var(--color-mono-6);
+
+    --access-subtitle: var(--color-mono-6);
+    --access-text: var(--color-text);
+    --access-text-muted: var(--color-mono-7);
+
+    --access-pass: var(--color-good);
+    --access-warn: var(--color-warning);
+    --access-fail: var(--color-attention);
+
+    --access-accent: var(--theme-color);
+
+    --access-preview-min-height: 10rem;
+    --access-preview-page-bg: #fff;   /* fixed look: the simulated web page stays white */
+
+    /* Component micro-geometry */
+
+    display: block;
+    margin: var(--margin-block) 0;
+    container-type: inline-size;
+
+    .access-layout {
+        display: grid;
+        gap: var(--space-m);
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-m);
+
+        .access-preview {
+            width: 100%;
+            min-height: var(--access-preview-min-height);
+            height: auto;
+            border: 1px solid var(--access-border-high);
+            border-radius: var(--border-radius-xs);
+            background: var(--access-preview-page-bg);
+        }
+    }
+
+    .access-panel {
+        border: 1px solid var(--access-border);
+        border-radius: var(--border-radius);
+        background-color: var(--access-bg-panel);
+        padding: var(--space-m);
+        min-width: 0;
+    }
+
+    .access-panel-title {
+        grid-area: title;
+        margin: 0 0 var(--space-xs) 0;
+        font-weight: 600;
+        color: var(--access-text);
+    }
+
+    .access-preview-panel {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        min-height: 0;
+
+        iframe {
+            margin: 0;
+            height: auto;
+            flex: 1 1 auto;
+        }
+    }
+
+    .access-error {
+        border: 1px solid color-mix(in srgb, var(--access-fail), transparent 35%);
+        border-radius: var(--border-radius);
+        background-color: color-mix(in srgb, var(--access-fail), transparent 90%);
+        color: var(--access-fail);
+        padding: var(--space-m);
+    }
+}

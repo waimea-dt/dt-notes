@@ -82,7 +82,9 @@
         - [Quizzes](/_tests/quiz.md)
     - **Design**
         - [Colour Scheme Designer](/_tests/colours.md)
-        - [Accessibility Simulation](/_tests/accessibility.md)
+        - [Screen Reader Simulation](/_tests/access-reader.md)
+        - [Impairment Simulations](/_tests/access-sim.md)
+        - [Colour Contrast Audit](/_tests/access-contrast.md)
     - **Numbers**
         - [Binary Numbers](/_tests/binary.md)
         - [Number Base Converter](/_tests/convertor.md)

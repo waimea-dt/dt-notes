@@ -1,0 +1,125 @@
+/** Impairment Simulations (interactive/access-sim.js)
+ * Simulated view panel and its controls (low vision, colour blindness, motor impairment)
+ *
+ * Scope:    .markdown-section access-sim
+ * Notes:    Tokens, layout grid, panels and errors in access-core.css.
+ */
+
+.markdown-section access-sim {
+    .access-layout--simulation {
+        grid-area: primary;
+    }
+
+    .access-simulation-panel {
+        position: relative;
+
+        display: grid;
+        gap: var(--space-m);
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "title"
+            "controls"
+            "sim";
+
+        @container (min-width: 600px) {
+            grid-template-columns: 1fr auto;
+            grid-template-areas:
+                "title controls"
+                "sim   sim";
+        }
+
+        @container (min-width: 900px) {
+            grid-template-columns: 280px 1fr;
+            grid-template-rows: auto 1fr;
+            grid-template-areas:
+                "title    sim"
+                "controls sim";
+        }
+
+        iframe {
+            margin: 0;
+            height: auto;
+        }
+
+        .access-simulation-controls {
+            grid-area: controls;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+
+        .access-simulation-control {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+            font-size: var(--font-size-s);
+            color: var(--access-text);
+
+            input,
+            select {
+                font: inherit;
+            }
+        }
+
+        .access-iframe-wrap {
+            grid-area: sim;
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--border-radius-xs);
+
+            iframe {
+                display: block;
+            }
+        }
+
+        .access-tunnel-vision-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            background: radial-gradient(
+                ellipse 30% 30% at 50% 50%,
+                transparent 0%,
+                transparent 50%,
+                color-mix(in srgb, var(--shadow-color) 92%, transparent) 80%
+            );
+            opacity: 0;
+            transition: opacity 0.2s;
+
+            &.is-active {
+                opacity: 1;
+            }
+        }
+
+        .access-tunnel-vision-capture,
+        .access-motor-capture {
+            display: none;
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            cursor: none;
+
+            &.is-active {
+                display: block;
+            }
+        }
+
+        .access-fake-cursor {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 24px;
+            height: 24px;
+            pointer-events: none;
+            z-index: 4;
+            display: none;
+            transform-origin: top left;
+
+            svg {
+                display: block;
+                filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--shadow-color) 40%, transparent));
+            }
+        }
+    }
+}
