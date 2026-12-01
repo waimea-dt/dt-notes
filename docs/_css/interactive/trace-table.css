@@ -65,7 +65,7 @@
         border: 1px solid var(--plugin-wrapper-border);
         border-radius: var(--border-radius);
         overflow: auto;
-        font-family: 'Courier New', monospace;
+        font-family: var(--font-family-mono);
         font-size: var(--font-size-s);
         padding: var(--space-xs) var(--space-m);
     }
@@ -144,7 +144,7 @@
 
     .trace-table {
         border-collapse: collapse;
-        font-family: 'Courier New', monospace;
+        font-family: var(--font-family-mono);
         font-size: 0.875rem;
         background-color: var(--trace-bg-table);
 

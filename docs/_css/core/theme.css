@@ -6,7 +6,8 @@
  *           building blocks (wrapper, panel, header, buttons), headings, paragraphs, lists,
  *           images, blockquotes, rules
  * Vars:     Colour   --color-*, --theme-color(-N), --secondary-color(-N), --palette-color-N,
- *                    --color-on-fill (text on fills), --shadow-color (shadows / overlays)
+ *                    --color-on-fill (text on fills), --shadow-color (shadows / overlays),
+ *                    --code-color-* (syntax highlighting palette)
  *           Size     --font-size-xxs/xs/s/m/l/xl/xxl (Docsify names + xxs),
  *                    --space-xxxs/xxs/xs/s/m/l/xl
  *           Shape    --border-radius-xs/s, --border-radius, --box-shadow(-small/-large)
@@ -56,6 +57,21 @@
     --color-important:  #d8dd47;
     --color-warning:    #e2ae47;
     --color-attention:  #e64848;
+
+    /* Code syntax palette (code.css, codemirror.css, Mermaid) */
+    --code-color-back:   #0e0f11;
+    --code-color-normal: #cdd3df;
+    --code-color-bright: #ABB2BF;
+    --code-color-muted:  #7F848E;
+    --code-color-dark:   #3f4146;
+    --code-color-red:    #e18c8c;
+    --code-color-orange: #e3b489;
+    --code-color-yellow: #dfda87;
+    --code-color-green:  #aee387;
+    --code-color-cyan:   #81e0e3;
+    --code-color-blue:   #75a5e0;
+    --code-color-purple: #b28adf;
+    --code-color-pink:   #e79cce;
 }
 
 :root[data-theme="light"] {
@@ -96,6 +112,21 @@
     --color-important:  #ceb300;
     --color-warning:    #d07200;
     --color-attention:  #d80000;
+
+    /* Code syntax palette */
+    --code-color-back:   #f4f8ff;
+    --code-color-normal: #232325;
+    --code-color-bright: #3f4146;
+    --code-color-muted:  #7F848E;
+    --code-color-dark:   #ABB2BF;
+    --code-color-red:    #a80000;
+    --code-color-orange: #a24e00;
+    --code-color-yellow: #a49c00;
+    --code-color-green:  #47a900;
+    --code-color-cyan:   #009ca1;
+    --code-color-blue:   #004aa3;
+    --code-color-purple: #4b00a1;
+    --code-color-pink:   #a4006d;
 }
 
 :root {

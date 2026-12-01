@@ -47,10 +47,15 @@
     }
 
     function configure(mermaid, themeCSS) {
+        // Mermaid needs plain values, so read the site's font tokens
+        const rootStyle = getComputedStyle(document.documentElement)
         mermaid.initialize({
             startOnLoad: false,
             theme: MERMAID_THEME[getTheme() === 'light' ? 'light' : 'dark'],
-            themeVariables: { fontSize: '18px', fontFamily: 'system-ui, sans-serif' },
+            themeVariables: {
+                fontSize: rootStyle.getPropertyValue('--font-size').trim() || '18px',
+                fontFamily: rootStyle.getPropertyValue('--font-family').trim() || 'system-ui, sans-serif'
+            },
             themeCSS,
         })
     }
