@@ -7,8 +7,10 @@
  *   - Sub-topics shift the topic hue across ±12°, in the order of the topic's own _sidebar.md
  *     Menu list. Reordering a sidebar reassigns the colours: there is no list to keep up to date.
  *
- * Sets on <body>:  --topic-color (the topic's colour), --topic-shade (the sub-topic's shade) and
- *                  --topic-ink (text / icons on either).
+ * Sets on <body>:  --topic-color (the topic's colour), --topic-shade (the sub-topic's shade),
+ *                  --topic-ink (text / icons on either), and as CSS strings for content:
+ *                  --topic-name (the topic's menu label) and --topic-section (the sub-topic's,
+ *                  else the topic's).
  * Sets on links:   --topic-color and --topic-ink on each sidebar / content link to a topic's root
  *                  folder (#/cs/), so lists of topics can show each one in its own colour. Links to
  *                  a topic in the menu also get the class topic-link.
@@ -23,19 +25,22 @@
 
     const folders = path => path.split('/').filter(Boolean)
 
-    // { cs: 2, programming: 3, ... }: each topic folder's palette slot, from the root menu order
-    async function topicSlots() {
+    // A menu label's text, without its icon or markdown emphasis
+    const plainText = label => label.replace(/<[^>]*>/g, '').replace(/[*_]/g, '').trim()
+
+    // { cs: { slot: 2, name: 'Computer Science' }, ... }: each topic folder, in root menu order
+    async function topicsByFolder() {
         const menu = await fetchSidebarMenu()
-        return new Map(menu.map((item, i) => [folders(item.path)[0], i + 1]))
+        return new Map(menu.map((item, i) => [folders(item.path)[0], { slot: i + 1, name: plainText(item.label) }]))
     }
 
-    // Hue shift for a sub-topic: n sub-topics spread evenly across ±SHADE_SPREAD
-    async function shadeShift(topic, subtopic) {
-        if (!subtopic) return 0
-        const menu = await fetchSidebarMenu(topic)
+    // A sub-topic's name and hue shift: n sub-topics spread evenly across ±SHADE_SPREAD
+    async function findSubtopic(topic, subtopic) {
+        const menu = subtopic ? await fetchSidebarMenu(topic) : []
         const index = menu.findIndex(item => folders(item.path)[1]?.replace(/\.md$/, '') === subtopic)
-        if (index < 0 || menu.length < 2) return 0
-        return -SHADE_SPREAD + (2 * SHADE_SPREAD * index) / (menu.length - 1)
+        if (index < 0) return { shift: 0 }
+        const shift = menu.length < 2 ? 0 : -SHADE_SPREAD + (2 * SHADE_SPREAD * index) / (menu.length - 1)
+        return { shift, name: plainText(menu[index].label) }
     }
 
     // The slot's colour, and the text colour that reads on it (most slots share --topic-fill-ink)
@@ -44,37 +49,45 @@
         el.style.setProperty('--topic-ink', slot ? `var(--topic-${slot}-ink, var(--topic-fill-ink))` : 'var(--color-text)')
     }
 
-    function colourPage(slot, shift) {
-        paint(document.body, slot)
-        document.body.style.setProperty('--topic-shade', `oklch(from var(--topic-color) l c calc(h + ${shift}))`)
+    // A CSS string custom property (for content: var(...)), or none when there's no text
+    function setText(prop, text) {
+        if (text) document.body.style.setProperty(prop, JSON.stringify(text))
+        else document.body.style.removeProperty(prop)
+    }
+
+    function colourPage(topic, subtopic) {
+        paint(document.body, topic?.slot)
+        document.body.style.setProperty('--topic-shade', `oklch(from var(--topic-color) l c calc(h + ${subtopic.shift}))`)
+        setText('--topic-name', topic?.name)
+        setText('--topic-section', subtopic.name ?? topic?.name)
     }
 
     // Links to a topic's root folder (#/cs/) show that topic's colour, wherever they appear
-    function colourTopicLinks(slots) {
+    function colourTopicLinks(topics) {
         for (const link of document.querySelectorAll('.sidebar-nav a[href^="#/"], .markdown-section a[href^="#/"]')) {
             const parts = folders(link.getAttribute('href').slice(1).split('?')[0])
             if (parts.length !== 1) continue
-            const slot = slots.get(parts[0])
+            const slot = topics.get(parts[0])?.slot
             paint(link, slot)
             link.classList.toggle('topic-link', Boolean(slot))
         }
     }
 
     const docsifyTopic = function (hook, vm) {
-        let slots = new Map()
+        let topics = new Map()
 
         // Waits for the sidebars (fetched once, then cached) so the page renders in its colour
         hook.beforeEach(function (content, next) {
             const [topic, subtopic] = folders(vm.route.path)
-            Promise.all([topicSlots(), shadeShift(topic, subtopic)]).then(([topicSlotMap, shift]) => {
-                slots = topicSlotMap
-                colourPage(slots.get(topic), shift)
+            Promise.all([topicsByFolder(), findSubtopic(topic, subtopic)]).then(([topicMap, sub]) => {
+                topics = topicMap
+                colourPage(topics.get(topic), sub)
                 next(content)
             })
         })
 
         hook.doneEach(function () {
-            colourTopicLinks(slots)
+            colourTopicLinks(topics)
         })
     }
 

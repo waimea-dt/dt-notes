@@ -4,10 +4,12 @@
  * Scope:    :root, .sidebar-toggle, :is(.sidebar), :is(.sidebar-nav),
  *           body:has(.sidebar.show …) main > .content
  * Features: Fix mobile toggle button sizing, Panel inset from the window edges, Section ordering,
- *           Branding, Search box, Menu label, Links and the current page, Topic icon tiles,
- *           Groups (the current page's group tinted in its topic shade), Headings list (under the
- *           current page; its own panel on the right on wide screens)
- * Vars:     --sidebar-toc-width (the headings panel); Docsify's --sidebar-* and --plugin-search-*
+ *           Branding, Search box, Section label, Links (no icons on pages), Current page (a dot in
+ *           the topic shade), Topic icon tiles and chevrons, Collapsible groups (the current page's
+ *           label as a card), Headings list (under the current page; its own panel on the right on
+ *           wide screens)
+ * Vars:     --sidebar-toc-width (the headings panel), --sidebar-chevron (mask);
+ *           Docsify's --sidebar-* and --plugin-search-*
  * Gotchas:  Docsify shows and hides the sidebar with translate, which makes it the containing block
  *           for fixed children: on wide screens the shown sidebar gets translate: none so the
  *           headings panel pins to the window.
@@ -55,6 +57,9 @@
     --sidebar-border-color:                transparent;
     --sidebar-link-color:                  var(--color-text);
     --sidebar-link-spacing:                0;
+
+    /* fixed look: mask shape only, the colour comes from the background it masks */
+    --sidebar-chevron:                     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
 
     --plugin-search-margin:                0;
     --plugin-search-input-bg:              var(--color-mono-1);
@@ -133,7 +138,7 @@
         padding-left: var(--space-m);
     }
 
-    /* The markdown's "#### Menu" heading, as a small label */
+    /* The markdown's "#### Menu" heading, as a small label naming the section (core/topic.js) */
     > h4 {
         margin: var(--space-m) var(--space-s) var(--space-xxs);
         font-size: var(--font-size-xs);
@@ -142,9 +147,12 @@
         text-transform: uppercase;
         color: var(--color-mono-6);
 
+        &::before {
+            content: var(--topic-section);
+        }
+
         a {
-            color: inherit;
-            pointer-events: none;
+            display: none;
         }
     }
 
@@ -187,46 +195,86 @@
         color: var(--color-mono-6);
     }
 
-    /* Current page: an inverted pill. a.page-link[href] matches the specificity of Docsify's
-       ".active > a.page-link:only-child" rule, which otherwise clears the background. */
-    li[aria-current] > a.page-link[href] {
-        background: var(--color-text);
-        color: var(--color-bg);
-        font-weight: 600;
+    /* Pages (links not to a folder) in a list: no icon - the current one gets a dot instead */
+    li li > a.page-link:not([href$="/"]) :is(svg, i.si) {
+        display: none;
+    }
 
-        :is(svg, i.si) {
-            color: inherit;
+    /* Current page: bold on a tint, with a dot in the topic shade. a.page-link[href] matches the
+       specificity of Docsify's ".active > a.page-link:only-child" rule, which clears backgrounds. */
+    li[aria-current] > a.page-link[href] {
+        background: var(--color-mono-2);
+        font-weight: 700;
+
+        &:not([href$="/"])::before {
+            content: "";
+            flex-shrink: 0;
+            width: var(--space-xs);
+            height: var(--space-xs);
+            border-radius: 50%;
+            background: var(--topic-shade);
         }
     }
 
-    /* Topic links: the icon on a tile in the topic's colour (core/topic.js) */
-    li > a.topic-link[href] svg {
-        border-radius: var(--border-radius-s);
-        background: var(--topic-color);
-        color: var(--topic-ink);
+    /* Topic links: the icon on a tile in the topic's colour (core/topic.js), and a chevron */
+    li > a.topic-link[href] {
+        svg {
+            border-radius: var(--border-radius-s);
+            background: var(--topic-color);
+            color: var(--topic-ink);
+        }
+
+        &::after {
+            content: "";
+            flex-shrink: 0;
+            width: 1em;   /* the chevron scales with the link text */
+            height: 1em;
+            margin-left: auto;
+            background: var(--color-mono-5);
+            mask: var(--sidebar-chevron) center / contain no-repeat;
+        }
     }
 
-    /* Groups: a label (unlinked list item) and its pages */
+    /* Groups: a label (unlinked list item) that opens and closes its pages (Docsify's
+       collapsibleSidebarGroups; core/sidebar-groups.js keeps the current page's open) */
     li.group {
-        margin-top: var(--space-xs);
-        padding: var(--space-xxs);
-        border-radius: var(--border-radius);
+        margin-top: var(--space-xxs);
 
         > p {
             display: flex;
             align-items: center;
             gap: var(--space-s);
             margin: 0;
-            padding: var(--space-xs);
-            font-weight: 700;
+            padding: var(--space-xs) var(--space-s);
+            border-radius: var(--border-radius);
+            font-weight: 600;
+
+            &:hover {
+                background: var(--color-mono-1);
+            }
 
             svg {
                 flex-shrink: 0;
                 box-sizing: content-box;
                 padding: var(--space-xxs);
                 border-radius: var(--border-radius-s);
-                background: var(--topic-shade);
-                color: var(--topic-ink);
+                color: var(--color-mono-5);
+            }
+
+            /* Chevron: points down when open */
+            &.group-toggle::after {
+                content: "";
+                flex-shrink: 0;
+                width: 1em;   /* the chevron scales with the label text */
+                height: 1em;
+                margin-left: auto;
+                background: var(--color-mono-5);
+                mask: var(--sidebar-chevron) center / contain no-repeat;
+                transition: rotate 150ms;
+            }
+
+            &[aria-expanded="true"]::after {
+                rotate: 90deg;
             }
         }
 
@@ -234,9 +282,35 @@
             padding-left: 0;
         }
 
-        /* The group holding the current page */
-        &:has(li[aria-current]) {
+        /* The current page's group: its label as a card in the topic shade, the topic's name above */
+        &:has(li[aria-current]) > p {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            margin-bottom: var(--space-xxs);
+            padding: var(--space-s);
             background: color-mix(in srgb, var(--topic-shade) 18%, var(--color-bg));
+            font-weight: 700;
+            line-height: 1.2;
+
+            &::before {
+                content: var(--topic-name);
+                grid-area: 1 / 2;
+                font-size: var(--font-size-xs);
+                font-weight: 400;
+                color: var(--color-mono-6);
+            }
+
+            svg {
+                grid-area: 1 / 1 / 3;
+                padding: var(--space-xs);
+                background: var(--topic-shade);
+                color: var(--topic-ink);
+            }
+
+            &::after {
+                grid-area: 1 / 3 / 3;
+            }
         }
     }
 

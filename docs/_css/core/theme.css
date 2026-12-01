@@ -10,7 +10,8 @@
  *                    --code-color-* (syntax highlighting palette)
  *           Topic    --topic-1…9 (palette slots, taken in root sidebar menu order), --topic-neutral,
  *                    --topic-fill-ink / --topic-1-ink (text on the fills),
- *                    --topic-color / --topic-shade / --topic-ink (the page's, set by core/topic.js)
+ *                    --topic-color / --topic-shade / --topic-ink (the page's, set by core/topic.js),
+ *                    --topic-name / --topic-section (its topic and section names, as strings)
  *           Size     --font-size-xxs/xs/s/m/l/xl/xxl (Docsify names + xxs),
  *                    --space-xxxs/xxs/xs/s/m/l/xl/xxl/xxxl
  *           Shape    --border-radius-xs/s, --border-radius, --border-radius-l, --box-shadow-s/m/l,
@@ -179,6 +180,8 @@
     --topic-color:                var(--topic-neutral);    /* topic.js sets the page's on <body> */
     --topic-shade:                var(--topic-color);      /* topic.js: the sub-topic's hue shift */
     --topic-ink:                  var(--color-text);       /* topic.js: text / icons on the two above */
+    --topic-name:                 "";                      /* topic.js: strings, for content */
+    --topic-section:              "Menu";
 
     --highlight-color:            var(--color-important);
     --error-color:                var(--color-attention);
