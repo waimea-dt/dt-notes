@@ -580,9 +580,9 @@
     }
 
     /**
-     * Read the current site theme, defaulting to dark.
+     * Read the current site theme, defaulting to light.
      */
-    function getTheme(defaultTheme = 'dark') {
+    function getTheme(defaultTheme = 'light') {
         const theme = document.documentElement.getAttribute('data-theme')?.trim()
         return theme || defaultTheme
     }
@@ -590,7 +590,7 @@
     /**
      * Set the site's theme attribute and return the normalised theme name.
      */
-    function setTheme(theme, defaultTheme = 'dark') {
+    function setTheme(theme, defaultTheme = 'light') {
         const nextTheme = typeof theme === 'string' && theme.trim() ? theme.trim() : defaultTheme
         document.documentElement.setAttribute('data-theme', nextTheme)
         return nextTheme

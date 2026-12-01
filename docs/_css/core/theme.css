@@ -1,7 +1,8 @@
 /** Global Theme
  * Design tokens for the whole site: the one file a new theme edits (element defaults are in base.css)
  *
- * Scope:    :root (tokens, dark by default), :root[data-theme="light"]
+ * Scope:    :root (tokens, dark values), :root[data-theme="light"] (the default theme: index.html
+ *           sets data-theme before first paint)
  * Features: Colours and their shades, typography, spacing, radii and shadows, plugin
  *           building blocks (wrapper, panel, header, buttons), element settings (kbd, blockquote…)
  * Vars:     Colour   --color-*, --theme-color(-N), --secondary-color(-N), --palette-color-N,
@@ -16,15 +17,16 @@
  *           copies (e.g. --x-gap-small) and no local redefinitions.
  *           Docsify's own variables (--color-bg, --font-size-*, --sidebar-*...) are set here
  *           on :root; Docsify derives its --color-mono-N and --theme-color-N shades from them.
+ *           Code uses the dark syntax palette in both themes: the light theme doesn't override it.
  */
 
 /* Base colors */
 :root {
     --color-min:        #000;
-    --color-bg:         #1f2428;
-    --color-text:       #fff;
+    --color-bg:         #1c1c20;
+    --color-text:       #f2f3f5;
 
-    --theme-color:      #68bef8;
+    --theme-color:      #8fa8f5;
     --secondary-color:  #f2d297;
     --tertiary-color:   #ff9d7a;
 
@@ -77,10 +79,10 @@
     color-scheme: light;
 
     --color-min:        #fff;
-    --color-bg:         #f4f4f2;
-    --color-text:       #1f2428;
+    --color-bg:         #fff;
+    --color-text:       #151313;
 
-    --theme-color:      #2a83be;
+    --theme-color:      #2d5ddc;
     --secondary-color:  #a78c57;
     --tertiary-color:   #ce6d4a;
 
@@ -111,21 +113,6 @@
     --color-important:  #ceb300;
     --color-warning:    #d07200;
     --color-attention:  #d80000;
-
-    /* Code syntax palette */
-    --code-color-back:   #f4f8ff;
-    --code-color-normal: #232325;
-    --code-color-bright: #3f4146;
-    --code-color-muted:  #7F848E;
-    --code-color-dark:   #ABB2BF;
-    --code-color-red:    #a80000;
-    --code-color-orange: #a24e00;
-    --code-color-yellow: #a49c00;
-    --code-color-green:  #47a900;
-    --code-color-cyan:   #009ca1;
-    --code-color-blue:   #004aa3;
-    --code-color-purple: #4b00a1;
-    --code-color-pink:   #a4006d;
 }
 
 :root {
@@ -180,8 +167,9 @@
        Font sizes use Docsify's own scale names (xs - xxxl); we set the values.
        --font-size-m is Docsify's var(--font-size), i.e. 1rem. Docsify derives
        --font-size-xxxl (h1) from --font-size-xxl. */
-    --font-family-mono:           monospace;
-    --font-weight-heading:        300;
+    --font-family:                Figtree, system-ui, sans-serif;
+    --font-family-mono:           "IBM Plex Mono", monospace;
+    --font-weight-heading:        700;
     --font-size:                  18px;
     --font-size-mono:             1em;
     --font-size-xxs:              0.6rem;   /* ours: below Docsify's xs */
