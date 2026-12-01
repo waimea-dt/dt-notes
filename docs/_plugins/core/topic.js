@@ -4,8 +4,9 @@
  * The topic is the route's first folder (/cs/...), the sub-topic its second (/cs/complexity/...).
  *   - Topics take the palette slots --topic-1, --topic-2... (theme.css) in the order of the root
  *     _sidebar.md Menu list. Anything else (after the menu's ---, _tests, home) is neutral.
- *   - Sub-topics shift the topic hue across ±12°, in the order of the topic's own _sidebar.md
- *     Menu list. Reordering a sidebar reassigns the colours: there is no list to keep up to date.
+ *   - Sub-topics shift the topic hue from 0° (the first: the topic colour itself) up to +24°, in the
+ *     order of the topic's own _sidebar.md Menu list. Reordering a sidebar reassigns the colours:
+ *     there is no list to keep up to date.
  *
  * Sets on <body>:  --topic-color (the topic's colour), --topic-shade (the sub-topic's shade),
  *                  --topic-ink (text / icons on either), and --topic-section: the sub-topic's
@@ -20,7 +21,7 @@
 ;(function () {
     const { fetchSidebarMenu } = window.DocsifyUtils
 
-    const SHADE_SPREAD = 12   // degrees either side of the topic hue
+    const SHADE_RANGE = 24   // degrees from the topic hue to the last sub-topic's
 
     const folders = path => path.split('/').filter(Boolean)
 
@@ -30,12 +31,12 @@
         return new Map(menu.map((item, i) => [folders(item.path)[0], { slot: i + 1, name: item.text }]))
     }
 
-    // A sub-topic's name and hue shift: n sub-topics spread evenly across ±SHADE_SPREAD
+    // A sub-topic's name and hue shift: n sub-topics spread evenly from 0 to SHADE_RANGE
     async function findSubtopic(topic, subtopic) {
         const menu = subtopic ? await fetchSidebarMenu(topic) : []
         const index = menu.findIndex(item => folders(item.path)[1]?.replace(/\.md$/, '') === subtopic)
         if (index < 0) return { shift: 0 }
-        const shift = menu.length < 2 ? 0 : -SHADE_SPREAD + (2 * SHADE_SPREAD * index) / (menu.length - 1)
+        const shift = menu.length < 2 ? 0 : (SHADE_RANGE * index) / (menu.length - 1)
         return { shift, name: menu[index].text }
     }
 
