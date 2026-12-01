@@ -4,12 +4,12 @@
  * Scope:    :root, .sidebar-toggle, :is(.sidebar), body.sticky :is(.sidebar), :is(.sidebar-nav),
  *           body:has(.sidebar.show …) main > .content
  * Features: Fix mobile toggle button sizing, Panel inset from the window edges, Section ordering,
- *           Branding, Search box, Section label, Links (no icons on pages), Current page (a dot in
- *           the topic shade), Topic icon tiles and chevrons, Collapsible groups (the current page's
- *           label as a card), Headings list (under the current page; its own panel on the right on
- *           wide screens)
- * Vars:     --sidebar-toc-width (the headings panel), --sidebar-chevron (mask);
- *           Docsify's --sidebar-* and --plugin-search-*
+ *           Branding (name over school), Search box with icon, Section label, Links (no icons on
+ *           pages), Current page (a dot in the topic shade), Topic icon tiles and chevrons,
+ *           Collapsible groups (the current page's label as a card), Headings list (under the
+ *           current page; its own panel on the right on wide screens)
+ * Vars:     --sidebar-toc-width (the headings panel), --sidebar-chevron / --sidebar-search-icon
+ *           (masks); Docsify's --sidebar-* and --plugin-search-*
  * Gotchas:  Docsify shows and hides the sidebar with translate, which makes it the containing block
  *           for fixed children: on wide screens the shown sidebar gets translate: none so the
  *           headings panel pins to the window.
@@ -18,7 +18,7 @@
 
 :root {
     --sidebar-width:     320px;
-    --sidebar-toc-width: 16rem;   /* on :root: main > .content makes room for it */
+    --sidebar-toc-width: 14rem;   /* on :root: main > .content makes room for it */
 }
 
 /* Fix mobile toggle button sizing */
@@ -57,14 +57,16 @@
     --sidebar-link-color:                  var(--color-text);
     --sidebar-link-spacing:                0;
 
-    /* fixed look: mask shape only, the colour comes from the background it masks */
+    /* fixed look: mask shapes only (lucide chevron-right, search), the colour comes from the background */
     --sidebar-chevron:                     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
+    --sidebar-search-icon:                 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");
 
     --plugin-search-margin:                0;
     --plugin-search-input-bg:              var(--color-mono-1);
     --plugin-search-input-border-color:    transparent;
     --plugin-search-input-border-radius:   100vh;
     --plugin-search-kbd-bg:                var(--color-bg);
+    --plugin-search-kbd-border-radius:     100vh;   /* pills, like the search box */
 
     /* Panel, inset from the window edges by the shell gap (base.css) */
     inset-block: var(--space-m);
@@ -95,6 +97,52 @@
             min-height: 0;
             overflow-y: auto;
         }
+
+        /* A search icon at the start of the box */
+        .input-wrap {
+            position: relative;
+
+            &::before {
+                content: "";
+                position: absolute;
+                top: 50%;
+                left: var(--space-s);
+                width: 1em;   /* the icon scales with the input text */
+                height: 1em;
+                translate: 0 -50%;
+                background: var(--color-mono-5);
+                mask: var(--sidebar-search-icon) center / contain no-repeat;
+                pointer-events: none;
+            }
+        }
+
+        input {
+            padding-left: calc(var(--space-s) + 1em + var(--space-xs));   /* room for the icon */
+            appearance: none;   /* no native search-field styling */
+            border-width: 2px;   /* transparent until focused, so focus doesn't resize the box */
+            padding-block: var(--space-xs);
+            box-shadow: none;   /* Docsify's input is required, so empty is :invalid - Firefox glows invalid fields */
+
+            /* Focus: the border, which follows the pill's ends exactly (an outline doesn't) */
+            &:focus {
+                outline: none;
+                border-color: var(--theme-color);
+            }
+        }
+
+        kbd {
+            padding-inline: var(--space-xs);
+        }
+
+        /* Show only the "/" hint: Ctrl+K still works, it just isn't shown */
+        kbd + kbd {
+            display: none;
+        }
+
+        /* The shortcut keys and clear button: as far in from the right as the icon is from the left */
+        :is(.kbd-group, .clear-button) {
+            right: var(--space-s);
+        }
     }
 
     .sidebar-nav {
@@ -110,23 +158,37 @@
     }
 
     /* Branding */
+    /* Branding: the logo, then the name over the school */
     a.app-name-link {
-        display: flex;
+        display: grid;
+        grid-template-columns: auto 1fr;
         align-items: center;
-        gap: var(--space-s);
+        column-gap: var(--space-s);
         padding-inline: var(--space-xs);
+        text-align: left;
+        line-height: 1.2;
 
         img {
+            grid-area: 1 / 1 / 3;
             max-height: 3.5rem;
         }
 
-        &::after {
-            content: "Digital Tech.\A@ Waimea College";
+        &::before {
+            content: "Digital Tech.";
+            grid-area: 1 / 2;
+            align-self: end;
             font-size: var(--font-size-l);
             font-weight: 700;
-            line-height: 1.15;
-            text-align: left;
-            white-space: pre-wrap;
+            color: var(--color-text);
+        }
+
+        &::after {
+            content: "@ Waimea College";
+            grid-area: 2 / 2;
+            align-self: start;
+            font-size: var(--font-size-m);
+            font-weight: 400;
+            color: var(--color-mono-6);
         }
     }
 
@@ -361,8 +423,9 @@ body.sticky :is(.sidebar) {
         translate: none;   /* lets the fixed headings panel pin to the window (Gotchas) */
     }
 
+    /* Padding, not a narrower box: .content scrolls, so its scrollbar stays at the window's edge */
     body:has(.sidebar.show .app-sub-sidebar) main > .content {
-        right: calc(var(--sidebar-toc-width) + var(--space-m));
+        padding-right: calc(var(--sidebar-toc-width) + var(--space-m));
     }
 
     :is(.sidebar.show) .app-sub-sidebar {
