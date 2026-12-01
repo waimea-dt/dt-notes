@@ -735,7 +735,8 @@
 
     /**
      * The linked top-level items of a folder's _sidebar.md "#### Menu" list, up to the next ---,
-     * in order: [{ label: '<i data-lucide="binary"></i> Computer Science', path: '/cs/' }].
+     * in order: [{ label: '<i data-lucide="binary"></i> **Computer** Science',
+     *              text: 'Computer Science', path: '/cs/' }]  (text: no icon or emphasis).
      * Unlinked group labels and indented items are skipped.
      *
      * @param {string} folder - Folder from the docs root ('cs'); '' for the root sidebar.
@@ -757,7 +758,11 @@
         const afterHeading = markdown.split(/^#### Menu\s*$/m)[1]
         if (!afterHeading) return []
         const menu = afterHeading.split(/^---\s*$/m)[0]
-        return [...menu.matchAll(/^- \[(.*)\]\((\/[^)\s]*)\)/gm)].map(([, label, path]) => ({ label, path }))
+        return [...menu.matchAll(/^- \[(.*)\]\((\/[^)\s]*)\)/gm)].map(([, label, path]) => ({
+            label,
+            text: label.replace(/<[^>]*>/g, '').replace(/[*_]/g, '').trim(),
+            path,
+        }))
     }
 
     // -------------------------------------------------------------------------
