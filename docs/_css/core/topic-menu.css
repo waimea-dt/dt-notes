@@ -1,17 +1,15 @@
 /** Menu Grid System (core/topic-menu.js)
- * Responsive grid layout for topic menus
+ * Responsive grid of cards for topic menus
  *
  * Scope:    .markdown-section .menu-container
- * Features: Individual card styling
- * Vars:     --topic-menu-back-color, --topic-menu-text-color, --topic-menu-min-width,
- *           --topic-menu-icon-size, --topic-menu-easing, … (6 in all)
+ * Features: Neutral cards; cards linking to a topic or sub-topic in its colour with an "Explore"
+ *           pill (core/topic.js gives those links --topic-color / --topic-ink and .topic-link)
+ * Vars:     --topic-menu-min-width, --topic-menu-icon-size, --topic-menu-easing
  */
 
 .markdown-section .menu-container {
-    --topic-menu-back-color:         var(--theme-color-1);
-    --topic-menu-text-color:         var(--color-mono-7);
-    --topic-menu-min-width:          15rem;
-    --topic-menu-icon-size:          3rem;
+    --topic-menu-min-width:          14rem;
+    --topic-menu-icon-size:          2rem;
 
     --topic-menu-easing: linear(
         0, 1.114 8.5%, 1.296, 1.37 12.9%, 1.364, 1.315 16.2%, 0.941 24%, 0.891,
@@ -20,118 +18,44 @@
     );
 
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(var(--topic-menu-min-width), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(var(--topic-menu-min-width), 1fr));
     gap: var(--space-m);
     margin: var(--space-xl) auto;
     width: 100%;
-
-    .menu-item:nth-child(10n + 1) {
-        --topic-menu-text-color:   var(--palette-color-1-light);
-        --topic-menu-back-color:   var(--palette-color-1-dark);
-        --topic-menu-border-color: var(--palette-color-1);
-        strong { color:            var(--palette-color-1-light); }
-    }
-
-    .menu-item:nth-child(10n + 2) {
-        --topic-menu-text-color:   var(--palette-color-2-light);
-        --topic-menu-back-color:   var(--palette-color-2-dark);
-        --topic-menu-border-color: var(--palette-color-2);
-        strong { color:            var(--palette-color-2-light); }
-    }
-
-    .menu-item:nth-child(10n + 3) {
-        --topic-menu-text-color:   var(--palette-color-3-light);
-        --topic-menu-back-color:   var(--palette-color-3-dark);
-        --topic-menu-border-color: var(--palette-color-3);
-        strong { color:            var(--palette-color-3-light); }
-    }
-
-    .menu-item:nth-child(10n + 4) {
-        --topic-menu-text-color:   var(--palette-color-4-light);
-        --topic-menu-back-color:   var(--palette-color-4-dark);
-        --topic-menu-border-color: var(--palette-color-4);
-        strong { color:            var(--palette-color-4-light); }
-    }
-
-    .menu-item:nth-child(10n + 5) {
-        --topic-menu-text-color:   var(--palette-color-5-light);
-        --topic-menu-back-color:   var(--palette-color-5-dark);
-        --topic-menu-border-color: var(--palette-color-5);
-        strong { color:            var(--palette-color-5-light); }
-    }
-
-    .menu-item:nth-child(10n + 6) {
-        --topic-menu-text-color:   var(--palette-color-6-light);
-        --topic-menu-back-color:   var(--palette-color-6-dark);
-        --topic-menu-border-color: var(--palette-color-6);
-        strong { color:            var(--palette-color-6-light); }
-    }
-
-    .menu-item:nth-child(10n + 7) {
-        --topic-menu-text-color:   var(--palette-color-7-light);
-        --topic-menu-back-color:   var(--palette-color-7-dark);
-        --topic-menu-border-color: var(--palette-color-7);
-        strong { color:            var(--palette-color-7-light); }
-    }
-
-    .menu-item:nth-child(10n + 8) {
-        --topic-menu-text-color:   var(--palette-color-8-light);
-        --topic-menu-back-color:   var(--palette-color-8-dark);
-        --topic-menu-border-color: var(--palette-color-8);
-        strong { color:            var(--palette-color-8-light); }
-    }
-
-    .menu-item:nth-child(10n + 9) {
-        --topic-menu-text-color:   var(--palette-color-9-light);
-        --topic-menu-back-color:   var(--palette-color-9-dark);
-        --topic-menu-border-color: var(--palette-color-9);
-        strong { color:            var(--palette-color-9-light); }
-    }
-
-    .menu-item:nth-child(10n + 10) {
-        --topic-menu-text-color:   var(--palette-color-10-light);
-        --topic-menu-back-color:   var(--palette-color-10-dark);
-        --topic-menu-border-color: var(--palette-color-10);
-        strong { color:            var(--palette-color-10-light); }
-    }
 
     /* Individual card styling */
     .menu-item > a {
         display: flex;
         flex-direction: column;
-        gap: var(--space-m);
+        gap: var(--space-s);
         position: relative;
-        padding: var(--space-m);
         height: 100%;
+        padding: var(--space-m) var(--space-m) var(--space-l);
+        border-radius: var(--border-radius-l);
         text-decoration: none;
-
-        color: var(--topic-menu-text-color);
-        background-color: var(--topic-menu-back-color);
-        border: 3px solid var(--topic-menu-border-color);
-        border-radius: var(--border-radius);
-        box-shadow: var(--box-shadow-s);
+        color: var(--color-text);
+        background-color: var(--color-mono-1);
 
         transition:
             transform  800ms var(--topic-menu-easing),
-            filter     250ms ease,
-            color      250ms ease,
             box-shadow 250ms ease;
 
         > * {
-            transition: all 250ms;
             margin: 0;
         }
 
+        /* Title */
         > :first-child {
-            color: var(--color-text);
-            font-size: var(--font-size-l);
-            font-weight: 500;
-            text-align: left;
-            line-height: 1.2;
-            padding-right: calc(var(--space-m) + var(--topic-menu-icon-size));
+            padding-right: calc(var(--space-s) + var(--topic-menu-icon-size));
             min-height: var(--topic-menu-icon-size);
+            font-size: var(--font-size-l);
+            font-weight: 700;
+            line-height: 1.15;
+            text-align: left;
+            color: inherit;
         }
 
+        /* Icon, top right */
         > :has(svg.icon, i.si) {
             position: absolute;
             top: var(--space-m);
@@ -142,42 +66,53 @@
                 width: var(--topic-menu-icon-size);
                 height: var(--topic-menu-icon-size);
                 font-size: var(--topic-menu-icon-size);
-                color: var(--topic-menu-text-color);
-                opacity: 0.3;
-                margin-inline: auto;
-                transition: all 250ms;
-                z-index: -1;
+                opacity: 0.85;
+                transition: transform 250ms;
             }
         }
 
+        /* Description */
         > p:not(:has(svg.icon, i.si)) {
-            grid-area: description;
-            color: var(--topic-menu-text-color);
-            font-size: var(--font-size-xs);
+            font-size: var(--font-size-s);
+            line-height: 1.45;
         }
 
         > :is(ul, ol):has(a) {
-            grid-area: links;
             padding-left: var(--space-m);
-            font-size: var(--font-size-xs);
+            font-size: var(--font-size-s);
 
             a {
-                color: var(--topic-menu-text-color);
+                color: inherit;
                 text-decoration: underline;
             }
         }
 
         &:hover {
             box-shadow: var(--box-shadow-m);
-            transform: translateY(calc(-1 * var(--space-xs)));
-            --topic-menu-text-color: var(--color-text);
-            filter: brightness(1.2);
+            transform: translateY(calc(0px - var(--space-xs)));
 
             svg.icon,
             i.si::before {
-                transform: rotate(5deg) scale(1.3);
+                transform: rotate(5deg) scale(1.15);
+            }
+        }
+
+        /* A topic or sub-topic: its colour, and an "Explore" pill */
+        &.topic-link {
+            color: var(--topic-ink);
+            background-color: var(--topic-color);
+
+            &::after {
+                content: "Explore →";
+                align-self: flex-start;
+                margin-top: auto;
+                padding: var(--space-xxs) var(--space-m);
+                border-radius: 100vh;
+                font-size: var(--font-size-s);
+                font-weight: 600;
+                color: var(--topic-color);
+                background: var(--topic-ink);
             }
         }
     }
 }
-

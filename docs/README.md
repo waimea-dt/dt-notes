@@ -1,4 +1,21 @@
+<nav class="home-classes" aria-label="Courses">
+
+**My class**
+
+- [9DTF](/courses/9dt/)
+- [9DTA](/courses/9dta/)
+- [10DTA](/courses/10dt/)
+- [100DTD](/courses/100dtd/)
+- [200DTD](/courses/200dtd/)
+- [300DTD](/courses/300dtd/)
+
+</nav>
+
+<header class="home-hero">
+
 # Digital Technologies *@ Waimea College*
+
+How do you create cool things with a computer? How do you add colour to your website? How do you even create a website?! This site has notes, tips, snippets of code, and all sorts of other useful things that will help you learn how to use digital technologies creatively and skilfully.
 
 <speak>
 
@@ -10,20 +27,11 @@ We're going to have so much *fun* learning new things!
 
 </speak>
 
+</header>
 
-How do you create cool things with a computer? How do you add colour to your website? How do you even create a website?! This site has notes, tips, snippets of code, and all sorts of other useful things that will help you learn how to use digital technologies creatively and skilfully.
+## Explore Topics
 
 <menu>
-
-### DT Courses
-
-<i data-lucide="graduation-cap"></i>
-
-[Link](/courses/)
-
-Digital Technologies courses at Waimea College
-
----
 
 ### Computer Science
 
@@ -45,13 +53,23 @@ Learn how to code and create computer programs
 
 ---
 
-### The Design Process
+### Game Development
 
-<i data-lucide="blocks"></i>
+<i data-lucide="gamepad-2"></i>
 
-[Link](/process/)
+[Link](/games/)
 
-Follow the design process when working on large projects
+Design, build and playtest your own games
+
+---
+
+### Web Development
+
+<i data-lucide="globe"></i>
+
+[Link](/web/)
+
+Learn how to create and design awesome websites
 
 ---
 
@@ -75,15 +93,29 @@ Learn how to store and organise data
 
 ---
 
-### Web Development
+### Digital Media
 
-<i data-lucide="globe"></i>
+<i data-lucide="clapperboard"></i>
 
-[Link](/web/)
+[Link](/media/)
 
-Learn how to create and design awesome websites
+Design theory, graphics, 3D modelling and animation
 
-<!-- ---
+---
+
+### The Design Process
+
+<i data-lucide="blocks"></i>
+
+[Link](/process/)
+
+Follow the design process when working on large projects
+
+</menu>
+
+## More to Explore
+
+<menu>
 
 ### Useful Tools
 
@@ -91,11 +123,36 @@ Learn how to create and design awesome websites
 
 [Link](/tools/)
 
-Find out about the coding and design tools -->
+Free, tried-and-tested tools for coding, design and media
+
+---
+
+### Glossary of Terms
+
+<i data-lucide="book-open"></i>
+
+[Link](/_glossary.md)
+
+Key terms, explained simply
+
+---
+
+### Computing History
+
+<i data-lucide="rotate-ccw-clock"></i>
+
+[Link](/history/)
+
+From mechanical calculators to the phone in your pocket
+
+---
+
+### Nerdy Brain Food
+
+<i data-lucide="brain"></i>
+
+[Link](/nerdery/)
+
+Movies, books and TV shows for nerds
 
 </menu>
-
-
-
-> [!TIP]
-> If you can't find what you are looking for, try the **search box**

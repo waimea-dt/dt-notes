@@ -1,0 +1,139 @@
+/** Home Page (README.md)
+ * The home page: a brand hero, course chips and topic cards, as panels on the ground colour
+ *
+ * Scope:    .markdown-section:has(> .home-hero)
+ * Features: No page panel (its parts are the panels), Hero (title, intro, the Mac's speech
+ *           bubble), Course chips, Section headings
+ * Gotchas:  The hero is brand blue in both themes (--brand-* in theme.css).
+ */
+
+.markdown-section:has(> .home-hero) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    padding: 0;
+    background: none;
+
+    > * {
+        margin: 0;
+    }
+
+    /* Hero: the title over the intro, the Mac low down beside them with its bubble above;
+       narrow: all stacked */
+    .home-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+        align-items: end;
+        gap: var(--space-m) var(--space-xl);
+        padding: var(--space-xxl);
+        border-radius: var(--border-radius-l);
+        color: var(--brand-ink);
+        background: var(--brand-color);
+
+        h1 {
+            grid-column: 1;
+            margin: 0;
+            font-size: var(--font-size-xxxl);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            color: inherit;
+
+            a {
+                color: inherit;
+            }
+
+            em {
+                display: block;
+                font-style: normal;
+                color: var(--brand-accent);
+            }
+        }
+
+        > p {
+            grid-column: 1;
+            margin: 0;
+            max-width: 40em;
+        }
+
+        figure.speech {
+            grid-column: 2;
+            grid-row: 1 / span 2;
+            margin: 0;
+        }
+
+        @container (max-width: 50rem) {
+            grid-template-columns: minmax(0, 1fr);
+            padding: var(--space-l);
+
+            figure.speech {
+                grid-column: 1;
+                grid-row: auto;
+            }
+        }
+    }
+
+    /* Course chips */
+    .home-classes {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-s) var(--space-m);
+        padding: var(--space-m) var(--space-l);
+        border-radius: var(--border-radius-l);
+        background: var(--color-bg);
+
+        p {
+            margin: 0;
+
+            strong {
+                color: inherit;
+            }
+        }
+
+        ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            margin: 0;
+        }
+
+        a {
+            display: inline-block;
+            padding: var(--space-xxs) var(--space-m);
+            border: 2px solid var(--color-mono-3);
+            border-radius: 100vh;
+            font-weight: 600;
+            color: var(--color-text);
+            text-decoration: none;
+
+            &:hover {
+                border-color: var(--color-text);
+            }
+        }
+    }
+
+    /* Section headings, on the ground */
+    > h2 {
+        margin: var(--space-m) var(--space-xs) 0;
+        padding: 0;
+        border: none;
+        font-size: var(--font-size-xl);
+        color: var(--color-text);
+    }
+
+    .menu-container {
+        margin: 0;
+
+        /* Neutral cards sit on the ground here, not on a panel: give them the panel colour */
+        .menu-item > a:not(.topic-link) {
+            background-color: var(--color-bg);
+        }
+    }
+}

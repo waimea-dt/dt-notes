@@ -10,9 +10,9 @@
  * Sets on <body>:  --topic-color (the topic's colour), --topic-shade (the sub-topic's shade),
  *                  --topic-ink (text / icons on either), and --topic-section: the sub-topic's
  *                  menu label, else the topic's, as a CSS string for content.
- * Sets on links:   --topic-color and --topic-ink on each sidebar / content link to a topic's root
- *                  folder (#/cs/), so lists of topics can show each one in its own colour. Links to
- *                  a topic in the menu also get the class topic-link.
+ * Sets on links:   --topic-color and --topic-ink on each sidebar / content link to a topic's folder
+ *                  (#/cs/) or a sub-topic's (#/cs/complexity/, in its shade), so lists of topics
+ *                  show each one in its own colour; these links also get the class topic-link.
  *
  * Usage in markdown:
  *   No markdown syntax. Style with var(--topic-color) / var(--topic-shade).
@@ -39,9 +39,11 @@
         return { shift, name: menu[index].text }
     }
 
-    // The slot's colour, and the text colour that reads on it (most slots share --topic-fill-ink)
-    function paint(el, slot) {
-        el.style.setProperty('--topic-color', slot ? `var(--topic-${slot})` : 'var(--topic-neutral)')
+    // The slot's colour (hue-shifted for a sub-topic), and the text colour that reads on it
+    // (most slots share --topic-fill-ink)
+    function paint(el, slot, shift = 0) {
+        const colour = slot ? `var(--topic-${slot})` : 'var(--topic-neutral)'
+        el.style.setProperty('--topic-color', shift ? `oklch(from ${colour} l c calc(h + ${shift}))` : colour)
         el.style.setProperty('--topic-ink', slot ? `var(--topic-${slot}-ink, var(--topic-fill-ink))` : 'var(--color-text)')
     }
 
@@ -57,14 +59,25 @@
         setText('--topic-section', subtopic.name ?? topic?.name)
     }
 
-    // Links to a topic's root folder (#/cs/) show that topic's colour, wherever they appear
-    function colourTopicLinks(topics) {
+    // Links to a topic's folder (#/cs/) or a sub-topic's (#/cs/complexity/) show its colour,
+    // wherever they appear. Other links to a top-level folder (#/history/) are marked neutral.
+    async function colourTopicLinks(topics) {
         for (const link of document.querySelectorAll('.sidebar-nav a[href^="#/"], .markdown-section a[href^="#/"]')) {
-            const parts = folders(link.getAttribute('href').slice(1).split('?')[0])
-            if (parts.length !== 1) continue
-            const slot = topics.get(parts[0])?.slot
-            paint(link, slot)
-            link.classList.toggle('topic-link', Boolean(slot))
+            const path = link.getAttribute('href').slice(1).split('?')[0]
+            const [topic, subtopic, ...deeper] = folders(path)
+            const slot = topics.get(topic)?.slot
+
+            if (!subtopic) {
+                paint(link, slot)
+                link.classList.toggle('topic-link', Boolean(slot))
+                continue
+            }
+
+            if (!slot || deeper.length || !path.endsWith('/')) continue
+            const { name, shift } = await findSubtopic(topic, subtopic)
+            if (!name) continue
+            paint(link, slot, shift)
+            link.classList.add('topic-link')
         }
     }
 

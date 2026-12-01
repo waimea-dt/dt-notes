@@ -8,6 +8,7 @@
  * Vars:     Colour   --color-*, --theme-color(-N), --secondary-color(-N), --palette-color-N,
  *                    --color-on-fill (text on fills), --shadow-color (shadows / overlays),
  *                    --code-color-* (syntax highlighting palette)
+ *           Brand    --brand-color / --brand-ink / --brand-accent (the home hero, both themes)
  *           Topic    --topic-1…9 (palette slots, taken in root sidebar menu order), --topic-neutral,
  *                    --topic-fill-ink / --topic-1-ink (text on the fills),
  *                    --topic-color / --topic-shade / --topic-ink (the page's, set by core/topic.js),
@@ -154,16 +155,10 @@
     --palette-color-9-dark:       color-mix(in srgb, var(--palette-color-9), var(--color-mono-min) 50%);
     --palette-color-10-dark:      color-mix(in srgb, var(--palette-color-10), var(--color-mono-min) 50%);
 
-    --palette-color-1-light:      color-mix(in srgb, var(--palette-color-1), var(--color-mono-max) 50%);
-    --palette-color-2-light:      color-mix(in srgb, var(--palette-color-2), var(--color-mono-max) 50%);
-    --palette-color-3-light:      color-mix(in srgb, var(--palette-color-3), var(--color-mono-max) 50%);
-    --palette-color-4-light:      color-mix(in srgb, var(--palette-color-4), var(--color-mono-max) 50%);
-    --palette-color-5-light:      color-mix(in srgb, var(--palette-color-5), var(--color-mono-max) 50%);
-    --palette-color-6-light:      color-mix(in srgb, var(--palette-color-6), var(--color-mono-max) 50%);
-    --palette-color-7-light:      color-mix(in srgb, var(--palette-color-7), var(--color-mono-max) 50%);
-    --palette-color-8-light:      color-mix(in srgb, var(--palette-color-8), var(--color-mono-max) 50%);
-    --palette-color-9-light:      color-mix(in srgb, var(--palette-color-9), var(--color-mono-max) 50%);
-    --palette-color-10-light:     color-mix(in srgb, var(--palette-color-10), var(--color-mono-max) 50%);
+    /* Brand: the home page hero (content/home.css), the same in both themes */
+    --brand-color:                #2d5ddc;
+    --brand-ink:                  #fff;
+    --brand-accent:               #c4f03b;
 
     /* Topic palette: topics take the slots in root _sidebar.md menu order (core/topic.js).
        Bright fills that all take dark text, the same in both themes. */
