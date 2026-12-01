@@ -19,7 +19,7 @@ figure.speech {
     --speech-back-color:        #fff;
     --speech-border-color:      #000;
     --speech-text-color:        #222;
-    --speech-text-color-em:     var(--theme-color-3);
+    --speech-text-color-em:     var(--brand-accent);
     --speech-text-color-strong: var(--theme-color-4);
 
     --speech-border-width:      4px;
