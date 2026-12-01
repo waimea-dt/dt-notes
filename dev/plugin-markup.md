@@ -39,6 +39,7 @@ This site uses Docsify plugins to turn Markdown conventions, fenced code blocks,
 ## Visualisations
 
 - `<animation grid="16x9">...</animation>`: step-by-step animated SVG explanation. `---` starts a step, `+++` a beat, `Note:` teacher notes; each step's heading and text are its caption, and ```` ```anim ```` fences hold `Id: type "label" props` lines, ids capitalised (e.g. `A: rect "A" at 2,3 size 2x1`, `A: move +1,0 speed slow`, `L: arrow from A to B draw`, `C: curve from A to B via 5,1 arrow`, `T: text "$ ls" at 2,1 mono typed`, `Arr: row [5 3 8 1] at 2,3` then `Arr: swap 0 3`, `L: signal`, `A: move 9,3 ease spring`). Syntax cheat-sheet: `dev/animation/language.md`; engine notes and how to extend it: `dev/animation/engine.md`.
+- `<excalidraw src="path.excalidraw" alt="...">`: renders an Excalidraw scene file as an image (`src` from the docs root).
 - `<computer type="...">...</computer>`: puts Markdown content inside a computer mockup (desktop, laptop, tablet, mobile, vintage, and related styles).
 - `<filetree>...</filetree>`: nested Markdown list rendered as a file/folder tree.
 - `<hierarchy>...</hierarchy>` and `<structure>...</structure>`: nested lists rendered as tree / organization diagrams.
@@ -52,7 +53,7 @@ This site uses Docsify plugins to turn Markdown conventions, fenced code blocks,
 
 ## Database
 
-- `<db-schema>...</db-schema>`: database table/schema diagram; `<db-data>...</db-data>`: rendered table data.
+- `<db-schema>...</db-schema>`: database table/schema diagram; `<db-data>...</db-data>`: rendered table data; `<db-relationship>...</db-relationship>`: entity-relationship chain from a list (each table, then its relationship type nested below it, e.g. `one-to-many`; `!!!` highlights a table).
 - ```` ```sql run ````: editable SQLite query runner. Use `id=name` on setup blocks and `depends=name` on blocks that need them.
 - `<erd>` containing an SQL code fence: generate an entity-relationship diagram from SQL table definitions.
 
@@ -60,11 +61,13 @@ This site uses Docsify plugins to turn Markdown conventions, fenced code blocks,
 
 - `<slides>...</slides>`: Reveal.js presentation. `---` starts a slide, `+++` starts a reveal step, `|||` makes columns, and `Note:` starts speaker notes.
 - `<flashcards>Front --- Back</flashcards>`: interactive flash cards; `<quiz>...</quiz>`: multiple-choice quiz from Markdown lists.
-- `<drag-drop>...</drag-drop>`: reorderable answer/code challenge; `<accessibility mode="...">...</accessibility>`: accessibility simulation/audit.
+- `<drag-drop>...</drag-drop>`: reorderable answer/code challenge.
+- Accessibility widgets wrap a sample page in an ```` ```html ```` fence (optional `theme`): `<access-reader>` screen-reader announcements and semantic checklist (`audit="false"` hides the checklist); `<access-contrast>` WCAG colour-contrast audit; `<access-sim type="low-vision|colour-blind|motor-impairment">` impairment simulation. `access-core` is their shared code, with no tag of its own.
 - `<colours>`: colour-scheme designer; `<frequency>text</frequency>`: letter-frequency analysis.
 - `<calculator>...</calculator>`: binary arithmetic/bitwise calculator; `<convertor ...>`: number-base conversion; `<modulus ...>`: modulo arithmetic visualiser.
 - `<big-o>`: compare algorithm growth; `<big-o-chart>`: plot complexity curves; `<algo-race type="search|sort">`: race search/sort algorithms.
-- `<p-np>`: P versus NP concepts/problems; `<tsp>`: travelling-salesperson routes and solvers; `<knapsack>`: 0/1 knapsack; `<bin-packing>`: bin-packing strategies.
+- `<p-np>`: P / NP / NP-complete / NP-hard Venn diagram (`markers`, `collapse` for the P = NP view); `<p-np-problems>`: example problems by complexity class; `<p-np-verify>`: solving vs verifying times for a chosen problem. `p-np-core` is their shared data, with no tag of its own.
+- `<tsp>`: travelling-salesperson routes and solvers; `<knapsack>`: 0/1 knapsack; `<bin-packing>`: bin-packing strategies.
 - `<hasher>`: SHA-256 demonstration; `<rainbow>`: precomputed password-hash lookup / rainbow-table demonstration.
 - `<sub-cipher>`: Caesar or Vigenere cipher; `<sym-asym>`: symmetric/asymmetric encryption comparison; `<diffie-hellman>`: key exchange.
 - `<digital-sig>`: digital-signature authenticity/tampering demonstration; `<tls>`: simplified TLS handshake; `<wifi>`: WPA2/WPA3 authentication handshake; `<rolling-code>`: garage-door rolling-code authentication.

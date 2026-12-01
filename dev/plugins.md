@@ -39,9 +39,15 @@ This guide is for writing new Docsify plugins in this project.
 - Add short comments only where behaviour is not obvious.
 - Preserve existing naming conventions in surrounding files.
 
+## Shared Parts
+
+- Build the widget from docs/_css/core/plugin-parts.css: `plugin-wrapper`, the header from `DocsifyUtils.pluginHeader(prefix, title, subtitle, controls)` (optional controls HTML sits on the right, e.g. a toggle), `plugin-panel-title`, and the `plugin-stats` / `plugin-stat` panels. Put the shared class next to the plugin's own (`class="plugin-stat knapsack-stat"`) and keep only what differs in the plugin's CSS.
+- Related plugins share a core file instead of copying code: exchange-core (cryptography exchanges), sim-core (simulators), packing-core (knapsack, bin packing), p-np-core (P vs NP), access-core (accessibility widgets). One plugin per view: a widget with modes that each look different is several plugins over a core.
+
 ## Buttons and Icons
 
-- Use the shared button styles in docs/_css/core/buttons.css: a plain `<button>` plus a semantic class (`btn-go`, `btn-next`, `btn-reset`…) gives the site's look, with the icon before any text label (see trace-table.js). Leave the button empty for an icon-only button, and give it an `aria-label`. Add `btn-compact` for half the padding, or `btn-bordered` for the outlined style. New icons go in docs/_css/core/theme.css as `--butt-icon-*` tokens, with matching classes in buttons.css.
+- Use the shared button styles in docs/_css/core/buttons.css: a plain `<button>` plus a semantic class (`btn-go`, `btn-next`, `btn-reset`…) gives the site's look, with the icon before any text label (see trace-table.js). Leave the button empty for an icon-only button, and give it an `aria-label`. Add `btn-bordered` for the outlined style.
+- A choice between a few options (including on/off) is a segmented toggle: `<div class="btn-segments" role="group" aria-label="...">` with a `<button aria-pressed="true|false">` per option, selected with `DocsifyUtils.selectSegment(button)`. Set `--butt-segment-color` on a button to fill it with its own colour. New icons go in docs/_css/core/theme.css as `--butt-icon-*` tokens, with matching classes in buttons.css.
 - Don't give buttons a `type` attribute: Docsify's core CSS styles `button[type]`, which outranks the zero-specificity `:where(...)` rules in buttons.css.
 - Add the `no-zoom` class to generated SVGs (including nested ones, such as icons inside a drawing), or svg-zoom.js makes them click-to-zoom.
 
