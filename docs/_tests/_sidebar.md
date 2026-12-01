@@ -8,6 +8,7 @@
 - <i data-lucide="smile"></i> General
     - [Components](/_tests/_components.md)
     - [Utils Library](/_tests/_utils.md)
+    - [Topic Colours](/_tests/topic.md)
     - [Plugin Smoke](/_tests/_smoke.md)
     - [Form Fields](/_tests/form-fields.md)
     - [Mouse Trail](/_tests/mouse-trail.md)

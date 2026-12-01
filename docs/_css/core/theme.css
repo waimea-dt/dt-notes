@@ -8,6 +8,8 @@
  * Vars:     Colour   --color-*, --theme-color(-N), --secondary-color(-N), --palette-color-N,
  *                    --color-on-fill (text on fills), --shadow-color (shadows / overlays),
  *                    --code-color-* (syntax highlighting palette)
+ *           Topic    --topic-1…9 (palette slots, taken in root sidebar menu order), --topic-neutral,
+ *                    --topic-color / --topic-shade (the page's, set on <body> by core/topic.js)
  *           Size     --font-size-xxs/xs/s/m/l/xl/xxl (Docsify names + xxs),
  *                    --space-xxxs/xxs/xs/s/m/l/xl/xxl/xxxl
  *           Shape    --border-radius-xs/s, --border-radius, --box-shadow-s/m/l,
@@ -58,6 +60,9 @@
     --color-important:  #d8dd47;
     --color-warning:    #e2ae47;
     --color-attention:  #e64848;
+
+    /* Topic palette slot 1 (the only one that changes with the theme) */
+    --topic-1:          #c4c8cf;
 
     /* Code syntax palette (code.css, codemirror.css, Mermaid) */
     --code-color-back:   #0e0f11;
@@ -113,6 +118,8 @@
     --color-important:  #ceb300;
     --color-warning:    #d07200;
     --color-attention:  #d80000;
+
+    --topic-1:          #3a3d45;
 }
 
 :root {
@@ -151,6 +158,20 @@
     --palette-color-8-light:      color-mix(in srgb, var(--palette-color-8), var(--color-mono-max) 50%);
     --palette-color-9-light:      color-mix(in srgb, var(--palette-color-9), var(--color-mono-max) 50%);
     --palette-color-10-light:     color-mix(in srgb, var(--palette-color-10), var(--color-mono-max) 50%);
+
+    /* Topic palette: topics take the slots in root _sidebar.md menu order (core/topic.js).
+       Bright fills that all take dark text, the same in both themes. */
+    --topic-2:                    oklch(0.695 0.196  34);   /* orange */
+    --topic-3:                    oklch(0.84  0.20  120);   /* lime */
+    --topic-4:                    oklch(0.80  0.135 200);   /* aqua */
+    --topic-5:                    oklch(0.71  0.174 298);   /* violet */
+    --topic-6:                    oklch(0.81  0.165  78);   /* amber */
+    --topic-7:                    oklch(0.74  0.145 242);   /* sky */
+    --topic-8:                    oklch(0.71  0.21  350);   /* pink */
+    --topic-9:                    oklch(0.79  0.17  160);   /* green */
+    --topic-neutral:              var(--color-mono-3);
+    --topic-color:                var(--topic-neutral);    /* topic.js sets the page's on <body> */
+    --topic-shade:                var(--topic-color);      /* topic.js: the sub-topic's hue shift */
 
     --highlight-color:            var(--color-important);
     --error-color:                var(--color-attention);

@@ -42,6 +42,7 @@
  *   parsePositiveInt(value, fallback)   - Parse a positive integer attribute string
  *   generateId(prefix)                  - Generate a short random ID
  *   registerPlugin(fn, prepend)         - Register a Docsify plugin function
+ *   fetchSidebarMenu(folder)            - A folder's _sidebar.md Menu links, in order (cached)
  *   loadLibrary(name)                   - Load a CDN library from LIBRARIES on demand (cached promise)
  *   loadLibraries(...names)             - Load several libraries at once
  *   withLibraries(names, els, init)     - Load libraries, then init each element still on the page
@@ -727,6 +728,39 @@
     }
 
     // -------------------------------------------------------------------------
+    // Sidebars
+    // -------------------------------------------------------------------------
+
+    const sidebarMenus = new Map()
+
+    /**
+     * The linked top-level items of a folder's _sidebar.md "#### Menu" list, up to the next ---,
+     * in order: [{ label: '<i data-lucide="binary"></i> Computer Science', path: '/cs/' }].
+     * Unlinked group labels and indented items are skipped.
+     *
+     * @param {string} folder - Folder from the docs root ('cs'); '' for the root sidebar.
+     * @returns {Promise<Array>} Cached per folder; [] if the sidebar or its menu is missing.
+     */
+    function fetchSidebarMenu(folder = '') {
+        if (!sidebarMenus.has(folder)) {
+            const url = folder ? `${folder}/_sidebar.md` : '_sidebar.md'
+            const menu = fetch(url)
+                .then(res => res.ok ? res.text() : '')
+                .then(parseSidebarMenu)
+                .catch(() => [])
+            sidebarMenus.set(folder, menu)
+        }
+        return sidebarMenus.get(folder)
+    }
+
+    function parseSidebarMenu(markdown) {
+        const afterHeading = markdown.split(/^#### Menu\s*$/m)[1]
+        if (!afterHeading) return []
+        const menu = afterHeading.split(/^---\s*$/m)[0]
+        return [...menu.matchAll(/^- \[(.*)\]\((\/[^)\s]*)\)/gm)].map(([, label, path]) => ({ label, path }))
+    }
+
+    // -------------------------------------------------------------------------
     // Code editors (CodeMirror 5)
     // -------------------------------------------------------------------------
 
@@ -1020,6 +1054,7 @@
         generateId,
         closeSingleTags,
         registerPlugin,
+        fetchSidebarMenu,
         loadLibrary,
         loadLibraries,
         withLibraries,
