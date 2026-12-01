@@ -48,6 +48,26 @@ Scratch is a block-based language for building games, animations, stories, etc.
 
 ---
 
+### Algorithms
+
+<i data-lucide="route"></i>
+
+[Link](/programming/algorithms/)
+
+Step-by-step recipes for solving problems: searching, sorting, recursion and more
+
+---
+
+### Minecraft Coding
+
+<i data-lucide="pickaxe"></i>
+
+[Link](/programming/minecraft/)
+
+Use command blocks and the Agent to code inside Minecraft
+
+---
+
 ### Programming Basics
 
 <i data-lucide="cpu"></i>
