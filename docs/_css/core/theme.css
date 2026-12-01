@@ -12,7 +12,7 @@
  *                    --topic-color / --topic-shade (the page's, set on <body> by core/topic.js)
  *           Size     --font-size-xxs/xs/s/m/l/xl/xxl (Docsify names + xxs),
  *                    --space-xxxs/xxs/xs/s/m/l/xl/xxl/xxxl
- *           Shape    --border-radius-xs/s, --border-radius, --box-shadow-s/m/l,
+ *           Shape    --border-radius-xs/s, --border-radius, --border-radius-l, --box-shadow-s/m/l,
  *                    --text-shadow (all from --shadow: --shadow-color at 25%)
  *           Plugins  --plugin-wrapper-*, --plugin-panel-*, --plugin-header-*, --butt-*
  * Gotchas:  Single source of truth: plugins use these tokens directly - no plugin-prefixed
@@ -25,6 +25,7 @@
 /* Base colors */
 :root {
     --color-min:        #000;
+    --color-ground:     #0d0d0f;   /* ours: the page behind the panels (base.css) */
     --color-bg:         #1c1c20;
     --color-text:       #f2f3f5;
 
@@ -84,6 +85,7 @@
     color-scheme: light;
 
     --color-min:        #fff;
+    --color-ground:     #f1f2f4;
     --color-bg:         #fff;
     --color-text:       #151313;
 
@@ -217,6 +219,7 @@
     --border-radius-xs:           0.27rem;
     --border-radius-s:            0.4rem;
     --border-radius:              0.5rem;
+    --border-radius-l:            1.5rem;   /* panels: sidebar, page */
     --margin-block:               1.75rem;
 
     /* Plugin primitives */

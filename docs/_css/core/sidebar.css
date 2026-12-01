@@ -2,8 +2,8 @@
  * Layout, branding, and navigation structure
  *
  * Scope:    :root, .sidebar-toggle, :is(.sidebar), …
- * Features: Fix mobile toggle button sizing, Flexbox layout, Section ordering, Branding,
- *           Navigation links, Navigation groups and icons
+ * Features: Fix mobile toggle button sizing, Panel inset from the window edges, Flexbox layout,
+ *           Section ordering, Branding, Navigation links, Navigation groups and icons
  * Vars:     --sidebar-width-mobile, --sidebar-width-desktop, --sidebar-width, --sidebar-bg,
  *           --sidebar-border-color, … (18 in all)
  */
@@ -50,8 +50,8 @@
 
 
 :is(.sidebar) {
-    --sidebar-bg:                           var(--color-mono-1);
-    --sidebar-border-color:                 var(--border-color);
+    --sidebar-bg:                           var(--color-bg);
+    --sidebar-border-color:                 transparent;
 
     --sidebar-group-border-color:           var(--color-mono-4);
 
@@ -76,6 +76,12 @@
     --plugin-search-kbd-bg:                     var(--color-mono-1);
     --plugin-search-input-border-color:         var(--color-mono-3);
     --plugin-search-input-border-color-hover:   var(--color-mono-4);   /* ours: hover variant of the search plugin's var */
+
+    /* Panel, inset from the window edges by the shell gap (base.css) */
+    inset-block: var(--space-m);
+    left: var(--space-m);
+    border-radius: var(--border-radius-l);
+    translate: calc(0px - var(--sidebar-width) - var(--space-m));   /* hidden: fully off-screen, gap included */
 
     /* Flexbox layout */
     display: flex;

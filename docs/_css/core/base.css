@@ -1,19 +1,40 @@
 /** Base Element Styles
- * Site-wide element defaults: page content layout, headings, paragraphs, lists, images, block
- * quotes, rules, keyboard keys, text formatting and the cover page
+ * Site-wide element defaults: the shell (panels on the ground colour), page content layout,
+ * headings, paragraphs, lists, images, block quotes, rules, keyboard keys, text formatting and
+ * the cover page
  *
- * Scope:    .content, .markdown-section, em, .cover-main, iframe
+ * Scope:    html, .content, main > .content, .markdown-section, em, .cover-main, iframe
  * Gotchas:  Values come from the tokens in theme.css; this file holds no theme values of its own.
  *           Headings use @scope (.markdown-section) to (.reveal) so they stop at slide decks.
  */
+/* Shell: the sidebar (sidebar.css) and the page sit as panels on the ground colour */
+html {
+    background: var(--color-ground);
+}
+
 .content {
     overflow-x: hidden;
 }
 
+@media screen and (min-width: 641px) {
+    /* Room for the sidebar's gap too. At 640px and below the sidebar overlays the page (Docsify core). */
+    body:has(.sidebar.show) main > .content {
+        left: calc(var(--sidebar-width) + var(--space-m));
+    }
+}
+
 
 .markdown-section {
-    margin: var(--content-margin-block) auto 0 auto;
+    max-width: calc(100% - var(--space-xl));
+    margin: var(--space-m) auto;
+    padding: var(--space-xl) var(--space-xxl);
+    border-radius: var(--border-radius-l);
+    background: var(--color-bg);
     container-type: inline-size;
+
+    @media screen and (max-width: 640px) {
+        padding: var(--space-l) var(--space-m);
+    }
 
     /* Suppress heading anchor links inside specific containers.
     Apply .no-heading-links to any wrapper, or add selectors here. */
