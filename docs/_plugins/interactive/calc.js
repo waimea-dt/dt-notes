@@ -490,23 +490,19 @@
 
     function createCalcUI(state) {
         const wrapper = document.createElement('div')
-        wrapper.className = 'calc-wrapper'
+        wrapper.className = 'plugin-wrapper calc-wrapper'
 
         const opInfo = getOperationInfo(state.op)
         const isBinaryOp = state.value2 !== null
         const isShiftOp = ['<<', '>>', '>>>'].includes(state.op)
 
         wrapper.innerHTML = `
+            ${window.DocsifyUtils.pluginHeader('calc', opInfo.name, '', `
+                <div class="btn-segments calc-animate-toggle" role="group" aria-label="Animation">
+                    <button data-animate="false" aria-pressed="${!state.animateEnabled}">Instant</button>
+                    <button data-animate="true" aria-pressed="${state.animateEnabled}">Animated</button>
+                </div>`)}
             <div class="calc-container">
-                <div class="calc-header">
-                    <div class="calc-op-name">${opInfo.name}</div>
-
-                    <div class="calc-input-group calc-animate-toggle">
-                        <button class="calc-animate-btn" data-enabled="${state.animateEnabled}" aria-label="Toggle animation" title="Toggle animation">
-                            <span class="calc-animate-icon">▶</span>
-                        </button>
-                    </div>
-                </div>
 
                 <div class="calc-inputs">
                     <div class="calc-input-group">
@@ -1548,11 +1544,13 @@
         })
 
         // Animation toggle button listener
-        const animateBtn = wrapper.querySelector('.calc-animate-btn')
-        if (animateBtn) {
-            animateBtn.addEventListener('click', (e) => {
+        const animateToggle = wrapper.querySelector('.calc-animate-toggle')
+        if (animateToggle) {
+            animateToggle.addEventListener('click', (e) => {
+                const btn = e.target.closest('button')
+                if (!btn || (btn.dataset.animate === 'true') === state.animateEnabled) return
                 state.animateEnabled = !state.animateEnabled
-                animateBtn.setAttribute('data-enabled', state.animateEnabled)
+                window.DocsifyUtils.selectSegment(btn)
 
                 // Stop any ongoing animations
                 clearAnimationTimers(state)

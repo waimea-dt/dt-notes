@@ -105,9 +105,10 @@
      * @param {string} text - Text to analyse
      * @param {string} sortMode - 'az' or 'freq'
      * @param {number} height - Optional height in pixels for the chart
+     * @param {boolean} showControls - Include the sort toggle under the bars
      * @returns {string} HTML string for the chart (wrapped in frequency-bars div)
      */
-    function generateChartHTML(text, sortMode = 'az', height = null) {
+    function generateChartHTML(text, sortMode = 'az', height = null, showControls = true) {
         const analyser = new FrequencyAnalyser(text)
         const data = analyser.getSortedData(sortMode)
         const maxCount = analyser.getMaxCount()
@@ -133,15 +134,21 @@
         return `
             <div class="frequency-chart"${styleAttr}>
                 <div class="frequency-bars">${barsHTML}</div>
-                <div class="frequency-controls">
-                    <label class="frequency-toggle">
-                        <span class="frequency-toggle-label">Sort:</span>
-                        <button class="frequency-toggle-btn frequency-sort-az ${sortMode === 'az' ? 'active' : ''}" data-sort="az">A-Z</button>
-                        <button class="frequency-toggle-btn frequency-sort-freq ${sortMode === 'freq' ? 'active' : ''}" data-sort="freq">Frequency</button>
-                    </label>
-                </div>
+                ${showControls ? sortControlsHTML(sortMode) : ''}
             </div>
         `
+    }
+
+    // Sort toggle: under the chart, or in the visualiser's header
+    function sortControlsHTML(sortMode) {
+        return `
+            <div class="frequency-controls">
+                <span class="frequency-toggle-label">Sort:</span>
+                <div class="btn-segments" role="group" aria-label="Sort">
+                    <button class="frequency-toggle-btn" data-sort="az" aria-pressed="${sortMode === 'az'}">A-Z</button>
+                    <button class="frequency-toggle-btn" data-sort="freq" aria-pressed="${sortMode === 'freq'}">Frequency</button>
+                </div>
+            </div>`
     }
 
     /**
@@ -154,8 +161,7 @@
         sortButtons.forEach(btn => {
             btn.addEventListener('click', (e) => {
                 const newSort = e.target.dataset.sort
-                sortButtons.forEach(b => b.classList.remove('active'))
-                e.target.classList.add('active')
+                window.DocsifyUtils.selectSegment(e.target)
                 if (onSortChange) {
                     onSortChange(newSort, e.target)
                 }
@@ -235,7 +241,7 @@
             const titleText = this.headerConfig.title ?? defaultTitle
             const subtitleText = this.headerConfig.subtitle !== null ? this.headerConfig.subtitle : (this.headerConfig.title !== null ? '' : defaultSubtitle)
             const headerHtml = this.headerConfig.show
-                ? window.DocsifyUtils.pluginHeader('frequency', titleText, subtitleText)
+                ? window.DocsifyUtils.pluginHeader('frequency', titleText, subtitleText, sortControlsHTML(this.currentSort))
                 : ''
 
             // Create wrapper
@@ -279,8 +285,7 @@
                     const newSort = e.target.dataset.sort
                     if (newSort !== this.currentSort) {
                         this.currentSort = newSort
-                        sortButtons.forEach(b => b.classList.remove('active'))
-                        e.target.classList.add('active')
+                        window.DocsifyUtils.selectSegment(e.target)
                         this.updateChart()
                     }
                 })
@@ -297,7 +302,8 @@
                 Object.keys(this.analyser.frequencies).length
 
             // Generate the chart HTML (includes frequency-bars wrapper)
-            const chartHTML = generateChartHTML(this.analyser.text, this.currentSort)
+            // The sort toggle sits in the header when there is one
+            const chartHTML = generateChartHTML(this.analyser.text, this.currentSort, null, !this.headerConfig.show)
 
             // Remove existing chart if present
             if (existingChart) {

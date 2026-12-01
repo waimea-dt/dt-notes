@@ -39,8 +39,8 @@
         accentUnlinked: 'Custom accent colour',
         accentEnabled: 'Use accent colour',
         accentDisabled: 'Primary only',
-        darkMode: 'Dark mode',
-        lightMode: 'Light mode',
+        darkMode: 'Dark',
+        lightMode: 'Light',
     }
 
     const SVG_ICONS = {
@@ -313,8 +313,9 @@
             this.rerender()
         }
 
-        toggleDarkMode() {
-            this.darkMode = !this.darkMode
+        setDarkMode(isDark) {
+            if (isDark === this.darkMode) return
+            this.darkMode = isDark
             this.rerender()
         }
 
@@ -557,10 +558,10 @@
             section.innerHTML = `
                 <div class="cp-section-header">
                     <h4 class="cp-section-title">${UI_TEXT.previewTitle}</h4>
-                    <button class="cp-toggle-btn" id="cp-dark-mode-btn">
-                        ${this.darkMode ? SVG_ICONS.sun : SVG_ICONS.moon}
-                        <span>${this.darkMode ? UI_TEXT.lightMode : UI_TEXT.darkMode}</span>
-                    </button>
+                    <div class="btn-segments" id="cp-dark-mode-toggle" role="group" aria-label="Preview theme">
+                        <button data-dark="false" aria-pressed="${!this.darkMode}">${SVG_ICONS.sun}<span>${UI_TEXT.lightMode}</span></button>
+                        <button data-dark="true" aria-pressed="${this.darkMode}">${SVG_ICONS.moon}<span>${UI_TEXT.darkMode}</span></button>
+                    </div>
                 </div>
                 <div class="cp-preview-container">
                     <div class="cp-website-mockup" style="background-color: ${contentBg};">
@@ -784,10 +785,11 @@
             }
 
             // Dark mode toggle
-            const darkModeBtn = this.query('#cp-dark-mode-btn')
-            if (darkModeBtn) {
-                darkModeBtn.addEventListener('click', () => {
-                    this.toggleDarkMode()
+            const darkModeToggle = this.query('#cp-dark-mode-toggle')
+            if (darkModeToggle) {
+                darkModeToggle.addEventListener('click', (e) => {
+                    const btn = e.target.closest('button')
+                    if (btn) this.setDarkMode(btn.dataset.dark === 'true')
                 })
             }
 

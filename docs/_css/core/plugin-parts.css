@@ -1,10 +1,11 @@
 /** Plugin Parts (core/utils.js: DocsifyUtils.pluginHeader)
  * Shared building blocks for plugin widgets: wrapper, header, title, subtitle, panel title and stats
  *
- * Scope:    .markdown-section .plugin-wrapper, .plugin-header, .plugin-title, .plugin-subtitle,
- *           .plugin-panel-title, .plugin-stats, .plugin-stat (+ -label, -value, -status)
- * Features: Wrapper box, header bar with title and subtitle, small uppercase panel titles,
- *           stat panels (label, value, optional status line)
+ * Scope:    .markdown-section .plugin-wrapper, .plugin-header, .plugin-header-row, .plugin-title,
+ *           .plugin-subtitle, .plugin-panel-title, .plugin-stats, .plugin-stat (+ -label, -value,
+ *           -status)
+ * Features: Wrapper box, header bar with title and subtitle (and optional controls on the right),
+ *           small uppercase panel titles, stat panels (label, value, optional status line)
  * Gotchas:  Use the shared class next to the plugin's own, e.g. class="plugin-header knapsack-header":
  *           the plugin's rule keeps only what differs. Shared rules are .markdown-section .plugin-x
  *           (0,2,0), enough to beat Docsify's heading styles (titles are often <h3>); plugin rules
@@ -26,11 +27,24 @@
         border-bottom: 1px solid var(--plugin-wrapper-border);
     }
 
+    /* Header with controls on the right (pluginHeader's controls); they wrap below when narrow */
+    .plugin-header-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-s);
+    }
+
     .plugin-title {
         margin: 0 0 var(--space-xxs);
         font-size: var(--font-size-l);
         font-weight: 600;
         color: var(--plugin-header-title);
+
+        &:last-child {
+            margin-bottom: 0;
+        }
     }
 
     .plugin-subtitle {

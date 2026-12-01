@@ -20,42 +20,6 @@
         justify-content: flex-end;
     }
 
-    .tls-toggle {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-xxs);
-        padding: var(--space-xxxs);
-        border-radius: 999px;
-        border: 1px solid var(--exchange-step-border);
-        background: var(--exchange-step-bg);
-    }
-
-    .tls-toggle-btn {
-        appearance: none;
-        border: 0;
-        border-radius: 999px;
-        padding: var(--space-xxs) var(--space-xs);
-        font-size: var(--font-size-xs);
-        font-weight: 700;
-        line-height: 1.2;
-        color: var(--exchange-text-secondary);
-        background: transparent;
-        transition: background 160ms ease, color 160ms ease;
-
-        &:hover,
-        &:focus-visible {
-            color: var(--exchange-text-primary);
-            background: color-mix(in srgb, var(--exchange-accent-public), transparent 88%);
-            outline: none;
-        }
-
-        &.is-active {
-            color: var(--exchange-text-primary);
-            background: color-mix(in srgb, var(--exchange-accent-shared), transparent 82%);
-            box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--exchange-accent-shared), transparent 30%);
-        }
-    }
-
     .tls-chip {
         display: inline-flex;
         gap: var(--space-xxs);

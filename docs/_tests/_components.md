@@ -245,6 +245,20 @@ Use this page to quickly check shared design tokens and global component styles.
     <button class="btn-check" aria-label="Check" title="Check"></button>
 </div>
 
+### Segmented Toggle
+
+<div style="display:flex; flex-wrap:wrap; gap:var(--space-m); margin-block:var(--space-m); align-items:center;">
+    <div class="btn-segments" role="group" aria-label="Difficulty" onclick="event.target.closest('button') && DocsifyUtils.selectSegment(event.target.closest('button'))">
+        <button aria-pressed="false">Easy</button>
+        <button aria-pressed="true">Normal</button>
+        <button aria-pressed="false">Nightmare</button>
+    </div>
+    <div class="btn-segments" role="group" aria-label="Mode">
+        <button aria-pressed="true">Off</button>
+        <button aria-pressed="false">On</button>
+    </div>
+</div>
+
 ## Quick Notes
 
 - Use `--butt-action-color` for button accent colour.

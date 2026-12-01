@@ -69,14 +69,6 @@
     margin: var(--margin-block) 0;
     font-size: var(--calc-font-size-base);
 
-    .calc-wrapper {
-        background: var(--calc-wrapper-bg);
-        border: 1px solid var(--calc-wrapper-border);
-        border-radius: var(--border-radius);
-        padding: var(--calc-padding-wrapper);
-        box-shadow: var(--box-shadow);
-    }
-
     @container (min-width: 640px) {
         --calc-font-size-base: var(--font-size-xs);
     }
@@ -86,24 +78,10 @@
     }
 
     .calc-container {
+        padding: var(--calc-padding-wrapper);
         display: flex;
         flex-direction: column;
         gap: var(--calc-gap);
-    }
-
-    /* Header with operation display */
-    .calc-header {
-        display: flex;
-        gap: var(--calc-gap);
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-
-        .calc-op-name {
-            font-size: var(--font-size-l);
-            font-weight: 600;
-            color: var(--calc-operation-color);
-        }
     }
 
     .calc-op-symbol {
@@ -207,47 +185,6 @@
             &:hover:not(:focus) {
                 border-color: color-mix(in srgb, var(--calc-operand2-color), var(--color-text) 20%);
             }
-        }
-    }
-
-    /* Animation toggle */
-    .calc-animate-toggle {
-        min-width: auto;
-        transition: opacity 250ms;
-
-        &:hover {
-            opacity: 1;
-        }
-    }
-
-    .calc-animate-btn {
-        background: none;
-        border: none;
-        padding: 0.25em 0.5em;
-        display: flex;
-        transition: transform 0.2s;
-
-        &:hover {
-            transform: scale(1.2);
-        }
-
-        &:active {
-            transform: scale(0.95);
-        }
-
-        .calc-animate-icon {
-            font-size: 1.2em;
-            line-height: 1;
-            transition: color 0.2s;
-        }
-
-        /* Color based on enabled state */
-        &[data-enabled="true"] .calc-animate-icon {
-            color: var(--theme-color-4);
-        }
-
-        &[data-enabled="false"] .calc-animate-icon {
-            color: var(--color-mono-4);
         }
     }
 

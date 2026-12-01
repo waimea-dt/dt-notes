@@ -79,8 +79,8 @@
             problems: 'Problem examples by complexity class'
         },
         toggle: {
-            standard: 'Show P = NP',
-            collapsed: 'Show P ≠ NP'
+            standard: 'P ≠ NP',
+            collapsed: 'P = NP'
         },
         verify: {
             selectLabel: 'Select problem:'
@@ -549,14 +549,20 @@
         }
 
         createToggleButton() {
-            const toggleBtn = document.createElement('button')
-            toggleBtn.className = 'pnp-btn pnp-btn-toggle'
-            toggleBtn.textContent = this.collapse ? UI_TEXT.toggle.collapsed : UI_TEXT.toggle.standard
-            toggleBtn.addEventListener('click', () => {
+            const toggle = document.createElement('div')
+            toggle.className = 'btn-segments'
+            toggle.setAttribute('role', 'group')
+            toggle.setAttribute('aria-label', 'Venn diagram')
+            toggle.innerHTML = `
+                <button data-collapse="false" aria-pressed="${!this.collapse}">${UI_TEXT.toggle.standard}</button>
+                <button data-collapse="true" aria-pressed="${this.collapse}">${UI_TEXT.toggle.collapsed}</button>`
+            toggle.addEventListener('click', (e) => {
+                const btn = e.target.closest('button')
+                if (!btn || (btn.dataset.collapse === 'true') === this.collapse) return
                 this.collapse = !this.collapse
                 this.rerender()
             })
-            return toggleBtn
+            return toggle
         }
 
         renderVennDiagram() {
@@ -958,7 +964,9 @@
             container.className = 'pnp-problems-container'
 
             const tabs = document.createElement('div')
-            tabs.className = 'pnp-tabs'
+            tabs.className = 'btn-segments pnp-tabs'
+            tabs.setAttribute('role', 'group')
+            tabs.setAttribute('aria-label', 'Complexity class')
 
             const tabButtons = this.getProblemSetsBy('tabOrder')
                 .map(problemSet => ({
@@ -972,7 +980,7 @@
 
             const showTab = (tabId) => {
                 tabs.querySelectorAll('.pnp-tab-btn').forEach(btn => {
-                    btn.classList.toggle('active', btn.dataset.tab === tabId)
+                    btn.setAttribute('aria-pressed', btn.dataset.tab === tabId)
                 })
 
                 tabContent.innerHTML = ''

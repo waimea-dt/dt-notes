@@ -1,7 +1,8 @@
 /** Frequency Analyzer (interactive/frequency.js)
  * Text frequency analysis visualizer
  *
- * Scope:    :root, .markdown-section frequency, .markdown-section .frequency-chart
+ * Scope:    :root, .markdown-section frequency, .markdown-section .frequency-chart,
+ *           .markdown-section .frequency-controls
  * Vars:     --frequency-accent, --frequency-bg-stat, --frequency-label-color,
  *           --frequency-value-color, --frequency-muted, … (13 in all)
  */
@@ -20,8 +21,6 @@
     --frequency-value-color: var(--frequency-accent);
     --frequency-muted: var(--color-mono-6);
 
-    --frequency-btn-bg-active: var(--theme-color-1);
-    --frequency-btn-color-active: var(--theme-color-6);
 
     --frequency-bar-track: var(--color-mono-2);
     --frequency-bar-label-color: var(--color-text);
@@ -50,10 +49,14 @@
         gap: var(--space-m);
     }
 
-    /* Responsive: side-by-side on wide screens */
+    /* Responsive: side-by-side on wide screens, the chart filling the row's height */
     @container (min-width: 768px) {
         .frequency-content {
             grid-template-columns: 2fr 3fr;
+        }
+
+        .frequency-chart {
+            height: auto;
         }
     }
 
@@ -154,7 +157,8 @@
         flex-direction: row;
         align-items: flex-end;
         gap: min(1%, 0.35rem);
-        height: 100%;
+        flex: 1;
+        min-height: 0;
         width: 100%;
         overflow-y: visible;
 
@@ -246,49 +250,6 @@
         }
     }
 
-    /* ---- Controls ---- */
-
-    .frequency-controls {
-        display: flex;
-        align-items: center;
-        gap: var(--space-xs);
-
-        .frequency-toggle {
-            display: flex;
-            align-items: center;
-            cursor: pointer;
-
-            .frequency-toggle-label {
-                font-size: var(--font-size-xs);
-                font-weight: 600;
-                color: var(--frequency-label-color);
-                margin-right: var(--space-xs);
-            }
-
-            .frequency-toggle-btn {
-                color: var(--frequency-label-color);
-
-                &.active {
-                    background: var(--frequency-btn-bg-active);
-                    color: var(--frequency-btn-color-active);
-                    border-color: var(--frequency-btn-color-active);
-                    font-weight: 600;
-                }
-
-                &:first-of-type {
-                    border-top-right-radius: 0;
-                    border-bottom-right-radius: 0;
-                    border-right: none;
-                }
-
-                &:last-of-type {
-                    border-top-left-radius: 0;
-                    border-bottom-left-radius: 0;
-                }
-            }
-        }
-    }
-
     /* ---- Responsive adjustments ---- */
 
     @media (max-width: 500px) {
@@ -301,5 +262,18 @@
                 font-size: 0.65rem;
             }
         }
+    }
+}
+
+/* Sort toggle: under a standalone chart, or in the visualiser's header */
+.markdown-section .frequency-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+
+    .frequency-toggle-label {
+        font-size: var(--font-size-xs);
+        font-weight: 600;
+        color: var(--frequency-label-color);
     }
 }

@@ -84,17 +84,17 @@
         const wireVar = isTls13 ? 'clientKeyShare' : 'encPremaster'
 
         wrapper.innerHTML = `
-            <div class="exchange-header">
+            <div class="plugin-header exchange-header">
                 <div class="exchange-header-content">
-                    <div class="exchange-title">Simplified TLS Handshake</div>
-                    <div class="exchange-subtitle">Asymmetric setup first, then symmetric encryption for fast secure data.</div>
+                    <div class="plugin-title exchange-title">Simplified TLS Handshake</div>
+                    <div class="plugin-subtitle exchange-subtitle">Asymmetric setup first, then symmetric encryption for fast secure data.</div>
                 </div>
                 <div class="tls-meta">
                     <span class="tls-chip">Domain: <strong>${domain}</strong></span>
                     <span class="tls-chip">Mode: <strong>${modeText}</strong></span>
-                    <div class="tls-toggle" role="group" aria-label="TLS version">
-                        <button class="tls-toggle-btn ${tlsVersion === '1.2' ? 'is-active' : ''}" data-tls-version="1.2">TLS 1.2</button>
-                        <button class="tls-toggle-btn ${tlsVersion === '1.3' ? 'is-active' : ''}" data-tls-version="1.3">TLS 1.3</button>
+                    <div class="btn-segments" role="group" aria-label="TLS version">
+                        <button data-tls-version="1.2" aria-pressed="${tlsVersion === '1.2'}">TLS 1.2</button>
+                        <button data-tls-version="1.3" aria-pressed="${tlsVersion === '1.3'}">TLS 1.3</button>
                     </div>
                 </div>
             </div>

@@ -4,7 +4,9 @@
  * Scope:    :where(.markdown-section button, .markdown-section [role="button"]),
  *           :where(.markdown-section button:not(:disabled), .markdown-section
  *           [role="button"]:not(:disabled)), …
- * Features: Button enabled state, Button disabled state, Icon-only button sizing
+ * Features: Button enabled state, Button disabled state, Icon-only button sizing, Segmented
+ *           toggle (.btn-segments)
+ * Vars:     --butt-segment-color (a segment's fill when selected; set per button to vary it)
  * Gotchas:  6× !important let the modifier class beat plugins' own button styles
  */
 
@@ -132,5 +134,46 @@
         background: color-mix(in srgb, var(--butt-action-color) 33%, transparent) !important;   /* modifier class: must beat plugins' own button styles */
         border-color: color-mix(in srgb, var(--butt-action-color), var(--color-mono-max) 15%) !important;   /* modifier class: must beat plugins' own button styles */
         color: var(--butt-text) !important;   /* modifier class: must beat plugins' own button styles */
+    }
+}
+
+/* Segmented toggle: pick one of a few options. Markup: <div class="btn-segments" role="group"
+   aria-label="..."> with a button per option; the selected one has aria-pressed="true"
+   (DocsifyUtils.selectSegment sets it) */
+.markdown-section .btn-segments {
+    --butt-segment-color: var(--butt-bg);
+
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--space-xxxs);
+    padding: var(--space-xxxs);
+    border: 1px solid var(--plugin-wrapper-border);
+    border-radius: calc(var(--butt-radius) + var(--space-xxxs));
+    background: var(--color-mono-2);
+
+    > button {
+        padding: var(--space-xxs) var(--space-s);
+        background: transparent;
+        border-color: transparent;
+        color: var(--color-text);
+        font-size: var(--font-size-s);
+
+        svg {
+            inline-size: 1.2em;
+            block-size: 1.2em;
+            flex-shrink: 0;
+        }
+
+        &:hover {
+            background: color-mix(in srgb, var(--butt-segment-color) 15%, transparent);
+            border-color: transparent;
+            color: var(--color-text);
+        }
+
+        &[aria-pressed="true"] {
+            background: var(--butt-segment-color);
+            border-color: var(--butt-segment-color);
+            color: var(--butt-text);
+        }
     }
 }

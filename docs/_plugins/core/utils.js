@@ -22,7 +22,8 @@
  *   extractMarker(text, marker)         - Remove marker prefix and report match
  *   extractTrailingMarker(text, marker) - Remove marker suffix and report match
  *   renderErrorBox(container, msg, cls) - Render a standard inline error box
- *   pluginHeader(prefix, title, sub)    - Markup for the shared plugin header (core/plugin-parts.css)
+ *   pluginHeader(prefix, title, sub, controls) - Shared plugin header markup, controls on the right (core/plugin-parts.css)
+ *   selectSegment(button)               - Select one button of a .btn-segments toggle
  *   processBlocks(lang, fn, options)    - Iterate docsify language blocks safely
  *   processVisualBlocks(lang, fn, opts) - Process visual blocks with mode flags
  *   randomItem(arr)                     - Return a random item from an array
@@ -427,11 +428,18 @@
      * @param {string} prefix   - The plugin's class prefix, e.g. 'knapsack'.
      * @param {string} title    - Title HTML.
      * @param {string} subtitle - Subtitle HTML; left out when empty.
-     * @param {string} tag      - Title element (default h3).
+     * @param {string} controls - Optional controls HTML (e.g. a .btn-segments toggle), shown on the right.
      */
-    function pluginHeader(prefix, title, subtitle = '', tag = 'h3') {
+    function pluginHeader(prefix, title, subtitle = '', controls = '') {
         const sub = subtitle ? `<p class="plugin-subtitle ${prefix}-subtitle">${subtitle}</p>` : ''
-        return `<div class="plugin-header ${prefix}-header"><${tag} class="plugin-title ${prefix}-title">${title}</${tag}>${sub}</div>`
+        const text = `<h3 class="plugin-title ${prefix}-title">${title}</h3>${sub}`
+        if (!controls) return `<div class="plugin-header ${prefix}-header">${text}</div>`
+        return `<div class="plugin-header plugin-header-row ${prefix}-header"><div class="plugin-header-text">${text}</div>${controls}</div>`
+    }
+
+    // Mark one button of a .btn-segments group as the selected one (core/buttons.css)
+    function selectSegment(button) {
+        button.parentElement.querySelectorAll(':scope > button').forEach(b => b.setAttribute('aria-pressed', b === button))
     }
 
     // -------------------------------------------------------------------------
@@ -992,6 +1000,7 @@
         extractTrailingMarker,
         renderErrorBox,
         pluginHeader,
+        selectSegment,
         processBlocks,
         processVisualBlocks,
         randomItem,
