@@ -14,6 +14,10 @@
  *   redefine     a theme.css scale or core colour token redefined elsewhere without a comment saying
  *                why (component settings like --butt-* are meant to be overridden)
  *   em           a spacing var in em, in a file without the "em on purpose" note
+ *   literal      a px / rem (or em, see above) padding, margin, gap, font-size or border-radius in a
+ *                rule: use the --space-* / --font-size-* / --border-radius* tokens, or comment why not
+ *   shadow       a blurred box-shadow (or *-shadow var) that isn't a --box-shadow-s/m/l token; focus rings
+ *                and inset lines are fine. macintosh, speech and scratch-stage are hand-tuned: exempt
  *   header       missing standard header (/** Title ... Scope: ...)
  *   prefix       a var owned by this file that doesn't start with the file's prefix
  *
@@ -32,13 +36,29 @@ const DOCS = path.join(REPO, 'docs')
 const CSS_DIR = path.join(DOCS, '_css')
 const THEME = 'core/theme.css'
 const EXEMPT = /^easter\//
-const SIZE_TOKEN = /^--(space-(xxxs|xxs|xs|s|m|l|xl)|font-size-(xxs|xs|s|m|l|xl|xxl)|border-radius(-xs|-s)?)$/
+const SIZE_TOKEN = /^--(space-(xxxs|xxs|xs|s|m|l|xl|xxl|xxxl)|font-size-(xxs|xs|s|m|l|xl|xxl)|border-radius(-xs|-s)?)$/
 // Files with more than one legitimate var prefix (sub-components of one plugin)
 const EXTRA_PREFIXES = {
   'database/database.css': ['--schema-', '--db-'],
 }
 const CORE_TOKEN =/^--(space-|font-size-|border-radius|color-|theme-color|secondary-color|tertiary-color|palette-color|shadow-color)/
 const COLOUR =/#[0-9a-f]{3,8}\b|\b(rgba?|hsla?|oklch|oklab|lab|lch)\(|\b(white|black|red|green|blue|yellow|orange|purple|pink|grey|gray|navy|teal|lime|silver|maroon|olive|aqua|fuchsia)\b/i
+
+// literal / shadow checks: properties the size scales cover, and files hand-tuned on purpose
+const SCALED = /^(padding|margin|gap|row-gap|column-gap)(-[a-z-]+)?$|^font-size$|^border(-[a-z]+)*-radius$/
+const LITERAL_EXEMPT = /^(easter\/|content\/(macintosh|speech)\.css$|coding\/scratch-stage\.css$)/
+const stripVars = (value) => value.replace(/var\([^()]*(\([^()]*\)[^()]*)*\)/g, '')
+// a px / rem length (0 aside), or em unless the file scales with its own font size
+const lengthLiteral = (value, emOk) => {
+  const v = stripVars(value).replace(/(^|[^\w.])0(px|rem|em)\b/g, '$1')
+  return /(^|[^\w.-])(\d*\.)?\d+(px|rem)\b/.test(v) || (!emOk && /(^|[^\w.-])(\d*\.)?\d+em\b/.test(v))
+}
+// a shadow layer with a blur that isn't a token (focus rings and inset lines have no blur and are fine)
+const literalElevation = (value) => stripVars(value).split(/,(?![^(]*\))/).some((layer) => {
+  if (/inset|none/.test(layer)) return false
+  const lengths = layer.match(/-?(\d*\.)?\d+(px|rem|em)?\b/g) || []
+  return lengths.length >= 3 && parseFloat(lengths[2]) !== 0
+})
 
 const walk = (dir, ext) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
   e.isDirectory() ? walk(path.join(dir, e.name), ext) : e.name.endsWith(ext) ? [path.join(dir, e.name)] : [])
@@ -119,6 +139,19 @@ for (const f of files) {
   for (const m of f.code.matchAll(/(^|[;{])\s*([a-z][a-z-]*)\s*:([^;{}]*)/gm)) {
     const value = m[3].replace(/url\([^)]*\)/g, '').replace(/var\([^()]*(\([^()]*\)[^()]*)*\)/g, '')
     if (COLOUR.test(value) && f.rel !== THEME) report(f, m.index + m[0].indexOf(m[2]), 'colour', `${m[2]}:${m[3].trim().slice(0, 60)}`)
+  }
+
+  // literal / shadow: sizes the theme scales cover, and elevation shadows, use the tokens
+  if (!LITERAL_EXEMPT.test(f.rel)) {
+    const emOk = /em on purpose/.test(f.text)
+    for (const m of f.code.matchAll(/(^|[;{])\s*([a-z][a-z-]*|--[\w-]*shadow[\w-]*)\s*:([^;{}]*)/gm)) {
+      const [, , prop, value] = m
+      const at = m.index + m[0].indexOf(prop)
+      if (commentOn(at) || f.rel === THEME) continue
+      const pill = /radius/.test(prop) && /^\s*(([5-9]\d|\d{3,})px|\d{2,}(\.\d+)?(r?em|vh))\s*$/.test(value)
+      if (SCALED.test(prop) && !pill && lengthLiteral(value, emOk)) report(f, at, 'literal', `${prop}:${value.trim().slice(0, 60)} - use a size token`)
+      if (/(^box-shadow$|shadow)/.test(prop) && prop !== 'text-shadow' && literalElevation(value)) report(f, at, 'shadow', `${prop}:${value.trim().slice(0, 60)} - use a --box-shadow-s/m/l token`)
+    }
   }
 
   // alias / redefine / em / prefix: custom property definitions

@@ -42,7 +42,7 @@ Serve `docs/` from inside the puppeteer script (Node's `http` module, closed in 
 
 CSS checks, after any change in `docs/_css`:
 
-- `node tools/css/lint.js` - the conventions above (undefined / unused vars, hard-coded colours, uncommented `!important`, token aliases, prefixes, headers...). Must be clean.
+- `node tools/css/lint.js` - the conventions above (undefined / unused vars, hard-coded colours, literal sizes and shadows instead of tokens, uncommented `!important`, token aliases, prefixes, headers...). A literal that has to stay gets a comment on its line saying why.. Must be clean.
 - `node tools/css/compare.js [pages]` - computed styles before / after against HEAD (default: the `_tests` pages named like the changed CSS files). A refactor should change nothing; widgets with random or animated content differ run to run.
 
 ## Animation plugin
