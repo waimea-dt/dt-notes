@@ -182,7 +182,6 @@
     --plugin-wrapper-bg:          var(--color-mono-1);
     --plugin-wrapper-border:      var(--color-mono-3);
     --plugin-wrapper-radius:      var(--border-radius);
-    --plugin-wrapper-shadow:      var(--box-shadow);
 
     --plugin-panel-bg:            var(--color-mono-0);
     --plugin-panel-border:        var(--color-mono-3);

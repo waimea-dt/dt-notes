@@ -32,7 +32,6 @@
     container-type: inline-size;
 
     .drag-drop-wrapper {
-        box-shadow: var(--box-shadow-small);
 
         &.drag-drop-code {
             --drag-drop-list-gap: 0;

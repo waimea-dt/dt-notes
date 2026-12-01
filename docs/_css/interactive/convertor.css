@@ -70,9 +70,6 @@
     }
 
     .convertor-wrapper {
-        background: var(--plugin-wrapper-bg);
-        border: 2px solid var(--plugin-wrapper-border);
-        border-radius: var(--border-radius);
         padding: 1em;
         display: grid;
         gap: 1em;
@@ -81,7 +78,6 @@
             "source target"
             "steps steps"
             "controls controls";
-        box-shadow: var(--box-shadow);
 
         /* Binary source: give left side more space (3:1 ratio) */
         &[data-conversion-type="binary-source"] {

@@ -58,7 +58,6 @@
     /* ==================== Main Wrapper ==================== */
 
     .exchange-wrapper {
-        box-shadow: var(--box-shadow);
     }
 
     /* ==================== Header ==================== */
@@ -67,9 +66,6 @@
         display: flex;
         flex-direction: column;
         gap: var(--space-m);
-        padding: var(--space-m);
-        border-bottom: 2px solid var(--plugin-wrapper-border);
-        background-color: var(--plugin-header-bg);
 
         @container (min-width: 960px) {
             flex-direction: row;
@@ -78,19 +74,6 @@
 
         .exchange-header-content {
             flex: 1;
-        }
-
-        .exchange-title {
-            font-size: var(--font-size-l);
-            font-weight: 700;
-            color: var(--exchange-accent);
-            margin-bottom: var(--space-xs);
-        }
-
-        .exchange-subtitle {
-            font-size: var(--font-size-s);
-            color: var(--exchange-text-secondary);
-            line-height: 1.5;
         }
     }
 

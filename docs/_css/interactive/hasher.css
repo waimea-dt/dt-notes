@@ -43,7 +43,6 @@
 
     .hasher-wrapper {
         padding: var(--space-m);
-        box-shadow: var(--box-shadow);
         display: flex;
         flex-direction: column;
         gap: var(--space-s);

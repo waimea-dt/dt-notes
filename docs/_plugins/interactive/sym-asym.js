@@ -98,10 +98,10 @@
             : 'Public key can be shared openly - only private key decrypts'
 
         wrapper.innerHTML = `
-            <div class="exchange-header">
+            <div class="plugin-header exchange-header">
                 <div class="exchange-header-content">
-                    <div class="exchange-title">${titleText}</div>
-                    <div class="exchange-subtitle">${subtitleText}</div>
+                    <div class="plugin-title exchange-title">${titleText}</div>
+                    <div class="plugin-subtitle exchange-subtitle">${subtitleText}</div>
                 </div>
                 <div class="sa-mode-info">
                     <div class="sa-mode-label">Message</div>

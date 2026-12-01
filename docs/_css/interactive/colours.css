@@ -45,7 +45,6 @@
 
         .cp-title {
             margin: 0;
-            font-size: var(--font-size-xl);
             display: flex;
             align-items: center;
             gap: var(--space-xs);

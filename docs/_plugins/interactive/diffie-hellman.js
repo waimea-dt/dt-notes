@@ -153,10 +153,10 @@
             : 'Watch Alice and Bob establish a shared secret over a public channel'
 
         wrapper.innerHTML = `
-            <div class="exchange-header">
+            <div class="plugin-header exchange-header">
                 <div class="exchange-header-content">
-                    <div class="exchange-title">${titleText}</div>
-                    <div class="exchange-subtitle">${subtitleText}</div>
+                    <div class="plugin-title exchange-title">${titleText}</div>
+                    <div class="plugin-subtitle exchange-subtitle">${subtitleText}</div>
                 </div>
                 ${publicParamsHTML}
             </div>

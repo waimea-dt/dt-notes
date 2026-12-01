@@ -74,10 +74,10 @@
         const tamperedContent  = `Score: 100 / 100`
 
         wrapper.innerHTML = `
-            <div class="exchange-header">
+            <div class="plugin-header exchange-header">
                 <div class="exchange-header-content">
-                    <div class="exchange-title">Digital Signatures</div>
-                    <div class="exchange-subtitle">Sign a file with a private key. Anyone with the public key can verify authenticity - but cannot forge a signature.</div>
+                    <div class="plugin-title exchange-title">Digital Signatures</div>
+                    <div class="plugin-subtitle exchange-subtitle">Sign a file with a private key. Anyone with the public key can verify authenticity - but cannot forge a signature.</div>
                 </div>
                 <div class="ds-header-badge">
                     <span class="ds-file-icon">📄</span>

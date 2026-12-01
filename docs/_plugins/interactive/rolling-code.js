@@ -52,10 +52,10 @@
         wrapper.className = 'plugin-wrapper exchange-wrapper'
 
         wrapper.innerHTML = `
-            <div class="exchange-header">
+            <div class="plugin-header exchange-header">
                 <div class="exchange-header-content">
-                    <div class="exchange-title">Garage Door Rolling Codes</div>
-                    <div class="exchange-subtitle">One button press, one new code. Old captured codes should not work again.</div>
+                    <div class="plugin-title exchange-title">Garage Door Rolling Codes</div>
+                    <div class="plugin-subtitle exchange-subtitle">One button press, one new code. Old captured codes should not work again.</div>
                 </div>
                 <div class="rc-config">
                     <span class="rc-chip">Start Counter: <strong>${startCounter}</strong></span>

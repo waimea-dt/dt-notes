@@ -536,7 +536,7 @@
 
     function buildUI(maxN, enabledSet, visibleAlgos) {
         const wrapper = document.createElement('div')
-        wrapper.className = 'bigo-wrapper'
+        wrapper.className = 'plugin-wrapper bigo-wrapper'
 
         // Build category sections with algorithm toggles
         const categories = getCategoriesForAlgos(visibleAlgos)
@@ -562,7 +562,8 @@
         }
 
         wrapper.innerHTML = `
-            <h3 class="bigo-title">Comparison of Computational Effort</h3>
+            ${window.DocsifyUtils.pluginHeader('bigo', 'Comparison of Computational Effort')}
+            <div class="bigo-content">
             <div class="bigo-controls">
                 <div class="bigo-categories">${categoriesHTML}</div>
                 <div class="bigo-key">
@@ -587,6 +588,7 @@
                     </thead>
                     <tbody class="bigo-table-body"></tbody>
                 </table>
+            </div>
             </div>
         `
 

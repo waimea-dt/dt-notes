@@ -2,14 +2,13 @@
  * Interactive comparison of algorithm complexities across different N values
  *
  * Scope:    .markdown-section big-o
- * Vars:     --bigo-bg, --bigo-border, --bigo-border-high, --bigo-card-bg,
- *           --bigo-card-hover, … (14 in all)
+ * Vars:     --bigo-border, --bigo-border-high, --bigo-card-bg, --bigo-card-hover,
+ *           … (13 in all)
  */
 
 .markdown-section big-o {
 
     /* ---- Design tokens ---- */
-    --bigo-bg:               var(--color-mono-0);
     --bigo-border:           var(--color-mono-3);
     --bigo-border-high:      var(--color-mono-5);
     --bigo-card-bg:          var(--color-mono-1);
@@ -35,25 +34,14 @@
 
     /* ---- Wrapper ---- */
 
-    .bigo-wrapper {
-        background:    var(--bigo-bg);
-        border:        2px solid var(--bigo-border);
-        border-radius: var(--border-radius);
+    .bigo-content {
         padding:       var(--space-s);
-        box-shadow:    var(--box-shadow);
         display:       grid;
         grid-template-columns: 1fr;
         grid-template-areas:
-            "title"
             "table"
             "categories";
         gap:           var(--space-l);
-    }
-
-    .bigo-title {
-        grid-area: title;
-        text-align: center;
-        margin: 0;
     }
 
     .bigo-controls {
@@ -354,15 +342,16 @@
 
     @container (min-width: 800px) {
         .bigo-wrapper {
-            padding: var(--space-m);
-            gap: var(--space-xl);
             width: fit-content;
             margin-inline: auto;
+        }
+
+        .bigo-content {
+            padding: var(--space-m);
+            gap: var(--space-xl);
             grid-template-columns: minmax(1fr, auto) 1fr;
             align-items: start;
-            grid-template-areas:
-                "title title"
-                "table categories";
+            grid-template-areas: "table categories";
         }
     }
 }

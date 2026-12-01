@@ -46,7 +46,6 @@
     /* ---- Outer wrapper ---- */
 
     .rt-wrapper {
-        box-shadow: var(--box-shadow);
         display: flex;
         flex-direction: column;
     }

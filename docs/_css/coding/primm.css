@@ -21,21 +21,6 @@
     margin: var(--margin-block) 0;
 
 
-    .primm-wrapper {
-        box-shadow: var(--plugin-wrapper-shadow);
-    }
-
-    .primm-header {
-
-        .primm-title {
-            margin: 0;
-        }
-
-        .primm-subtitle {
-            font-size: inherit;
-        }
-    }
-
     .primm-body {
         padding: var(--space-m);
         display: grid;

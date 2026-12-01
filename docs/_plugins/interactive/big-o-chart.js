@@ -167,7 +167,7 @@
 
     function buildUI(maxN, enabledSet, initialValue) {
         const wrapper = document.createElement('div')
-        wrapper.className = 'bigo-wrapper'
+        wrapper.className = 'plugin-wrapper bigo-wrapper'
 
         // Legend toggles (above chart on small screens, right of chart on wide)
         const legendHTML = CLASSES.map(c => `

@@ -394,7 +394,7 @@
 
     function createConverterUI(state, container) {
         const wrapper = document.createElement('div')
-        wrapper.className = 'convertor-wrapper'
+        wrapper.className = 'plugin-wrapper convertor-wrapper'
 
         wrapper.dataset.convertFrom = state.from
         wrapper.dataset.convertTo = state.to

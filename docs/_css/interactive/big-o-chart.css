@@ -4,8 +4,8 @@
  * Scope:    .markdown-section big-o-chart
  * Features: Grid & axes, Tick labels, Marker line, Curve hover highlight, Chart title, Axis
  *           labels
- * Vars:     --bigo-chart-bg, --bigo-chart-border, --bigo-chart-line-color-1,
- *           --bigo-chart-line-color-2, --bigo-chart-line-color-3, … (21 in all)
+ * Vars:     --bigo-chart-border, --bigo-chart-line-color-1, --bigo-chart-line-color-2,
+ *           --bigo-chart-line-color-3, … (20 in all)
  * Gotchas:  1× !important is needed: the page changes without it
  *            3× !important are on interactive states, not yet tested without them
  */
@@ -13,7 +13,6 @@
 .markdown-section big-o-chart {
 
     /* ---- Design tokens ---- */
-    --bigo-chart-bg:              var(--color-mono-0);
     --bigo-chart-border:          var(--color-mono-3);
 
     /* Big-O line colors */
@@ -48,11 +47,7 @@
     /* ---- Outer wrapper ---- */
 
     .bigo-wrapper {
-        background:    var(--bigo-chart-bg);
-        border:        2px solid var(--bigo-chart-border);
-        border-radius: var(--border-radius);
         padding:       var(--space-m);
-        box-shadow:    var(--box-shadow);
         display:       flex;
         flex-direction: column;
         gap:           var(--space-s);
