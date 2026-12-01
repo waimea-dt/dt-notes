@@ -1,18 +1,20 @@
+<header class="topic-hero">
+
 # Databases
+
+Almost every app and website relies on a database to store its data - user accounts, products, messages, scores. These notes cover how databases are structured, and how to use SQL to create, read, update and delete records.
 
 <speak>
 
 ![Mac](../_assets/macs/macintosh-thinking.svg)
 
-Where do I put all this stuff?
-
-**Databases** are how we store and organise data so it can be found again quickly.
+How can I keep all this stuff **organised**?
 
 </speak>
 
+</header>
 
-Almost every app and website relies on a database to store its data - user accounts, products, messages, scores. These notes cover how databases are structured, and how to use SQL to create, read, update and delete records.
-
+## Explore Database Topics
 
 <menu>
 

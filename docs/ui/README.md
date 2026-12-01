@@ -1,18 +1,20 @@
+<header class="topic-hero">
+
 # User Interfaces
+
+A great UI feels invisible - it just works. These notes cover what makes an interface intuitive, how to design for different platforms, and how to put users at the centre of your design decisions.
 
 <speak>
 
 ![Mac](../_assets/macs/macintosh-happy.svg)
 
-Nice to see you!
-
-**User Interfaces (UIs)** are how people actually interact with the software we build.
+Look at my screen... Things to look at and click; that's my **UI**!
 
 </speak>
 
+</header>
 
-A great UI feels invisible - it just works. These notes cover what makes an interface intuitive, how to design for different platforms, and how to put users at the centre of your design decisions.
-
+## Explore UI Topics
 
 <menu>
 

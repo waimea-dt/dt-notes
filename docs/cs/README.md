@@ -1,17 +1,21 @@
+<header class="topic-hero">
+
 # Computer Science
+
+Computer science is the study of how computers work and how we use them to solve complex problems. It focuses on understanding algorithms, processing data, and how best to develop software for computer systems.
 
 <speak>
 
 ![Mac](../_assets/macs/macintosh-thinking.svg)
 
-So, how do I work?!
+So, **how do I work**? What's going on inside me?!
 
-**Computer Science** is about the technologies behind computers and computing
 
 </speak>
 
+</header>
 
-Computer science is the study of how computers work and how we use them to solve complex problems. It focuses on understanding algorithms, processing data, and how best to develop software for computer systems.
+## Explore CS Topics
 
 
 <menu>

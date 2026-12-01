@@ -1,18 +1,21 @@
+<header class="topic-hero">
+
 # The Design Process
+
+Good products don't happen by accident - they follow a structured process of research, design, building, and testing, repeated until the solution works well for the people using it. These notes cover each stage of that process, and how to document your work along the way.
 
 <speak>
 
 ![Mac](../_assets/macs/macintosh-idea.svg)
 
-Plan first, build second!
+**Plan** first, build second, then make it even better!
 
-**The Design Process** is a structured way to turn a problem into a working solution.
 
 </speak>
 
+</header>
 
-Good products don't happen by accident - they follow a structured process of research, design, building, and testing, repeated until the solution works well for the people using it. These notes cover each stage of that process, and how to document your work along the way.
-
+## Explore Design Process Topics
 
 <menu>
 

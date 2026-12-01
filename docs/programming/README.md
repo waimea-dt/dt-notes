@@ -1,18 +1,20 @@
+<header class="topic-hero">
+
 # Programming
-
-<speak>
-
-![Mac](../_assets/macs/macintosh-idea.svg)
-
-Let's build something!
-
-**Programming** is how we turn ideas into instructions a computer can follow.
-
-</speak>
-
 
 Programming is the skill of writing precise, step-by-step instructions that a computer can carry out. These notes cover the languages, concepts, and habits you need to write your own programs.
 
+<speak>
+
+![Mac](../_assets/macs/macintosh.svg)
+
+I don't have a clue what to do unless you give me some **instructions**!
+
+</speak>
+
+</header>
+
+## Explore Programming Topics
 
 <menu>
 

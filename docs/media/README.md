@@ -1,4 +1,20 @@
+<header class="topic-hero">
+
 # Digital Media
+
+Digital media is anything we create to be seen on a screen: images, graphics, 3D models and animations. These notes cover the design ideas behind good-looking media, and the tools and techniques to make your own.
+
+<speak>
+
+![Mac](../_assets/macs/macintosh-surprised.svg)
+
+Ooh, shiny! I love **creating** things!
+
+</speak>
+
+</header>
+
+## Explore Digital Media Topics
 
 <menu>
 

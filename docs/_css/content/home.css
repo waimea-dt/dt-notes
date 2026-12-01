@@ -1,13 +1,74 @@
 /** Home Page (README.md)
- * The home page: a brand hero, course chips and topic cards, as panels on the ground colour
+ * The home page: a brand hero, course chips and topic cards, as panels on the ground colour;
+ * plus the topic hero, the same layout tinted in the page's topic colour
  *
- * Scope:    .markdown-section:has(> .home-hero)
- * Features: No page panel (its parts are the panels), Hero (title, intro, the Mac's speech
- *           bubble), Course chips, Section headings
- * Gotchas:  The hero is brand blue in both themes (--brand-* in theme.css).
+ * Scope:    .markdown-section:has(> :is(.home-hero, .topic-hero)), .markdown-section > .topic-hero
+ * Features: No page panel on either (its parts are the panels), Hero (title, intro, the Mac's speech
+ *           bubble), Course chips, Section headings, Topic hero
+ * Gotchas:  The home hero is brand blue in both themes (--brand-* in theme.css).
+ *           The heroes share one layout rule; each one's colours come after it.
  */
 
-.markdown-section:has(> .home-hero) {
+/* Hero: the title over the intro, the Mac low down beside them with its bubble above;
+   narrow: all stacked */
+.markdown-section > :is(.home-hero, .topic-hero) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    align-items: end;
+    gap: var(--space-m) var(--space-xl);
+    padding: var(--space-xxl);
+    border-radius: var(--border-radius-l);
+
+    h1 {
+        grid-column: 1;
+        margin: 0;
+        font-size: var(--font-size-xxxl);
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        color: inherit;
+
+        a {
+            color: inherit;
+        }
+    }
+
+    > p {
+        grid-column: 1;
+        margin: 0;
+        max-width: 40em;
+    }
+
+    figure.speech {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        margin: 0;
+    }
+
+    @container (max-width: 50rem) {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-l);
+
+        figure.speech {
+            grid-column: 1;
+            grid-row: auto;
+        }
+    }
+}
+
+/* Topic hero: the home hero's layout, tinted in the topic colour; the title in a deeper shade of it
+   (mixed towards the text colour, so it reads in both themes) */
+.markdown-section > .topic-hero {
+    color: var(--color-text);
+    background: color-mix(in srgb, var(--topic-color) 40%, var(--color-bg));
+
+    h1 {
+        color: color-mix(in oklch, var(--topic-color), var(--color-mono-max) 45%);
+    }
+}
+
+/* Home and topic home pages: no page panel, the hero, headings and cards sit on the ground */
+.markdown-section:has(> :is(.home-hero, .topic-hero)) {
     display: flex;
     flex-direction: column;
     gap: var(--space-m);
@@ -18,58 +79,14 @@
         margin: 0;
     }
 
-    /* Hero: the title over the intro, the Mac low down beside them with its bubble above;
-       narrow: all stacked */
     .home-hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
-        align-items: end;
-        gap: var(--space-m) var(--space-xl);
-        padding: var(--space-xxl);
-        border-radius: var(--border-radius-l);
         color: var(--brand-ink);
         background: var(--brand-color);
 
-        h1 {
-            grid-column: 1;
-            margin: 0;
-            font-size: var(--font-size-xxxl);
-            font-weight: 800;
-            line-height: 1.05;
-            letter-spacing: -0.02em;
-            color: inherit;
-
-            a {
-                color: inherit;
-            }
-
-            em {
-                display: block;
-                font-style: normal;
-                color: var(--brand-accent);
-            }
-        }
-
-        > p {
-            grid-column: 1;
-            margin: 0;
-            max-width: 40em;
-        }
-
-        figure.speech {
-            grid-column: 2;
-            grid-row: 1 / span 2;
-            margin: 0;
-        }
-
-        @container (max-width: 50rem) {
-            grid-template-columns: minmax(0, 1fr);
-            padding: var(--space-l);
-
-            figure.speech {
-                grid-column: 1;
-                grid-row: auto;
-            }
+        h1 em {
+            display: block;
+            font-style: normal;
+            color: var(--brand-accent);
         }
     }
 
