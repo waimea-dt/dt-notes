@@ -1,7 +1,7 @@
 #### Menu
 
 - [<i class="si si-kotlin"></i> Kotlin](/programming/kotlin/)
-    - <i class="si si-kotlin"></i> Kotlin
+    - <i data-lucide="flag"></i> Getting Started
         - [<i data-lucide="circle-question-mark"></i> The Kotlin Language](/programming/kotlin/kotlin.md)
         - [<i data-lucide="file-text"></i> Cheatsheet](/programming/kotlin/cheatsheet.md)
         - [<i data-lucide="folder-tree"></i> Project Setup](/programming/kotlin/project.md)
@@ -51,7 +51,7 @@
         - [<i data-lucide="rocket"></i> Starter GUI App Code](/programming/kotlin/gui/starter.md)
 
 - [<i class="si si-python"></i> Python](/programming/python/)
-    - <i class="si si-python"></i> Python
+    - <i data-lucide="flag"></i> Getting Started
         - [<i data-lucide="circle-question-mark"></i> The Python Language](/programming/python/python.md)
         - [<i data-lucide="info"></i> Python Cheatsheet](/programming/python/cheatsheet.md)
 
@@ -84,7 +84,7 @@
         - [<i data-lucide="blocks"></i> EasyGUI](/programming/python/gui/easygui.md)
 
 - [<i class="si si-scratch"></i> Scratch](/programming/scratch/)
-    - <i class="si si-scratch"></i> Scratch
+    - <i data-lucide="flag"></i> Getting Started
         - [<i data-lucide="circle-question-mark"></i> What is Scratch?](/programming/scratch/scratch.md)
         - [<i data-lucide="blocks"></i> Project Structure](/programming/scratch/structure.md)
 
@@ -129,7 +129,7 @@
         - [<i data-lucide="share-2"></i> Graph Algorithms](/programming/algorithms/graphs.md)
 
 - [<i data-lucide="pickaxe"></i> Minecraft Coding](/programming/minecraft/)
-    - <i data-lucide="boxes"></i> Minecraft Coding
+    - <i data-lucide="flag"></i> Getting Started
         - [<i data-lucide="wrench"></i> Setting Up Minecraft](/programming/minecraft/setup.md)
 
     - <i data-lucide="box"></i> Command Blocks
