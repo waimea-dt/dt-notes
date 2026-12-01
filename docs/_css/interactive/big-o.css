@@ -106,7 +106,7 @@
                     height: 1.5em;
                     flex-shrink: 0;
                     border: 1px solid var(--bigo-border-high);
-                    border-radius: calc(var(--border-radius) * 0.5);
+                    border-radius: var(--border-radius-s);
                     background-color: var(--bigo-color-tractable);
 
                     &.is-warning {
@@ -124,7 +124,7 @@
     .bigo-algo-card {
         background: var(--bigo-card-bg);
         border: 1px solid var(--bigo-border);
-        border-radius: calc(var(--border-radius) * 0.5);
+        border-radius: var(--border-radius-s);
         padding: var(--space-xxs) var(--space-xs);
         cursor: pointer;
         user-select: none;

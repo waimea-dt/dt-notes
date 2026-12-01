@@ -2,15 +2,14 @@
  * Styled blockquotes for notes, tips, warnings, and other highlighted content
  *
  * Scope:    .markdown-section .callout
- * Features: Type variants
- * Vars:     --callout-back-color, --callout-note-color, --callout-tip-color,
- *           --callout-question-color, --callout-example-color, … (10 in all)
+ * Features: Type variants, a tinted box in the type's colour with its icon on a tile
+ * Vars:     --callout-note-color, --callout-tip-color, --callout-question-color,
+ *           --callout-example-color, … (9 in all)
  */
 
 .markdown-section .callout {
-    --callout-back-color:             var(--theme-color-1);
-    --callout-note-color:             var(--secondary-color);
-    --callout-tip-color:              var(--theme-color);
+    --callout-note-color:             var(--theme-color);
+    --callout-tip-color:              var(--color-good);
     --callout-question-color:         var(--palette-color-2);
     --callout-example-color:          var(--palette-color-1);
     --callout-important-color:        var(--color-important);
@@ -39,9 +38,8 @@
 
     /* Base styling */
 
-    background-color: var(--callout-back-color);
-    border-left: 4px solid color-mix(in srgb, var(--callout-color), var(--color-mono-min) 0%);
-    border-radius: 0;
+    background-color: color-mix(in srgb, var(--callout-color) 12%, var(--color-bg));
+    border-radius: var(--border-radius);
     padding: var(--space-m);
     margin: var(--margin-block) 0;
     color: var(--color-text);
@@ -49,20 +47,25 @@
     .callout-title {
         display: flex;
         align-items: center;
-        gap: var(--space-xs);
         margin: 0;
         padding: 0;
         font-weight: 600;
         font-size: var(--font-size-s);
         letter-spacing: 0.06em;
         text-transform: uppercase;
-        color: var(--callout-color);
+        gap: var(--space-s);
+        color: color-mix(in srgb, var(--callout-color), var(--color-text) 40%);   /* readable for the light colours (important, tip) */
 
+        /* The icon on a tile in the type's colour */
         .icon {
             flex-shrink: 0;
-            color: inherit;
-            width: 1.5em;
-            height: 1.5em;
+            box-sizing: content-box;
+            width: 1.25em;
+            height: 1.25em;
+            padding: var(--space-xs);
+            border-radius: var(--border-radius-s);
+            background: var(--callout-color);
+            color: var(--topic-fill-ink);
         }
     }
 

@@ -16,13 +16,12 @@
  *           Size     --font-size-xxs/xs/s/m/l/xl/xxl (Docsify names + xxs),
  *                    --space-xxxs/xxs/xs/s/m/l/xl/xxl/xxxl
  *           Shape    --border-radius-xs/s, --border-radius, --border-radius-l, --box-shadow-s/m/l,
- *                    --text-shadow (all from --shadow: --shadow-color at 25%)
+ *                    --text-shadow (all from --shadow: --shadow-color at 12%)
  *           Plugins  --plugin-wrapper-*, --plugin-panel-*, --plugin-header-*, --butt-*
  * Gotchas:  Single source of truth: plugins use these tokens directly - no plugin-prefixed
  *           copies (e.g. --x-gap-small) and no local redefinitions.
  *           Docsify's own variables (--color-bg, --font-size-*, --sidebar-*...) are set here
  *           on :root; Docsify derives its --color-mono-N and --theme-color-N shades from them.
- *           Code uses the dark syntax palette in both themes: the light theme doesn't override it.
  */
 
 /* Base colors */
@@ -34,7 +33,6 @@
 
     --theme-color:      #8fa8f5;
     --secondary-color:  #f2d297;
-    --tertiary-color:   #ff9d7a;
 
     /* Palette: HEX fallback */
     --palette-color-1:  #24b6a1;
@@ -95,7 +93,6 @@
 
     --theme-color:      #2d5ddc;
     --secondary-color:  #a78c57;
-    --tertiary-color:   #ce6d4a;
 
     --palette-color-1:  #009583;
     --palette-color-2:  #7e6ed3;
@@ -127,6 +124,21 @@
 
     --topic-1:          #3a3d45;
     --topic-1-ink:      #fff;
+
+    /* Code syntax palette */
+    --code-color-back:   #f4f8ff;
+    --code-color-normal: #232325;
+    --code-color-bright: #3f4146;
+    --code-color-muted:  #7F848E;
+    --code-color-dark:   #ABB2BF;
+    --code-color-red:    #a80000;
+    --code-color-orange: #a24e00;
+    --code-color-yellow: #a49c00;
+    --code-color-green:  #47a900;
+    --code-color-cyan:   #009ca1;
+    --code-color-blue:   #004aa3;
+    --code-color-purple: #4b00a1;
+    --code-color-pink:   #a4006d;
 }
 
 :root {
@@ -220,12 +232,12 @@
     --border-color:               var(--color-mono-2);
     --border-radius-xs:           0.27rem;
     --border-radius-s:            0.4rem;
-    --border-radius:              0.5rem;
+    --border-radius:              1rem;
     --border-radius-l:            1.5rem;   /* panels: sidebar, page */
     --margin-block:               1.75rem;
 
     /* Plugin primitives */
-    --plugin-wrapper-bg:          var(--color-mono-1);
+    --plugin-wrapper-bg:          var(--color-mono-2);   /* a step darker than the page panel, with a hairline border: no shadow */
     --plugin-wrapper-border:      var(--color-mono-3);
     --plugin-wrapper-radius:      var(--border-radius);
 
@@ -233,7 +245,7 @@
     --plugin-panel-border:        var(--color-mono-3);
     --plugin-panel-radius:        var(--border-radius-xs);
 
-    --plugin-header-bg:           var(--color-mono-2);
+    --plugin-header-bg:           transparent;
     --plugin-header-border:       var(--color-mono-3);
     --plugin-header-title:        var(--theme-color);
     --plugin-header-subtitle:     var(--color-mono-6);
@@ -295,7 +307,7 @@
     --cover-title-color:          var(--strong-color);
 
     /* Effects: one shadow colour and strength, three elevations */
-    --shadow:                     color-mix(in srgb, var(--shadow-color) 25%, transparent);
+    --shadow:                     color-mix(in srgb, var(--shadow-color) 12%, transparent);
     --box-shadow-s:               0 0.1rem 0.3rem var(--shadow);
     --box-shadow-m:               0 0.3rem 0.8rem var(--shadow);
     --box-shadow-l:               0 0.5rem 1.2rem var(--shadow);
@@ -313,7 +325,7 @@
     --mark-color:                 var(--color-bg);
 
     --em-color:                   var(--secondary-color-6);
-    --strong-color:               var(--tertiary-color);
+    --strong-color:               var(--theme-color-5);   /* bold text: theme blue, 30% towards the text colour */
     --strong-font-weight:         600;
 
     --table-row-alt-bg:           var(--color-mono-1);

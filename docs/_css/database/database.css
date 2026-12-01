@@ -165,7 +165,6 @@ table.db-schema {
     margin: 0;
     background-color: var(--schema-back-color);
     border: var(--schema-border-width) solid var(--schema-table-color);
-    box-shadow: var(--box-shadow-s);
     max-width: 100%;
     width: fit-content;
     overflow: auto;
@@ -498,7 +497,6 @@ table.db-schema .icon.foreign svg {
         min-width: 6em;
         padding: var(--space-l) var(--space-s);
         background-color: var(--schema-table-color);
-        box-shadow: var(--box-shadow-s);
         color: var(--schema-heading-text-color);
         border: var(--schema-rel-width) solid var(--schema-table-border-color);
         border-radius: var(--border-radius);

@@ -51,7 +51,7 @@
     gap: calc(2 * var(--quiz-padding));
     background-color: var(--quiz-back-color);
     border: var(--quiz-border-width) solid var(--quiz-border-color);
-    border-radius: calc(var(--border-radius) * 2.5);
+    border-radius: var(--border-radius-l);
 
     counter-reset: questions;
 
@@ -77,7 +77,6 @@
         padding: var(--space-xs) var(--space-m);
         text-align: center;
         font-size: var(--font-size-m);
-        box-shadow: var(--box-shadow-s);
         /* margin-bottom: var(--quiz-padding); */
         margin-inline: auto;
 
@@ -149,7 +148,7 @@
         gap: var(--quiz-padding);
         background-color: var(--quiz-question-back-color);
         border: var(--quiz-border-width) solid var(--quiz-border-color);
-        border-radius: calc(var(--border-radius) * 1);
+        border-radius: var(--border-radius);
         transition: all 150ms;
 
         &:hover {
@@ -195,8 +194,7 @@
             .answer {
                 border: var(--quiz-border-width) solid var(--quiz-answer-border-color);
                 background-color: var(--quiz-answer-back-color);
-                border-radius: calc(var(--border-radius) * 0.5);
-                box-shadow: var(--box-shadow-s);
+                border-radius: var(--border-radius-s);
                 padding: var(--space-xs) var(--space-xl);
                 margin: 0;
                 transition: all 150ms;
@@ -320,7 +318,7 @@
             .feedback-item {
                 border: var(--quiz-border-width) solid var(--quiz-border-color);
                 background-color: var(--quiz-answer-back-color);
-                border-radius: calc(var(--border-radius) * 0.5);
+                border-radius: var(--border-radius-s);
                 padding: var(--space-m);
                 margin: 0;
                 position: relative;

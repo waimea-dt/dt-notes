@@ -52,7 +52,6 @@
     justify-content: flex-start;
     position: relative;
     transition: all 250ms;
-    box-shadow: var(--box-shadow-s);
 
     /* Center single-line content */
     &:not(:has(> :nth-child(2))) {

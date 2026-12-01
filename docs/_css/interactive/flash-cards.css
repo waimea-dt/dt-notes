@@ -39,7 +39,8 @@
     /* Fullscreen overlay */
     --flash-overlay-color:          #000e;
 
-    /* Shadow - Symmetric due to flipping */
+    /* Shadow - Symmetric due to flipping */
+
     /* Layout */
     margin: var(--margin-block) 0;
     padding: 0;
@@ -66,7 +67,6 @@
         line-height: 1.4;
 
         border-radius: var(--border-radius);
-        box-shadow: var(--box-shadow-m);
 
         transform-style: preserve-3d;
         transition: transform var(--flash-flip-time) ease;

@@ -92,7 +92,6 @@
         border: 2px solid var(--recommendations-border);
         border-radius: var(--border-radius);
         background-color: var(--recommendations-item-bg);
-        box-shadow: var(--box-shadow-s);
         padding: var(--space-m);
         width: var(--recommendations-panel-width);
         max-width: 100%;
@@ -254,7 +253,6 @@
     padding: var(--space-s) var(--space-m);
     font-size: var(--font-size-s);
     margin-inline: clamp(0px, 5vw, 5vw);
-    box-shadow: var(--box-shadow-s);
 
     &[open] {
         box-shadow: var(--box-shadow-m);

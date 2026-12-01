@@ -4,7 +4,7 @@
  * Scope:    .markdown-section .plugin-wrapper, .plugin-header, .plugin-header-row, .plugin-title,
  *           .plugin-subtitle, .plugin-panel-title, .plugin-stats, .plugin-stat (+ -label, -value,
  *           -status)
- * Features: Wrapper box, header bar with title and subtitle (and optional controls on the right),
+ * Features: Wrapper box (a tinted panel with a hairline border), header with title and subtitle (and optional controls on the right),
  *           small uppercase panel titles, stat panels (label, value, optional status line)
  * Gotchas:  Use the shared class next to the plugin's own, e.g. class="plugin-header knapsack-header":
  *           the plugin's rule keeps only what differs. Shared rules are .markdown-section .plugin-x
@@ -17,7 +17,7 @@
     .plugin-wrapper {
         background: var(--plugin-wrapper-bg);
         border: 1px solid var(--plugin-wrapper-border);
-        border-radius: var(--border-radius);
+        border-radius: var(--plugin-wrapper-radius);
         overflow: hidden;
     }
 

@@ -78,7 +78,6 @@
         background-position: center;
         background-size: cover;
         overflow: hidden;
-        box-shadow: var(--box-shadow-m);
 
         header,
         footer {

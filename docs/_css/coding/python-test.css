@@ -37,7 +37,7 @@
     /* Gutter marker colors */
     --python-test-gutter-hit-color: var(--python-test-coverage-hit-color);
     --python-test-gutter-miss-color: var(--python-test-coverage-miss-color);
-    --python-test-gutter-bg: color-mix(in srgb, var(--color-mono-0) 80%, transparent);
+    --python-test-gutter-bg: color-mix(in srgb, var(--code-color-normal) 6%, var(--code-color-back));   /* part of the (always dark) code block */
 
     /* Typography */
     --python-test-font-family: var(--font-family-mono);
@@ -46,7 +46,6 @@
     --python-test-padding-message: var(--space-xxs) var(--space-xs);
 
     /* Effects */
-    --python-test-border-radius-sm: calc(var(--border-radius) * 0.75);
 
     /* Container layout */
     container-type: inline-size;
@@ -56,7 +55,6 @@
     background: var(--plugin-wrapper-bg);
     border: 1px solid var(--plugin-wrapper-border);
     border-radius: var(--border-radius);
-    box-shadow: var(--box-shadow-m);
     font-family: var(--python-test-font-family);
     font-size: var(--font-size-s);
 
@@ -110,14 +108,14 @@
 
             pre.python-test-source-code {
                 margin: 0;
-                border-radius: var(--python-test-border-radius-sm);
+                border-radius: var(--border-radius-s);
                 border: 1px solid var(--plugin-panel-border);
                 overflow-x: auto;
                 max-width: 100%;
                 background-color: var(--code-bg-color);
 
                 code {
-                    border-radius: var(--python-test-border-radius-sm);
+                    border-radius: var(--border-radius-s);
                     display: inline-block;
                     min-width: 100%;
                     background-color: transparent;
@@ -162,7 +160,7 @@
                         .python-test-gutter {
                             margin-top: calc(-1 * var(--space-xs));
                             padding-top: var(--space-xs);
-                            border-top-left-radius: var(--python-test-border-radius-sm);
+                            border-top-left-radius: var(--border-radius-s);
                         }
                     }
 
@@ -170,7 +168,7 @@
                         .python-test-gutter {
                             margin-bottom: calc(-1 * var(--space-xs));
                             padding-bottom: var(--space-xs);
-                            border-bottom-left-radius: var(--python-test-border-radius-sm);
+                            border-bottom-left-radius: var(--border-radius-s);
                         }
                     }
 
@@ -229,7 +227,7 @@
             align-items: stretch;
             padding: 0 var(--space-s);
             background-color: var(--code-bg-color);
-            border-radius: var(--python-test-border-radius-sm);
+            border-radius: var(--border-radius-s);
             border: 1px solid var(--plugin-panel-border);
 
             .CodeMirror {
@@ -259,7 +257,7 @@
         gap: var(--space-m);
         background-color: var(--python-test-stats-bg);
         border: 1px solid var(--python-test-stats-border);
-        border-radius: var(--python-test-border-radius-sm);
+        border-radius: var(--border-radius-s);
         padding: var(--space-s);
 
         .python-test-stat {
@@ -314,7 +312,7 @@
         margin: 0;
         padding: var(--space-s);
         background: var(--python-test-results-bg);
-        border-radius: var(--python-test-border-radius-sm);
+        border-radius: var(--border-radius-s);
         border: 1px solid var(--python-test-results-border);
 
         li {
@@ -405,7 +403,7 @@
             padding: 0;
             padding: var(--space-s);
             background: var(--code-color-back);
-            border-radius: var(--python-test-border-radius-sm);
+            border-radius: var(--border-radius-s);
             border: 1px solid var(--plugin-panel-border);
             font-family: var(--font-family-mono);
             font-size: inherit;
@@ -448,7 +446,7 @@
         animation: pyTestPulse 1.5s ease-in-out infinite;
         background: var(--plugin-panel-bg);
         border: 1px solid var(--python-test-stats-border);
-        border-radius: var(--python-test-border-radius-sm);
+        border-radius: var(--border-radius-s);
         font-size: var(--font-size-s);
         line-height: 1.5;
     }
@@ -459,7 +457,7 @@
         color: var(--color-text);
         background: var(--python-test-coverage-miss-bg);
         border: 1px solid var(--python-test-coverage-miss-color);
-        border-radius: var(--python-test-border-radius-sm);
+        border-radius: var(--border-radius-s);
         font-size: var(--font-size-s);
         font-weight: 400;
         line-height: 1.5;
@@ -477,7 +475,7 @@
             code {
                 background: color-mix(in srgb, var(--shadow-color) 30%, transparent);
                 padding: var(--python-test-padding-message);
-                border-radius: var(--python-test-border-radius-sm);
+                border-radius: var(--border-radius-s);
                 font-family: var(--font-family-mono);
                 font-size: var(--font-size-s);
                 color: var(--color-text);

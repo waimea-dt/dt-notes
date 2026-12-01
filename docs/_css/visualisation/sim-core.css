@@ -74,7 +74,6 @@
     background: var(--plugin-wrapper-bg);
     border: 1px solid var(--plugin-wrapper-border);
     border-radius: var(--border-radius);
-    box-shadow: var(--box-shadow-m);
     font-family: var(--font-family-mono);
     font-size: var(--font-size-s);
 
@@ -216,7 +215,7 @@
         background: var(--sim-variable-back);
         border: 1px solid var(--sim-variable-color);
         border-left-width: 4px;
-        border-radius: calc(var(--border-radius) / 2);
+        border-radius: var(--border-radius-s);
         transition: all 0.3s ease;
 
         &:hover {
@@ -235,7 +234,7 @@
         display: flex;
         gap: var(--sim-gap);
         padding: var(--sim-padding-cell);
-        border-radius: calc(var(--border-radius) / 2);
+        border-radius: var(--border-radius-s);
 
         .field-name {
             flex: 1;
@@ -301,7 +300,7 @@
     .heap-object {
         background: var(--sim-heap-back);
         border: 2px solid var(--sim-heap-color);
-        border-radius: calc(var(--border-radius) / 2);
+        border-radius: var(--border-radius-s);
         overflow: visible;
         transition: all 0.3s ease;
 
@@ -318,7 +317,7 @@
             color: var(--color-mono-min);
             font-weight: 600;
             font-size: var(--sim-font-sm);
-            border-radius: calc(var(--border-radius) / 2) calc(var(--border-radius) / 2) 0 0;
+            border-radius: var(--border-radius-s) var(--border-radius-s) 0 0;
 
             .object-id    { font-family: var(--font-family-mono); opacity: 0.9; }
             .object-class { font-weight: 700; }
@@ -348,7 +347,7 @@
     .class-def {
         background: var(--sim-classes-back);
         border: 2px solid var(--sim-classes-color);
-        border-radius: calc(var(--border-radius) / 2);
+        border-radius: var(--border-radius-s);
         overflow: visible;
         transition: all 0.3s ease;
 
@@ -362,7 +361,7 @@
             color: var(--color-mono-min);
             font-weight: 700;
             font-size: var(--sim-font-sm);
-            border-radius: calc(var(--border-radius) / 2) calc(var(--border-radius) / 2) 0 0;
+            border-radius: var(--border-radius-s) var(--border-radius-s) 0 0;
         }
 
         .class-body { display: flex; flex-direction: column; }
@@ -419,7 +418,7 @@
         padding: var(--space-s);
         background: var(--plugin-panel-bg);
         border: 1px solid var(--border-color);
-        border-radius: calc(var(--border-radius) / 2);
+        border-radius: var(--border-radius-s);
 
         .step-info {
             font-size: var(--sim-font-base);
@@ -438,7 +437,7 @@
         padding: var(--space-s);
         background: var(--plugin-panel-bg);
         border: 1px solid var(--border-color);
-        border-radius: calc(var(--border-radius) / 2);
+        border-radius: var(--border-radius-s);
         flex-wrap: wrap;
         align-items: center;
 

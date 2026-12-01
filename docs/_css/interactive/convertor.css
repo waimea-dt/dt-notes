@@ -97,7 +97,7 @@
 
     .convertor-section {
         background: var(--plugin-panel-bg);
-        border-radius: calc(var(--border-radius) * 0.75);
+        border-radius: var(--border-radius-s);
         padding: 1em;
         display: flex;
         flex-direction: column;
@@ -171,7 +171,7 @@
         width: 5ch;
         background: var(--convertor-input-bg);
         border: 2px solid var(--convertor-input-border);
-        border-radius: calc(var(--border-radius) * 1);
+        border-radius: var(--border-radius);
         padding: 0.5em;
         font-family: var(--convertor-font-mono);
         font-size: var(--font-size-xl);
@@ -233,7 +233,7 @@
                     flex: 1;
                     min-width: 2.5em;
                     border: 1px solid var(--convertor-place-value-border);
-                    border-radius: calc(var(--border-radius) * 0.75);
+                    border-radius: var(--border-radius-s);
                     padding: 0.2em 0.45em;
                     text-align: center;
                     font-family: var(--convertor-font-mono);
@@ -258,7 +258,7 @@
     .convertor-place-value {
         background: var(--convertor-place-value-bg);
         border: 1px solid var(--convertor-place-value-border);
-        border-radius: calc(var(--border-radius) * 0.75);
+        border-radius: var(--border-radius-s);
         padding: 0.5em 0.2em 0.7em;
         min-width: max(2.9em, 5cqw);
         display: flex;
@@ -319,7 +319,7 @@
         font-size: var(--convertor-note-font-size);
         grid-area: steps;
         background: var(--plugin-panel-bg);
-        border-radius: calc(var(--border-radius) * 0.75);
+        border-radius: var(--border-radius-s);
         border: 1px solid var(--color-mono-3);
         padding: 1em;
         margin-block: 0;

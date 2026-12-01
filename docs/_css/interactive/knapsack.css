@@ -299,7 +299,6 @@
             padding: var(--space-xxxs) var(--space-xxs);
             border-radius: var(--border-radius-xs);
             line-height: 1;
-            box-shadow: var(--box-shadow-s);
         }
     }
 

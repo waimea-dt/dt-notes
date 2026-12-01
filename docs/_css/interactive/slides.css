@@ -74,7 +74,6 @@ html.slides-receiver {
     margin-block: var(--margin-block);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
-    box-shadow: var(--box-shadow-m);
 
     /* Subtle highlight on the deck reveal.js is listening to for keys (it adds .focused to the
        clicked deck); matches the animation plugin's focus outline */

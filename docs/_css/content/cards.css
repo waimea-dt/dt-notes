@@ -33,7 +33,6 @@
         background-color: var(--card-back-color);
         border: 1px solid var(--card-border-color);
         border-radius: var(--border-radius);
-        box-shadow: var(--box-shadow-s);
         padding: var(--space-m);
         transition: box-shadow 250ms, transform 250ms;
 

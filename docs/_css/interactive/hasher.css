@@ -77,7 +77,7 @@
                 box-sizing: border-box;
                 background: var(--hasher-input-bg);
                 border: 2px solid var(--hasher-input-border);
-                border-radius: calc(var(--border-radius) * 0.75);
+                border-radius: var(--border-radius-s);
                 padding: var(--space-xs) var(--space-m);
                 color: var(--color-text);
                 font-size: var(--font-size-m);
@@ -296,7 +296,7 @@
                 margin: 0;
                 border: 1px solid var(--plugin-wrapper-border);
                 background: var(--code-bg-color);
-                border-radius: calc(var(--border-radius) * 0.75);
+                border-radius: var(--border-radius-s);
                 overflow-y: hidden;
                 overflow-x: auto;
                 line-height: 1.5;

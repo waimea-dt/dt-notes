@@ -14,7 +14,7 @@
     --trace-bg-code: var(--code-bg-color);
     --trace-muted: var(--color-mono-5);
 
-    --trace-bg-table: var(--code-bg-color);
+    --trace-bg-table: var(--plugin-panel-bg);   /* data, not code: follows the page theme */
     --trace-bg-table-line: var(--color-mono-min);
     --trace-value-color: var(--color-text);
     --trace-empty: var(--color-mono-4);

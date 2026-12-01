@@ -57,7 +57,6 @@
         border: 1px solid var(--pnp-card-border);
         border-top: 4px solid var(--pnp-class-color, var(--pnp-card-border));
         border-radius: var(--border-radius-xs);
-        box-shadow: var(--box-shadow-s);
         transition: all 0.2s;
         display: flex;
         flex-direction: column;

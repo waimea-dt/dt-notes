@@ -106,7 +106,6 @@
     background: var(--plugin-wrapper-bg);
     border: 1px solid var(--plugin-wrapper-border);
     border-radius: var(--border-radius);
-    box-shadow: var(--box-shadow-m);
     font-family: var(--font-family-mono);
     font-size: var(--font-size-xs);
 
@@ -171,7 +170,7 @@
     .cpu-sim-panel {
         background: var(--plugin-panel-bg);
         border: 1px solid var(--border-color);
-        border-radius: calc(var(--border-radius) / 2);
+        border-radius: var(--border-radius-s);
         padding: var(--cpu-sim-padding-panel);
         overflow: auto;
 
@@ -214,7 +213,7 @@
         padding: var(--cpu-sim-padding-cell);
         background: var(--color-mono-1);
         border: 1px solid var(--border-color);
-        border-radius: calc(var(--border-radius) / 2);
+        border-radius: var(--border-radius-s);
         transition: all 0.3s ease;
 
         &.highlight {
@@ -252,7 +251,7 @@
         padding: var(--cpu-sim-padding-cell);
         background: var(--color-mono-1);
         border: 1px solid var(--border-color);
-        border-radius: calc(var(--border-radius) / 2);
+        border-radius: var(--border-radius-s);
         transition: all 0.3s ease;
         align-items: center;
 
@@ -298,7 +297,7 @@
         padding: var(--cpu-sim-padding-button);
         background: var(--cpu-sim-flag-inactive-bg);
         border: 1px solid var(--border-color);
-        border-radius: calc(var(--border-radius) / 2);
+        border-radius: var(--border-radius-s);
         font-family: var(--font-family-mono);
         font-size: var(--cpu-sim-font-size-sm);
         transition: all 0.3s ease;
@@ -336,7 +335,7 @@
         padding: var(--cpu-sim-padding-cell);
         background: var(--color-mono-1);
         border: 1px solid var(--border-color);
-        border-radius: calc(var(--border-radius) / 2);
+        border-radius: var(--border-radius-s);
         transition: all 0.3s ease;
 
         &.highlight {
@@ -375,7 +374,7 @@
 
     .code-display {
         background-color: var(--code-bg-color);
-        border-radius: calc(var(--border-radius) / 2);
+        border-radius: var(--border-radius-s);
         padding-block: 0.4em;
         font-family: var(--font-family-mono);
         font-size: var(--cpu-sim-font-size-xs);
@@ -543,7 +542,7 @@
         padding: var(--cpu-sim-padding-panel);
         background: var(--color-mono-min);
         border: 1px solid var(--border-color);
-        border-radius: calc(var(--border-radius) / 2);
+        border-radius: var(--border-radius-s);
     }
 
     .status-top {
@@ -587,7 +586,7 @@
         padding: var(--cpu-sim-padding-button);
         background: var(--color-mono-1);
         border: 1px solid var(--border-color);
-        border-radius: calc(var(--border-radius) / 2);
+        border-radius: var(--border-radius-s);
         font-size: var(--cpu-sim-font-size-xs);
         font-weight: 600;
         text-transform: uppercase;
@@ -627,7 +626,7 @@
     .status-message {
         padding: var(--cpu-sim-padding-cell);
         background: var(--color-mono-1);
-        border-radius: calc(var(--border-radius) / 2);
+        border-radius: var(--border-radius-s);
         font-size: var(--cpu-sim-font-size-base);
         color: var(--cpu-sim-status-text-color);
     }
@@ -644,7 +643,7 @@
         padding: var(--cpu-sim-padding-panel);
         background: var(--color-mono-min);
         border: 1px solid var(--border-color);
-        border-radius: calc(var(--border-radius) / 2);
+        border-radius: var(--border-radius-s);
     }
 
     .cpu-btn {
@@ -678,7 +677,7 @@
         padding: var(--cpu-sim-padding-button);
         background: var(--color-mono-min);
         border: 1px solid var(--border-color);
-        border-radius: calc(var(--border-radius) / 2);
+        border-radius: var(--border-radius-s);
         color: var(--color-text);
         font-family: inherit;
         font-size: var(--cpu-sim-font-size-base);

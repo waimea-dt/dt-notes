@@ -6,7 +6,7 @@
  * Features: Code, Sidebar, Pastel images, Plugin containers, Gravity
  *           ----------------------------------------, Image overlay
  *           -----------------------------------
- * Vars:     --strong-font-weight, --tertiary-color, --sidebar-bg,
+ * Vars:     --strong-font-weight, --strong-color, --sidebar-bg,
  *           --flash-question-back-color, --border-color, … (20 in all)
  */
 
@@ -27,7 +27,7 @@
 
     --theme-color:       #f08;
     --secondary-color:   #09f;
-    --tertiary-color:    #b0f;
+    --strong-color:      #b0f;
 
     --palette-color-1:   #27d9c9;
     --palette-color-2:   #ad8dfd;
@@ -101,7 +101,7 @@
 
     --theme-color:      #040;
     --secondary-color:  #044;
-    --tertiary-color:   #404;
+    --strong-color:     #404;
 
     /* The 16 web colours */
     --palette-color-1:  #f00;
@@ -359,7 +359,7 @@
 
     --theme-color:       #390;
     --secondary-color:   #4a0;
-    --tertiary-color:    #5c0;
+    --strong-color:      #5c0;
 
     /* Palette: HEX fallback */
     --palette-color-1:   #270;
