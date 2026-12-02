@@ -12,6 +12,8 @@
  *                  --topic-ink (text / icons on either), --topic-name: the name of the menu the
  *                  panel shows (a sub-topic with its own _sidebar.md, else its topic's root menu
  *                  label: Computer Science, Useful Tools...) as a CSS string for content,
+ *                  --topic-panel-color / data-menu-icon (that menu's colour, and the icon from its
+ *                  menu label: core/rail.js's header tile),
  *                  data-menu-parent / data-menu-parent-name (the topic, when the panel shows a
  *                  sub-topic's menu: core/rail.js's back link), and data-root-page on a page in
  *                  the docs root (/_glossary).
@@ -28,7 +30,9 @@
     const HUE_RANGE = 24           // degrees from the topic hue to the last sub-topic's
     const LIGHTNESS_RANGE = 0.2    // greys: OKLCH lightness from the topic's to the last sub-topic's
 
-    const folders = path => path.split('/').filter(Boolean)
+    // /cs/complexity/big-o → ['cs', 'complexity', 'big-o']. Without .md: sidebar links name pages
+    // with it (/_glossary.md), routes typed or followed from the page don't (/_glossary).
+    const folders = path => path.replace(/\.md$/, '').split('/').filter(Boolean)
     const greys = new Map()
 
     // A grey topic (DT Courses) has no hue to shift. Checked on the colour the theme gives the
@@ -62,10 +66,13 @@
         const [topics = [], ...others] = await fetchSidebarLinks()
         const key = item => folders(item.path)[0].replace(/\.md$/, '')
         return new Map([
-            ...topics.map((item, i) => [key(item), { slot: i + 1, name: item.text }]),
-            ...others.flat().map(item => [key(item), { name: item.text }]),
+            ...topics.map((item, i) => [key(item), { slot: i + 1, name: item.text, icon: iconOf(item.label) }]),
+            ...others.flat().map(item => [key(item), { name: item.text, icon: iconOf(item.label) }]),
         ])
     }
+
+    // A menu label's icon tag: <i data-lucide="binary"></i> or <i class="ti ti-brand-python"></i>
+    const iconOf = label => label.match(/<i\b[^>]*><\/i>/)?.[0] ?? ''
 
     // A page in the docs root (/_glossary), not the home page or a folder's README (/cs/)
     const isRootPage = path => folders(path).length === 1 && !path.endsWith('/')
@@ -76,7 +83,7 @@
         const index = menu.findIndex(item => folders(item.path)[1]?.replace(/\.md$/, '') === subtopic)
         if (index < 0) return { step: 0 }
         const step = menu.length < 2 ? 0 : index / (menu.length - 1)
-        return { step, name: menu[index].text }
+        return { step, name: menu[index].text, icon: iconOf(menu[index].label) }
     }
 
     // The slot's colour (shaded for a sub-topic), and the text colour that reads on it
@@ -102,7 +109,11 @@
     // back to the topic's otherwise): name the panel after it, with the topic as the way back
     async function nameMenu(topicFolder, topic, subtopicFolder, subtopic) {
         const hasOwnMenu = Boolean(subtopic.name) && (await fetchSidebarLinks(`${topicFolder}/${subtopicFolder}`)).length > 0
-        setText('--topic-name', hasOwnMenu ? subtopic.name : topic?.name)
+        const menu = hasOwnMenu ? subtopic : topic
+        setText('--topic-name', menu?.name)
+        document.body.style.setProperty('--topic-panel-color', hasOwnMenu ? 'var(--topic-shade)' : 'var(--topic-color)')
+        if (menu?.icon) document.body.dataset.menuIcon = menu.icon
+        else delete document.body.dataset.menuIcon
         if (hasOwnMenu) {
             document.body.dataset.menuParent = `/${topicFolder}/`
             document.body.dataset.menuParentName = topic.name

@@ -80,7 +80,6 @@ Docsify's own features wherever they fit; new code only for the rail.
 - Home "My class" chips are junior-first (9DTF...300DTD); the Courses page and sidebar are now senior-first. Flip to match? (Steve's call.)
 - Headings panel's scrollbar room (`--sidebar-scrollbar`, 1rem) is a guess: headless draws no scrollbar - check in a real browser; measure in JS if it's off.
 - Phone panel is narrow (~255px on a 400px phone): long names wrap; the back link wraps on very narrow phones.
-- `mac.md` (a root page not in the root menu) probably shows an empty panel - check.
 - **Phase 9, clean-up** (confirm each removal): the old `--palette-color-*` and `--secondary-color` (tan) still used by em, pagination and some plugins; anything else the new layout replaced.
 
 ## Checks

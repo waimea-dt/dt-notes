@@ -7,12 +7,14 @@
  * The current topic's tile has a ring.
  *
  * The topic panel is Docsify's sidebar: a topic's menu lists its sub-topics, a sub-topic's its
- * own pages, with a link back to the topic in the panel's header. Every tile goes to its topic's
+ * own pages. The panel's header names the menu beside its icon on a tile (as on the menu's row in
+ * its topic's menu), with a link back to the topic for a sub-topic's menu. Every tile goes to its topic's
  * home page and opens the panel; the header's hide button (or Docsify's \ shortcut) hides it, through
  * Docsify's own toggle. Search, and Docsify's search shortcuts (/, Ctrl+K), open the panel and
  * focus its search box. On phones the rail and panel are Docsify's drawer: picking a page closes
  * it, moving to another menu keeps it open. On wide screens the
- * panel closes when you arrive on the home page and opens again when you leave it.
+ * panel closes when you arrive on the home page, or a root page the root menu doesn't list (mac.md),
+ * and opens again when you leave.
  *
  * Usage in markdown:
  *   No markdown syntax. The rail is built from the root _sidebar.md.
@@ -106,15 +108,18 @@
         return rail
     }
 
-    // The panel's header: the menu's name (--topic-name, core/topic.js), a link back to its topic
-    // when it's a sub-topic's menu, and the hide button
+    // The panel's header: the menu's name (--topic-name, core/topic.js) on its icon tile, a link
+    // back to its topic when it's a sub-topic's menu, and the hide button
     function buildPanelHeader() {
         const header = document.createElement('div')
         header.className = 'panel-header'
         header.innerHTML = `
             <div class="panel-heading">
                 <a class="panel-back" hidden><i data-lucide="chevron-left"></i><span></span></a>
-                <span class="panel-title"></span>
+                <div class="panel-name">
+                    <span class="panel-icon" aria-hidden="true" hidden></span>
+                    <span class="panel-title"></span>
+                </div>
             </div>
             <button type="button" class="rail-button panel-hide" aria-label="Hide menu" title="Hide menu (\\)"><i data-lucide="chevrons-left"></i></button>`
         header.querySelector('.panel-hide').addEventListener('click', () => setPanel(false))
@@ -132,6 +137,18 @@
         back.querySelector('span').textContent = menuParentName
     }
 
+    // The menu's icon, as on its row in the topic's menu (core/topic.js sets data-menu-icon from the
+    // menu label). Only redrawn when it changes, so the header doesn't flicker page to page.
+    function updatePanelIcon() {
+        const tile = document.querySelector('.panel-icon')
+        const icon = document.body.dataset.menuIcon ?? ''
+        if (!tile || tile.dataset.icon === icon) return
+        tile.dataset.icon = icon
+        tile.innerHTML = icon
+        tile.hidden = !icon
+        createLucideIcons()
+    }
+
     // Phones: choosing a page (or a heading) closes the drawer; moving to another menu - a tile, a
     // sub-topic, the back link, all links to a folder - keeps it open on the new menu
     let keepDrawerOpen = false
@@ -144,8 +161,15 @@
         if (!keepDrawerOpen) setPanel(false)
     }
 
+    // No menu for the panel to show: the home page, or a page in the docs root that the root menu
+    // doesn't list (mac.md, the 404 page) - Docsify gives it no current item, so no headings either
+    function hasNoMenu(path) {
+        if (path === '/') return true
+        return document.body.hasAttribute('data-root-page') && !document.querySelector('.sidebar-nav li[aria-current]')
+    }
+
     window.DocsifyUtils.registerPlugin(function (hook, vm) {
-        let wasHome = null
+        let hadNoMenu = null
 
         hook.mounted(function () {
             buildPanelHeader()
@@ -159,17 +183,18 @@
             const startPath = location.hash.slice(1).split('?')[0] || '/'
             if (wideScreen.matches && startPath === '/') {
                 setPanel(false)
-                wasHome = true
+                hadNoMenu = true
             }
         })
 
         hook.doneEach(function () {
-            const isHome = vm.route.path === '/'
-            // Only on the way into or out of the home page, so a panel hidden by hand stays hidden
-            if (wideScreen.matches && isHome !== wasHome) setPanel(!isHome)
-            wasHome = isHome
+            const noMenu = hasNoMenu(vm.route.path)
+            // Only on the way into or out of a page with no menu, so a panel hidden by hand stays hidden
+            if (wideScreen.matches && noMenu !== hadNoMenu) setPanel(!noMenu)
+            hadNoMenu = noMenu
             markCurrent(vm.route.path)
             updateBackLink()
+            updatePanelIcon()
             if (keepDrawerOpen) setPanel(true)   // Docsify may have closed it on the way
             keepDrawerOpen = false
         })

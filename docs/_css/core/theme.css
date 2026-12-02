@@ -13,7 +13,8 @@
  *           Topic    --topic-1…9 (palette slots, taken in root sidebar menu order), --topic-neutral,
  *                    --topic-fill-ink / --topic-1-ink (text on the fills),
  *                    --topic-color / --topic-shade / --topic-ink (the page's, set by core/topic.js),
- *                    --topic-name (the page's root menu name, as a string)
+ *                    --topic-name / --topic-panel-color (the panel's menu: its name, as a string,
+ *                    and its colour)
  *           Size     --font-size-xxs/xs/s/m/l/xl/xxl (Docsify names + xxs),
  *                    --space-xxxs/xxs/xs/s/m/l/xl/xxl/xxxl
  *           Shape    --border-radius-xs/s, --border-radius, --border-radius-l, --box-shadow-s/m/l,
@@ -190,6 +191,7 @@
     --topic-shade:                var(--topic-color);      /* topic.js: the sub-topic's hue shift */
     --topic-ink:                  var(--color-text);       /* topic.js: text / icons on the two above */
     --topic-name:                 "Menu";                  /* topic.js: a string, for content */
+    --topic-panel-color:          var(--topic-color);      /* topic.js: the colour of the menu the panel shows */
 
     --highlight-color:            var(--color-important);
     --error-color:                var(--color-attention);
@@ -235,7 +237,7 @@
     --border-radius-xs:           0.27rem;
     --border-radius-s:            0.4rem;
     --border-radius:              1rem;
-    --border-radius-l:            1.5rem;   /* panels: sidebar, page */
+    --border-radius-l:            1.25rem;   /* panels: sidebar, page */
     --margin-block:               1.75rem;
 
     /* Plugin primitives */

@@ -18,14 +18,14 @@ We're going to have so much *fun* learning new things!
 
 <nav class="home-classes" aria-label="Courses">
 
-**My class**
+**My Class**
 
-- [9DTF](/courses/9dt/)
-- [9DTA](/courses/9dta/)
-- [10DTA](/courses/10dt/)
-- [100DTD](/courses/100dtd/)
-- [200DTD](/courses/200dtd/)
 - [300DTD](/courses/300dtd/)
+- [200DTD](/courses/200dtd/)
+- [100DTD](/courses/100dtd/)
+- [10DTA](/courses/10dt/)
+- [9DTA](/courses/9dta/)
+- [9DTF](/courses/9dt/)
 
 </nav>
 

@@ -43,44 +43,34 @@
     flex-direction: column;
     align-items: center;
 
-    /* Margins, not gap: the scroll fades' overlays (sidebar.css) are flex items too, and take no room */
-    > * + * {
-        margin-top: var(--space-xs);
-    }
-
     /* Groups of links, a little apart (tight within, so the whole rail fits a laptop screen) */
     :is(.rail-topics, .rail-links) {
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: var(--space-xxs);
-        padding-top: var(--space-xs);
+    }
+
+    :is(.rail-topics, .rail-links, .rail-search) {
+        margin-top: var(--space-s);
     }
 
     /* Phones: closer still, and the search button is just a small spacer - the open drawer shows the
        search box beside it. (.rail-button: to beat the plain-icon rule below.) */
     @media screen and (max-width: 640px) {
-        > * + * {
-            margin-top: var(--space-xxs);
-        }
-
         .rail-search.rail-button {
             height: var(--space-s);
             visibility: hidden;
         }
 
-        :is(.rail-topics, .rail-links) {
-            padding-top: var(--space-xxs);
+        :is(.rail-topics, .rail-links, .rail-search) {
+            margin-top: var(--space-xs);
         }
     }
 
     /* The plain links: closer together than the tiles, whose colour already separates them */
     .rail-links {
         gap: 0;
-    }
-
-    .rail-end {
-        margin-top: auto;
     }
 
     .rail-home img {
