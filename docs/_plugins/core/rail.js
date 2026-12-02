@@ -90,7 +90,7 @@
         rail.className = 'rail'
         rail.setAttribute('aria-label', 'Topics')
         rail.innerHTML = `
-            <a class="rail-home" href="#/" aria-label="Home" title="Home"><img src="/_assets/macs/macintosh-happy.svg" alt=""></a>
+            <a class="rail-home" href="#/" aria-label="Home" title="Home"><img src="_assets/macs/macintosh-happy.svg" alt=""></a>
             <button type="button" class="rail-button rail-search" aria-label="Search" title="Search"><i data-lucide="search"></i></button>
             <div class="rail-topics"></div>
             <div class="rail-links"></div>
