@@ -12,8 +12,8 @@
  *                  --topic-ink (text / icons on either), --topic-name: the name of the menu the
  *                  panel shows (a sub-topic with its own _sidebar.md, else its topic's root menu
  *                  label: Computer Science, Useful Tools...) as a CSS string for content,
- *                  --topic-panel-color / data-menu-icon (that menu's colour, and the icon from its
- *                  menu label: core/rail.js's header tile),
+ *                  --topic-panel-color / data-menu-icon / data-menu-home (that menu's colour, the
+ *                  icon from its menu label and its landing page: core/rail.js's header),
  *                  data-menu-parent / data-menu-parent-name (the topic, when the panel shows a
  *                  sub-topic's menu: core/rail.js's back link), and data-root-page on a page in
  *                  the docs root (/_glossary).
@@ -66,8 +66,8 @@
         const [topics = [], ...others] = await fetchSidebarLinks()
         const key = item => folders(item.path)[0].replace(/\.md$/, '')
         return new Map([
-            ...topics.map((item, i) => [key(item), { slot: i + 1, name: item.text, icon: iconOf(item.label) }]),
-            ...others.flat().map(item => [key(item), { name: item.text, icon: iconOf(item.label) }]),
+            ...topics.map((item, i) => [key(item), { slot: i + 1, name: item.text, icon: iconOf(item.label), path: item.path }]),
+            ...others.flat().map(item => [key(item), { name: item.text, icon: iconOf(item.label), path: item.path }]),
         ])
     }
 
@@ -83,7 +83,7 @@
         const index = menu.findIndex(item => folders(item.path)[1]?.replace(/\.md$/, '') === subtopic)
         if (index < 0) return { step: 0 }
         const step = menu.length < 2 ? 0 : index / (menu.length - 1)
-        return { step, name: menu[index].text, icon: iconOf(menu[index].label) }
+        return { step, name: menu[index].text, icon: iconOf(menu[index].label), path: menu[index].path }
     }
 
     // The slot's colour (shaded for a sub-topic), and the text colour that reads on it
@@ -114,6 +114,8 @@
         document.body.style.setProperty('--topic-panel-color', hasOwnMenu ? 'var(--topic-shade)' : 'var(--topic-color)')
         if (menu?.icon) document.body.dataset.menuIcon = menu.icon
         else delete document.body.dataset.menuIcon
+        if (menu?.path) document.body.dataset.menuHome = menu.path
+        else delete document.body.dataset.menuHome
         if (hasOwnMenu) {
             document.body.dataset.menuParent = `/${topicFolder}/`
             document.body.dataset.menuParentName = topic.name

@@ -59,14 +59,14 @@
 }
 
 /* Topic hero: the home hero's layout, tinted in the topic's shade (core/topic.js: the topic colour on
-   a topic's home page, the sub-topic's hue on a sub-topic's); the title in a deeper shade of it
-   (mixed towards the text colour, so it reads in both themes) */
+   a topic's home page, the sub-topic's hue on a sub-topic's); the title the same colour, darker in
+   the light theme, lighter in the dark (mixed in OKLab towards black / white: the hue stays put) */
 .markdown-section > .topic-hero {
     color: var(--color-text);
-    background: color-mix(in srgb, var(--topic-shade) 40%, var(--color-bg));
+    background: var(--topic-tint);
 
     h1 {
-        color: color-mix(in oklch, var(--topic-shade), var(--color-mono-max) 45%);
+        color: var(--topic-deep);
     }
 }
 

@@ -2,7 +2,7 @@
  * Design tokens for the whole site: the one file a new theme edits (element defaults are in base.css)
  *
  * Scope:    :root (tokens, dark values), :root[data-theme="light"] (the default theme: index.html
- *           sets data-theme before first paint)
+ *           sets data-theme before first paint), body (the page's topic tint and deep shade)
  * Features: Colours and their shades, typography, spacing, radii and shadows, plugin
  *           building blocks (wrapper, panel, header, buttons), element settings (kbd, blockquote…)
  * Vars:     Colour   --color-*, --theme-color(-N), --secondary-color(-N), --palette-color-N,
@@ -11,6 +11,8 @@
  *           Brand    --brand-color / --brand-ink / --brand-accent / --brand-accent-2 (the home hero
  *                    and speech bubbles, both themes)
  *           Topic    --topic-1…9 (palette slots, taken in root sidebar menu order), --topic-neutral,
+ *                    --topic-tint / --topic-deep (the page's: its shade as a background tint, and
+ *                    darker / lighter for text and icons; from --topic-tint-strength / --topic-deepen),
  *                    --topic-fill-ink / --topic-1-ink (text on the fills),
  *                    --topic-color / --topic-shade / --topic-ink (the page's, set by core/topic.js),
  *                    --topic-name / --topic-panel-color (the panel's menu: its name, as a string,
@@ -68,6 +70,8 @@
     /* Topic palette slot 1 (the only one that changes with the theme) */
     --topic-1:          #c4c8cf;
     --topic-1-ink:      #151313;
+    --topic-deepen:     #fff;   /* --topic-deep mixes towards this */
+    --topic-tint-strength: 25%; /* how much of the topic shade --topic-tint takes */
 
     /* Code syntax palette (code.css, codemirror.css, Mermaid) */
     --code-color-back:   #0e0f11;
@@ -126,6 +130,8 @@
 
     --topic-1:          #3a3d45;
     --topic-1-ink:      #fff;
+    --topic-deepen:     #000;
+    --topic-tint-strength: 40%;
 
     /* Code syntax palette */
     --code-color-back:   #f4f8ff;
@@ -343,4 +349,12 @@
     --rule-color:                 var(--color-mono-4);
 
     color-scheme: dark;
+}
+
+
+/* The page's topic tint and deep shade, from its --topic-shade (core/topic.js sets that on <body>):
+   declared on body, not :root, so they resolve against the page's shade */
+body {
+    --topic-tint: color-mix(in srgb, var(--topic-shade) var(--topic-tint-strength), var(--color-bg));   /* a background: hero panels */
+    --topic-deep: color-mix(in oklab, var(--topic-shade), var(--topic-deepen) 45%);   /* text / icons: the same hue, darker in light, lighter in dark */
 }

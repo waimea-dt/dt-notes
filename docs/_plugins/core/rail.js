@@ -8,7 +8,8 @@
  *
  * The topic panel is Docsify's sidebar: a topic's menu lists its sub-topics, a sub-topic's its
  * own pages. The panel's header names the menu beside its icon on a tile (as on the menu's row in
- * its topic's menu), with a link back to the topic for a sub-topic's menu. Every tile goes to its topic's
+ * its topic's menu) - a link to the menu's landing page - with a link back to the topic for a
+ * sub-topic's menu. Every tile goes to its topic's
  * home page and opens the panel; the header's hide button (or Docsify's \ shortcut) hides it, through
  * Docsify's own toggle. Search, and Docsify's search shortcuts (/, Ctrl+K), open the panel and
  * focus its search box. On phones the rail and panel are Docsify's drawer: picking a page closes
@@ -116,10 +117,10 @@
         header.innerHTML = `
             <div class="panel-heading">
                 <a class="panel-back" hidden><i data-lucide="chevron-left"></i><span></span></a>
-                <div class="panel-name">
+                <a class="panel-name">
                     <span class="panel-icon" aria-hidden="true" hidden></span>
                     <span class="panel-title"></span>
-                </div>
+                </a>
             </div>
             <button type="button" class="rail-button panel-hide" aria-label="Hide menu" title="Hide menu (\\)"><i data-lucide="chevrons-left"></i></button>`
         header.querySelector('.panel-hide').addEventListener('click', () => setPanel(false))
@@ -147,6 +148,16 @@
         tile.innerHTML = icon
         tile.hidden = !icon
         createLucideIcons()
+    }
+
+    // The menu's name and icon link to its landing page (core/topic.js sets data-menu-home): back to
+    // the top of Python from any Python page. No page to go to, no link.
+    function updatePanelLink() {
+        const link = document.querySelector('.panel-name')
+        const home = document.body.dataset.menuHome
+        if (!link) return
+        if (home) link.setAttribute('href', `#${home}`)
+        else link.removeAttribute('href')
     }
 
     // Phones: choosing a page (or a heading) closes the drawer; moving to another menu - a tile, a
@@ -195,6 +206,7 @@
             markCurrent(vm.route.path)
             updateBackLink()
             updatePanelIcon()
+            updatePanelLink()
             if (keepDrawerOpen) setPanel(true)   // Docsify may have closed it on the way
             keepDrawerOpen = false
         })

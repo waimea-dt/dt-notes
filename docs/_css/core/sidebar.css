@@ -216,6 +216,12 @@
         align-items: center;
         gap: var(--space-s);
         min-width: 0;
+        color: inherit;
+
+        /* A link to the menu's landing page (core/rail.js): no underline, the tile lifts a little */
+        &[href]:hover .panel-icon {
+            filter: brightness(1.08);
+        }
     }
 
     .panel-icon {
@@ -534,6 +540,7 @@ body.sticky :is(.sidebar) {
 
             :is(svg, i.ti) {
                 flex-shrink: 0;
+                color: var(--topic-deep);   /* the page's shade, darker / lighter (theme.css) */
             }
         }
     }
