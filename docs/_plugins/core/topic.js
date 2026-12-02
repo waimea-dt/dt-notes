@@ -15,8 +15,9 @@
  *                  --topic-panel-color / data-menu-icon / data-menu-home (that menu's colour, the
  *                  icon from its menu label and its landing page: core/rail.js's header),
  *                  data-menu-parent / data-menu-parent-name (the topic, when the panel shows a
- *                  sub-topic's menu: core/rail.js's back link), and data-root-page on a page in
- *                  the docs root (/_glossary).
+ *                  sub-topic's menu: core/rail.js's back link), data-root-page on a page in
+ *                  the docs root (/_glossary), and data-grey-topic when the page's colour is a
+ *                  grey (DT Courses, or neutral).
  * Sets on links:   --topic-color and --topic-ink on each sidebar / content link to a topic's folder
  *                  (#/cs/) or a sub-topic's (#/cs/complexity/, in its shade), so lists of topics
  *                  show each one in its own colour; these links also get the class topic-link.
@@ -103,6 +104,7 @@
     function colourPage(topic, subtopic) {
         paint(document.body, topic?.slot)
         document.body.style.setProperty('--topic-shade', shade('var(--topic-color)', subtopic.step, isGrey(topic?.slot)))
+        document.body.toggleAttribute('data-grey-topic', !topic?.slot || isGrey(topic.slot))   // neutral is grey too
     }
 
     // The panel shows the sub-topic's own menu when its folder has a _sidebar.md (Docsify falls

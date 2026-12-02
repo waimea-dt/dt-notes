@@ -416,6 +416,21 @@ body.sticky :is(.sidebar) {
         padding-left: var(--space-xs);
     }
 
+    /* Bold in a menu: the page's shade, darker / lighter (theme.css), as the group icons - or the
+       theme's bold colour in a grey or neutral topic (core/topic.js), where the shade is near-black. Italic:
+       the text colour, not the page's --em-color. */
+    strong {
+        color: var(--topic-deep);
+
+        body[data-grey-topic] & {
+            color: var(--strong-color);
+        }
+    }
+
+    em {
+        color: inherit;
+    }
+
     /* The markdown's "#### Menu" heading: the panel header names the topic instead */
     > h4 {
         display: none;
@@ -476,10 +491,6 @@ body.sticky :is(.sidebar) {
             padding: var(--space-xxs);   /* the same box as a topic tile, so link text lines up */
             color: var(--color-mono-5);
         }
-
-        em {
-            color: var(--color-mono-5);
-        }
     }
 
     /* Notes under a link (list items without one) */
@@ -501,6 +512,10 @@ body.sticky :is(.sidebar) {
         background: var(--color-text);
         color: var(--color-bg);
         font-weight: 700;
+
+        strong {
+            color: inherit;   /* the topic colour is hard to read on the pill */
+        }
     }
 
     /* Topic links: the icon on a tile in the topic's colour (core/topic.js), and a chevron.
@@ -539,6 +554,10 @@ body.sticky :is(.sidebar) {
             margin: 0;
             padding: var(--space-xs);
             font-weight: 700;
+
+            strong {
+                font-weight: inherit;   /* bold's own 600 would be lighter than the heading */
+            }
 
             :is(svg, i.ti) {
                 flex-shrink: 0;
