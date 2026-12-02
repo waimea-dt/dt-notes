@@ -1,36 +1,42 @@
 #### Menu
 
-- [<i data-lucide="search"></i> Week 1: **Asking Questions**](/courses/200dtd/sqlite/week1-intro.md)
+- <i data-lucide="search"></i> Week 1: **Asking Questions**
+    - [Overview](/courses/200dtd/sqlite/week1-intro.md)
     - [Lesson 1: Tables & SELECT](/courses/200dtd/sqlite/week1-lesson1.md)
     - [Lesson 2: Filtering with WHERE](/courses/200dtd/sqlite/week1-lesson2.md)
     - [Lesson 3: Counting & Summaries](/courses/200dtd/sqlite/week1-lesson3.md)
     - [Lesson 4: Data Detective](/courses/200dtd/sqlite/week1-lesson4.md)
 
-- [<i data-lucide="grid-2x2-plus"></i> Week 2: **Building Tables**](/courses/200dtd/sqlite/week2-intro.md)
+- <i data-lucide="grid-2x2-plus"></i> Week 2: **Building Tables**
+    - [Overview](/courses/200dtd/sqlite/week2-intro.md)
     - [Lesson 1: CREATE TABLE](/courses/200dtd/sqlite/week2-lesson1.md)
     - [Lesson 2: INSERT](/courses/200dtd/sqlite/week2-lesson2.md)
     - [Lesson 3: UPDATE & DELETE](/courses/200dtd/sqlite/week2-lesson3.md)
     - [Lesson 4: Build a Table](/courses/200dtd/sqlite/week2-lesson4.md)
 
-- [<i data-lucide="link"></i> Week 3: **Linking Tables**](/courses/200dtd/sqlite/week3-intro.md)
+- <i data-lucide="link"></i> Week 3: **Linking Tables**
+    - [Overview](/courses/200dtd/sqlite/week3-intro.md)
     - [Lesson 1: Foreign Keys](/courses/200dtd/sqlite/week3-lesson1.md)
     - [Lesson 2: JOIN](/courses/200dtd/sqlite/week3-lesson2.md)
     - [Lesson 3: More JOINs](/courses/200dtd/sqlite/week3-lesson3.md)
     - [Lesson 4: Build Linked Tables](/courses/200dtd/sqlite/week3-lesson4.md)
 
-- [<i data-lucide="terminal"></i> Week 4: **SQLite in Python**](/courses/200dtd/sqlite/week4-intro.md)
+- <i data-lucide="terminal"></i> Week 4: **SQLite in Python**
+    - [Overview](/courses/200dtd/sqlite/week4-intro.md)
     - [Lesson 1: Connect & Query](/courses/200dtd/sqlite/week4-lesson1.md)
     - [Lesson 2: Parameters & Changing Data](/courses/200dtd/sqlite/week4-lesson2.md)
     - [Lesson 3: A Menu App](/courses/200dtd/sqlite/week4-lesson3.md)
     - [Lesson 4: Build a CLI App](/courses/200dtd/sqlite/week4-lesson4.md)
 
-- [<i data-lucide="app-window"></i> Week 5: **Apps with Streamlit**](/courses/200dtd/sqlite/week5-intro.md)
+- <i data-lucide="app-window"></i> Week 5: **Apps with Streamlit**
+    - [Overview](/courses/200dtd/sqlite/week5-intro.md)
     - [Lesson 1: Hello Streamlit](/courses/200dtd/sqlite/week5-lesson1.md)
     - [Lesson 2: Widgets & Filters](/courses/200dtd/sqlite/week5-lesson2.md)
     - [Lesson 3: Forms & Changing Data](/courses/200dtd/sqlite/week5-lesson3.md)
     - [Lesson 4: Build a Streamlit App](/courses/200dtd/sqlite/week5-lesson4.md)
 
-- [<i data-lucide="lightbulb"></i> Project: **Design & Build a DB App**](/courses/200dtd/sqlite/project-intro.md)
+- <i data-lucide="lightbulb"></i> Project: **Design & Build a DB App**
+    - [Overview](/courses/200dtd/sqlite/project-intro.md)
     - [Database Design](/courses/200dtd/sqlite/project-design.md)
     - [App Development](/courses/200dtd/sqlite/project-dev.md)
     - [App Testing](/courses/200dtd/sqlite/project-testing.md)
