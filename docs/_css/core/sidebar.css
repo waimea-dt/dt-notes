@@ -1,15 +1,15 @@
 /** Sidebar Navigation
- * The topic panel (Docsify's sidebar): its header, search, the topic's menu and the page's
- * headings ("On this page")
+ * The topic panel (Docsify's sidebar): its header, search, the folder's menu (a topic's lists its
+ * sub-topics, a sub-topic's its own pages) and the page's headings ("On this page")
  *
  * Scope:    :root, .sidebar-toggle, :is(.sidebar), body.sticky :is(.sidebar), :is(.sidebar-nav),
  *           body:has(.sidebar.show …) main > .content
  * Features: Docsify's toggle (phones only: the rail and the panel header toggle it on wider
- *           screens), Panel beside the rail (core/rail.css), Header (the topic's name, the hide
- *           button from core/rail.js), Search box with icon, Links (no icons on pages), Current page
- *           (the ink pill), Topic icon tiles and chevrons, Sections that open and close
- *           (core/sidebar-sections.js), Group headings, Headings list (under the current page; its
- *           own panel on the right on very wide screens), Scroll fades instead of a scrollbar
+ *           screens), Panel beside the rail (core/rail.css), Header (the menu's name, a back link
+ *           to the topic and the hide button, from core/rail.js), Search box with icon, Links (no
+ *           icons on pages), Current page (the ink pill), Topic icon tiles and chevrons (drill
+ *           down), Group headings, Headings list (under the current page; its own panel on the
+ *           right on very wide screens), Scroll fades instead of a scrollbar (core/sidebar-scroll.js)
  * Vars:     --sidebar-toc-width (the headings panel), --sidebar-scrollbar, --sidebar-fade-top /
  *           --sidebar-fade-bottom (the menu's scroll fades), --sidebar-chevron / --sidebar-search-icon
  *           (masks); Docsify's --sidebar-* and --plugin-search-*
@@ -19,17 +19,17 @@
  *           Topic tiles use --topic-color / --topic-ink, set on each topic link by core/topic.js.
  */
 
-/* The menu's scroll fades (.sidebar-nav, core/sidebar-fades.js): 0 (none) to 1 (full), registered
-   so they transition */
+/* The menu's scroll fades (.sidebar-nav, core/sidebar-scroll.js): 0 (none) to 1 (full), registered
+   so they transition; inherited, for the overlays (its ::before / ::after) */
 @property --sidebar-fade-top {
     syntax: "<number>";
-    inherits: false;
+    inherits: true;
     initial-value: 0;
 }
 
 @property --sidebar-fade-bottom {
     syntax: "<number>";
-    inherits: false;
+    inherits: true;
     initial-value: 0;
 }
 
@@ -133,10 +133,45 @@
         padding-left: var(--space-s);
     }
 
-    .panel-title::before {
-        content: var(--topic-name);
-        font-size: var(--font-size-l);
-        font-weight: 800;
+    .panel-heading {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xxs);
+        min-width: 0;
+    }
+
+    /* Back to the topic, over a sub-topic's name: small and muted */
+    .panel-back {
+        display: flex;
+        align-items: center;
+        gap: var(--space-xxs);
+        margin-left: calc(0px - var(--space-xxs));   /* the chevron's own whitespace: line its stem up with the title */
+        font-size: var(--font-size-s);
+        font-weight: 600;
+        color: var(--color-mono-6);
+
+        &:hover {
+            color: var(--color-text);
+        }
+
+        &[hidden] {
+            display: none;
+        }
+
+        svg {
+            width: 1em;
+            height: 1em;
+        }
+    }
+
+    .panel-title {
+        line-height: 1.15;   /* tight, for names that wrap ("Complexity & Tractability") */
+
+        &::before {
+            content: var(--topic-name);
+            font-size: var(--font-size-l);
+            font-weight: 800;
+        }
     }
 
     /* Only the menu and search results scroll: the header and search box stay put */
@@ -205,13 +240,9 @@
         overflow-y: auto;
 
         /* Scroll hints instead of a scrollbar: the menu fades out at an end there's more to scroll
-           to (core/sidebar-fades.js marks them). The mask only reads alpha: any opaque colour works. */
+           to (core/sidebar-scroll.js marks them), under sticky overlays in the panel's colour.
+           Not a mask: that would clip the fixed headings panel inside the menu (wide screens). */
         scrollbar-width: none;
-        mask-image: linear-gradient(
-            transparent,
-            var(--color-text) calc(var(--space-xxl) * var(--sidebar-fade-top)),
-            var(--color-text) calc(100% - var(--space-xxl) * var(--sidebar-fade-bottom)),
-            transparent);
         transition: --sidebar-fade-top 200ms, --sidebar-fade-bottom 200ms;
 
         &[data-more-above] {
@@ -220,6 +251,30 @@
 
         &[data-more-below] {
             --sidebar-fade-bottom: 1;
+        }
+
+        &::before,
+        &::after {
+            content: "";
+            position: sticky;
+            z-index: 1;
+            display: block;
+            pointer-events: none;
+        }
+
+        /* Each takes no room: its negative margin cancels its height */
+        &::before {
+            top: 0;
+            height: calc(var(--space-xxl) * var(--sidebar-fade-top));
+            margin-bottom: calc(0px - var(--space-xxl) * var(--sidebar-fade-top));
+            background: linear-gradient(var(--sidebar-bg), transparent);
+        }
+
+        &::after {
+            bottom: 0;
+            height: calc(var(--space-xxl) * var(--sidebar-fade-bottom));
+            margin-top: calc(0px - var(--space-xxl) * var(--sidebar-fade-bottom));
+            background: linear-gradient(transparent, var(--sidebar-bg));
         }
     }
 
@@ -276,12 +331,13 @@ body.sticky :is(.sidebar) {
         border-top: 1px solid var(--color-mono-2);
     }
 
-    /* Links: one row each */
+    /* Links: one row each; a name that wraps keeps its lines close */
     li > a[href] {
         display: flex;
         align-items: center;
         gap: var(--space-s);
         padding: var(--space-xs) var(--space-s);
+        line-height: 1.25;
         border-radius: var(--border-radius);
         color: var(--color-text);
         transition: background-color 150ms;
@@ -347,77 +403,21 @@ body.sticky :is(.sidebar) {
         }
     }
 
-    /* Sections: a link to the section's README with its groups under it. core/sidebar-sections.js
-       opens the current page's, closes the rest and adds the chevron button that toggles them. */
-    li.section {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: center;
-
-        > a.topic-link[href]::after {
-            display: none;   /* the toggle button is the chevron */
-        }
-
-        > ul {
-            grid-column: 1 / -1;
-        }
-
-        &:not(.open) > ul:not(.app-sub-sidebar) {
-            display: none;
-        }
-
-        /* Bold while you're anywhere inside it */
-        &.section-current > a[href] {
-            font-weight: 700;
-        }
-    }
-
-    .section-toggle {
-        display: grid;
-        place-items: center;
-        padding: var(--space-xs);
-        border: 0;
-        border-radius: var(--border-radius);
-        background: none;
-        color: var(--color-mono-5);
-        cursor: pointer;
-
-        &:hover {
-            outline: none;   /* not Docsify's hover outline on buttons */
-            background: var(--color-mono-1);
-        }
-
-        /* Chevron: points down when open */
-        &::before {
-            content: "";
-            width: 1em;   /* the chevron scales with the link text */
-            height: 1em;
-            background: currentColor;
-            mask: var(--sidebar-chevron) center / contain no-repeat;
-            transition: rotate 150ms;
-        }
-
-        &[aria-expanded="true"]::before {
-            rotate: 90deg;
-        }
-    }
-
-    /* Groups: a bold heading (unlinked list item) over its pages, always open */
+    /* Groups: a bold heading (unlinked list item) over its pages, always open. Not a link, so no
+       row padding: its icon lines up with the search box's edge. */
     li.group {
         margin-top: var(--space-xs);
 
         > p {
             display: flex;
             align-items: center;
-            gap: var(--space-s);
+            gap: var(--space-xs);
             margin: 0;
-            padding: var(--space-xs) var(--space-s);
+            padding: var(--space-xs) 0;
             font-weight: 700;
 
             svg {
                 flex-shrink: 0;
-                box-sizing: content-box;
-                padding: var(--space-xxs);
                 color: var(--color-mono-5);
             }
         }

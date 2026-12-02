@@ -6,8 +6,9 @@
  * root menu's other links, then the theme toggle (core/theme-toggle.js adds it to .rail-end).
  * The current topic's tile has a ring.
  *
- * The topic panel is Docsify's sidebar. Every tile goes to its topic's home page and opens the
- * panel; the hide button in the panel's header (or Docsify's \ shortcut) hides it, through
+ * The topic panel is Docsify's sidebar: a topic's menu lists its sub-topics, a sub-topic's its
+ * own pages, with a link back to the topic in the panel's header. Every tile goes to its topic's
+ * home page and opens the panel; the header's hide button (or Docsify's \ shortcut) hides it, through
  * Docsify's own toggle. Search, and Docsify's search shortcuts (/, Ctrl+K), open the panel and
  * focus its search box. On wide screens the
  * panel closes when you arrive on the home page and opens again when you leave it.
@@ -104,15 +105,30 @@
         return rail
     }
 
-    // The panel's header: the topic's name (--topic-name, core/topic.js) and the hide button
+    // The panel's header: the menu's name (--topic-name, core/topic.js), a link back to its topic
+    // when it's a sub-topic's menu, and the hide button
     function buildPanelHeader() {
         const header = document.createElement('div')
         header.className = 'panel-header'
         header.innerHTML = `
-            <span class="panel-title"></span>
+            <div class="panel-heading">
+                <a class="panel-back" hidden><i data-lucide="chevron-left"></i><span></span></a>
+                <span class="panel-title"></span>
+            </div>
             <button type="button" class="rail-button panel-hide" aria-label="Hide menu" title="Hide menu (\\)"><i data-lucide="chevrons-left"></i></button>`
         header.querySelector('.panel-hide').addEventListener('click', () => setPanel(false))
         document.querySelector('.sidebar').prepend(header)
+    }
+
+    // Back to the topic's landing page, whose menu lists its sub-topics (core/topic.js sets these)
+    function updateBackLink() {
+        const back = document.querySelector('.panel-back')
+        const { menuParent, menuParentName } = document.body.dataset
+        if (!back) return
+        back.hidden = !menuParent
+        if (!menuParent) return
+        back.setAttribute('href', `#${menuParent}`)
+        back.querySelector('span').textContent = menuParentName
     }
 
     window.DocsifyUtils.registerPlugin(function (hook, vm) {
@@ -130,6 +146,7 @@
             if (wideScreen.matches && isHome !== wasHome) setPanel(!isHome)
             wasHome = isHome
             markCurrent(vm.route.path)
+            updateBackLink()
         })
     })
 })()

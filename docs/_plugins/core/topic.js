@@ -9,9 +9,12 @@
  *     instead. Reordering a sidebar reassigns the colours: there is no list to keep up to date.
  *
  * Sets on <body>:  --topic-color (the topic's colour), --topic-shade (the sub-topic's shade),
- *                  --topic-ink (text / icons on either), --topic-name: the page's root menu
- *                  label (its topic's, or Useful Tools, Glossary of Terms...) as a CSS string for
- *                  content, and data-root-page on a page in the docs root (/_glossary).
+ *                  --topic-ink (text / icons on either), --topic-name: the name of the menu the
+ *                  panel shows (a sub-topic with its own _sidebar.md, else its topic's root menu
+ *                  label: Computer Science, Useful Tools...) as a CSS string for content,
+ *                  data-menu-parent / data-menu-parent-name (the topic, when the panel shows a
+ *                  sub-topic's menu: core/rail.js's back link), and data-root-page on a page in
+ *                  the docs root (/_glossary).
  * Sets on links:   --topic-color and --topic-ink on each sidebar / content link to a topic's folder
  *                  (#/cs/) or a sub-topic's (#/cs/complexity/, in its shade), so lists of topics
  *                  show each one in its own colour; these links also get the class topic-link.
@@ -93,7 +96,20 @@
     function colourPage(topic, subtopic) {
         paint(document.body, topic?.slot)
         document.body.style.setProperty('--topic-shade', shade('var(--topic-color)', subtopic.step, isGrey(topic?.slot)))
-        setText('--topic-name', topic?.name)
+    }
+
+    // The panel shows the sub-topic's own menu when its folder has a _sidebar.md (Docsify falls
+    // back to the topic's otherwise): name the panel after it, with the topic as the way back
+    async function nameMenu(topicFolder, topic, subtopicFolder, subtopic) {
+        const hasOwnMenu = Boolean(subtopic.name) && (await fetchSidebarLinks(`${topicFolder}/${subtopicFolder}`)).length > 0
+        setText('--topic-name', hasOwnMenu ? subtopic.name : topic?.name)
+        if (hasOwnMenu) {
+            document.body.dataset.menuParent = `/${topicFolder}/`
+            document.body.dataset.menuParentName = topic.name
+        } else {
+            delete document.body.dataset.menuParent
+            delete document.body.dataset.menuParentName
+        }
     }
 
     // Links to a topic's folder (#/cs/) or a sub-topic's (#/cs/complexity/) show its colour,
@@ -124,9 +140,10 @@
         // Waits for the sidebars (fetched once, then cached) so the page renders in its colour
         hook.beforeEach(function (content, next) {
             const [topic, subtopic] = folders(vm.route.path)
-            Promise.all([topicsByFolder(), findSubtopic(topic, subtopic)]).then(([topicMap, sub]) => {
+            Promise.all([topicsByFolder(), findSubtopic(topic, subtopic)]).then(async ([topicMap, sub]) => {
                 topics = topicMap
                 colourPage(topics.get(topic), sub)
+                await nameMenu(topic, topics.get(topic), subtopic, sub)
                 document.body.toggleAttribute('data-root-page', isRootPage(vm.route.path))
                 next(content)
             })

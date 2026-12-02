@@ -29,24 +29,26 @@ Redesign of the site on the `fresh-theme` branch. Read this before carrying on. 
 6. Home page
 7. Content sweep - **in progress**
 
-## Phase 8: topic rail (planned, CS and Programming first)
+## Phase 8: topic rail (CS and Programming done first, as the model for the other topics)
 
-Replaces the drill-down sidebar. Docsify's own features wherever they fit; new code only for the rail.
+Docsify's own features wherever they fit; new code only for the rail.
 
 **Decisions**
 
-- **Rail** on every page: mascot (home), search, the topic tiles, plain icons for the items after the root menu's `---`, theme toggle at the bottom. Ring on the current topic's tile. Built from the root `_sidebar.md` (no hand-kept list).
-- **Panel** = Docsify's `.sidebar`: one `_sidebar.md` per topic, holding the whole topic. Sub-folders have no sidebar of their own (Docsify falls back to the parent folder's).
-    - Sections (Kotlin, Python...) = linked items with their groups nested under them: Docsify opens the current one and toggles them; the link goes to the section's README (its landing page).
-    - Group headings = unlinked items, bold, never fold (`collapsibleSidebarGroups` off, `sidebar-groups.js` removed). Pages indented, no side line.
-    - Current page = ink pill. A section stays bold while you're inside it.
-    - Header: topic name + hide button (Docsify's own toggle, `body.close`; the page widens).
+- **Rail** on every page: mascot (home), search, the topic tiles, plain icons for the items after the root menu's `---`, theme toggle at the bottom. A pip beside the current topic's tile. Built from the root `_sidebar.md` (no hand-kept list).
+- **Panel** = Docsify's `.sidebar`, drilling down by folder (Docsify's own per-folder `_sidebar.md`):
+    - A topic's `_sidebar.md` lists its sub-topics (links to their folders; a tile and a chevron each) plus any loose topic pages.
+    - A sub-topic's `_sidebar.md` lists its groups and pages; deeper folders without one (`python/basics/`) fall back to it. A sub-topic with no `_sidebar.md` (`cs/data-rep/`) shows the topic's menu.
+    - Header: the menu's name, a "‹ Topic" link back to the topic's landing page when it's a sub-topic's menu (`topic.js` sets `data-menu-parent`, `rail.js` draws it), and the hide button (Docsify's own toggle; the page widens).
+    - Group headings = unlinked items, bold, never fold. Pages indented. Current page = ink pill.
+    - The menu fades at an end with more to scroll to, instead of a scrollbar (`core/sidebar-scroll.js`), and scrolls the current page into view.
+    - (Tried and dropped: one sidebar per topic with sections opening in place - the other sections were clutter.)
 - **Tiles:** every tile goes to its topic's home page and opens the panel. The panel's hide button (or Docsify's `\` shortcut) hides it. Search opens the panel and focuses the search box. The rail sits in front of the panel as it slides.
 - **Home:** panel closed, tiles are plain links (the topic cards are already there).
 - **"On this page":** its own panel only on very wide screens; narrower, folded back under the current page in the panel.
 - **Phones:** Docsify's drawer holds the rail and the panel side by side. Home shows the root menu ("pick a topic").
-- **Breadcrumb:** read from the sidebar (topic / section / group) instead of fetching parent sidebars.
-- `programming/algorithms/` and `programming/minecraft/` become Programming sections.
+- **Breadcrumb:** unchanged (route + parent sidebars + the current page's group) - it works with the drill-down menus.
+- **Root pages** (`/_glossary`): the panel shows only the page's headings (`data-root-page`, `topic.js`).
 
 **Steps**
 
@@ -54,12 +56,11 @@ Replaces the drill-down sidebar. Docsify's own features wherever they fit; new c
     - The parent-sidebar fallback works. Each page first asks for the missing sub-folder sidebars (small 404s, not cached); kept as plain Docsify. If deep pages ever lag, Docsify's `alias` can point them at the topic's sidebar in one regex (keep `courses/` out: its courses have their own sidebars).
     - Nested linked sections do **not** collapse in 5.1: every section shows open. A few lines of JS must close the sections off the current path and toggle them (repurpose `sidebar-groups.js`).
     - The page's headings already fold in under the current page (`subMaxLevel`), and the breadcrumb still works unchanged.
-2. One `_sidebar.md` each for CS and Programming; delete the sub-folder ones.
-3. ~~Panel styles~~ (done): group headings, section chevrons (`core/sidebar-sections.js`, was `sidebar-groups.js`), ink pill, the topic's name as the header (`--topic-name`, was `--topic-section`), headings panel from 1600px. The hide button moves into the header with step 4.
+2. ~~Sidebars~~ (done): CS and Programming drill down by folder - the topic's menu lists sub-topics, each sub-topic has its own `_sidebar.md`.
+3. ~~Panel styles~~ (done): group headings, ink pill, the menu's name as the header (`--topic-name`, was `--topic-section`), headings panel from 1600px.
 4. ~~Rail~~ (done): `core/rail.js` + `core/rail.css`, `_tests/rail.md`. It builds the panel header (topic name + hide button) too, and opens / closes the panel by clicking Docsify's own toggle button (hidden on wider screens). Sub-topic landing pages (complexity, encryption, formal-langs, kotlin, python, scratch) got heroes tinted in their shade. The theme toggle moved into the rail; the sidebar's branding is gone (the mascot is the home link). `fetchSidebarLinks` (utils) returns a sidebar's links in their `---` groups; `fetchSidebarMenu` is its first group.
 5. Phone drawer: the basics are in (the rail shows with the open panel, which narrows to fit). Still to do: Docsify's toggle as a proper menu button (with the drawer open, the panel covers its strip, so tapping it doesn't close the drawer - only the panel's « does), check the dimmed page and closing on a link.
-6. Breadcrumb from the sidebar.
-7. Screenshots (CS, Programming, both themes, desktop + phone), then the other topics.
+6. Screenshots (CS, Programming, both themes, desktop + phone), then the other topics.
 
 ## Next
 
