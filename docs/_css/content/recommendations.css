@@ -47,7 +47,7 @@
         columns: 2;
     }
 
-    @container (min-width: 57rem) {
+    @container (min-width: 50rem) {
         columns: 3;
     }
 
@@ -68,7 +68,7 @@
 
         columns: 1;
 
-        @container (min-width: 54rem) {
+        @container (min-width: 50rem) {
             columns: 2;
         }
 
