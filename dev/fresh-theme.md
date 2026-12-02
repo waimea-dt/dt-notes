@@ -79,6 +79,7 @@ Docsify's own features wherever they fit; new code only for the rail.
 - Persist trophy icon overlaps the top-right corner of the "On this page" panel / home chips panel (and the phone's top right).
 - Phone panel is narrow (~255px on a 400px phone): long names wrap (sooner now the header has its icon tile); the back link wraps on very narrow phones.
 - **Phase 9, clean-up** (confirm each removal): the old `--palette-color-*` and `--secondary-color` (tan) still used by em, pagination and some plugins; anything else the new layout replaced.
+    - Search: Docsify 5.1's search indexes heading titles as raw markdown (`token.text`), so `**` / `*` / `_` show in result titles and mid-word bold (`## **P**redict`) doesn't match "predict". Body text is plain. Fix: strip the markers from titles before indexing (no config or hook for it - check how to reach the plugin's index first).
 
 ## Checks
 
