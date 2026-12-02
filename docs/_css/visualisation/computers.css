@@ -16,10 +16,8 @@
 /* data-computer-page is set by computers.js on a page that is one computer plus a script */
 .markdown-section[data-computer-page] {
     display: flex;
-    min-height: 100%;
     width: 100%;
-    margin-top: 0;
-    padding-block: var(--space-l);
+    padding-block: var(--space-xxl);
     align-items: center;
     justify-content: center;
 }
@@ -299,7 +297,7 @@
 
 @keyframes mac-screen-warmup {
     0%, 50% {
-        background-color: var(--color-bg);
+        background-color: #000;
         opacity: 1;
     }
     99.9% {
