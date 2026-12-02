@@ -4,7 +4,8 @@
  * Many custom plugins (flashcards, sequences, timelines, etc.) include headings inside their blocks.
  * These internal headings should not appear in the page's table-of-contents sidebar.
  *
- * This plugin scans for known plugin containers and removes their heading IDs from the sidebar:
+ * This plugin scans for known plugin containers and removes their heading IDs from the sidebar,
+ * along with headings a plugin has taken off the page (a quiz's title becomes its header):
  * once after each page render, and again whenever Docsify rebuilds the sub-sidebar.
  *
  * Usage in markdown:
@@ -52,16 +53,21 @@
         return query ? new URLSearchParams(query).get('id') : null
     }
 
+    // A heading a plugin took off the page (a quiz's title becomes its header)
+    function isGone(id) {
+        return !document.querySelector(`.markdown-section [id="${CSS.escape(id)}"]`)
+    }
+
     function filterSidebar() {
         const sidebar = document.querySelector('.app-sub-sidebar')
         if (!sidebar) return
 
         const excludedIds = getExcludedHeadingIds()
-        if (!excludedIds.size) return
 
         sidebar.querySelectorAll('li').forEach(li => {
             const link = li.querySelector(':scope > a')
-            if (!link || !excludedIds.has(linkedId(link))) return
+            const id = link && linkedId(link)
+            if (!id || !(excludedIds.has(id) || isGone(id))) return
 
             // Promote children before removing
             const childList = li.querySelector(':scope > ul')

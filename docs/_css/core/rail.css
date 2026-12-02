@@ -1,0 +1,130 @@
+/** Topic Rail (core/rail.js)
+ * The rail down the left of every page: home, search, the topic tiles, the other root menu
+ * links and the theme toggle
+ *
+ * Scope:    :root, .rail
+ * Features: Panel on the ground colour, Mascot home link, Topic tiles (a pip on the rail's edge beside
+ *           the current topic), Plain icon links and buttons (also the topic panel's hide button),
+ *           Theme toggle at the foot
+ * Vars:     --rail-width, --rail-tile (the tiles' and buttons' size; also the panel's hide button)
+ * Gotchas:  The sidebar and the page sit to its right (sidebar.css, base.css): --rail-width is
+ *           on :root for them. Tiles get --topic-color / --topic-ink from rail.js, by menu position.
+ *           Docsify colours hovered links and outlines hovered buttons: the hover rules undo both.
+ *           At 640px and below the rail only shows with the open sidebar (Docsify's drawer).
+ */
+
+:root {
+    --rail-width: 4rem;
+    --rail-tile:  2.5rem;
+}
+
+.rail {
+    position: fixed;
+    z-index: calc(var(--z-sidebar) + 1);   /* in front of the sidebar as it slides out from under the rail (Docsify's z-index) */
+    inset-block: var(--space-m);
+    left: var(--space-m);
+    width: var(--rail-width);
+    box-sizing: border-box;
+    padding: var(--space-m) 0 var(--space-s);
+    border-radius: var(--border-radius-l);
+    background: var(--color-bg);
+    overflow-y: auto;
+    scrollbar-width: none;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+
+    /* Groups of links, a little apart (tight within, so the whole rail fits a laptop screen) */
+    :is(.rail-topics, .rail-links) {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-xxs);
+        padding-top: var(--space-xs);
+    }
+
+    /* The plain links: closer together than the tiles, whose colour already separates them */
+    .rail-links {
+        gap: 0;
+    }
+
+    .rail-end {
+        margin-top: auto;
+    }
+
+    .rail-home img {
+        display: block;
+        width: 2rem;   /* the mascot, a little narrower than a tile */
+    }
+}
+
+/* Topic tiles: the icon on the topic's colour; a pip on the rail's left edge beside the current one */
+.rail .rail-tile {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--rail-tile);
+    height: var(--rail-tile);
+    border-radius: var(--border-radius-s);
+    background: var(--topic-color);
+    color: var(--topic-ink);
+    outline: 2px solid transparent;   /* so hover fades the ring in from nothing, not from the ink colour */
+    outline-offset: 2px;
+    transition: outline-color 150ms;
+
+    &:hover {
+        outline-color: color-mix(in srgb, var(--color-text) 30%, transparent);   /* a faint ring, in either theme */
+        color: var(--topic-ink);   /* not Docsify's link hover colour */
+    }
+
+    /* The pip: a pill midway between the rail's edge and the tile, the tile's middle two-thirds tall */
+    &.current::before {
+        content: "";
+        position: absolute;
+        inset-block: 16%;
+        left: calc((var(--rail-tile) - var(--rail-width)) / 4 - var(--space-xxs) / 2);   /* centred in the gap: half of (rail - tile) / 2, less half the pip */
+        width: var(--space-xxs);
+        border-radius: var(--border-radius-xs);
+        background: var(--color-text);
+    }
+}
+
+/* Plain icons: the other menu links and the rail's buttons (also the panel's hide button) */
+:is(.rail .rail-link, .rail-button) {
+    display: grid;
+    place-items: center;
+    width: var(--rail-tile);
+    height: var(--rail-tile);
+    padding: 0;
+    border: 0;
+    border-radius: var(--border-radius-s);
+    background: none;
+    color: var(--color-mono-5);
+    cursor: pointer;
+    transition: background-color 150ms;
+
+    &:hover {
+        outline: none;   /* not Docsify's hover outline on buttons */
+        background: var(--color-mono-1);
+        color: var(--color-text);
+    }
+
+    &.current {
+        background: var(--color-mono-2);
+        color: var(--color-text);
+    }
+}
+
+/* Phones: the rail is part of Docsify's drawer, shown with the open sidebar (which narrows to fit
+   beside it, sidebar.css) */
+@media screen and (max-width: 640px) {
+    .rail {
+        display: none;
+    }
+
+    .sidebar.show ~ .rail {
+        display: flex;
+    }
+}

@@ -5,6 +5,7 @@
     - [Utils Library](/_tests/_utils.md)
     - [Topic Colours](/_tests/topic.md)
     - [Breadcrumb](/_tests/breadcrumb.md)
+    - [Topic Rail](/_tests/rail.md)
     - [Plugin Smoke](/_tests/_smoke.md)
     - [Form Fields](/_tests/form-fields.md)
     - [Mouse Trail](/_tests/mouse-trail.md)

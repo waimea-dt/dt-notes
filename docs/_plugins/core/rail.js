@@ -1,0 +1,135 @@
+/**
+ * rail.js - The topic rail down the left of every page, and the header of the topic panel.
+ *
+ * The rail, top to bottom: the mascot (home), search, a tile per topic (the root _sidebar.md's
+ * menu before its first ---, coloured by position as in core/topic.js), plain icons for the
+ * root menu's other links, then the theme toggle (core/theme-toggle.js adds it to .rail-end).
+ * The current topic's tile has a ring.
+ *
+ * The topic panel is Docsify's sidebar. Every tile goes to its topic's home page and opens the
+ * panel; the hide button in the panel's header (or Docsify's \ shortcut) hides it, through
+ * Docsify's own toggle. Search, and Docsify's search shortcuts (/, Ctrl+K), open the panel and
+ * focus its search box. On wide screens the
+ * panel closes when you arrive on the home page and opens again when you leave it.
+ *
+ * Usage in markdown:
+ *   No markdown syntax. The rail is built from the root _sidebar.md.
+ */
+;(function () {
+    const { fetchSidebarLinks, createLucideIcons, escapeHtml } = window.DocsifyUtils
+
+    const wideScreen = window.matchMedia('(min-width: 641px)')
+    const topicFolder = path => path.split('/').filter(Boolean)[0] ?? ''
+    const isPanelOpen = () => document.querySelector('.sidebar')?.classList.contains('show')
+
+    // Docsify's toggle keeps its state and aria-expanded in step, so open and close through it
+    function setPanel(open) {
+        if (isPanelOpen() !== open) document.querySelector('.sidebar-toggle-button')?.click()
+    }
+
+    // A panel that's just opening can't take focus yet (Docsify transitions it out of
+    // visibility: hidden), so try now, and again once it has slid in
+    function focusSearch() {
+        const input = document.querySelector('.sidebar .search input')
+        if (!input) return
+        input.focus()
+        if (document.activeElement !== input) {
+            document.querySelector('.sidebar').addEventListener('transitionend', () => input.focus(), { once: true })
+        }
+    }
+
+    // Docsify's search shortcuts (/, Ctrl+K, Cmd+K) can't reach the box while the panel is shut:
+    // open it first. Not while typing, where / and Ctrl+K belong to the field or editor.
+    function openSearchOnShortcut(event) {
+        const key = event.key.toLowerCase()
+        const isShortcut = (key === '/' && !event.ctrlKey && !event.metaKey) || (key === 'k' && (event.ctrlKey || event.metaKey))
+        const isTyping = event.target.closest?.('input, textarea, select, [contenteditable]')
+        if (!isShortcut || isTyping || isPanelOpen()) return
+        setPanel(true)
+        focusSearch()
+    }
+
+    // A rail link: the menu item's icon, its name as the label and tooltip
+    function railLink(link, className, style = '') {
+        const icon = link.label.match(/<i [^>]*><\/i>/)?.[0] ?? ''
+        const name = escapeHtml(link.text)
+        return `<a class="${className}" href="#${link.path}" aria-label="${name}" title="${name}" style="${style}">${icon}</a>`
+    }
+
+    // Topics take the palette slots in menu order, as in core/topic.js
+    function topicTile(link, index) {
+        const slot = index + 1
+        return railLink(link, 'rail-tile', `--topic-color: var(--topic-${slot}); --topic-ink: var(--topic-${slot}-ink, var(--topic-fill-ink))`)
+    }
+
+    function markCurrent(routePath) {
+        const current = topicFolder(routePath)
+        for (const link of document.querySelectorAll('.rail :is(.rail-tile, .rail-link)')) {
+            const isCurrent = Boolean(current) && topicFolder(link.getAttribute('href').slice(1)) === current
+            link.classList.toggle('current', isCurrent)
+            if (isCurrent) link.setAttribute('aria-current', 'true')
+            else link.removeAttribute('aria-current')
+        }
+    }
+
+    async function fillRail(rail, routePath) {
+        const [topics = [], ...others] = await fetchSidebarLinks()
+        rail.querySelector('.rail-topics').innerHTML = topics.map(topicTile).join('')
+        rail.querySelector('.rail-links').innerHTML = others.flat().map(link => railLink(link, 'rail-link')).join('')
+        createLucideIcons()
+        markCurrent(routePath)
+    }
+
+    function buildRail() {
+        const rail = document.createElement('nav')
+        rail.className = 'rail'
+        rail.setAttribute('aria-label', 'Topics')
+        rail.innerHTML = `
+            <a class="rail-home" href="#/" aria-label="Home" title="Home"><img src="/_assets/macs/macintosh-happy.svg" alt=""></a>
+            <button type="button" class="rail-button rail-search" aria-label="Search" title="Search"><i data-lucide="search"></i></button>
+            <div class="rail-topics"></div>
+            <div class="rail-links"></div>
+            <div class="rail-end"></div>`
+
+        rail.addEventListener('click', event => {
+            if (event.target.closest('.rail-tile')) {
+                setPanel(true)   // the link itself goes to the topic's home page
+            } else if (event.target.closest('.rail-search')) {
+                setPanel(true)
+                focusSearch()
+            }
+        })
+
+        document.querySelector('.sidebar').after(rail)
+        return rail
+    }
+
+    // The panel's header: the topic's name (--topic-name, core/topic.js) and the hide button
+    function buildPanelHeader() {
+        const header = document.createElement('div')
+        header.className = 'panel-header'
+        header.innerHTML = `
+            <span class="panel-title"></span>
+            <button type="button" class="rail-button panel-hide" aria-label="Hide menu" title="Hide menu (\\)"><i data-lucide="chevrons-left"></i></button>`
+        header.querySelector('.panel-hide').addEventListener('click', () => setPanel(false))
+        document.querySelector('.sidebar').prepend(header)
+    }
+
+    window.DocsifyUtils.registerPlugin(function (hook, vm) {
+        let wasHome = null
+
+        hook.mounted(function () {
+            buildPanelHeader()
+            fillRail(buildRail(), vm.route.path)
+            document.addEventListener('keydown', openSearchOnShortcut)
+        })
+
+        hook.doneEach(function () {
+            const isHome = vm.route.path === '/'
+            // Only on the way into or out of the home page, so a panel hidden by hand stays hidden
+            if (wideScreen.matches && isHome !== wasHome) setPanel(!isHome)
+            wasHome = isHome
+            markCurrent(vm.route.path)
+        })
+    })
+})()

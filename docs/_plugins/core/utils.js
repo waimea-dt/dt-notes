@@ -42,7 +42,8 @@
  *   parsePositiveInt(value, fallback)   - Parse a positive integer attribute string
  *   generateId(prefix)                  - Generate a short random ID
  *   registerPlugin(fn, prepend)         - Register a Docsify plugin function
- *   fetchSidebarMenu(folder)            - A folder's _sidebar.md Menu links, in order (cached)
+ *   fetchSidebarLinks(folder)           - A folder's _sidebar.md Menu links, in their --- groups (cached)
+ *   fetchSidebarMenu(folder)            - Those links before the first --- (the topics, in the root)
  *   loadLibrary(name)                   - Load a CDN library from LIBRARIES on demand (cached promise)
  *   loadLibraries(...names)             - Load several libraries at once
  *   withLibraries(names, els, init)     - Load libraries, then init each element still on the page
@@ -731,38 +732,43 @@
     // Sidebars
     // -------------------------------------------------------------------------
 
-    const sidebarMenus = new Map()
+    const sidebarLinks = new Map()
 
     /**
-     * The linked top-level items of a folder's _sidebar.md "#### Menu" list, up to the next ---,
-     * in order: [{ label: '<i data-lucide="binary"></i> **Computer** Science',
-     *              text: 'Computer Science', path: '/cs/' }]  (text: no icon or emphasis).
-     * Unlinked group labels and indented items are skipped.
+     * The linked top-level items of a folder's _sidebar.md "#### Menu" list, in the groups its
+     * --- lines make: [[{ label: '<i data-lucide="binary"></i> **Computer** Science',
+     *                     text: 'Computer Science', path: '/cs/' }, ...], [...]]
+     * (text: no icon or emphasis). Unlinked group labels and indented items are skipped.
      *
      * @param {string} folder - Folder from the docs root ('cs'); '' for the root sidebar.
-     * @returns {Promise<Array>} Cached per folder; [] if the sidebar or its menu is missing.
+     * @returns {Promise<Array[]>} Cached per folder; [] if the sidebar or its menu is missing.
      */
-    function fetchSidebarMenu(folder = '') {
-        if (!sidebarMenus.has(folder)) {
+    function fetchSidebarLinks(folder = '') {
+        if (!sidebarLinks.has(folder)) {
             const url = folder ? `${folder}/_sidebar.md` : '_sidebar.md'
-            const menu = fetch(url)
+            const links = fetch(url)
                 .then(res => res.ok ? res.text() : '')
-                .then(parseSidebarMenu)
+                .then(parseSidebarLinks)
                 .catch(() => [])
-            sidebarMenus.set(folder, menu)
+            sidebarLinks.set(folder, links)
         }
-        return sidebarMenus.get(folder)
+        return sidebarLinks.get(folder)
     }
 
-    function parseSidebarMenu(markdown) {
+    /** The first group of fetchSidebarLinks: the menu before any ---. */
+    async function fetchSidebarMenu(folder = '') {
+        return (await fetchSidebarLinks(folder))[0] ?? []
+    }
+
+    function parseSidebarLinks(markdown) {
         const afterHeading = markdown.split(/^#### Menu\s*$/m)[1]
         if (!afterHeading) return []
-        const menu = afterHeading.split(/^---\s*$/m)[0]
-        return [...menu.matchAll(/^- \[(.*)\]\((\/[^)\s]*)\)/gm)].map(([, label, path]) => ({
-            label,
-            text: label.replace(/<[^>]*>/g, '').replace(/[*_]/g, '').trim(),
-            path,
-        }))
+        return afterHeading.split(/^---\s*$/m).map(group =>
+            [...group.matchAll(/^- \[(.*)\]\((\/[^)\s]*)\)/gm)].map(([, label, path]) => ({
+                label,
+                text: label.replace(/<[^>]*>/g, '').replace(/[*_]/g, '').trim(),
+                path,
+            })))
     }
 
     // -------------------------------------------------------------------------
@@ -1059,6 +1065,7 @@
         generateId,
         closeSingleTags,
         registerPlugin,
+        fetchSidebarLinks,
         fetchSidebarMenu,
         loadLibrary,
         loadLibraries,

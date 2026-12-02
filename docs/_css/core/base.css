@@ -17,9 +17,16 @@ html {
 }
 
 @media screen and (min-width: 641px) {
-    /* Room for the sidebar's gap too. At 640px and below the sidebar overlays the page (Docsify core). */
+    /* Room for the rail (rail.css), and for the topic panel beside it when it's open.
+       At 640px and below both overlay the page as Docsify's drawer. */
+    main > .content {
+        left: calc(var(--space-m) + var(--rail-width));
+        /* Docsify's, plus the room the headings panel takes (sidebar.css), so the page slides when it goes */
+        transition: left var(--duration-medium) ease, right var(--duration-medium) ease, padding-right var(--duration-medium) ease;
+    }
+
     body:has(.sidebar.show) main > .content {
-        left: calc(var(--sidebar-width) + var(--space-m));
+        left: calc(var(--space-m) + var(--rail-width) + var(--space-s) + var(--sidebar-width));
     }
 }
 

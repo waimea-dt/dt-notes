@@ -1,5 +1,5 @@
 /**
- * docsify-theme-toggle.js - Light/dark theme toggle button in the sidebar.
+ * docsify-theme-toggle.js - Light/dark theme toggle button at the foot of the rail (core/rail.js).
  *
  * Toggles the data-theme attribute on <html>; theme.css does the
  * actual colour swapping. The choice is persisted in localStorage. The initial
@@ -15,8 +15,8 @@
     function insertToggleButton() {
         if (document.getElementById('theme-toggle-button')) return
 
-        const sidebar = document.querySelector('.sidebar')
-        if (!sidebar) return
+        const railEnd = document.querySelector('.rail-end')
+        if (!railEnd) return
 
         const button = document.createElement('button')
         button.type = 'button'
@@ -29,7 +29,7 @@
             applyTheme(getTheme() === 'dark' ? 'light' : 'dark')
         })
 
-        sidebar.appendChild(button)
+        railEnd.appendChild(button)
         updateThemeToggleIcon(getTheme())
     }
 

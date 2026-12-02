@@ -13,7 +13,7 @@
  *           Topic    --topic-1…9 (palette slots, taken in root sidebar menu order), --topic-neutral,
  *                    --topic-fill-ink / --topic-1-ink (text on the fills),
  *                    --topic-color / --topic-shade / --topic-ink (the page's, set by core/topic.js),
- *                    --topic-name (the page's topic's name, as a string)
+ *                    --topic-name (the page's root menu name, as a string)
  *           Size     --font-size-xxs/xs/s/m/l/xl/xxl (Docsify names + xxs),
  *                    --space-xxxs/xxs/xs/s/m/l/xl/xxl/xxxl
  *           Shape    --border-radius-xs/s, --border-radius, --border-radius-l, --box-shadow-s/m/l,

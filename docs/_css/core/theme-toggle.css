@@ -1,22 +1,17 @@
 /** Theme Toggle (core/theme-toggle.js)
- * Light/dark mode toggle button, fixed to the top-right corner of the sidebar
+ * Light/dark mode toggle button, at the foot of the rail (core/rail.js)
  *
- * Scope:    :is(.sidebar) .theme-toggle-button
+ * Scope:    .rail .theme-toggle-button
  * Vars:     --theme-toggle-color, --theme-toggle-color-bg, --theme-toggle-color-bg-hover,
  *           --theme-toggle-color-sun, --theme-toggle-color-moon, … (6 in all)
  */
 
-:is(.sidebar) .theme-toggle-button {
+.rail .theme-toggle-button {
     --theme-toggle-color:           var(--color-mono-5);
     --theme-toggle-color-bg:        var(--color-mono-2);
     --theme-toggle-color-bg-hover:  var(--color-mono-5);
     --theme-toggle-color-sun:       #ff0;
     --theme-toggle-color-moon:      #eee;
-
-    position: absolute;
-    top: var(--space-s);
-    right: var(--space-s);
-    z-index: 1;
 
     display: inline-flex;
     align-items: center;

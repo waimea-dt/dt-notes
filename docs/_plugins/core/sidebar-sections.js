@@ -27,9 +27,10 @@
         link.after(button)
     }
 
-    // The current page's own headings (.app-sub-sidebar) don't make its link a section
+    // The current page's own headings (.app-sub-sidebar) don't make its link a section, and
+    // nothing inside them is one
     function markSections() {
-        for (const section of document.querySelectorAll('.sidebar-nav li:has(> a[href]):has(> ul:not(.app-sub-sidebar))')) {
+        for (const section of document.querySelectorAll('.sidebar-nav li:not(.app-sub-sidebar li):has(> a[href]):has(> ul:not(.app-sub-sidebar))')) {
             const isCurrent = section.matches('[aria-current]') || Boolean(section.querySelector('li[aria-current]'))
             section.classList.add('section')
             section.classList.toggle('section-current', isCurrent)

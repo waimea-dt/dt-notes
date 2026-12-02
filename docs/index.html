@@ -48,6 +48,7 @@
     <link rel="stylesheet" href="_css/core/buttons.css">
     <link rel="stylesheet" href="_css/core/plugin-parts.css">
     <link rel="stylesheet" href="_css/core/sidebar.css">
+    <link rel="stylesheet" href="_css/core/rail.css">
     <link rel="stylesheet" href="_css/core/breadcrumb.css">
     <link rel="stylesheet" href="_css/core/pagination.css">
     <link rel="stylesheet" href="_css/core/topic-menu.css">
@@ -232,8 +233,11 @@
     <script defer src="_plugins/core/sidebar-scrollspy.js"></script>
     <script defer src="_plugins/core/sidebar-filter.js"></script>
     <script defer src="_plugins/core/sidebar-sections.js"></script>
+    <script defer src="_plugins/core/sidebar-fades.js"></script>
     <script defer src="_plugins/core/lucide-icons.js"></script>
     <script defer src="_plugins/core/theme-toggle.js"></script>
+    <script defer src="_plugins/core/rail.js"></script>   <!-- after theme-toggle.js: plugins run in reverse order, and the rail must exist first -->
+
     <script defer src="_plugins/core/tooltips.js"></script>
     <script defer src="_plugins/core/definitions.js"></script>
     <script defer src="_plugins/core/topic-menu.js"></script>

@@ -7,4 +7,4 @@
 - [A page in a group](/cs/complexity/big-o) - Computer Science / Complexity & Tractability / Algorithmic Complexity
 - [A topic page in a group](/process/research) - The Design Process / Process Stages
 - [Four folders deep](/courses/200dtd/kaplay/) - DT Courses / Level 2 DT Dev & Coding
-- [A folder no menu lists](/programming/minecraft/) - Programming / Minecraft Coding (the minecraft folder is left out, the group isn't)
+- [A section's own page](/programming/minecraft/) - Programming
