@@ -280,10 +280,10 @@
   function addPlayback(deck, reveal, { autoplay, loop }) {
     let ours = false // a pause or resume made here, not by the viewer
     const ourselves = (fn) => { ours = true; fn(); ours = false }
-    const watcher = autoplay && window.DocsifyUtils.playWhileOnScreen(deck, {
+    const watcher = autoplay ? window.DocsifyUtils.playWhileOnScreen(deck, {
       play: () => ourselves(() => reveal.toggleAutoSlide(true)),
       pause: () => ourselves(() => reveal.toggleAutoSlide(false)),
-    })
+    }) : null
     const changed = (playing) => {
       deck.toggleAttribute('data-playing', playing)
       if (!ours && watcher) watcher.cancel()
