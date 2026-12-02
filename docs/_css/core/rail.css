@@ -3,19 +3,27 @@
  * links and the theme toggle
  *
  * Scope:    :root, .rail
- * Features: Panel on the ground colour, Mascot home link, Topic tiles (a pip on the rail's edge beside
- *           the current topic), Plain icon links and buttons (also the topic panel's hide button),
+ * Features: Panel on the ground colour, Mascot home link, Topic tiles (a pip beside the current
+ *           topic, and a faint short one on hover), Plain icon links and buttons (also the topic panel's hide button),
  *           Theme toggle at the foot
  * Vars:     --rail-width, --rail-tile (the tiles' and buttons' size; also the panel's hide button)
  * Gotchas:  The sidebar and the page sit to its right (sidebar.css, base.css): --rail-width is
  *           on :root for them. Tiles get --topic-color / --topic-ink from rail.js, by menu position.
  *           Docsify colours hovered links and outlines hovered buttons: the hover rules undo both.
- *           At 640px and below the rail only shows with the open sidebar (Docsify's drawer).
+ *           When it doesn't fit, it scrolls with fades (sidebar.css, core/sidebar-scroll.js).
+ *           At 640px and below the rail only shows with the open sidebar (Docsify's drawer), joined
+ *           to it as one sheet.
  */
 
 :root {
     --rail-width: 4rem;
     --rail-tile:  2.5rem;
+
+    /* Phones: smaller tiles (closer too, below), so the rail fits most screens; it scrolls, with
+       fades, if not */
+    @media screen and (max-width: 640px) {
+        --rail-tile: 2.25rem;
+    }
 }
 
 .rail {
@@ -25,7 +33,7 @@
     left: var(--space-m);
     width: var(--rail-width);
     box-sizing: border-box;
-    padding: var(--space-m) 0 var(--space-s);
+    padding: var(--space-m) 0 var(--space-s);   /* the scroll fades reach into this (sidebar.css): keep them in step */
     border-radius: var(--border-radius-l);
     background: var(--color-bg);
     overflow-y: auto;
@@ -34,7 +42,11 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--space-xs);
+
+    /* Margins, not gap: the scroll fades' overlays (sidebar.css) are flex items too, and take no room */
+    > * + * {
+        margin-top: var(--space-xs);
+    }
 
     /* Groups of links, a little apart (tight within, so the whole rail fits a laptop screen) */
     :is(.rail-topics, .rail-links) {
@@ -43,6 +55,23 @@
         align-items: center;
         gap: var(--space-xxs);
         padding-top: var(--space-xs);
+    }
+
+    /* Phones: closer still, and the search button is just a small spacer - the open drawer shows the
+       search box beside it. (.rail-button: to beat the plain-icon rule below.) */
+    @media screen and (max-width: 640px) {
+        > * + * {
+            margin-top: var(--space-xxs);
+        }
+
+        .rail-search.rail-button {
+            height: var(--space-s);
+            visibility: hidden;
+        }
+
+        :is(.rail-topics, .rail-links) {
+            padding-top: var(--space-xxs);
+        }
     }
 
     /* The plain links: closer together than the tiles, whose colour already separates them */
@@ -60,7 +89,8 @@
     }
 }
 
-/* Topic tiles: the icon on the topic's colour; a pip on the rail's left edge beside the current one */
+/* Topic tiles: the icon on the topic's colour; a pip beside it marks the current topic (two-thirds
+   of the tile tall) or the hovered one (a faint third), growing out from the middle */
 .rail .rail-tile {
     position: relative;
     display: grid;
@@ -70,23 +100,29 @@
     border-radius: var(--border-radius-s);
     background: var(--topic-color);
     color: var(--topic-ink);
-    outline: 2px solid transparent;   /* so hover fades the ring in from nothing, not from the ink colour */
-    outline-offset: 2px;
-    transition: outline-color 150ms;
 
     &:hover {
-        outline-color: color-mix(in srgb, var(--color-text) 30%, transparent);   /* a faint ring, in either theme */
         color: var(--topic-ink);   /* not Docsify's link hover colour */
     }
 
-    /* The pip: a pill midway between the rail's edge and the tile, the tile's middle two-thirds tall */
-    &.current::before {
+    /* The pip: a pill midway between the rail's edge and the tile, no height until wanted */
+    &::before {
         content: "";
         position: absolute;
-        inset-block: 16%;
+        inset-block: 50%;
         left: calc((var(--rail-tile) - var(--rail-width)) / 4 - var(--space-xxs) / 2);   /* centred in the gap: half of (rail - tile) / 2, less half the pip */
         width: var(--space-xxs);
         border-radius: var(--border-radius-xs);
+        background: color-mix(in srgb, var(--color-text) 50%, transparent);
+        transition: inset-block 150ms ease, background-color 150ms;
+    }
+
+    &:hover::before {
+        inset-block: 33%;
+    }
+
+    &.current::before {
+        inset-block: 16%;
         background: var(--color-text);
     }
 }
@@ -117,14 +153,19 @@
     }
 }
 
-/* Phones: the rail is part of Docsify's drawer, shown with the open sidebar (which narrows to fit
-   beside it, sidebar.css) */
+/* Phones: the rail is the left edge of Docsify's drawer, one sheet with the panel beside it
+   (sidebar.css): no gap, no radius where they meet. It fades in and out as the panel slides. */
 @media screen and (max-width: 640px) {
     .rail {
-        display: none;
+        border-radius: var(--border-radius-l) 0 0 var(--border-radius-l);
+        visibility: hidden;
+        opacity: 0;
+        transition: opacity var(--duration-medium) ease, visibility 0s var(--duration-medium);
     }
 
     .sidebar.show ~ .rail {
-        display: flex;
+        visibility: visible;
+        opacity: 1;
+        transition: opacity var(--duration-medium) ease, visibility 0s;
     }
 }

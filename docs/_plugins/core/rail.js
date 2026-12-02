@@ -10,7 +10,8 @@
  * own pages, with a link back to the topic in the panel's header. Every tile goes to its topic's
  * home page and opens the panel; the header's hide button (or Docsify's \ shortcut) hides it, through
  * Docsify's own toggle. Search, and Docsify's search shortcuts (/, Ctrl+K), open the panel and
- * focus its search box. On wide screens the
+ * focus its search box. On phones the rail and panel are Docsify's drawer: picking a page closes
+ * it, moving to another menu keeps it open. On wide screens the
  * panel closes when you arrive on the home page and opens again when you leave it.
  *
  * Usage in markdown:
@@ -131,6 +132,18 @@
         back.querySelector('span').textContent = menuParentName
     }
 
+    // Phones: choosing a page (or a heading) closes the drawer; moving to another menu - a tile, a
+    // sub-topic, the back link, all links to a folder - keeps it open on the new menu
+    let keepDrawerOpen = false
+
+    function closeDrawerOnPage(event) {
+        if (wideScreen.matches) return
+        const link = event.target.closest(':is(.sidebar, .rail) a[href]')
+        if (!link) return
+        keepDrawerOpen = link.getAttribute('href').endsWith('/')
+        if (!keepDrawerOpen) setPanel(false)
+    }
+
     window.DocsifyUtils.registerPlugin(function (hook, vm) {
         let wasHome = null
 
@@ -138,6 +151,16 @@
             buildPanelHeader()
             fillRail(buildRail(), vm.route.path)
             document.addEventListener('keydown', openSearchOnShortcut)
+            document.addEventListener('click', closeDrawerOnPage)
+
+            // Opening on the home page: shut the panel before the first page shows (Docsify opens it
+            // on wide screens), so it doesn't appear and then slide away (sidebar.css: no
+            // transitions until body.ready)
+            const startPath = location.hash.slice(1).split('?')[0] || '/'
+            if (wideScreen.matches && startPath === '/') {
+                setPanel(false)
+                wasHome = true
+            }
         })
 
         hook.doneEach(function () {
@@ -147,6 +170,8 @@
             wasHome = isHome
             markCurrent(vm.route.path)
             updateBackLink()
+            if (keepDrawerOpen) setPanel(true)   // Docsify may have closed it on the way
+            keepDrawerOpen = false
         })
     })
 })()

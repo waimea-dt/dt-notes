@@ -1,16 +1,3 @@
-<nav class="home-classes" aria-label="Courses">
-
-**My class**
-
-- [9DTF](/courses/9dt/)
-- [9DTA](/courses/9dta/)
-- [10DTA](/courses/10dt/)
-- [100DTD](/courses/100dtd/)
-- [200DTD](/courses/200dtd/)
-- [300DTD](/courses/300dtd/)
-
-</nav>
-
 <header class="home-hero">
 
 # Digital Technologies *@ Waimea College*
@@ -28,6 +15,19 @@ We're going to have so much *fun* learning new things!
 </speak>
 
 </header>
+
+<nav class="home-classes" aria-label="Courses">
+
+**My class**
+
+- [9DTF](/courses/9dt/)
+- [9DTA](/courses/9dta/)
+- [10DTA](/courses/10dt/)
+- [100DTD](/courses/100dtd/)
+- [200DTD](/courses/200dtd/)
+- [300DTD](/courses/300dtd/)
+
+</nav>
 
 ## Explore Topics
 
@@ -117,16 +117,6 @@ Follow the design process when working on large projects
 
 <menu>
 
-### Useful Tools
-
-<i data-lucide="pocket-knife"></i>
-
-[Link](/tools/)
-
-Free, tried-and-tested tools for coding, design and media
-
----
-
 ### Glossary of Terms
 
 <i data-lucide="book-open"></i>
@@ -134,6 +124,16 @@ Free, tried-and-tested tools for coding, design and media
 [Link](/_glossary.md)
 
 Key terms, explained simply
+
+---
+
+### Useful Tools
+
+<i data-lucide="pocket-knife"></i>
+
+[Link](/tools/)
+
+Free, tried-and-tested tools for coding, design and media
 
 ---
 

@@ -41,6 +41,7 @@ html {
     container-type: inline-size;
 
     @media screen and (max-width: 640px) {
+        margin-top: calc(var(--rail-tile) + var(--space-l));   /* room for the menu button, top left (sidebar.css) */
         padding: var(--space-l) var(--space-m);
     }
 

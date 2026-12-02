@@ -38,44 +38,70 @@
     --sidebar-toc-width: 14rem;   /* on :root: main > .content makes room for it */
     --sidebar-scrollbar: 1rem;    /* shortcut: room for the page's scrollbar beside the headings panel (a classic scrollbar's width); measure it in JS if overlay scrollbars leave too wide a gap */
 
-    /* Phones: the open panel fits beside the rail (the drawer, core/rail.css) */
+    /* Phones: the open panel fits beside the rail (the drawer, core/rail.css), leaving a strip of
+       dimmed page to tap to close it */
     @media screen and (max-width: 640px) {
-        --sidebar-width: calc(100vw - var(--rail-width) - var(--space-m) - var(--space-m) - var(--space-s));
+        --sidebar-width: calc(100vw - var(--rail-width) - var(--space-m) - var(--space-xxl));
     }
 }
 
-/* Fix mobile toggle button sizing */
+/* Docsify's toggle: phones only - on wider screens the rail and the panel's hide button do its
+   job (core/rail.js). Closed, it's the menu button, top left; open, it's the dimmed page beside
+   the drawer, so a tap there closes it. */
 .sidebar-toggle {
-    .sidebar-toggle-button {
-        opacity: 0.2;
-        transition: opacity 250ms;
+    /* fixed look: a mask shape only (lucide menu), the colour comes from the background */
+    --sidebar-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16M4 12h16M4 19h16'/%3E%3C/svg%3E");
 
-        &[aria-expanded="false"] {
-            opacity: 1;
-        }
-    }
-
-    &:hover {
-        /* Docsify only sets aria-expanded on this element after the first toggle, so don't require ="true" */
-        .sidebar-toggle-button:not([aria-expanded="false"]) {
-            opacity: 1;
-        }
-    }
-
-    @media screen and not (any-hover) {
-        & {
-            width: var(--sidebar-toggle-width);
-
-            .sidebar-toggle-button {
-                width: calc(var(--sidebar-toggle-width) * 0.5);
-            }
-        }
-    }
-
-    /* Wider screens: the current topic's rail tile and the panel's hide button do its job (core/rail.js) */
     @media screen and (min-width: 641px) {
         & {
             display: none;
+        }
+    }
+
+    @media screen and (max-width: 640px) {
+        & {
+            bottom: auto;   /* just the button, not a strip down the page */
+            width: auto;
+            padding: var(--space-s);
+        }
+
+        .sidebar-toggle-button {
+            width: var(--rail-tile);
+            height: var(--rail-tile);
+            margin: 0;
+            border-radius: var(--border-radius-s);
+            background: var(--color-bg);
+            color: var(--color-text);
+            box-shadow: var(--box-shadow-s);   /* it floats over the page */
+            /* Back only once the drawer has slid away, then fades in (Docsify's speed) */
+            transition: opacity var(--duration-fast) var(--duration-medium), visibility 0s var(--duration-medium);
+
+            span {
+                display: none;   /* Docsify's dots: the menu icon instead */
+            }
+
+            &::before {
+                content: "";
+                width: 1.25em;   /* the icon scales with the text */
+                height: 1.25em;
+                background: currentColor;
+                mask: var(--sidebar-menu-icon) center / contain no-repeat;
+            }
+        }
+
+        /* Open: the rest of the window beside the drawer (Docsify's own sizing assumes the
+           panel starts at the window's edge, not beside the rail) */
+        body:has(.sidebar.show) & {
+            bottom: 0;
+            padding: 0;
+            translate: calc(var(--space-m) + var(--rail-width) + var(--sidebar-width));
+            width: calc(100% - var(--space-m) - var(--rail-width) - var(--sidebar-width));
+
+            .sidebar-toggle-button {
+                visibility: hidden;   /* the panel's own hide button is in its header */
+                opacity: 0;
+                transition: none;   /* gone at once as the drawer opens */
+            }
         }
     }
 }
@@ -112,6 +138,16 @@
 
     &.show {
         opacity: 1;
+    }
+
+    /* Phones: joined to the rail as one sheet (core/rail.css) - no gap, square where they meet,
+       a hairline between */
+    @media screen and (max-width: 640px) {
+        & {
+            left: calc(var(--space-m) + var(--rail-width));
+            border-left: 1px solid var(--border-color);
+            border-radius: 0 var(--border-radius-l) var(--border-radius-l) 0;
+        }
     }
 
     display: flex;
@@ -238,44 +274,6 @@
         flex: 1;
         min-height: 0;
         overflow-y: auto;
-
-        /* Scroll hints instead of a scrollbar: the menu fades out at an end there's more to scroll
-           to (core/sidebar-scroll.js marks them), under sticky overlays in the panel's colour.
-           Not a mask: that would clip the fixed headings panel inside the menu (wide screens). */
-        scrollbar-width: none;
-        transition: --sidebar-fade-top 200ms, --sidebar-fade-bottom 200ms;
-
-        &[data-more-above] {
-            --sidebar-fade-top: 1;
-        }
-
-        &[data-more-below] {
-            --sidebar-fade-bottom: 1;
-        }
-
-        &::before,
-        &::after {
-            content: "";
-            position: sticky;
-            z-index: 1;
-            display: block;
-            pointer-events: none;
-        }
-
-        /* Each takes no room: its negative margin cancels its height */
-        &::before {
-            top: 0;
-            height: calc(var(--space-xxl) * var(--sidebar-fade-top));
-            margin-bottom: calc(0px - var(--space-xxl) * var(--sidebar-fade-top));
-            background: linear-gradient(var(--sidebar-bg), transparent);
-        }
-
-        &::after {
-            bottom: 0;
-            height: calc(var(--space-xxl) * var(--sidebar-fade-bottom));
-            margin-top: calc(0px - var(--space-xxl) * var(--sidebar-fade-bottom));
-            background: linear-gradient(transparent, var(--sidebar-bg));
-        }
     }
 
     .results-panel {
@@ -286,6 +284,66 @@
     a[href] {
         text-decoration: none;
     }
+}
+
+
+/* Scroll hints instead of a scrollbar, for the menu and the rail (core/rail.css): each fades out at
+   an end there's more to scroll to (core/sidebar-scroll.js marks them), under sticky overlays in
+   the panel colour. Not a mask: that would clip the fixed headings panel inside the menu. */
+:is(.sidebar .sidebar-nav, .rail) {
+    scrollbar-width: none;
+    transition: --sidebar-fade-top 200ms, --sidebar-fade-bottom 200ms;
+
+    &[data-more-above] {
+        --sidebar-fade-top: 1;
+    }
+
+    &[data-more-below] {
+        --sidebar-fade-bottom: 1;
+    }
+
+    &::before,
+    &::after {
+        content: "";
+        position: sticky;
+        z-index: 1;
+        display: block;
+        flex-shrink: 0;
+        align-self: stretch;
+        pointer-events: none;
+    }
+
+    /* Each takes no room: its negative margin cancels its height */
+    &::before {
+        top: 0;
+        height: calc(var(--space-xxl) * var(--sidebar-fade-top));
+        margin-bottom: calc(0px - var(--space-xxl) * var(--sidebar-fade-top));
+        background: linear-gradient(var(--color-bg), transparent);
+    }
+
+    &::after {
+        bottom: 0;
+        height: calc(var(--space-xxl) * var(--sidebar-fade-bottom));
+        margin-top: calc(0px - var(--space-xxl) * var(--sidebar-fade-bottom));
+        background: linear-gradient(transparent, var(--color-bg));
+    }
+
+    /* Sticky overlays stop at the scroller's padding: the rail has some (core/rail.css), so reach
+       into it, to the rail's very edges */
+    &.rail::before {
+        top: calc(0px - var(--space-m));
+    }
+
+    &.rail::after {
+        bottom: calc(0px - var(--space-s));
+    }
+}
+
+
+/* While the first page loads (Docsify adds body.ready after), the panel and page don't slide:
+   core/rail.js shuts the panel on the home page before it shows */
+body:not(.ready) :is(.sidebar, .sidebar-toggle, main > .content) {
+    transition: none;
 }
 
 

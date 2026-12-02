@@ -7,6 +7,8 @@
  *           bubble), Course chips, Section headings, Topic hero
  * Gotchas:  The home hero is brand blue in both themes (--brand-* in theme.css).
  *           The heroes share one layout rule; each one's colours come after it.
+ *           The course chips come after the hero in README.md (their place on phones); on wider
+ *           screens order: -1 lifts them to the top.
  */
 
 /* Hero: the title over the intro, the Mac low down beside them with its bubble above;
@@ -91,9 +93,11 @@
         }
     }
 
-    /* Course chips */
+    /* Course chips: after the hero in the markdown, for phones, where they sit on the DT Courses
+       grey; on wider screens, a white panel at the top of the page */
     .home-classes {
         display: flex;
+        order: -1;
         flex-wrap: wrap;
         align-items: center;
         gap: var(--space-s) var(--space-m);
@@ -133,6 +137,21 @@
 
             &:hover {
                 border-color: var(--color-text);
+            }
+        }
+
+        @media screen and (max-width: 640px) {
+            order: 0;
+            color: var(--topic-1-ink);
+            background: var(--topic-1);
+
+            a {
+                border-color: color-mix(in srgb, var(--topic-1-ink) 40%, transparent);
+                color: inherit;
+
+                &:hover {
+                    border-color: var(--topic-1-ink);
+                }
             }
         }
     }

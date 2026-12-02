@@ -1,19 +1,19 @@
 /**
- * sidebar-scroll.js - The sidebar menu's scrolling: fades instead of a scrollbar, and the
- * current page kept in view.
+ * sidebar-scroll.js - Scrolling in the sidebar menu and the rail: fades instead of a scrollbar,
+ * and the current page kept in view.
  *
- * Marks .sidebar-nav with data-more-above / data-more-below while there's more menu to scroll to
- * that way; sidebar.css fades the menu out at those ends. Kept up to date as the menu scrolls,
- * resizes or changes (a new page's menu). A menu that fits gets no fades.
+ * Marks .sidebar-nav and .rail with data-more-above / data-more-below while there's more to
+ * scroll to that way; sidebar.css fades them out at those ends. Kept up to date as they scroll,
+ * resize or change (a new page's menu, the rail's tiles arriving). One that fits gets no fades.
  * After each page loads, scrolls the menu so the current page is in sight, if it isn't.
  *
  * Usage in markdown:
  *   No markdown syntax.
  */
 ;(function () {
-    function updateFades(nav) {
-        nav.toggleAttribute('data-more-above', nav.scrollTop > 1)
-        nav.toggleAttribute('data-more-below', nav.scrollTop + nav.clientHeight < nav.scrollHeight - 1)
+    function updateFades(el) {
+        el.toggleAttribute('data-more-above', el.scrollTop > 1)
+        el.toggleAttribute('data-more-below', el.scrollTop + el.clientHeight < el.scrollHeight - 1)
     }
 
     // A third of the way down, so the pages around it show too
@@ -29,15 +29,16 @@
     }
 
     window.DocsifyUtils.registerPlugin(function (hook) {
+        // The rail is built on mounted (core/rail.js), so both are there by ready
         hook.ready(function () {
-            const nav = document.querySelector('.sidebar-nav')
-            if (!nav) return
-            const refresh = () => updateFades(nav)
-            nav.addEventListener('scroll', refresh, { passive: true })
-            new ResizeObserver(refresh).observe(nav)
-            // Docsify re-renders the menu in place
-            new MutationObserver(refresh).observe(nav, { childList: true, subtree: true })
-            refresh()
+            for (const el of document.querySelectorAll('.sidebar-nav, .rail')) {
+                const refresh = () => updateFades(el)
+                el.addEventListener('scroll', refresh, { passive: true })
+                new ResizeObserver(refresh).observe(el)
+                // Docsify re-renders the menu in place; the rail's tiles arrive after a fetch
+                new MutationObserver(refresh).observe(el, { childList: true, subtree: true })
+                refresh()
+            }
         })
 
         hook.doneEach(scrollToCurrent)

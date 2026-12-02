@@ -12,11 +12,8 @@
 
 ---
 
-- [<i data-lucide="pocket-knife"></i> Useful Tools](/tools/)
 - [<i data-lucide="book-open"></i> Glossary of Terms](/_glossary.md)
-
----
-
+- [<i data-lucide="pocket-knife"></i> Useful Tools](/tools/)
 - [<i data-lucide="rotate-ccw-clock"></i> Computing History](/history/)
 - [<i data-lucide="brain"></i> Nerdy Brain Food](/nerdery/)
 

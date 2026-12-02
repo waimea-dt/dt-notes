@@ -32,8 +32,8 @@
     --color-bg:         #1c1c20;
     --color-text:       #f2f3f5;
 
-    --theme-color:      #8fa8f5;
-    --secondary-color:  #f2d297;
+    --theme-color:      #4f75df;
+    --secondary-color:  #ff8368;
 
     /* Palette: HEX fallback */
     --palette-color-1:  #24b6a1;
@@ -93,7 +93,7 @@
     --color-text:       #151313;
 
     --theme-color:      #2d5ddc;
-    --secondary-color:  #a78c57;
+    --secondary-color:  #fe6341;
 
     --palette-color-1:  #009583;
     --palette-color-2:  #7e6ed3;

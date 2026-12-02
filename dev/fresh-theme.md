@@ -8,13 +8,15 @@ Redesign of the site on the `fresh-theme` branch. Read this before carrying on. 
 ## Decisions
 
 - **Light theme by default**, dark via the toggle. Fonts: Figtree, IBM Plex Mono.
-- **Shell:** sidebar and page are rounded panels on a grey ground (`--color-ground`). The page's headings ("On this page") get their own panel on the right at 1280px and wider; narrower, they stay under the current page in the sidebar.
+- **Shell:** rail, sidebar and page are rounded panels on a grey ground (`--color-ground`). The page's headings ("On this page") get their own panel on the right at 1600px and wider; narrower, they stay under the current page in the sidebar.
 - **Brand:** `--brand-color` #2d5ddc (home hero, h1), `--brand-accent` lime (hero only).
 - **Headings:** text colour; h1 brand blue; h2 underline in `--border-color`. **Bold:** `--theme-color-5` (dark theme blue).
 - **Topic colours by position:** the root `_sidebar.md` Menu items (before its `---`) take `--topic-1…9` in order - DT Courses (grey), CS (orange), Programming (lime), Game Dev (aqua), Web Dev (violet), UI Design (amber), Databases (sky), Digital Media (pink), Design Process (green). Items after the `---` are neutral. Sub-topics shift the hue from 0° (the topic colour) to +24° in the order of the topic's own menu; a grey topic's (DT Courses, most senior course first) get lighter instead, in OKLab. No hand-kept lists: reorder a sidebar and the colours follow (`core/topic.js`).
-- **Sidebar:** one per topic (phase 8): sections open and close in place, bold group headings, the ink pill for the current page, no icons on page links. Only the menu scrolls.
+- **Sidebar:** see phase 8 - a topic rail plus a panel that drills down by folder.
 - **Breadcrumb** (`core/breadcrumb.js`) built from the route and the parent sidebars - the manual "Home ↓ Topic ↓" chains are gone from every `_sidebar.md`.
-- **Home:** "My class" chips, brand hero, topic cards in their colours, "More to Explore" neutral cards.
+- **Home:** "My class" chips (top on desktop; after the hero on the DT Courses grey on phones), brand hero, topic cards in their colours, "More to Explore" neutral cards.
+- **Topic and sub-topic landing pages:** a hero (title, intro, Mac) tinted in the page's shade, then "Explore ..." and the cards, on the ground (no page panel). CS, Programming and their sub-topics done; the other topics have topic heroes only.
+- **Icons:** Lucide, plus Tabler's webfont (`ti ti-*`) for brand icons - outline, like Lucide.
 - **Code:** light palette in the light theme, dark in the dark theme.
 - **Widgets:** flat - `--plugin-wrapper-bg` a step darker than the page with a hairline border. Shadows only for hover, tooltips and pop-ups (`--shadow` at 12%). `--border-radius` is 1rem.
 - **Callouts:** tinted box in the type's colour, icon on a tile; note blue, tip green.
@@ -46,7 +48,9 @@ Docsify's own features wherever they fit; new code only for the rail.
 - **Tiles:** every tile goes to its topic's home page and opens the panel. The panel's hide button (or Docsify's `\` shortcut) hides it. Search opens the panel and focuses the search box. The rail sits in front of the panel as it slides.
 - **Home:** panel closed, tiles are plain links (the topic cards are already there).
 - **"On this page":** its own panel only on very wide screens; narrower, folded back under the current page in the panel.
-- **Phones:** Docsify's drawer holds the rail and the panel side by side. Home shows the root menu ("pick a topic").
+- **Phones:** Docsify's drawer holds the rail and the panel as one sheet (no gap, a hairline between; the rail fades with the panel). Docsify's toggle is the menu button (top left; back only once the drawer has slid away) and, open, the dimmed strip beside the drawer (tap to close). A page or heading link closes the drawer; a folder link (tile, sub-topic, back link) keeps it open on the new menu (`rail.js`). Smaller rail tiles, no search button (the box is right there); the rail scrolls with fades if it still doesn't fit.
+- **Hover / current on the rail:** a pip beside the tile - two-thirds tall for the current topic, a faint third on hover. No outlines.
+- **First load on the home page:** the panel is shut before the page shows, with no transitions until `body.ready` (no flash).
 - **Breadcrumb:** unchanged (route + parent sidebars + the current page's group) - it works with the drill-down menus.
 - **Root pages** (`/_glossary`): the panel shows only the page's headings (`data-root-page`, `topic.js`).
 
@@ -59,8 +63,12 @@ Docsify's own features wherever they fit; new code only for the rail.
 2. ~~Sidebars~~ (done): CS and Programming drill down by folder - the topic's menu lists sub-topics, each sub-topic has its own `_sidebar.md`.
 3. ~~Panel styles~~ (done): group headings, ink pill, the menu's name as the header (`--topic-name`, was `--topic-section`), headings panel from 1600px.
 4. ~~Rail~~ (done): `core/rail.js` + `core/rail.css`, `_tests/rail.md`. It builds the panel header (topic name + hide button) too, and opens / closes the panel by clicking Docsify's own toggle button (hidden on wider screens). Sub-topic landing pages (complexity, encryption, formal-langs, kotlin, python, scratch) got heroes tinted in their shade. The theme toggle moved into the rail; the sidebar's branding is gone (the mascot is the home link). `fetchSidebarLinks` (utils) returns a sidebar's links in their `---` groups; `fetchSidebarMenu` is its first group.
-5. Phone drawer: the basics are in (the rail shows with the open panel, which narrows to fit). Still to do: Docsify's toggle as a proper menu button (with the drawer open, the panel covers its strip, so tapping it doesn't close the drawer - only the panel's « does), check the dimmed page and closing on a link.
-6. Screenshots (CS, Programming, both themes, desktop + phone), then the other topics.
+5. ~~Phone drawer~~ (done): menu button, tap-to-close, link behaviour, one sheet, the rail fitting / fading. Tested headless at phone sizes only - check on a real phone.
+6. **Next:** screenshot pass of CS and Programming (both themes, desktop + phone), then the other topics, one at a time, each as CS / Programming:
+    - split the topic's `_sidebar.md` into sub-topic sidebars where it has sub-folders (the split script idea: each section's nested lines become its folder's `_sidebar.md`), topic sidebar = list of sub-topics
+    - sub-topic landing pages get a hero (`<header class="topic-hero">`: h1, intro, `<speak>` Mac) + "## Explore ..." over the `<menu>` cards
+    - Web Dev has two levels (Front-End > HTML / CSS / JS): the back link only knows topic and sub-topic, so it needs extending to "the nearest folder above with a `_sidebar.md`"
+    - Game Dev and Data Representation are stubs; Courses have their own sidebars (check they still read well in the drill-down)
 
 ## Next
 
@@ -68,8 +76,11 @@ Docsify's own features wherever they fit; new code only for the rail.
 - Dark theme pass of the whole smoke page after the radius / flat changes.
 - Sidebar rows use `--border-radius` (now 1rem) - may be too round; give them a smaller radius if so.
 - Search box focus: Steve saw a faint double edge (not reproducible headless). Already: `appearance: none`, `box-shadow: none`, focus as a border. If it's still there, try an inset `box-shadow` ring. Which browser?
-- Persist trophy icon overlaps the top-right corner of the "On this page" panel / home chips panel.
-- Course chips on phones: one row that scrolls sideways (as the mobile artboard) instead of wrapping.
+- Persist trophy icon overlaps the top-right corner of the "On this page" panel / home chips panel (and the phone's top right).
+- Home "My class" chips are junior-first (9DTF...300DTD); the Courses page and sidebar are now senior-first. Flip to match? (Steve's call.)
+- Headings panel's scrollbar room (`--sidebar-scrollbar`, 1rem) is a guess: headless draws no scrollbar - check in a real browser; measure in JS if it's off.
+- Phone panel is narrow (~255px on a 400px phone): long names wrap; the back link wraps on very narrow phones.
+- `mac.md` (a root page not in the root menu) probably shows an empty panel - check.
 - **Phase 9, clean-up** (confirm each removal): the old `--palette-color-*` and `--secondary-color` (tan) still used by em, pagination and some plugins; anything else the new layout replaced.
 
 ## Checks
