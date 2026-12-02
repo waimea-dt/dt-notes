@@ -53,6 +53,11 @@
 
     :is(.rail-topics, .rail-links, .rail-search) {
         margin-top: var(--space-s);
+        margin-bottom: 0;
+    }
+
+    :is(.rail-end) {
+        margin-top: auto;
     }
 
     /* Phones: closer still, and the search button is just a small spacer - the open drawer shows the
