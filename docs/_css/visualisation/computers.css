@@ -23,6 +23,8 @@
 }
 
 .markdown-section computer {
+    --computer-power-off-color:     #000;
+
     /* Text colors for different screen types */
     --computer-text-color-norm:     #eee;
     --computer-text-color-inv:      #111;
@@ -297,11 +299,11 @@
 
 @keyframes mac-screen-warmup {
     0%, 50% {
-        background-color: #000;
+        background-color: var(--computer-power-off-color);
         opacity: 1;
     }
     99.9% {
-        background-color: var(--color-bg);
+        background-color: var(--computer-power-off-color);
         opacity: 0;
     }
     100% {
