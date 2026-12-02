@@ -6,9 +6,9 @@ Scratch is a block-based language for building games without typing a line of co
 
 <speak>
 
-![Mac](../../_assets/macs/macintosh-idea.svg)
+![Mac](../../_assets/macs/macintosh-thumb.svg)
 
-Snap those blocks together and let's create games!
+Snap those **blocks** together and let's create some games!
 
 </speak>
 

@@ -2,15 +2,13 @@
 
 # Encryption
 
-Encryption protects almost everything you do online - banking, messaging, browsing - by turning readable data into scrambled nonsense that only the right key can undo. These notes cover how encryption works, the maths behind it, and the impact it has on society.
+Encryption is how we keep information hidden from everyone except the people who should see it, protecting almost everything you do online - banking, messaging, browsing. These notes cover how encryption works, the maths behind it, and the impact it has on society.
 
 <speak>
 
-![Mac](../../_assets/macs/macintosh-thinking.svg)
+![Mac](../../_assets/macs/macintosh-surprised.svg)
 
-Shh! It's a secret...
-
-**Encryption** is how we keep information hidden from everyone except the people who should see it.
+Shh! It's a **secret**... and I won't tell!
 
 </speak>
 

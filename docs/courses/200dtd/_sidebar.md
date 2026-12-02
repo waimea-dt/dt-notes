@@ -1,13 +1,6 @@
 #### Menu
 
-- [<i data-lucide="gamepad-2"></i> Game Dev with **Kaplay**](/courses/200dtd/kaplay/)
-    - Programming in JavaScript with the Kaplay game dev library
-
-- [<i data-lucide="database"></i> Databases with **SQLite**](/courses/200dtd/sqlite/)
-    - Creating and working with databases using SQLite
-
-- [<i data-lucide="flask-conical"></i> Web Dev with **Flask**](/web/flask/)
-    - Web development with the Python Flask back-end library
-
-- [<i data-lucide="file-lock"></i> Computer Science: **Encryption**](/cs/encryption/)
-    - How encryption works and where it is used
+- [<i data-lucide="gamepad-2"></i> Game Dev with Kaplay](/courses/200dtd/kaplay/)
+- [<i data-lucide="database"></i> Databases with SQLite](/courses/200dtd/sqlite/)
+- [<i data-lucide="flask-conical"></i> Web Dev with Flask](/web/flask/)
+- [<i data-lucide="file-lock"></i> Computer Science: Encryption](/cs/encryption/)

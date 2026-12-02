@@ -8,9 +8,7 @@ Some computing problems can be solved quickly, no matter how large they get. Oth
 
 ![Mac](../../_assets/macs/macintosh-sad.svg)
 
-Arrgh! My brain hurts!
-
-It seems that some problems are really hard. **Complexity and Tractability** is all about this.
+Arrgh! My brain hurts! Some problems are too hard for me.
 
 </speak>
 

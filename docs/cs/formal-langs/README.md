@@ -6,11 +6,9 @@ Programming languages, regular expressions, and even simple validation rules all
 
 <speak>
 
-![Mac](../../_assets/macs/macintosh-idea.svg)
+![Mac](../../_assets/macs/macintosh-thinking.svg)
 
-Does not compute... wait, yes it does!
-
-**Formal Languages** describes the precise rules that let a computer understand structured text.
+I just can't seem to follow what you're telling me...!
 
 </speak>
 

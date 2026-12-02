@@ -10,8 +10,6 @@ Every programming language looks a bit different, but underneath they're all bui
 
 Different languages, same big ideas!
 
-**Programming Concepts** work the same in every language you'll learn.
-
 </speak>
 
 </header>
