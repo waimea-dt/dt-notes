@@ -160,6 +160,20 @@
         else link.removeAttribute('href')
     }
 
+    // A menu row is a flex row (sidebar.css), where loose text and bold / italic each become their
+    // own column ("Week 2: **State**"): keep everything after the icon together in one span
+    function wrapMenuLabels() {
+        for (const item of document.querySelectorAll('.sidebar-nav li > a[href], .sidebar-nav li.group > p')) {
+            if (item.closest('.app-sub-sidebar') || item.querySelector(':scope > .menu-label')) continue
+            const [first, ...rest] = item.childNodes
+            const startsWithIcon = first?.nodeType === Node.ELEMENT_NODE && first.matches('i, svg')
+            const label = document.createElement('span')
+            label.className = 'menu-label'
+            label.append(...(startsWithIcon ? rest : item.childNodes))
+            item.append(label)
+        }
+    }
+
     // Phones: choosing a page (or a heading) closes the drawer; moving to another menu - a tile, a
     // sub-topic, the back link, all links to a folder - keeps it open on the new menu
     let keepDrawerOpen = false
@@ -203,6 +217,7 @@
             // Only on the way into or out of a page with no menu, so a panel hidden by hand stays hidden
             if (wideScreen.matches && noMenu !== hadNoMenu) setPanel(!noMenu)
             hadNoMenu = noMenu
+            wrapMenuLabels()
             markCurrent(vm.route.path)
             updateBackLink()
             updatePanelIcon()
