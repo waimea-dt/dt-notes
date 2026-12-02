@@ -131,6 +131,7 @@ html {
         :is(h1, h2, h3, h4, h5, h6) {
             text-wrap: balance;
             font-weight: var(--font-weight-heading);
+            scroll-margin-top: var(--space-l);   /* a link to a heading (On this page) stops short of the window's edge */
 
             a:hover {
                 text-decoration: none;
