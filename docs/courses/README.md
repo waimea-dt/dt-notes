@@ -1,6 +1,6 @@
 <header class="topic-hero">
 
-# Digital Technologies Courses at Waimea College
+# DT Courses at Waimea College
 
 Each course has its own page with the lessons, notes and tasks for the year. Pick your class below to find out what you'll be learning and what's coming up next.
 
@@ -20,43 +20,13 @@ Which class are you in?
 
 <menu>
 
-### 9DT
+### 300DTD
 
-<i data-lucide="footprints"></i>
+<i data-lucide="rocket"></i>
 
-[Link](/courses/9dt/)
+[Link](/courses/300dtd/)
 
-A foundation course covering CS, design, digital media and simple coding
-
----
-
-### 9DTA
-
-<i data-lucide="scooter"></i>
-
-[Link](/courses/9dta/)
-
-A course to learn a bit more programming with a focus on coding games
-
----
-
-### 10DT
-
-<i data-lucide="bike"></i>
-
-[Link](/courses/10dt/)
-
-Learn more about design, digital media, web development, animation, and coding
-
----
-
-### 100DTD
-
-<i data-lucide="car"></i>
-
-[Link](/courses/100dtd/)
-
-Level 1 NCEA course covering Python programming, basic web development and human-computer interaction (HCI)
+Level 3 NCEA course covering Python programming, basic web development and human-computer interaction (HCI)
 
 ---
 
@@ -70,12 +40,42 @@ Level 2 NCEA course covering Python programming, basic web development and human
 
 ---
 
-### 300DTD
+### 100DTD
 
-<i data-lucide="rocket"></i>
+<i data-lucide="car"></i>
 
-[Link](/courses/200dtd/)
+[Link](/courses/100dtd/)
 
-Level 3 NCEA course covering Python programming, basic web development and human-computer interaction (HCI)
+Level 1 NCEA course covering Python programming, basic web development and human-computer interaction (HCI)
+
+---
+
+### 10DT
+
+<i data-lucide="bike"></i>
+
+[Link](/courses/10dt/)
+
+Learn more about design, digital media, web development, animation, and coding
+
+---
+
+### 9DTA
+
+<i data-lucide="scooter"></i>
+
+[Link](/courses/9dta/)
+
+A course to learn a bit more programming with a focus on coding games
+
+---
+
+### 9DT
+
+<i data-lucide="footprints"></i>
+
+[Link](/courses/9dt/)
+
+A foundation course covering CS, design, digital media and simple coding
 
 </menu>

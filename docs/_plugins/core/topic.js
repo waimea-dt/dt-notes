@@ -5,12 +5,13 @@
  *   - Topics take the palette slots --topic-1, --topic-2... (theme.css) in the order of the root
  *     _sidebar.md Menu list. Anything else (after the menu's ---, _tests, home) is neutral.
  *   - Sub-topics shift the topic hue from 0° (the first: the topic colour itself) up to +24°, in the
- *     order of the topic's own _sidebar.md Menu list. Reordering a sidebar reassigns the colours:
- *     there is no list to keep up to date.
+ *     order of the topic's own _sidebar.md Menu list; a grey topic's (DT Courses) get lighter
+ *     instead. Reordering a sidebar reassigns the colours: there is no list to keep up to date.
  *
  * Sets on <body>:  --topic-color (the topic's colour), --topic-shade (the sub-topic's shade),
- *                  --topic-ink (text / icons on either), and --topic-name: the topic's menu
- *                  label, as a CSS string for content.
+ *                  --topic-ink (text / icons on either), --topic-name: the page's root menu
+ *                  label (its topic's, or Useful Tools, Glossary of Terms...) as a CSS string for
+ *                  content, and data-root-page on a page in the docs root (/_glossary).
  * Sets on links:   --topic-color and --topic-ink on each sidebar / content link to a topic's folder
  *                  (#/cs/) or a sub-topic's (#/cs/complexity/, in its shade), so lists of topics
  *                  show each one in its own colour; these links also get the class topic-link.
@@ -19,32 +20,67 @@
  *   No markdown syntax. Style with var(--topic-color) / var(--topic-shade).
  */
 ;(function () {
-    const { fetchSidebarMenu } = window.DocsifyUtils
+    const { fetchSidebarLinks, fetchSidebarMenu } = window.DocsifyUtils
 
-    const SHADE_RANGE = 24   // degrees from the topic hue to the last sub-topic's
+    const HUE_RANGE = 24           // degrees from the topic hue to the last sub-topic's
+    const LIGHTNESS_RANGE = 0.2    // greys: OKLCH lightness from the topic's to the last sub-topic's
 
     const folders = path => path.split('/').filter(Boolean)
+    const greys = new Map()
 
-    // { cs: { slot: 2, name: 'Computer Science' }, ... }: each topic folder, in root menu order
-    async function topicsByFolder() {
-        const menu = await fetchSidebarMenu()
-        return new Map(menu.map((item, i) => [folders(item.path)[0], { slot: i + 1, name: item.text }]))
+    // A grey topic (DT Courses) has no hue to shift. Checked on the colour the theme gives the
+    // slot: its red, green and blue are within a few steps of each other.
+    function isGrey(slot) {
+        if (!slot) return false
+        if (!greys.has(slot)) {
+            const probe = document.createElement('span')
+            probe.style.color = `var(--topic-${slot})`
+            document.body.append(probe)
+            const [r, g, b] = getComputedStyle(probe).color.match(/[\d.]+/g).map(Number)
+            probe.remove()
+            greys.set(slot, Math.max(r, g, b) - Math.min(r, g, b) < 24)
+        }
+        return greys.get(slot)
     }
 
-    // A sub-topic's name and hue shift: n sub-topics spread evenly from 0 to SHADE_RANGE
+    // A sub-topic's shade of its topic's colour: step 0 is the topic colour, step 1 the last
+    // sub-topic's - further round the hue, or lighter for a grey. Greys use OKLab, which has no
+    // hue: OKLCH treats a grey's hue as missing (0°, red), so lightening there tints it brown.
+    function shade(colour, step, grey) {
+        if (!step) return colour
+        return grey
+            ? `oklab(from ${colour} calc(l + ${LIGHTNESS_RANGE * step}) a b)`
+            : `oklch(from ${colour} l c calc(h + ${HUE_RANGE * step}))`
+    }
+
+    // { cs: { slot: 2, name: 'Computer Science' }, ..., tools: { name: 'Useful Tools' }, _glossary: ... }:
+    // each folder or root page the root menu links to. Only the topics (before its first ---) take slots.
+    async function topicsByFolder() {
+        const [topics = [], ...others] = await fetchSidebarLinks()
+        const key = item => folders(item.path)[0].replace(/\.md$/, '')
+        return new Map([
+            ...topics.map((item, i) => [key(item), { slot: i + 1, name: item.text }]),
+            ...others.flat().map(item => [key(item), { name: item.text }]),
+        ])
+    }
+
+    // A page in the docs root (/_glossary), not the home page or a folder's README (/cs/)
+    const isRootPage = path => folders(path).length === 1 && !path.endsWith('/')
+
+    // A sub-topic's name and step: n sub-topics spread evenly from 0 to 1 in menu order
     async function findSubtopic(topic, subtopic) {
         const menu = subtopic ? await fetchSidebarMenu(topic) : []
         const index = menu.findIndex(item => folders(item.path)[1]?.replace(/\.md$/, '') === subtopic)
-        if (index < 0) return { shift: 0 }
-        const shift = menu.length < 2 ? 0 : (SHADE_RANGE * index) / (menu.length - 1)
-        return { shift, name: menu[index].text }
+        if (index < 0) return { step: 0 }
+        const step = menu.length < 2 ? 0 : index / (menu.length - 1)
+        return { step, name: menu[index].text }
     }
 
-    // The slot's colour (hue-shifted for a sub-topic), and the text colour that reads on it
+    // The slot's colour (shaded for a sub-topic), and the text colour that reads on it
     // (most slots share --topic-fill-ink)
-    function paint(el, slot, shift = 0) {
+    function paint(el, slot, step = 0) {
         const colour = slot ? `var(--topic-${slot})` : 'var(--topic-neutral)'
-        el.style.setProperty('--topic-color', shift ? `oklch(from ${colour} l c calc(h + ${shift}))` : colour)
+        el.style.setProperty('--topic-color', shade(colour, step, isGrey(slot)))
         el.style.setProperty('--topic-ink', slot ? `var(--topic-${slot}-ink, var(--topic-fill-ink))` : 'var(--color-text)')
     }
 
@@ -56,7 +92,7 @@
 
     function colourPage(topic, subtopic) {
         paint(document.body, topic?.slot)
-        document.body.style.setProperty('--topic-shade', `oklch(from var(--topic-color) l c calc(h + ${subtopic.shift}))`)
+        document.body.style.setProperty('--topic-shade', shade('var(--topic-color)', subtopic.step, isGrey(topic?.slot)))
         setText('--topic-name', topic?.name)
     }
 
@@ -75,9 +111,9 @@
             }
 
             if (!slot || deeper.length || !path.endsWith('/')) continue
-            const { name, shift } = await findSubtopic(topic, subtopic)
+            const { name, step } = await findSubtopic(topic, subtopic)
             if (!name) continue
-            paint(link, slot, shift)
+            paint(link, slot, step)
             link.classList.add('topic-link')
         }
     }
@@ -91,6 +127,7 @@
             Promise.all([topicsByFolder(), findSubtopic(topic, subtopic)]).then(([topicMap, sub]) => {
                 topics = topicMap
                 colourPage(topics.get(topic), sub)
+                document.body.toggleAttribute('data-root-page', isRootPage(vm.route.path))
                 next(content)
             })
         })
