@@ -1,4 +1,8 @@
+<header class="topic-hero">
+
 # Encryption
+
+Encryption protects almost everything you do online - banking, messaging, browsing - by turning readable data into scrambled nonsense that only the right key can undo. These notes cover how encryption works, the maths behind it, and the impact it has on society.
 
 <speak>
 
@@ -10,9 +14,9 @@ Shh! It's a secret...
 
 </speak>
 
+</header>
 
-Encryption protects almost everything you do online - banking, messaging, browsing - by turning readable data into scrambled nonsense that only the right key can undo. These notes cover how encryption works, the maths behind it, and the impact it has on society.
-
+## Explore Encryption
 
 <menu>
 

@@ -1,6 +1,6 @@
 /** Home Page (README.md)
  * The home page: a brand hero, course chips and topic cards, as panels on the ground colour;
- * plus the topic hero, the same layout tinted in the page's topic colour
+ * plus the topic hero (topic and sub-topic home pages), the same layout tinted in the page's shade
  *
  * Scope:    .markdown-section:has(> :is(.home-hero, .topic-hero)), .markdown-section > .topic-hero
  * Features: No page panel on either (its parts are the panels), Hero (title, intro, the Mac's speech
@@ -56,14 +56,15 @@
     }
 }
 
-/* Topic hero: the home hero's layout, tinted in the topic colour; the title in a deeper shade of it
+/* Topic hero: the home hero's layout, tinted in the topic's shade (core/topic.js: the topic colour on
+   a topic's home page, the sub-topic's hue on a sub-topic's); the title in a deeper shade of it
    (mixed towards the text colour, so it reads in both themes) */
 .markdown-section > .topic-hero {
     color: var(--color-text);
-    background: color-mix(in srgb, var(--topic-color) 40%, var(--color-bg));
+    background: color-mix(in srgb, var(--topic-shade) 40%, var(--color-bg));
 
     h1 {
-        color: color-mix(in oklch, var(--topic-color), var(--color-mono-max) 45%);
+        color: color-mix(in oklch, var(--topic-shade), var(--color-mono-max) 45%);
     }
 }
 

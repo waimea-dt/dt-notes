@@ -1,4 +1,8 @@
+<header class="topic-hero">
+
 # Complexity & Tractability
+
+Some computing problems can be solved quickly, no matter how large they get. Others get harder so fast that even the world's fastest computers can't keep up. These notes explore how we measure that difficulty, and what it means for the algorithms we design.
 
 <speak>
 
@@ -10,9 +14,9 @@ It seems that some problems are really hard. **Complexity and Tractability** is 
 
 </speak>
 
+</header>
 
-Some computing problems can be solved quickly, no matter how large they get. Others get harder so fast that even the world's fastest computers can't keep up. These notes explore how we measure that difficulty, and what it means for the algorithms we design.
-
+## Explore Complexity & Tractability
 
 <menu>
 

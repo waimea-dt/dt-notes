@@ -1,4 +1,8 @@
+<header class="topic-hero">
+
 # Formal Languages
+
+Programming languages, regular expressions, and even simple validation rules all rely on formal languages - a set of precise, unambiguous rules that a computer can check mechanically. These notes cover how formal languages are defined, and how computers use them to parse and understand structured text.
 
 <speak>
 
@@ -10,9 +14,9 @@ Does not compute... wait, yes it does!
 
 </speak>
 
+</header>
 
-Programming languages, regular expressions, and even simple validation rules all rely on formal languages - a set of precise, unambiguous rules that a computer can check mechanically. These notes cover how formal languages are defined, and how computers use them to parse and understand structured text.
-
+## Explore Formal Languages
 
 <menu>
 
