@@ -8,18 +8,16 @@
 .markdown-section {
     position: relative;
 
-    /* Page-level "Clear Answers" button, top-left of the content */
+    /* Page-level "Clear My Edits" icon button: top right, on the breadcrumb's row (breadcrumb.css
+       keeps its text clear of it) */
     .persist-clear-all {
         all: unset;
         position: absolute;
-        top: calc(var(--content-margin-block) * -0.7);
-        left: 0;
+        top: var(--space-l);   /* in the page panel's corner, level with the breadcrumb */
+        right: var(--space-l);
         display: inline-flex;
-        align-items: center;
-        padding: 0 0.1em;   /* inline field: scales with the text */
-        gap: var(--space-xxs);
         font-size: var(--font-size-s);
-        opacity: 0.3;
+        opacity: 0.5;
         cursor: pointer;
         transition: opacity 0.2s;
 
@@ -33,8 +31,8 @@
         }
 
         .icon {
-            width: 1.1em;
-            height: 1.1em;
+            width: 1.4em;
+            height: 1.4em;
         }
     }
 

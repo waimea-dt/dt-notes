@@ -12,6 +12,7 @@
 
 .markdown-section .breadcrumb {
     margin-bottom: var(--space-l);
+    padding-right: var(--space-l);   /* clear of the "Clear My Edits" button (persist.css) */
     font-size: var(--font-size-s);
     line-height: 1.3;
     color: var(--color-mono-6);

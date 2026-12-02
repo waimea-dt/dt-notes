@@ -26,7 +26,8 @@
  *   - Values equal to the page version are not stored.
  *   - Edited elements get the .persist-edited class.
  *   - Editors get a top-right "Reset code" button (with tooltip) when edited.
- *   - A "Clear Answers" button is added to the page when anything is tracked.
+ *   - A "Clear My Edits" icon button (top right of the page, beside the breadcrumb) shows while
+ *     anything on the page is edited.
  */
 
 (function () {
@@ -248,7 +249,9 @@
         button.type = 'button'
         button.className = CLEAR_BUTTON_CLASS
         button.hidden = true
-        button.innerHTML = `<i data-lucide="list-restart"></i><span>${CLEAR_BUTTON_TEXT}</span>`
+        button.dataset.tooltip = CLEAR_BUTTON_TEXT
+        button.setAttribute('aria-label', CLEAR_BUTTON_TEXT)
+        button.innerHTML = '<i data-lucide="list-restart"></i>'
         button.addEventListener('click', clearPage)
         root.append(button)
 
