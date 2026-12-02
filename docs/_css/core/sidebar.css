@@ -540,7 +540,7 @@ body.sticky :is(.sidebar) {
 
     /* Headings on this page: under the current page */
     .app-sub-sidebar {
-        margin: var(--space-xxs) 0 var(--space-xs) var(--space-l);
+        margin: var(--space-xxs) 0 var(--space-xs) var(--space-s);
         padding-left: var(--space-s);
         border-left: 2px solid var(--color-mono-2);
         font-size: var(--font-size-s);

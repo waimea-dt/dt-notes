@@ -2,8 +2,13 @@
  * The trail above each page: topic / sub-topic / sidebar group
  *
  * Scope:    .markdown-section .breadcrumb
- * Features: Crumbs separated by slashes, linked folders, the group as plain text
+ * Features: Crumbs separated by slashes, linked folders, the group as plain text; none on a
+ *           landing page with a hero (its one crumb repeats the panel's back link)
  */
+
+.markdown-section:has(> .topic-hero) > .breadcrumb {
+    display: none;
+}
 
 .markdown-section .breadcrumb {
     margin-bottom: var(--space-l);
