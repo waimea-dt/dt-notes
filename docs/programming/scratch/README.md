@@ -1,18 +1,20 @@
+<header class="topic-hero">
+
 # Scratch
+
+Scratch is a block-based language for building games without typing a line of code. Scratch lets you build games, animations and stories by snapping together blocks instead of typing syntax. These notes focus on building simple games: movement, walls, projectiles, enemies, scoring and lives.
 
 <speak>
 
 ![Mac](../../_assets/macs/macintosh-idea.svg)
 
-Snap those blocks together!
-
-**Scratch** is a block-based language for building games without typing a line of code.
+Snap those blocks together and let's create games!
 
 </speak>
 
+</header>
 
-Scratch lets you build games, animations and stories by snapping together blocks instead of typing syntax. These notes focus on building simple games: movement, walls, projectiles, enemies, scoring and lives.
-
+## Explore Scratch
 
 <menu>
 

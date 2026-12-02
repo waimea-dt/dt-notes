@@ -1,18 +1,22 @@
+<header class="topic-hero">
+
 # Kotlin
+
+**Kotlin** is a modern, safe language for Android, desktop and server-side apps.
+Created by JetBrains, it runs anywhere Java does, which means it can run pretty much anywhere.
 
 <speak>
 
 ![Mac](../../_assets/macs/macintosh-surprised.svg)
 
-Fun fact: Kotlin is named after an island!
+Fun fact: Kotlin is named after an **island** in the Baltic Sea!
 
-**Kotlin** is a modern, safe language for Android, desktop and server-side apps.
 
 </speak>
 
+</header>
 
-Kotlin is a concise, null-safe language created by JetBrains that runs anywhere Java does. These notes take you from the basics through to building your own desktop GUI apps.
-
+## Explore Kotlin
 
 <menu>
 

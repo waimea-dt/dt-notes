@@ -1,18 +1,23 @@
+<header class="topic-hero">
+
 # Python
+
+Python is a beginner-friendly language used everywhere from scripts to AI.
+Python's clean, readable syntax makes it one of the best languages to learn programming with - and one of the most widely used in the real world.
 
 <speak>
 
 ![Mac](../../_assets/macs/macintosh-surprised.svg)
 
-Named after Monty Python, not the snake!
+Named after **Monty Python**, not the snake!
 
-**Python** is a beginner-friendly language used everywhere from scripts to AI.
+I love reading Python
 
 </speak>
 
+</header>
 
-Python's clean, readable syntax makes it one of the best languages to learn programming with - and one of the most widely used in the real world. These notes take you from the basics through to building your own object-oriented programs.
-
+## Explore Python
 
 <menu>
 
