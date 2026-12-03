@@ -16,9 +16,10 @@ Redesign of the site on the `fresh-theme` branch. Read this before carrying on. 
 - **Sidebar:** see phase 8 - a topic rail plus a panel that drills down by folder.
 - **Breadcrumb** (`core/breadcrumb.js`) built from the route and the parent sidebars - the manual "Home ↓ Topic ↓" chains are gone from every `_sidebar.md`. Hidden on a landing page with a hero (its one crumb repeats the panel's back link).
 - **Home:** "My class" chips (top on desktop; after the hero on the DT Courses grey on phones), brand hero, topic cards in their colours, "More to Explore" neutral cards.
-- **Topic and sub-topic landing pages:** a hero (title, intro, Mac) tinted in the page's shade, then "Explore ..." and the cards, on the ground (no page panel). CS, Programming and their sub-topics done; the other topics have topic heroes only.
+- **Topic and sub-topic landing pages:** a hero (title, intro, Mac) tinted in the page's shade, then "Explore ..." and the cards, on the ground (no page panel). Every topic and sub-topic done (phase 8 step 6).
 - **Icons:** Lucide, plus Tabler's webfont (`ti ti-*`) for brand icons - outline, like Lucide.
-- **Code:** light palette in the light theme, dark in the dark theme.
+- **Code:** light palette in the light theme (background `--theme-color-1`), dark in the dark theme. Borders in `--code-border-color` (`--code-color-border`: `--theme-color-3` light, `--border-color` dark).
+- **Code editors / runners:** the CodeMirror owns its border (1px `--code-border-color`, `--theme-color` when focused; top corners rounded). Each runner only adds what it needs below it: the toolbar / Run button and output panel draw the right, bottom and left borders (`border-top: none`), and the last one shown takes the rounded bottom corners. Containers around them (the page's `pre`, `.codapi-runner`, PRIMM's code box) draw no border or background of their own - a container's background shows past the parts' rounded corners. Output panels clip their content (`overflow: hidden`) for the same reason. Kotlin: the playground's bundled CodeMirror sets an inline `clip-path` and fades its disabled Run button - both overridden in `kotlin-runner.css`.
 - **Widgets:** flat - `--plugin-wrapper-bg` a step darker than the page with a hairline border. Shadows only for hover, tooltips and pop-ups (`--shadow` at 12%). `--border-radius` is 1rem.
 - **Callouts:** tinted box in the type's colour, icon on a tile; note blue, tip green.
 
@@ -76,7 +77,8 @@ Docsify's own features wherever they fit; new code only for the rail.
 ## Next
 
 - **Check the flat widgets** (`node` puppeteer screenshots of `_tests/_smoke`, both themes): commit 6c4e78e removed resting shadows and darkened the widget tint. Plugins that draw their own box (slides, animation, flash cards, cpu-sim, `sim-block`, quizzes, cards) may now need a hairline border too - not yet checked.
-- Dark theme pass of the whole smoke page after the radius / flat changes.
+- Dark theme pass of the whole smoke page after the radius / flat changes - including the code runners (borders only checked in light).
+- Code runners not yet checked after the border rework: PRIMM with a Kotlin or JS runner, and the other code-block plugins (web-playground, python-test, rolling-code). The trace table's code panel has a grey widget border, not `--code-border-color` - make it match?
 - Persist trophy icon overlaps the top-right corner of the "On this page" panel / home chips panel (and the phone's top right).
 - Phone panel is narrow (~255px on a 400px phone): long names wrap (sooner now the header has its icon tile); the back link wraps on very narrow phones.
 - **Phase 9, clean-up** (confirm each removal): the old `--palette-color-*` and `--secondary-color` (tan) still used by em, pagination and some plugins; anything else the new layout replaced.
