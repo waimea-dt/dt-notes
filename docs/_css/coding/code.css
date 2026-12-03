@@ -27,8 +27,6 @@
 
     --code-high-mark:            var(--highlight-color);
 
-    --code-border-color:         var(--code-color-dark);
-
     --code-control-color:        var(--code-color-muted);
     --code-control-color--high:  var(--code-color-normal);
     --code-control-back-color:   var(--code-color-back);
@@ -36,7 +34,7 @@
 
     --code-fg-color:             var(--code-color-normal);
     --code-bg-color:             var(--code-color-back);
-    --code-border-color:         var(--border-color);
+    --code-border-color:         var(--code-color-border);
 
     /* Syntax highlighting colors */
     --code-hl-number-color:      var(--code-color-orange);

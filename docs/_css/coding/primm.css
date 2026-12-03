@@ -64,13 +64,16 @@
         grid-area: code;
         margin: 0;
 
+        /* No box of its own: the code block, or the runner's editor and toolbar, draw the borders */
         .primm-code-display {
-            background-color: var(--primm-code-bg);
-            border: 1px solid var(--primm-code-border);
-            border-radius: var(--plugin-wrapper-radius);
             overflow-x: auto;
             margin: 0;
             height: 100%;
+            background: none;   /* codapi makes it the .codapi-runner, whose background shows past the output's rounded corners */
+
+            :is(.codapi-runner, codapi-snippet) {
+                margin-block: 0;
+            }
 
             .primm-code {
                 margin: 0;
@@ -78,6 +81,11 @@
 
                 &:has([data-kotlin-playground-initialized]) {
                     padding: 0;
+                }
+
+                /* codapi puts its toolbar and output inside this pre: they draw their own backgrounds */
+                &:has(codapi-toolbar) {
+                    background: none;
                 }
 
                 code[class*="language-"] {

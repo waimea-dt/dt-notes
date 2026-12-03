@@ -42,7 +42,8 @@
         justify-content: space-between;
         gap: var(--space-m);
         background-color: var(--code-control-back-color);
-        border-top: 1px solid var(--border-color);
+        border: 1px solid var(--code-border-color);
+        border-top: none;
 
         a, button {
             color: var(--code-control-color);
@@ -53,9 +54,11 @@
             }
         }
 
-        &:not(:has([data-restore-focus])) {
-            border-bottom-left-radius: var(--border-radius);
-            border-bottom-right-radius: var(--border-radius);
+        /* Rounded at the bottom unless the output panel is open below it */
+        border-radius: 0 0 var(--border-radius) var(--border-radius);
+
+        codapi-snippet:has(codapi-output:not([hidden])) > & {
+            border-radius: 0;
         }
 
         button {
@@ -82,9 +85,11 @@
 
         display: block;
         position: relative;
-        background-color: var(--code-control-back-color);
-        border-top: 1px solid var(--border-color);
+        /* background-color: var(--code-control-back-color); */
+        border: 1px solid var(--code-border-color);
+        border-top: none;
         border-radius: 0 0 var(--border-radius) var(--border-radius);
+        overflow: hidden;   /* the output's square background would cover the rounded corners */
 
         &[hidden] {
             display: none;
@@ -92,12 +97,14 @@
 
         pre {
             margin: 0;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
 
             code {
                 background-color: var(--code-bg-color);
                 display: block;
                 width: 100%;
                 margin: 0;
+                border-radius: 0 0 var(--border-radius) var(--border-radius);
                 border: none;
                 padding: var(--space-m);
                 overflow-x: auto;

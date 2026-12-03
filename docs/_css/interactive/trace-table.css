@@ -278,7 +278,7 @@
     /* ---- Controls ---- */
 
     .trace-table-controls {
-        padding: 0 var(--space-m);
+        padding: 0 var(--space-m) var(--space-m);
         /* background: var(--plugin-header-bg); */
         /* border-top: 1px solid var(--plugin-wrapper-border); */
         display: flex;

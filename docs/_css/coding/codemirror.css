@@ -21,6 +21,7 @@
     color: var(--code-fg-color);
     margin-bottom: 0;
     border-radius: var(--border-radius) var(--border-radius) 0 0;
+    border: 1px solid var(--code-border-color);
 
     /* Syntax highlighting tokens: colour only, never bold / italic / underline */
     span {
@@ -76,7 +77,12 @@
         }
     }
 
-    &.CodeMirror-focused span:is(.CodeMirror-matchingbracket, .CodeMirror-matchingtag) {
+    &.CodeMirror-focused {
+        border-color: var(--theme-color);
+    }
+
+    &.CodeMirror-focused span:is(.CodeMirror-matchingbracket,
+    .CodeMirror-matchingtag) {
         color: var(--code-matching-color);
         font-weight: bold;
     }
@@ -96,7 +102,8 @@
         background-color: transparent;
     }
 
-    &.CodeMirror-focused :is(.CodeMirror-activeline-gutter, .CodeMirror-activeline-background) {
+    &.CodeMirror-focused :is(.CodeMirror-activeline-gutter,
+    .CodeMirror-activeline-background) {
         background-color: var(--code-active-line-back);
     }
 
@@ -144,10 +151,10 @@
 
 
 /* Editor focus highlighting */
-:is(.code-area, .codapi-runner):has(.CodeMirror) {
-    border: 2px solid transparent;
+/* :is(.js-run, .code-area, .codapi-runner):has(.CodeMirror) {
+    border: 1px solid var(--code-border-color);
 
     &:has(.CodeMirror-focused) {
         border-color: var(--theme-color);
     }
-}
+} */

@@ -32,7 +32,8 @@
         padding-left: var(--space-xxl);
         margin-block: 0;
         border: none;
-        border-top: 1px solid var(--code-border-color);
+        border: 1px solid var(--code-border-color);
+        border-top: none;
         border-radius: 0;
         outline: none;
         box-shadow: none;
@@ -49,12 +50,14 @@
         line-height: 1;
         cursor: pointer;
 
+        &:has(+ .js-run-output[hidden]) {
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+        }
+
         &:hover,
         &:active,
         &:focus {
             background-color: var(--code-control-back-color);
-            border-color: transparent;
-            border-top-color: var(--code-border-color);
         }
 
         &:hover {
@@ -64,7 +67,9 @@
     }
 
     .js-run-output {
-        border-top: 1px solid var(--code-border-color);
+        border: 1px solid var(--code-border-color);
+        border-top: none;
+        border-radius: 0 0 var(--border-radius) var(--border-radius);
 
         &[hidden] {
             display: none;
