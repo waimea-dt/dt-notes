@@ -78,9 +78,11 @@
     // A page in the docs root (/_glossary), not the home page or a folder's README (/cs/)
     const isRootPage = path => folders(path).length === 1 && !path.endsWith('/')
 
-    // A sub-topic's name and step: n sub-topics spread evenly from 0 to 1 in menu order
+    // A sub-topic's name and step: n sub-topics spread evenly from 0 to 1 in menu order (only the
+    // menu's sub-topic folders count, not its loose pages)
     async function findSubtopic(topic, subtopic) {
-        const menu = subtopic ? await fetchSidebarMenu(topic) : []
+        const isSubtopic = item => item.path.endsWith('/') && folders(item.path).length === 2
+        const menu = subtopic ? (await fetchSidebarMenu(topic)).filter(isSubtopic) : []
         const index = menu.findIndex(item => folders(item.path)[1]?.replace(/\.md$/, '') === subtopic)
         if (index < 0) return { step: 0 }
         const step = menu.length < 2 ? 0 : index / (menu.length - 1)

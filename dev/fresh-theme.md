@@ -69,7 +69,7 @@ Docsify's own features wherever they fit; new code only for the rail.
 6. **Next:** screenshot pass of CS and Programming (both themes, desktop + phone), then the other topics, one at a time, each as CS / Programming:
     - split the topic's `_sidebar.md` into sub-topic sidebars where it has sub-folders (the split script idea: each section's nested lines become its folder's `_sidebar.md`), topic sidebar = list of sub-topics
     - sub-topic landing pages get a hero (`<header class="topic-hero">`: h1, intro, `<speak>` Mac) + "## Explore ..." over the `<menu>` cards
-    - Web Dev has two levels (Front-End > HTML / CSS / JS): the back link only knows topic and sub-topic, so it needs extending to "the nearest folder above with a `_sidebar.md`"
+    - ~~Web Dev~~ (done): its sidebars were already split; Front-End / Back-End are only group headings in its menu (no folders), so the back link needed no change. `parseSidebarLinks` now reads links under group headings too (it only read top-level ones, so Web's sub-topics got no tiles, shades, panel name or breadcrumb crumb), and `findSubtopic` counts only folder links. Sub-topic landing pages got heroes; the Cookbook got cards.
     - Game Dev and Data Representation are stubs; Courses have their own sidebars (check they still read well in the drill-down)
 
 ## Next

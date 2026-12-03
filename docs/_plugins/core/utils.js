@@ -42,7 +42,8 @@
  *   parsePositiveInt(value, fallback)   - Parse a positive integer attribute string
  *   generateId(prefix)                  - Generate a short random ID
  *   registerPlugin(fn, prepend)         - Register a Docsify plugin function
- *   fetchSidebarLinks(folder)           - A folder's _sidebar.md Menu links, in their --- groups (cached)
+ *   fetchSidebarLinks(folder)           - A folder's _sidebar.md Menu links (incl. those under group
+ *                                         headings), in their --- groups (cached)
  *   fetchSidebarMenu(folder)            - Those links before the first --- (the topics, in the root)
  *   loadLibrary(name)                   - Load a CDN library from LIBRARIES on demand (cached promise)
  *   loadLibraries(...names)             - Load several libraries at once
@@ -764,7 +765,7 @@
         const afterHeading = markdown.split(/^#### Menu\s*$/m)[1]
         if (!afterHeading) return []
         return afterHeading.split(/^---\s*$/m).map(group =>
-            [...group.matchAll(/^- \[(.*)\]\((\/[^)\s]*)\)/gm)].map(([, label, path]) => ({
+            [...group.matchAll(/^ *- \[(.*)\]\((\/[^)\s]*)\)/gm)].map(([, label, path]) => ({
                 label,
                 text: label.replace(/<[^>]*>/g, '').replace(/[*_]/g, '').trim(),
                 path,
