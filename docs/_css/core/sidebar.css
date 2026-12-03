@@ -429,6 +429,7 @@ body.sticky :is(.sidebar) {
 
     em {
         color: inherit;
+        font-style: italic;   /* Docsify's core resets font on every element, restoring italic only in .markdown-section */
     }
 
     /* The markdown's "#### Menu" heading: the panel header names the topic instead */
