@@ -48,8 +48,6 @@
     - [Game Development](/courses/200dtd/kaplay/project-dev.md)
     - [Game Testing](/courses/200dtd/kaplay/project-testing.md)
 
----
-
 - <i data-lucide="square-play"></i> Teaching Slides
     - [<i data-lucide="square-play"></i> Intro](/courses/200dtd/kaplay/teach.md)
     - [<i data-lucide="square-play"></i> Week 1](/courses/200dtd/kaplay/week1-teach.md)

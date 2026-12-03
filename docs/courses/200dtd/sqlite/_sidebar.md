@@ -41,8 +41,6 @@
     - [App Development](/courses/200dtd/sqlite/project-dev.md)
     - [App Testing](/courses/200dtd/sqlite/project-testing.md)
 
----
-
 - <i data-lucide="square-play"></i> Teaching Slides
     - [<i data-lucide="square-play"></i> Intro](/courses/200dtd/sqlite/teach.md)
     - [<i data-lucide="square-play"></i> Week 1](/courses/200dtd/sqlite/week1-teach.md)

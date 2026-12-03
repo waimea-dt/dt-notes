@@ -18,8 +18,6 @@
     - [Lesson 2: Coming Soon](/courses/9dt/vector/week3-lesson2.md)
     - [Lesson 3: Coming Soon](/courses/9dt/vector/week3-lesson3.md)
 
----
-
 - <i data-lucide="square-play"></i> Teaching Slides
     - [<i data-lucide="square-play"></i> Intro](/courses/9dt/vector/teach.md)
     - [<i data-lucide="square-play"></i> Week 1](/courses/9dt/vector/week1-teach.md)
