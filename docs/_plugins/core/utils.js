@@ -32,7 +32,8 @@
  *   sleep(ms)                           - Promise that resolves after ms milliseconds
  *   getTheme(defaultTheme)              - Read the current site theme
  *   setTheme(theme, defaultTheme)       - Set the document theme attribute
- *   persistTheme(theme, key)             - Store the selected theme
+ *   persistTheme(theme, key)             - Store the selected theme (and light / dark as the mode)
+ *   getThemeMode()                       - The saved light / dark mode (light if none)
  *   themeIcons                          - Lucide icons used by theme toggle
  *   setThemeIcon(theme, icon)            - Register an icon for a theme
  *   updateThemeToggleIcon(theme)         - Update and render the theme icon
@@ -603,7 +604,20 @@
      * Persist the selected theme.
      */
     function persistTheme(theme, storageKey = 'theme') {
-        try { localStorage.setItem(storageKey, theme) } catch { /* storage blocked - theme just won't persist */ }
+        try {
+            localStorage.setItem(storageKey, theme)
+            // Novelty themes (easter eggs) leave the mode alone, so turning one off returns to it
+            if (theme === 'light' || theme === 'dark') localStorage.setItem('theme-mode', theme)
+        } catch { /* storage blocked - theme just won't persist */ }
+    }
+
+    /**
+     * The saved light / dark mode: what to return to from a novelty theme. Light if none.
+     */
+    function getThemeMode() {
+        let mode = null
+        try { mode = localStorage.getItem('theme-mode') } catch { /* storage blocked */ }
+        return mode === 'dark' ? 'dark' : 'light'
     }
 
     /**
@@ -1056,6 +1070,7 @@
         getTheme,
         setTheme,
         persistTheme,
+        getThemeMode,
         themeIcons,
         setThemeIcon,
         updateThemeToggleIcon,

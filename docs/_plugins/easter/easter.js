@@ -226,7 +226,7 @@
     const soundCache = new Map() // filename -> Promise<AudioBuffer>
     const bodyClassTimers = new Map() // className -> timer id
 
-    const { randInt, shuffleArray, sleep, applyTheme, getTheme } = window.DocsifyUtils
+    const { randInt, shuffleArray, sleep, applyTheme, getTheme, getThemeMode } = window.DocsifyUtils
 
     // Re-triggering restarts the timer, so an earlier run can't remove the class early
     function timedBodyClass(className, duration) {
@@ -419,14 +419,14 @@
         const { theme } = SECRETS[id]
         if (!theme) return false
 
-        // Re-triggering the current theme falls back to dark
+        // Re-triggering the current theme turns it off: back to the saved light / dark mode
         const currentTheme = getTheme()
         if (theme !== currentTheme) {
             applyTheme(theme)
             return true
         }
         else {
-            applyTheme('dark')
+            applyTheme(getThemeMode())
             return false
         }
     }
