@@ -156,3 +156,28 @@ From mechanical calculators to the phone in your pocket
 Movies, books and TV shows for nerds
 
 </menu>
+
+<footer class="home-footer">
+    <div class="home-footer-about">
+        <p>
+            Digital Technologies @
+            <a href="https://waimea.school.nz" target="_blank" rel="noopener">Waimea College, Tasman NZ</a>
+        </p>
+        <p class="home-footer-source">
+            <i class="ti ti-brand-github" aria-hidden="true"></i>
+            <a href="https://github.com/waimea-dt/dt-notes" target="_blank" rel="noopener">waimea-dt/dt-notes</a>
+        </p>
+    </div>
+    <p class="home-footer-credits">
+        <i data-lucide="heart"></i> Built with love using
+        <a href="https://docsify.js.org" target="_blank" rel="noopener">Docsify</a>,
+        <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide Icons</a>,
+        <a href="https://tabler.io/icons" target="_blank" rel="noopener">Tabler Icons</a>,
+        <a href="https://github.com/erikdkennedy/figtree" target="_blank" rel="noopener">Figtree font</a>,
+        <a href="https://github.com/IBM/plex" target="_blank" rel="noopener">IBM Plex Mono font</a>,
+        <a href="https://prismjs.com" target="_blank" rel="noopener">Prism</a>,
+        <a href="https://codemirror.net" target="_blank" rel="noopener">CodeMirror</a>,
+        <a href="https://codapi.org" target="_blank" rel="noopener">Codapi</a> and
+        <a href="https://revealjs.com" target="_blank" rel="noopener">reveal.js</a>
+    </p>
+</footer>

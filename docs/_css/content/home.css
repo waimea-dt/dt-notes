@@ -172,3 +172,56 @@
         }
     }
 }
+
+
+/* Footer: school and source link on the left, credits on the right; stacked when narrow */
+.markdown-section > .home-footer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, calc((640px - var(--space-xl) - var(--space-xs) - var(--space-xs)) / 2)), 1fr));
+    gap: var(--space-m) var(--space-xl);
+    padding: var(--space-xl) var(--space-xs) 0;
+    font-size: var(--font-size-s);
+    color: var(--color-mono-6);
+
+    p {
+        margin: 0;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+        transition: all 250ms;
+
+        &:hover {
+            color: var(--color-text);
+            text-decoration: underline;
+        }
+    }
+
+    strong {
+        color: var(--color-text);
+    }
+
+    .home-footer-about {
+        text-align: left;
+
+        @container (max-width: 640px) {
+            text-align: center;
+        }
+    }
+
+    .home-footer-source {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-xxs);
+    }
+
+    .home-footer-credits {
+        text-align: right;
+        text-wrap: balance;
+
+        @container (max-width: 640px) {
+            text-align: center;
+        }
+    }
+}
