@@ -1,4 +1,8 @@
+<header class="topic-hero">
+
 # HTMX
+
+HTMX lets you fetch data and update part of a page straight from HTML attributes, without writing JavaScript. These notes cover the basics of requests and swaps, plus common patterns for building dynamic pages.
 
 <speak>
 
@@ -10,9 +14,9 @@ No JavaScript required!
 
 </speak>
 
+</header>
 
-HTMX lets you fetch data and update part of a page straight from HTML attributes, without writing JavaScript. These notes cover the basics of requests and swaps, plus common patterns for building dynamic pages.
-
+## Explore HTMX
 
 <menu>
 

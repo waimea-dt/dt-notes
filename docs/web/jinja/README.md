@@ -1,4 +1,8 @@
+<header class="topic-hero">
+
 # Jinja
+
+Jinja mixes normal HTML with data from Python, so you can define a page's structure once and reuse it across your whole site. These notes cover Jinja's syntax, working with data, and keeping your templates safe.
 
 <speak>
 
@@ -10,9 +14,9 @@ Write it once, use it everywhere!
 
 </speak>
 
+</header>
 
-Jinja mixes normal HTML with data from Python, so you can define a page's structure once and reuse it across your whole site. These notes cover Jinja's syntax, working with data, and keeping your templates safe.
-
+## Explore Jinja
 
 <menu>
 

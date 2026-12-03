@@ -1,4 +1,8 @@
+<header class="topic-hero">
+
 # Flask
+
+Flask handles everything on the server side of a web app: routing URLs, generating pages, and keeping users logged in securely. These notes cover routing, security, and sessions.
 
 <speak>
 
@@ -10,9 +14,9 @@ Python, meet the web!
 
 </speak>
 
+</header>
 
-Flask handles everything on the server side of a web app: routing URLs, generating pages, and keeping users logged in securely. These notes cover routing, security, and sessions.
-
+## Explore Flask
 
 <menu>
 

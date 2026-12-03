@@ -1,4 +1,8 @@
+<header class="topic-hero">
+
 # Web Accessibility
+
+A website that only works for some people isn't finished. These notes cover the WCAG guidelines that define accessible content, and practical design choices that make a real difference.
 
 <speak>
 
@@ -10,9 +14,9 @@ Built for everyone!
 
 </speak>
 
+</header>
 
-A website that only works for some people isn't finished. These notes cover the WCAG guidelines that define accessible content, and practical design choices that make a real difference.
-
+## Explore Web Accessibility
 
 <menu>
 

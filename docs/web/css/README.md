@@ -1,4 +1,8 @@
+<header class="topic-hero">
+
 # CSS
+
+CSS separates how a page looks from what it contains, so you can restyle an entire site without touching the HTML. These notes cover core properties, interactivity, and the Flexbox and Grid layout systems.
 
 <speak>
 
@@ -10,9 +14,9 @@ Let's make it pretty!
 
 </speak>
 
+</header>
 
-CSS separates how a page looks from what it contains, so you can restyle an entire site without touching the HTML. These notes cover core properties, interactivity, and the Flexbox and Grid layout systems.
-
+## Explore CSS
 
 <menu>
 

@@ -1,4 +1,8 @@
+<header class="topic-hero">
+
 # Docker
+
+Docker packages an app and everything it needs to run into a single container, so it behaves the same on your machine, a classmate's machine, or a server. These notes cover Docker itself, and Docker Compose for running multiple containers together.
 
 <speak>
 
@@ -10,9 +14,9 @@ Ship it in a box!
 
 </speak>
 
+</header>
 
-Docker packages an app and everything it needs to run into a single container, so it behaves the same on your machine, a classmate's machine, or a server. These notes cover Docker itself, and Docker Compose for running multiple containers together.
-
+## Explore Docker
 
 <menu>
 
