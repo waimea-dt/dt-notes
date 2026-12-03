@@ -26,7 +26,7 @@ html {
     }
 
     body:has(.sidebar.show) main > .content {
-        left: calc(var(--space-m) + var(--rail-width) + var(--space-s) + var(--sidebar-width));
+        left: calc(var(--space-m) + var(--rail-width) + var(--space-m) + var(--sidebar-width));
     }
 }
 

@@ -36,7 +36,7 @@
 :root {
     --sidebar-width:     320px;
     --sidebar-toc-width: 14rem;   /* on :root: main > .content makes room for it */
-    --sidebar-scrollbar: 1rem;    /* shortcut: room for the page's scrollbar beside the headings panel (a classic scrollbar's width); measure it in JS if overlay scrollbars leave too wide a gap */
+    --sidebar-scrollbar: 0px;     /* the page's scrollbar width, beside the headings panel: measured by core/sidebar-scroll.js (0 for overlay scrollbars) */
 
     /* Phones: the open panel fits beside the rail (the drawer, core/rail.css), leaving a strip of
        dimmed page to tap to close it */
@@ -132,13 +132,13 @@
 
     /* Panel beside the rail, inset from the window edges by the shell gap (base.css) */
     inset-block: var(--space-m);
-    left: calc(var(--space-m) + var(--rail-width) + var(--space-s));
+    left: calc(var(--space-m) + var(--rail-width) + var(--space-m));
     padding: var(--space-m) var(--space-s);
     border-radius: var(--border-radius-l);
 
     /* Hidden: tucked under the rail and faded out, rather than sliding off-screen past the gap at
        the window's edge. Docsify's transition, plus opacity. */
-    translate: calc(0px - var(--rail-width) - var(--space-s));
+    translate: calc(0px - var(--rail-width) - var(--space-m));
     opacity: 0;
     transition: translate var(--duration-medium) ease, opacity var(--duration-medium) ease, visibility var(--duration-medium);
 

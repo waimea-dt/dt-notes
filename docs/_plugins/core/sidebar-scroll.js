@@ -6,6 +6,7 @@
  * scroll to that way; sidebar.css fades them out at those ends. Kept up to date as they scroll,
  * resize or change (a new page's menu, the rail's tiles arriving). One that fits gets no fades.
  * After each page loads, scrolls the menu so the current page is in sight, if it isn't.
+ * Sets --sidebar-scrollbar on :root to the page's scrollbar width, for the headings panel.
  *
  * Usage in markdown:
  *   No markdown syntax.
@@ -28,9 +29,18 @@
         }
     }
 
+    // The page's scrollbar width (0 for overlay scrollbars), so the headings panel clears it (sidebar.css)
+    function measureScrollbar() {
+        const content = document.querySelector('main > .content')
+        if (!content) return
+        document.documentElement.style.setProperty('--sidebar-scrollbar', `${content.offsetWidth - content.clientWidth}px`)
+    }
+
     window.DocsifyUtils.registerPlugin(function (hook) {
         // The rail is built on mounted (core/rail.js), so both are there by ready
         hook.ready(function () {
+            const content = document.querySelector('main > .content')
+            if (content) new ResizeObserver(measureScrollbar).observe(content)
             for (const el of document.querySelectorAll('.sidebar-nav, .rail')) {
                 const refresh = () => updateFades(el)
                 el.addEventListener('scroll', refresh, { passive: true })
@@ -41,6 +51,10 @@
             }
         })
 
-        hook.doneEach(scrollToCurrent)
+        // A new page may gain or lose the scrollbar without .content resizing
+        hook.doneEach(function () {
+            measureScrollbar()
+            scrollToCurrent()
+        })
     })
 })()
