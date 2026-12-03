@@ -157,10 +157,10 @@
     }
 
     /* Section headings: the usual h2, spaced for the ground and without the underline */
-    > h2 {
-        margin: var(--space-m) var(--space-xs) 0;
-        padding-bottom: 0;
-        border-bottom: none;
+    > h2:not(#_) {
+        margin: var(--space-xl) var(--space-xs) var(--space-s);
+        border-top: none;
+        padding: 0;
     }
 
     .menu-container {

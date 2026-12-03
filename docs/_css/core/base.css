@@ -143,8 +143,16 @@ html {
             }
 
             &:is(h2) {
-                padding-bottom: var(--space-xxs);
-                border-bottom: 1px solid var(--border-color);
+                border-bottom: none;
+
+                .markdown-section > & {
+                    padding-top: var(--space-l);
+                    border-top: 3px solid var(--topic-light);
+
+                    body[data-grey-topic] & {
+                        border-top-color: var(--theme-color-3);
+                    }
+                }
             }
 
             &:is(h1) {
