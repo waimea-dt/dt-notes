@@ -1,7 +1,7 @@
 #### Menu
 
 - <i data-lucide="circle-play"></i> Animation Basics
-    - [<i data-lucide="circle-question-mark"></i> What is the Wick Editor?](/media/animation/)
+    - [<i data-lucide="circle-question-mark"></i> What is the Wick Editor?](/media/animation/wick.md)
     - [<i data-lucide="zap"></i> Why Animate?](/media/animation/why.md)
     - [<i data-lucide="settings"></i> Getting Started](/media/animation/setup.md)
 

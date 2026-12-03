@@ -1,7 +1,7 @@
 #### Menu
 
 - <i data-lucide="box"></i> 3D Modelling Basics
-    - [<i data-lucide="circle-question-mark"></i> What is 3D Modelling?](/media/3d-model/)
+    - [<i data-lucide="circle-question-mark"></i> What is 3D Modelling?](/media/3d-model/3d-model.md)
     - [<i data-lucide="coordinate-system"></i> 3D Space & Coordinates](/media/3d-model/coordinates.md)
     - [<i data-lucide="grid-3x3"></i> Vertices, Edges, and Faces](/media/3d-model/geometry.md)
     - [<i data-lucide="box"></i> Meshes & Polygons](/media/3d-model/meshes.md)

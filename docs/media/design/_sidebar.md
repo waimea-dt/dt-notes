@@ -1,7 +1,7 @@
 #### Menu
 
 - <i data-lucide="lightbulb"></i> Design Theory
-    - [<i data-lucide="thumbs-up"></i> What is Good Design?](/media/design/)
+    - [<i data-lucide="thumbs-up"></i> What is Good Design?](/media/design/good.md)
     - [<i data-lucide="circle-question-mark"></i> What is Design Theory?](/media/design/theory.md)
     - [<i data-lucide="users"></i> Design Principles](/media/design/principles.md)
 

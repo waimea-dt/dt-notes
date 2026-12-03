@@ -2,9 +2,6 @@
 
 Graphics and images are essential elements in digital design, from websites and apps to games and multimedia projects. Understanding image formats, editing tools, and design principles helps create effective visual content.
 
-> [!TIP]
-> Use the sidebar to navigate the topics in this guide. If you're new to digital graphics, start with **Graphics Basics** and work through the sections in order.
-
 ## Why Learn About Graphics?
 
 - **Visual Communication** - images convey information quickly and effectively

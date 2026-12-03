@@ -2,9 +2,6 @@
 
 3D modelling is the process of creating three-dimensional representations of objects using specialized software. These models are used in games, films, architecture, product design, and many other fields.
 
-> [!TIP]
-> Use the sidebar to navigate the topics in this guide. If you're new to 3D modelling, start with **3D Basics** and work through the sections in order.
-
 ## Why Learn 3D Modelling?
 
 - **Visualization** - brings ideas and concepts to life in three dimensions

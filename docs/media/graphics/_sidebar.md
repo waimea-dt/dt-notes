@@ -1,7 +1,7 @@
 #### Menu
 
 - <i data-lucide="image"></i> Graphics Basics
-    - [<i data-lucide="circle-question-mark"></i> What are Digital Graphics?](/media/graphics/)
+    - [<i data-lucide="circle-question-mark"></i> What are Digital Graphics?](/media/graphics/graphics.md)
     - [<i data-lucide="grid-2x2"></i> Raster vs Vector Graphics](/media/graphics/raster-vector.md)
     - [<i data-lucide="file-image"></i> Image File Formats](/media/graphics/formats.md)
     - [<i data-lucide="minimize-2"></i> Image Resolution](/media/graphics/resolution.md)
