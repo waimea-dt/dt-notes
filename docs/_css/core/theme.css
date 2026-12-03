@@ -355,5 +355,6 @@
    declared on body, not :root, so they resolve against the page's shade */
 body {
     --topic-tint: color-mix(in srgb, var(--topic-shade) var(--topic-tint-strength), var(--color-bg));   /* a background: hero panels */
+    --topic-dark: color-mix(in oklab, var(--topic-shade), var(--topic-deepen) 25%);   /* text / icons: the same hue, darker in light, lighter in dark */
     --topic-deep: color-mix(in oklab, var(--topic-shade), var(--topic-deepen) 45%);   /* text / icons: the same hue, darker in light, lighter in dark */
 }

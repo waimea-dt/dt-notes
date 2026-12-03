@@ -420,7 +420,7 @@ body.sticky :is(.sidebar) {
        theme's bold colour in a grey or neutral topic (core/topic.js), where the shade is near-black. Italic:
        the text colour, not the page's --em-color. */
     strong {
-        color: var(--topic-deep);
+        color: var(--topic-dark);
 
         body[data-grey-topic] & {
             color: var(--strong-color);
@@ -557,12 +557,12 @@ body.sticky :is(.sidebar) {
             font-weight: 700;
 
             strong {
-                font-weight: inherit;   /* bold's own 600 would be lighter than the heading */
+                font-weight: 800;   /* bold's own 600 would be lighter than the heading */
             }
 
             :is(svg, i.ti) {
                 flex-shrink: 0;
-                color: var(--topic-deep);   /* the page's shade, darker / lighter (theme.css) */
+                color: var(--topic-dark);   /* the page's shade, darker / lighter (theme.css) */
             }
         }
     }
