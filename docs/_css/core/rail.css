@@ -56,7 +56,13 @@
         margin-bottom: 0;
     }
 
+    /* The foot: the easter eggs' trophy (easter/easter.js) over the theme toggle */
     :is(.rail-end) {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-xxs);
+        padding: var(--space-m) 0 var(--space-xxs);
         margin-top: auto;
     }
 

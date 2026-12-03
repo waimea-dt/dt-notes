@@ -599,27 +599,18 @@ body.effect-antigravity :is(.markdown-section>h1,
 
 /* ACHIEVES ---------------------------------------- */
 
+/* The trophy: a faint plain icon at the foot of the rail (core/rail.js), above the theme toggle;
+   a click opens the panel (a popover, so the rail's scrolling doesn't clip it) */
 #achievements {
-    position: absolute;
-    top: var(--space-m);
-    right: var(--space-m);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-s);
-    align-items: flex-end;
-    opacity: 0.2;
-    font-size: var(--font-size-xs);
-    transition: all 250ms;
-    z-index: 99;
-
-    /* @media screen and (max-width: 600px) {
-        display: none;
-    } */
-
     .achieve-toggle {
-        color: var(--highlight-color);
-        transition: all 250ms;
         position: relative;
+        margin-block: 0;
+        color: var(--color-mono-2);
+        transition: all 250ms;
+
+        &:hover {
+            color: var(--color-mono-5);
+        }
 
         &::after {
             content: "";
@@ -632,8 +623,8 @@ body.effect-antigravity :is(.markdown-section>h1,
                 opacity: 1;
                 content: attr(data-taps);
                 position: absolute;
-                top: 0.3rem;
-                left: -0.8rem;
+                top: 0;
+                right: 0;   /* inside the tile: the rail's overflow would clip it outside */
                 font-size: 0.6em;
                 width: 1.2em;
                 height: 1.2em;
@@ -670,6 +661,7 @@ body.effect-antigravity :is(.markdown-section>h1,
     }
 
     .secret-console {
+        display: block;
         margin-top: var(--space-s);
         position: relative;
         font-family: var(--font-family-mono);
@@ -695,9 +687,16 @@ body.effect-antigravity :is(.markdown-section>h1,
         }
     }
 
+    /* Beside the rail, from the bottom. No display here: the popover's own display: none hides it. */
     .achieve-list {
-        display: none;
+        position: fixed;
+        inset: auto auto var(--space-m) calc(var(--space-m) + var(--rail-width) + var(--space-m));
+        max-height: calc(100vh - var(--space-xl));
+        overflow-y: auto;
+        margin: 0;
         padding: var(--space-s);
+        font-size: var(--font-size-s);
+        color: var(--color-text);
         border-radius: var(--border-radius);
         background-color: var(--color-mono-0);
         box-shadow: var(--box-shadow-m);
@@ -763,19 +762,6 @@ body.effect-antigravity :is(.markdown-section>h1,
                     }
                 }
             }
-        }
-    }
-
-    &:hover {
-        opacity: 1;
-        font-size: var(--font-size-s);
-
-        .achieve-toggle {
-            transform: scale(1.1) rotate(5deg);
-        }
-
-        .achieve-list {
-            display: block;
         }
     }
 }

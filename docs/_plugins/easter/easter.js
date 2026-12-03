@@ -4,7 +4,8 @@
  * Usage:
  *   No markdown syntax. Type a secret's key code anywhere on the page, or its command
  *   in the secret console (tap the trophy 5 times quickly to open it). See SECRETS.
- *   Unlocked secrets are saved in localStorage and listed on the achievements panel.
+ *   Unlocked secrets are saved in localStorage and listed on the achievements panel: a popover
+ *   opened by the trophy at the foot of the rail (core/rail.js), above the theme toggle.
  *   Exposes window.DocsifyEasterEggs.hasEffect(name) for effect plugins (matrix.js, mouse-trail.js).
  */
 (function () {
@@ -545,8 +546,14 @@
         let tapCount = 0
         let resetTimer = null
 
-        element.addEventListener('click', () => {
+        element.addEventListener('click', (event) => {
             if (consoleIsUnlocked()) return
+
+            // Mid-sequence taps open the panel and keep it open, rather than toggling it (popovertarget)
+            if (tapCount > 0) {
+                event.preventDefault()
+                element.popoverTargetElement?.togglePopover(true)
+            }
 
             tapCount += 1
             element.dataset.taps = tapCount
@@ -592,8 +599,11 @@
     }
 
     function createAchievementToggle() {
-        const achieveToggle = document.createElement('label')
-        achieveToggle.className = 'achieve-toggle'
+        const achieveToggle = document.createElement('button')
+        achieveToggle.type = 'button'
+        achieveToggle.className = 'rail-button achieve-toggle'
+        achieveToggle.setAttribute('aria-label', 'Secrets')
+        achieveToggle.setAttribute('popovertarget', 'achieve-panel')
         achieveToggle.innerHTML = '<i data-lucide="trophy"></i>'
         listenForTaps(achieveToggle)
         return achieveToggle
@@ -651,8 +661,9 @@
     }
 
     function showAchievements() {
-        const previousAchievements = document.getElementById('achievements')
-        if (previousAchievements) previousAchievements.remove()
+        // Rebuilt after a secret or the console unlocks: reopen the panel if it was open
+        const wasOpen = Boolean(document.querySelector('#achieve-panel:popover-open'))
+        document.getElementById('achievements')?.remove()
 
         const achieveDiv = document.createElement('div')
         achieveDiv.id = 'achievements'
@@ -660,6 +671,8 @@
         const achieveToggle = createAchievementToggle()
         const achievePanel = document.createElement('div')
         achievePanel.className = 'achieve-list'
+        achievePanel.id = 'achieve-panel'
+        achievePanel.popover = 'auto'
 
         const achievements = loadAchievements()
         const numPossible = Object.values(SECRETS).filter(item => item.visible).length
@@ -676,10 +689,13 @@
 
         achieveDiv.append(achieveToggle, achievePanel)
 
-        const main = document.querySelector('.content')
-        main.append(achieveDiv)
+        // Above the theme toggle at the foot of the rail; the page, if there's no rail
+        const railEnd = document.querySelector('.rail-end')
+        if (railEnd) railEnd.prepend(achieveDiv)
+        else document.querySelector('.content').append(achieveDiv)
 
         window.DocsifyUtils.createLucideIcons()
+        if (wasOpen) achievePanel.showPopover()
     }
 
     function withoutSpaces(keys) {
@@ -761,9 +777,11 @@
         hook.mounted(function () {
             setupAudioUnlock()
             setupSecretCodeListener()
-            showAchievements()
             console.log(`Hello!\nIf you're hunting for secrets, keep going!\nPress some keys...` )
         })
+
+        // After every plugin's mounted: the rail (core/rail.js) is built on its own
+        hook.ready(showAchievements)
     }
 
     window.DocsifyUtils.registerPlugin(docsifyEasterEggs)
