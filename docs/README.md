@@ -6,7 +6,7 @@ How do you create cool things with a computer? How do you add colour to your web
 
 <speak>
 
-[![Mac](/_assets/macs/macintosh-happy.svg ':class=home-mac')](/mac.md)
+[![Mac](/_assets/macs/macintosh.svg ':class=home-mac')](/mac.md)
 
 **Hello[,](/_tests/) Human!**
 

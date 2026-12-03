@@ -6,7 +6,7 @@ Encryption is how we keep information hidden from everyone except the people who
 
 <speak>
 
-![Mac](../../_assets/macs/macintosh-surprised.svg)
+![Mac](../../_assets/macs/macintosh-wink.svg)
 
 Shh! It's a **secret**... and I won't tell!
 

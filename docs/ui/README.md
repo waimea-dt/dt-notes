@@ -6,7 +6,7 @@ A great UI feels invisible - it just works. These notes cover what makes an inte
 
 <speak>
 
-![Mac](../_assets/macs/macintosh-happy.svg)
+![Mac](../_assets/macs/macintosh.svg)
 
 Look at my screen... Things to look at and click; that's my **UI**!
 

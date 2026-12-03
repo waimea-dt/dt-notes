@@ -6,7 +6,7 @@ Good design isn't luck: it follows principles you can learn. These notes cover c
 
 <speak>
 
-![Mac](../../_assets/macs/macintosh-thinking.svg)
+![Mac](../../_assets/macs/macintosh-angry.svg)
 
 Comic Sans? **Really?**
 

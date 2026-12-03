@@ -113,7 +113,7 @@ Smoke testing (hover)
 
 <captioned>
 
-![Mac](../_assets/macs/macintosh-happy.svg)
+![Mac](../_assets/macs/macintosh.svg)
 
 Smoke!
 
@@ -124,7 +124,7 @@ Smoke!
 
 <speak>
 
-![Mac](../_assets/macs/macintosh-happy.svg)
+![Mac](../_assets/macs/macintosh.svg)
 
 Smoke
 

@@ -7,7 +7,7 @@ Python's clean, readable syntax makes it one of the best languages to learn prog
 
 <speak>
 
-![Mac](../../_assets/macs/macintosh-surprised.svg)
+![Mac](../../_assets/macs/macintosh-wink.svg)
 
 Named after **Monty Python**, not the snake!
 

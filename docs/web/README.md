@@ -6,7 +6,7 @@ Building for the web means writing code for both sides of the connection: the fr
 
 <speak>
 
-![Mac](../_assets/macs/macintosh-happy.svg)
+![Mac](../_assets/macs/macintosh.svg)
 
 Welcome to the Web! Sharing information via **websites** is so cool!
 

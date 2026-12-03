@@ -6,7 +6,7 @@ CSS separates how a page looks from what it contains, so you can restyle an enti
 
 <speak>
 
-![Mac](../../_assets/macs/macintosh-idea.svg)
+![Mac](../../_assets/macs/macintosh-cool.svg)
 
 Let's make it pretty!
 

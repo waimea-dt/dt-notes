@@ -7,9 +7,9 @@ Documentation and Notes for **Digital Technologies** at [Waimea College](https:/
 <div align="center">
 
   <a href="https://waimea-dt.github.io/dt-notes/#/">
-  
+
   ![Happy Mac](docs/_assets/macs/macintosh.svg)
-  
+
   Click me to read the notes!
 
   </a>

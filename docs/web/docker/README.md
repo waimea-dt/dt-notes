@@ -6,7 +6,7 @@ Docker packages an app and everything it needs to run into a single container, s
 
 <speak>
 
-![Mac](../../_assets/macs/macintosh-idea.svg)
+![Mac](../../_assets/macs/macintosh-thumb.svg)
 
 Ship it in a box!
 

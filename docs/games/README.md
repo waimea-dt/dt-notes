@@ -6,7 +6,7 @@ Making a game means bringing together code, art, sound and design - and then pla
 
 <speak>
 
-![Mac](../_assets/macs/macintosh-happy.svg)
+![Mac](../_assets/macs/macintosh-cool.svg)
 
 Ready, Player One?
 

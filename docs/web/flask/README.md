@@ -6,7 +6,7 @@ Flask handles everything on the server side of a web app: routing URLs, generati
 
 <speak>
 
-![Mac](../../_assets/macs/macintosh-idea.svg)
+![Mac](../../_assets/macs/macintosh.svg)
 
 Python, meet the web!
 

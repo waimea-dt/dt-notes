@@ -6,7 +6,7 @@ HTMX lets you fetch data and update part of a page straight from HTML attributes
 
 <speak>
 
-![Mac](../../_assets/macs/macintosh-idea.svg)
+![Mac](../../_assets/macs/macintosh-wink.svg)
 
 No JavaScript required!
 

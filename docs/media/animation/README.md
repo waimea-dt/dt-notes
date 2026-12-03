@@ -6,7 +6,7 @@ Animation brings drawings to life, one frame at a time. These notes use the Wick
 
 <speak>
 
-![Mac](../../_assets/macs/macintosh-happy.svg)
+![Mac](../../_assets/macs/macintosh.svg)
 
 **12** drawings a second?
 

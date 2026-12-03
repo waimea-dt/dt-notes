@@ -6,7 +6,7 @@ A website that only works for some people isn't finished. These notes cover the 
 
 <speak>
 
-![Mac](../../_assets/macs/macintosh-idea.svg)
+![Mac](../../_assets/macs/macintosh-love.svg)
 
 Built for everyone!
 

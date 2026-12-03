@@ -33,7 +33,7 @@ What a screen reader announces for a page, with a semantic-structure checklist.
         <a href="#assignments">View Assignment List</a>
     </nav>
 
-    <img src="_assets/macs/macintosh-happy.svg" alt="Smiling computer">
+    <img src="_assets/macs/macintosh.svg" alt="Smiling computer">
 </main>
 ```
 
@@ -70,7 +70,7 @@ What a screen reader announces for a page, with a semantic-structure checklist.
         <a href="#assignments">Click Here</a> for assignments
     </nav>
 
-    <img src="_assets/macs/macintosh-happy.svg">
+    <img src="_assets/macs/macintosh.svg">
 </div>
 ```
 
@@ -108,7 +108,7 @@ What a screen reader announces for a page, with a semantic-structure checklist.
         <a href="#assignments">Click Here</a>
     </nav>
 
-    <img src="_assets/macs/macintosh-happy.svg">
+    <img src="_assets/macs/macintosh.svg">
 </div>
 ```
 
@@ -145,7 +145,7 @@ What a screen reader announces for a page, with a semantic-structure checklist.
         <a href="#assignments">Click Here</a>
     </nav>
 
-    <img src="_assets/macs/macintosh-happy.svg">
+    <img src="_assets/macs/macintosh.svg">
 </div>
 ```
 

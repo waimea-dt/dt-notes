@@ -6,7 +6,7 @@ Digital media is anything we create to be seen on a screen: images, graphics, 3D
 
 <speak>
 
-![Mac](../_assets/macs/macintosh-surprised.svg)
+![Mac](../_assets/macs/macintosh-love.svg)
 
 Ooh, shiny! I love **creating** things!
 

@@ -6,7 +6,7 @@ Programming is the skill of writing precise, step-by-step instructions that a co
 
 <speak>
 
-![Mac](../_assets/macs/macintosh.svg)
+![Mac](../_assets/macs/macintosh-shocked.svg)
 
 I don't have a clue what to do unless you give me some **instructions**!
 

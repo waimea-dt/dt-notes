@@ -6,7 +6,7 @@ A collection of useful snippets, templates, and patterns for web development. Th
 
 <speak>
 
-![Mac](../../_assets/macs/macintosh-idea.svg)
+![Mac](../../_assets/macs/macintosh-wink.svg)
 
 Copy, paste, customise!
 

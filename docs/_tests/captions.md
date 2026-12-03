@@ -2,7 +2,7 @@
 
 <captioned>
 
-![Mac](../_assets/macs/macintosh-happy.svg)
+![Mac](../_assets/macs/macintosh.svg)
 
 Hello, human!
 

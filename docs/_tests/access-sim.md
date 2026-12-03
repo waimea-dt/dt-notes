@@ -26,7 +26,7 @@ How a page might look or feel with low vision, colour blindness or a motor impai
         <a href="#assignments">View Assignment List</a>
     </section>
 
-    <img src="_assets/macs/macintosh-happy.svg" alt="Smiling computer">
+    <img src="_assets/macs/macintosh.svg" alt="Smiling computer">
 </main>
 ```
 
@@ -168,4 +168,4 @@ How a page might look or feel with low vision, colour blindness or a motor impai
 ```
 
 </access-sim>
-
+

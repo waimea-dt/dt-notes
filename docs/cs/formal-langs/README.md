@@ -6,7 +6,7 @@ Programming languages, regular expressions, and even simple validation rules all
 
 <speak>
 
-![Mac](../../_assets/macs/macintosh-thinking.svg)
+![Mac](../../_assets/macs/macintosh-shocked.svg)
 
 I just can't seem to follow what you're telling me...!
 

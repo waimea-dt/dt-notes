@@ -6,7 +6,7 @@ Some computing problems can be solved quickly, no matter how large they get. Oth
 
 <speak>
 
-![Mac](../../_assets/macs/macintosh-sad.svg)
+![Mac](../../_assets/macs/macintosh-dizzy.svg)
 
 Arrgh! My brain hurts! Some problems are too hard for me.
 
