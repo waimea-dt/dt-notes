@@ -66,11 +66,12 @@ Docsify's own features wherever they fit; new code only for the rail.
 3. ~~Panel styles~~ (done): group headings, ink pill, the menu's name as the header (`--topic-name`, was `--topic-section`), headings panel from 1600px.
 4. ~~Rail~~ (done): `core/rail.js` + `core/rail.css`, `_tests/rail.md`. It builds the panel header (topic name + hide button) too, and opens / closes the panel by clicking Docsify's own toggle button (hidden on wider screens). Sub-topic landing pages (complexity, encryption, formal-langs, kotlin, python, scratch) got heroes tinted in their shade. The theme toggle moved into the rail; the sidebar's branding is gone (the mascot is the home link). `fetchSidebarLinks` (utils) returns a sidebar's links in their `---` groups; `fetchSidebarMenu` is its first group.
 5. ~~Phone drawer~~ (done): menu button, tap-to-close, link behaviour, one sheet, the rail fitting / fading. Tested headless at phone sizes only - check on a real phone.
-6. **Next:** screenshot pass of CS and Programming (both themes, desktop + phone), then the other topics, one at a time, each as CS / Programming:
-    - split the topic's `_sidebar.md` into sub-topic sidebars where it has sub-folders (the split script idea: each section's nested lines become its folder's `_sidebar.md`), topic sidebar = list of sub-topics
-    - sub-topic landing pages get a hero (`<header class="topic-hero">`: h1, intro, `<speak>` Mac) + "## Explore ..." over the `<menu>` cards
-    - ~~Web Dev~~ (done): its sidebars were already split; Front-End / Back-End are only group headings in its menu (no folders), so the back link needed no change. `parseSidebarLinks` now reads links under group headings too (it only read top-level ones, so Web's sub-topics got no tiles, shades, panel name or breadcrumb crumb), and `findSubtopic` counts only folder links. Sub-topic landing pages got heroes; the Cookbook got cards.
-    - Game Dev and Data Representation are stubs; Courses have their own sidebars (check they still read well in the drill-down)
+6. ~~Other topics~~ (done), each as CS / Programming: a sub-topic folder has its own `_sidebar.md`; its landing page has a hero (`<header class="topic-hero">`: h1, intro, `<speak>` Mac) + "## Explore ..." over `<menu>` cards, one per menu group. Where the landing page was itself a content page, the content moved to its own page (as `python/python.md`).
+    - Web Dev: its sidebars were already split; Front-End / Back-End are only group headings in its menu (no folders), so the back link needed no change. `parseSidebarLinks` now reads links under group headings too (it only read top-level ones, so Web's sub-topics got no tiles, shades, panel name or breadcrumb crumb), and `findSubtopic` counts only folder links.
+    - Media: heroes + cards; content moved to `design/good.md`, `graphics/graphics.md`, `3d-model/3d-model.md`, `animation/wick.md`.
+    - Databases: SQL split out to `db/sql/_sidebar.md` (content to `db/sql/sql.md`), listed as a sub-topic in the topic menu.
+    - UI Design and The Design Process have no sub-folders; Game Dev and Data Representation are stubs; Courses read fine in the drill-down. Headless screenshots of each (both themes, desktop + phone) were clean.
+    - Sub-topic names in the panel header and breadcrumb come from the menu label, taglines included ("HTML for Content"), as plain text: the header is CSS `content`, so no italic there.
 
 ## Next
 
