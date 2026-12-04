@@ -25,10 +25,42 @@ Redesign of the site on the `fresh-theme` branch. Read this before carrying on. 
 - **Code editors / runners:** the CodeMirror owns its border (1px `--code-border-color`, `--theme-color` when focused; top corners rounded). Each runner only adds what it needs below it: the toolbar / Run button and output panel draw the right, bottom and left borders (`border-top: none`), and the last one shown takes the rounded bottom corners. Containers around them (the page's `pre`, `.codapi-runner`, PRIMM's code box) draw no border or background of their own - a container's background shows past the parts' rounded corners. Output panels clip their content (`overflow: hidden`) for the same reason. Kotlin: the playground's bundled CodeMirror sets an inline `clip-path` and fades its disabled Run button - both overridden in `kotlin-runner.css`.
 - **Panels:** the shell's panels (rail, sidebar, page, headings) have a hairline edge, `--box-shadow-panel` (a 1px spread shadow in `--shadow-color` at 10%: invisible on the dark ground). Heroes and menu cards sit on the ground without it. (Trialled against a faint drop shadow and nav-on-the-ground: the three trial pages stay in `_tests` (General) for comparison.)
 - **Widgets:** flat - `--plugin-wrapper-bg` a step darker than the page with a hairline border. The trace table's code panel uses `--code-border-color`, like the other code blocks. Shadows only for hover, tooltips and pop-ups (`--shadow` at 12%). `--border-radius` is 1rem.
-- **Callouts:** tinted box in the type's colour, icon on a tile; note blue, tip green.
+- **Callouts:** tinted box in the type's colour, icon on a tile. GitHub's full alert set (`[!CAUTION]` added) plus our question, example, attention, danger. Colours move to the palette's status hues (see Colour system).
+- **Nested radii:** inside a rounded box `--border-radius` steps down a size (`--border-radius-nested`, then xs for a box in a box) - one list of boxes in `plugin-parts.css`; a widget whose inner corners are too round gets its outer box added there. `--plugin-wrapper-radius` is gone. CLAUDE.md allows deliberate, commented token redefinitions like this.
+- **Rail:** a show-menu button (`»`) under search while the panel is hidden on a page with a menu (the partner of the panel's hide button); search's tooltip names its `/` shortcut.
+- **Progress bars** (animation, slides): no track, inset by the radius, rounded ends.
 - **Course menus:** no `---` before the Teaching Slides group (it split the menu into two lists, each closed with Docsify's group rule: three lines). Its group heading separates it; the teaching pages now get a "Teaching Slides" crumb.
 - **Easter eggs:** the trophy is a faint plain icon at the foot of the rail, above the theme toggle (intentionally hard to spot). A click opens the achievements panel - a native `popover` beside the rail (top layer, so the rail's scroll doesn't clip it); click outside / Esc / the trophy closes it; quick taps keep it open for the 5-tap console unlock. Built on `ready`: `easter.js` mounts before `rail.js` builds the rail.
 - **Theme mode:** `persistTheme` also saves light / dark as `theme-mode` (`getThemeMode()`, utils); novelty themes leave it alone. Turning a novelty theme off - its secret again, or the rail's toggle, which then acts as an exit - returns to that mode.
+
+## Colour system (planned - next)
+
+Trialled on `_tests/palette.md` (proposed tokens on the page as `--pt-*`, live contrast ratios, both themes). Steve's verdict: "a great palette". The plan:
+
+- **Roles, not hues, carry the meaning.** Hue reuse is unavoidable; form and place tell them apart:
+    - **Topic** (navigation): solid, the loudest colours, only in the frame - rail, panel header, heroes, h2 rule, breadcrumb. Content never uses `--topic-*`.
+    - **Palette** (content parts): tints and edges, never solid tiles, only inside the page. Plugins take slots in order, never pick by name.
+    - **Status** (callouts, buttons, good / warning / error): hues picked from the same set by meaning; a tint + icon-tile form that's theirs alone.
+    - **Highlight:** its own tokens - a highlighter pen in light (yellow fill, amber edge), a bright yellow edge in dark.
+    - **Neutrals:** named by job, with a trace of the brand blue.
+- **One hue set** (OKLCH angles): the topic hues - orange 34, amber 78, lime 120, green 160, aqua 200, sky 242, violet 298, pink 350 - plus brand blue 264 and magenta 324 in the two widest gaps.
+- **Palette slots** (busiest first: little status meaning, ~100° apart, neighbours ≥96° apart): 1 aqua, 2 violet, 3 orange, 4 green, 5 magenta, 6 amber, 7 sky (late: near the link blue), 8 pink, 9 lime (late: olive fills in light; the brand accent), 10 blue (the brand / headings).
+- **Roles per hue** (same lightness and chroma for every hue, per theme; values from the trial page):
+    - `fill` - small chips, badges, icon tiles; text in a per-theme fill ink (white in light, dark in dark). Light L 0.55 C 0.17, dark L 0.72 C 0.15. Light-theme nudge: aqua -0.04, green -0.03 (cool hues look lighter; white text then passes 4.5).
+    - `tint` - a part's background: the fill mixed into the page bg, 12% light / 20% dark.
+    - `soft` - headers, hover: 24% light / 34% dark.
+    - `edge` - borders, lines, arrows: light L 0.60 C 0.16, dark L 0.68 C 0.14 (3:1 on the page).
+    - `ink` - text and icons on the page: light L 0.46 C 0.14, dark L 0.84 C 0.11 (4.5:1).
+    - The brand blue gets the same roles (replacing most of `--theme-color-0…8`).
+- **Status hues:** note blue, tip green, important violet (as GitHub), warning amber, attention pink, danger / caution orange, question aqua, example lime. Callouts: tile = fill, icon = fill ink, title = ink, box = tint.
+- **Neutrals** (by job): ground, page, widget, sunken, line, border, muted text, text - OKLCH chroma ~0.005-0.015 at hue 260. Values on the trial page.
+- **Naming** (proposed, to confirm): per hue `--hue-<name>` (the angle), slot tokens `--palette-<n>-fill / -tint / -soft / -edge / -ink` and `--palette-fill-ink`, status `--status-<type>-*` (or the callout vars pointing at slots by name), `--highlight-fill / -edge`, neutrals `--surface-ground / -page / -widget / -sunken`, `--line`, `--border`, `--text-muted`, `--text`. Plain OKLCH with `calc()` for the nudge - no relative colour syntax needed.
+- **Steps:**
+    1. Add the tokens to `theme.css` beside the old ones (the trial page then reads them instead of its `--pt-*`).
+    2. Move plugins over a family at a time: structures, hierarchies, requests first (the main palette users), then callouts, highlight users (tables, code lines), buttons' state colours.
+    3. The widget shading review on the neutral tokens (the "Check the flat widgets" item below).
+    4. Phase 9: delete `--palette-color-N(-dark)`, `--secondary-color-*`, the old numbered steps and `--highlight-color` / `--mark-bg` once unused.
+- **Accessibility:** equal lightness means red-green colour blindness can't separate orange / green / aqua by colour alone - labels or icons carry meaning in diagrams.
 
 ## Done (phases)
 
@@ -83,6 +115,7 @@ Docsify's own features wherever they fit; new code only for the rail.
 
 ## Next
 
+- **Colour system** (above): tokens into `theme.css`, then the plugins family by family.
 - **Check the flat widgets** (`node` puppeteer screenshots of `_tests/_smoke`, both themes): commit 6c4e78e removed resting shadows and darkened the widget tint. Plugins that draw their own box (slides, animation, flash cards, cpu-sim, `sim-block`, quizzes, cards) may now need a hairline border too - not yet checked.
 - Dark theme pass of the whole smoke page after the radius / flat changes - including the code runners (borders only checked in light).
 - Code runners not yet checked after the border rework: PRIMM with a Kotlin or JS runner, and the other code-block plugins (web-playground, python-test, rolling-code).
