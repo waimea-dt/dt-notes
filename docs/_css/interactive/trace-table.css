@@ -59,10 +59,10 @@
         background-image: linear-gradient(
             to right,
             var(--trace-bg-code) 2.8rem,
-            var(--plugin-wrapper-border) 2.8rem,
+            var(--code-border-color) 2.8rem,
             var(--trace-bg-code) calc(2.8rem + 1px)
         );
-        border: 1px solid var(--plugin-wrapper-border);
+        border: 1px solid var(--code-border-color);
         border-radius: var(--border-radius);
         overflow: auto;
         font-family: var(--font-family-mono);
