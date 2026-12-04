@@ -1,10 +1,10 @@
 /** Plugin Parts (core/utils.js: DocsifyUtils.pluginHeader)
  * Shared building blocks for plugin widgets: wrapper, header, title, subtitle, panel title and stats
  *
- * Scope:    .markdown-section .plugin-wrapper, .plugin-header, .plugin-header-row, .plugin-title,
+ * Scope:    :where(the boxes with nested radii), .markdown-section .plugin-wrapper, .plugin-header, .plugin-header-row, .plugin-title,
  *           .plugin-subtitle, .plugin-panel-title, .plugin-stats, .plugin-stat (+ -label, -value,
  *           -status)
- * Features: Wrapper box (a tinted panel with a hairline border), header with title and subtitle (and optional controls on the right),
+ * Features: Nested radii (a smaller --border-radius inside a rounded box), Wrapper box (a tinted panel with a hairline border), header with title and subtitle (and optional controls on the right),
  *           small uppercase panel titles, stat panels (label, value, optional status line)
  * Gotchas:  Use the shared class next to the plugin's own, e.g. class="plugin-header knapsack-header":
  *           the plugin's rule keeps only what differs. Shared rules are .markdown-section .plugin-x
@@ -13,11 +13,35 @@
  *           Colours come from the --plugin-* tokens in theme.css.
  */
 
+/* Nested radii: inside a rounded box, --border-radius steps down a size (--border-radius-nested),
+   so everything in it that uses the token gets corners that sit inside the box's curve. Set on
+   the box's children, so the box keeps its own radius; a box inside a box steps down again.
+   Add a plugin's outer box to the list to opt it in; a part that wants another size sets its own. */
+:where(
+    .plugin-wrapper,
+    .animation,
+    .docsify-slide-deck,
+    .cards-container .card,
+    .callout,
+    .flash-cards,
+    .quiz,
+    .sim-block,
+    .cpu-simulator,
+    .python-test-container
+) {
+    --border-radius-inside: var(--border-radius-nested);   /* taken here: the size this box's contents get */
+
+    > * {
+        --border-radius: var(--border-radius-inside);   /* redefined on purpose: nested radii */
+        --border-radius-nested: var(--border-radius-xs);   /* a box in here steps down again */
+    }
+}
+
 .markdown-section {
     .plugin-wrapper {
         background: var(--plugin-wrapper-bg);
         border: 1px solid var(--plugin-wrapper-border);
-        border-radius: var(--plugin-wrapper-radius);
+        border-radius: var(--border-radius);
         overflow: hidden;
     }
 

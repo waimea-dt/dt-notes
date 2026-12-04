@@ -107,7 +107,7 @@ Use this page to quickly check shared design tokens and global component styles.
 
 ## Plugin Mockup
 
-<div style="margin-block:var(--space-m); padding:var(--space-m); background:var(--plugin-wrapper-bg); border:1px solid var(--plugin-wrapper-border); border-radius:var(--plugin-wrapper-radius);">
+<div style="margin-block:var(--space-m); padding:var(--space-m); background:var(--plugin-wrapper-bg); border:1px solid var(--plugin-wrapper-border); border-radius:var(--border-radius);">
     <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-m); margin-bottom:var(--space-m); padding:var(--space-xs) var(--space-m); background:var(--plugin-header-bg); border:1px solid var(--plugin-header-border); border-radius:var(--border-radius-xs);">
         <div>
             <div style="font-weight:600; color:var(--plugin-header-title);">Plugin Header Title</div>

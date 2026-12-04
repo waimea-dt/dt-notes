@@ -101,7 +101,7 @@
         min-height: 100px;
         padding: var(--space-xs);
         border: 1px solid var(--primm-prediction-border);
-        border-radius: var(--plugin-wrapper-radius);
+        border-radius: var(--border-radius);
         background-color: var(--primm-prediction-bg);
         color: var(--primm-text);
         font-family: var(--font-family-mono);
@@ -147,7 +147,7 @@
             padding: var(--space-xs);
             background-color: var(--primm-code-bg);
             border: 1px solid var(--primm-code-border);
-            border-radius: var(--plugin-wrapper-radius);
+            border-radius: var(--border-radius);
             font-family: var(--font-family-mono);
             font-size: var(--font-size-m);
             line-height: 1.5;

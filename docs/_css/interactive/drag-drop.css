@@ -25,7 +25,6 @@
     --drag-drop-list-gap: var(--space-xxs);
     --drag-drop-list-padding: var(--space-s);
     --drag-drop-border-size: 1px;
-    --drag-drop-border-radius: var(--border-radius);
 
     display: block;
     margin: var(--margin-block) 0;
@@ -132,17 +131,20 @@
                 color: var(--drag-drop-text);
                 background-color: var(--drag-drop-bg-item);
                 border: var(--drag-drop-border-size) solid var(--plugin-wrapper-border);
-                border-radius: var(--drag-drop-border-radius);
+                border-radius: var(--drag-drop-border-radius, var(--border-radius));   /* 0 in the code layout */
                 padding: var(--drag-drop-list-padding);
 
-                &:first-child {
-                    border-top-left-radius: var(--border-radius);
-                    border-top-right-radius: var(--border-radius);
-                }
+                /* Code: the joined-up items' outer corners follow their rounded box */
+                .drag-drop-code & {
+                    &:first-child {
+                        border-top-left-radius: var(--border-radius);
+                        border-top-right-radius: var(--border-radius);
+                    }
 
-                &:last-child {
-                    border-bottom-left-radius: var(--border-radius);
-                    border-bottom-right-radius: var(--border-radius);
+                    &:last-child {
+                        border-bottom-left-radius: var(--border-radius);
+                        border-bottom-right-radius: var(--border-radius);
+                    }
                 }
 
                 /* data-code-only is set by drag-drop.js on items that are only code */

@@ -19,7 +19,8 @@
  *                    and its colour)
  *           Size     --font-size-xxs/xs/s/m/l/xl/xxl (Docsify names + xxs),
  *                    --space-xxxs/xxs/xs/s/m/l/xl/xxl/xxxl
- *           Shape    --border-radius-xs/s, --border-radius, --border-radius-l, --box-shadow-s/m/l,
+ *           Shape    --border-radius-xs/s, --border-radius (smaller inside a rounded box:
+ *                    --border-radius-nested, plugin-parts.css), --border-radius-l, --box-shadow-s/m/l,
  *                    --text-shadow (all from --shadow: --shadow-color at 12%), --box-shadow-panel
  *                    (the shell panels' hairline, at 10%)
  *           Plugins  --plugin-wrapper-*, --plugin-panel-*, --plugin-header-*, --butt-*
@@ -247,12 +248,12 @@
     --border-radius-s:            0.4rem;
     --border-radius:              1rem;
     --border-radius-l:            1.25rem;   /* panels: sidebar, page */
+    --border-radius-nested:       var(--border-radius-s);   /* --border-radius inside a rounded box (plugin-parts.css: nested radii) */
     --margin-block:               1.75rem;
 
     /* Plugin primitives */
     --plugin-wrapper-bg:          var(--color-mono-2);   /* a step darker than the page panel, with a hairline border: no shadow */
     --plugin-wrapper-border:      var(--color-mono-3);
-    --plugin-wrapper-radius:      var(--border-radius);
 
     --plugin-panel-bg:            var(--color-mono-0);
     --plugin-panel-border:        var(--color-mono-3);
