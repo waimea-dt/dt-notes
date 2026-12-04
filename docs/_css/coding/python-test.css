@@ -225,17 +225,15 @@
             flex: 1;
             display: flex;
             align-items: stretch;
-            padding: 0 var(--space-s);
-            background-color: var(--code-bg-color);
-            border-radius: var(--border-radius-s);
-            border: 1px solid var(--plugin-panel-border);
 
+            /* The editor draws its own border and background (codemirror.css); nothing below it, so all corners round */
             .CodeMirror {
                 width: 100%;
                 min-height: 100%;
                 font-family: var(--code-font-family);
                 font-size: var(--code-font-size);
-                background-color: transparent;
+                border-radius: var(--border-radius);
+                padding-left: var(--space-xs);   /* no line numbers here to hold the code off the edge */
             }
         }
     }
