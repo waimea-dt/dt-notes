@@ -10,7 +10,7 @@
 
     --wp-panel-label:       var(--color-mono-7);
     --wp-panel-label-bg:    var(--theme-color-2);
-    --wp-panel-gutter-bg:   var(--color-mono-0);
+    --wp-panel-gutter-bg:   var(--code-border-color);   /* the resize bars: dark enough to spot */
 
     --wp-border-color:      var(--border-color);
 
@@ -41,8 +41,6 @@
 
     /* Horizontal gutter between editors and preview (wide screens only) */
     > .wp-gutter-horizontal {
-        border-left: 1px solid var(--wp-border-color);
-        border-right: 1px solid var(--wp-border-color);
         cursor: col-resize;
     }
 
@@ -62,8 +60,6 @@
 
         /* Vertical gutter between editor panes (HTML/CSS/JS) */
         > .wp-gutter-vertical {
-            border-top: 1px solid var(--wp-border-color);
-            border-bottom: 1px solid var(--wp-border-color);
             cursor: row-resize;
         }
 
@@ -134,8 +130,11 @@
                 }
             }
 
-            &:last-of-type .wp-editor-code .CodeMirror {
-                border-bottom-left-radius: var(--border-radius);
+            /* Side by side, the last editor takes the box's bottom-left corner (stacked, the preview is below it) */
+            @container (min-width: 900px) {
+                &:last-of-type .wp-editor-code .CodeMirror {
+                    border-bottom-left-radius: var(--border-radius);
+                }
             }
         }
     }

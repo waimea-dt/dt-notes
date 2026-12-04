@@ -388,7 +388,7 @@
                 direction: 'vertical',
                 sizes: defaultSizes,
                 minSize: 28,
-                gutterSize: 10,
+                gutterSize: 4,
                 gutterAlign: 'center',
                 gutter: () => createGutter('vertical'),
                 onDragEnd: () => {
@@ -437,7 +437,7 @@
                     direction: 'horizontal',
                     sizes: [editorPercent, previewPercent],
                     minSize: 120,
-                    gutterSize: 10,
+                    gutterSize: 6,
                     gutterAlign: 'center',
                     gutter: () => createGutter('horizontal'),
                     onDragEnd: refreshAll,
