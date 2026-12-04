@@ -211,7 +211,7 @@
         transition: all 250ms;
 
         &:hover {
-            fill: red;
+            fill: var(--brand-accent-2);
         }
     }
 
