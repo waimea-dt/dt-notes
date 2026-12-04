@@ -2,6 +2,8 @@
  * Styling for images with captions
  *
  * Scope:    .markdown-section figure
+ * Features: Rounded corners on photos; none on SVGs, or on an image with .plain
+ *           (`![Alt](x.png ':class=plain')`, for a transparent PNG / WEBP)
  */
 
 .markdown-section figure {
@@ -15,7 +17,11 @@
         margin: 0 auto;
         max-width: 100%;
         height: auto;
-        border-radius: var(--border-radius);
+
+        /* Photos only: SVGs are diagrams, and .plain opts out a transparent PNG / WEBP */
+        &:not([src$=".svg"], .plain) {
+            border-radius: var(--border-radius);
+        }
     }
 
     figcaption {
