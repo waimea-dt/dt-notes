@@ -102,6 +102,19 @@ html.slides-receiver {
         }
     }
 
+    /* Progress bar: no grey track, just the fill with rounded ends, clear of the rounded corners
+       (reveal.js's is full width) */
+    .progress {
+        left: var(--border-radius);
+        right: var(--border-radius);
+        width: auto;
+        background: none;
+
+        span {
+            border-radius: 100vh;
+        }
+    }
+
     /* Headings */
 
     .slides > section {
