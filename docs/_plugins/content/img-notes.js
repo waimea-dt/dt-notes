@@ -299,7 +299,11 @@
                 this.setActiveNote(index)
             }
 
-            const deactivate = () => {
+            // Moving between a hotspot and the note (which can overlap it) keeps the note open:
+            // closing it there brought the hotspot back under the mouse, so it flickered (#19)
+            const deactivate = (event) => {
+                const to = event.relatedTarget
+                if (to && this.stage.contains(to) && to.closest('.img-notes-tooltip, .img-notes-hotspot')) return
                 this.clearActiveNote()
             }
 
@@ -312,6 +316,7 @@
                 })
             })
 
+            this.tooltip.addEventListener('mouseleave', deactivate)
             this.stage.addEventListener('mouseleave', deactivate)
             // Self-removes once the page changes and this stage is no longer in the DOM
             const onResize = () => {
