@@ -37,6 +37,7 @@ html {
     padding: var(--space-xl);
     border-radius: var(--border-radius-l);
     background: var(--color-bg);
+    box-shadow: var(--box-shadow-panel);
     isolation: isolate;   /* plugins layer with negative z-index (logic gate wires): keep them above this panel's background */
     container-type: inline-size;
 

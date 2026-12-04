@@ -12,6 +12,7 @@ Trial: the rail, the topic menu and "On this page" sit on the ground colour, so 
             --color-bg: var(--color-ground);              /* panel background and the menu's scroll fades */
             --color-mono-1: var(--test-panel-white);      /* hover and the search box: white on the ground */
             background: var(--color-ground);
+            box-shadow: none;   /* the live panel shadow (theme.css) */
         }
     }
 </style>

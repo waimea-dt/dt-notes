@@ -4,7 +4,7 @@ Trial: a very light hairline round the shell's panels (rail, sidebar, page, head
 
 <style>
     :root {
-        --test-panel-border: color-mix(in srgb, var(--color-text) 10%, transparent);
+        --test-panel-border: color-mix(in srgb, var(--shadow-color) 10%, transparent);
     }
 
     .rail, .sidebar, .markdown-section, .app-sub-sidebar {

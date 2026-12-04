@@ -20,7 +20,8 @@
  *           Size     --font-size-xxs/xs/s/m/l/xl/xxl (Docsify names + xxs),
  *                    --space-xxxs/xxs/xs/s/m/l/xl/xxl/xxxl
  *           Shape    --border-radius-xs/s, --border-radius, --border-radius-l, --box-shadow-s/m/l,
- *                    --text-shadow (all from --shadow: --shadow-color at 12%)
+ *                    --text-shadow (all from --shadow: --shadow-color at 12%), --box-shadow-panel
+ *                    (the shell panels' hairline, at 10%)
  *           Plugins  --plugin-wrapper-*, --plugin-panel-*, --plugin-header-*, --butt-*
  * Gotchas:  Single source of truth: plugins use these tokens directly - no plugin-prefixed
  *           copies (e.g. --x-gap-small) and no local redefinitions.
@@ -323,6 +324,9 @@
     --box-shadow-m:               0 0.3rem 0.8rem var(--shadow);
     --box-shadow-l:               0 0.5rem 1.2rem var(--shadow);
     --text-shadow:                0 1px 2px var(--shadow);   /* legibility of text on coloured fills */
+    /* A hairline round the shell's panels (rail, sidebar, page, headings), drawn as a spread shadow so the layout
+       doesn't move. In --shadow-color, so it disappears on the dark theme's ground. */
+    --box-shadow-panel:           0 0 0 1px color-mix(in srgb, var(--shadow-color) 10%, transparent);
 
     /* Elements */
     --button-bg:                  var(--theme-color-3);

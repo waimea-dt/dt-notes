@@ -135,6 +135,7 @@
     left: calc(var(--space-m) + var(--rail-width) + var(--space-m));
     padding: var(--space-m) var(--space-s);
     border-radius: var(--border-radius-l);
+    box-shadow: var(--box-shadow-panel);
 
     /* Hidden: tucked under the rail and faded out, rather than sliding off-screen past the gap at
        the window's edge. Docsify's transition, plus opacity. */
@@ -621,6 +622,7 @@ body.sticky :is(.sidebar) {
         border: 0;
         border-radius: var(--border-radius-l);
         background: var(--color-bg);
+        box-shadow: var(--box-shadow-panel);
 
         &::before {
             content: "On this page";
