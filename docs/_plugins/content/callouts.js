@@ -18,6 +18,7 @@
         WARNING: 'triangle-alert',
         ATTENTION: 'bell-ring',
         DANGER: 'skull',
+        CAUTION: 'octagon-alert',
     }
 
     const LABELS = {
@@ -29,6 +30,7 @@
         WARNING: 'Warning',
         ATTENTION: 'Attention',
         DANGER: 'Danger',
+        CAUTION: 'Caution',
     }
 
     const TYPES = Object.keys(ICONS)

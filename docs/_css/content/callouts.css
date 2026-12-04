@@ -4,7 +4,7 @@
  * Scope:    .markdown-section .callout
  * Features: Type variants, a tinted box in the type's colour with its icon on a tile
  * Vars:     --callout-note-color, --callout-tip-color, --callout-question-color,
- *           --callout-example-color, … (9 in all)
+ *           --callout-example-color, … (10 in all)
  */
 
 .markdown-section .callout {
@@ -16,6 +16,7 @@
     --callout-warning-color:          var(--color-warning);
     --callout-attention-color:        var(--color-attention);
     --callout-danger-color:           var(--color-attention);
+    --callout-caution-color:          var(--color-attention);   /* GitHub's alert set */
 
     /* Remove default Docsify styling */
     border: none;
@@ -33,6 +34,7 @@
     &.warning   { --callout-color: var(--callout-warning-color); }
     &.attention { --callout-color: var(--callout-attention-color); }
     &.danger    { --callout-color: var(--callout-danger-color); }
+    &.caution   { --callout-color: var(--callout-caution-color); }
 
     --callout-color: currentColor;
 

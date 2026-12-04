@@ -18,6 +18,9 @@
 > [!DANGER]
 > This is a danger callout for critical warnings.
 
+> [!CAUTION]
+> This is a caution callout for risks, as in GitHub's alerts.
+
 > [!QUESTION]
 > This is a question callout for queries and FAQs.
 
