@@ -11,7 +11,7 @@
  * its topic's menu) - a link to the menu's landing page - with a link back to the topic for a
  * sub-topic's menu. Every tile goes to its topic's
  * home page and opens the panel; the header's hide button (or Docsify's \ shortcut) hides it, through
- * Docsify's own toggle. Search, and Docsify's search shortcuts (/, Ctrl+K), open the panel and
+ * Docsify's own toggle; while it's hidden, a show button under search brings it back. Search, and Docsify's search shortcuts (/, Ctrl+K), open the panel and
  * focus its search box. On phones the rail and panel are Docsify's drawer: picking a page closes
  * it, moving to another menu keeps it open. On wide screens the
  * panel closes when you arrive on the home page, or a root page the root menu doesn't list (mac.md),
@@ -91,7 +91,8 @@
         rail.setAttribute('aria-label', 'Topics')
         rail.innerHTML = `
             <a class="rail-home" href="#/" aria-label="Home" title="Home"><img src="_assets/macs/macintosh.svg" alt=""></a>
-            <button type="button" class="rail-button rail-search" aria-label="Search" title="Search"><i data-lucide="search"></i></button>
+            <button type="button" class="rail-button rail-search" aria-label="Search" title="Search (/)"><i data-lucide="search"></i></button>
+            <button type="button" class="rail-button rail-show" aria-label="Show menu" title="Show menu (\\)"><i data-lucide="chevrons-right"></i></button>
             <div class="rail-topics"></div>
             <div class="rail-links"></div>
             <div class="rail-end"></div>`
@@ -102,6 +103,8 @@
             } else if (event.target.closest('.rail-search')) {
                 setPanel(true)
                 focusSearch()
+            } else if (event.target.closest('.rail-show')) {
+                setPanel(true)
             }
         })
 
@@ -217,6 +220,7 @@
             // Only on the way into or out of a page with no menu, so a panel hidden by hand stays hidden
             if (wideScreen.matches && noMenu !== hadNoMenu) setPanel(!noMenu)
             hadNoMenu = noMenu
+            document.querySelector('.rail')?.toggleAttribute('data-no-menu', noMenu)   // no menu to show: no show button (rail.css)
             wrapMenuLabels()
             markCurrent(vm.route.path)
             updateBackLink()
