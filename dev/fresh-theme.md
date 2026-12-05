@@ -12,13 +12,13 @@ Redesign of the site on the `fresh-theme` branch. Read this before carrying on. 
 - **Shell:** rail, sidebar and page are rounded panels on a grey ground (`--color-ground`). The page's headings ("On this page") get their own panel on the right at 1600px and wider; narrower, they stay under the current page in the sidebar.
     - **Gaps:** `--space-m` everywhere - at the window's edges and between every pair of panels (rail, sidebar, page, headings). Once the page reaches its max width it centres, the extra split evenly either side.
     - **Scrollbar:** `--sidebar-scrollbar` is the page's real scrollbar width (0 for overlay scrollbars), measured by `core/sidebar-scroll.js`, so the headings panel clears it exactly (a guessed 1rem made it touch the page).
-- **Brand:** `--brand-color` #2d5ddc (home hero, h1), `--brand-accent` lime (hero only).
-- **Headings:** text colour; h1 brand blue; a page's h2 has a 3px rule above it in `--topic-light` (the page's shade at 60%; `--theme-color-3` in grey / neutral topics), no underline; the home page's h2s have no rule. **Bold:** `--theme-color-5` (dark theme blue).
+- **Theme colour** ("theme", not "brand"): blue #2d5ddc (home hero, h1), with a lime accent (hero only). Today `--brand-color` / `--brand-accent`; `--blue` / `--lime-bright` in the colour system.
+- **Headings:** text colour; h1 theme blue; a page's h2 has a 3px rule above it in `--topic-light` (the page's shade at 60%; `--theme-color-3` in grey / neutral topics), no underline; the home page's h2s have no rule. **Bold:** `--theme-color-5` (dark theme blue).
 - **Topic colours by position:** the root `_sidebar.md` Menu items (before its `---`) take `--topic-1…9` in order - DT Courses (grey), CS (orange), Programming (lime), Game Dev (aqua), Web Dev (violet), UI Design (amber), Databases (sky), Digital Media (pink), Design Process (green). Items after the `---` are neutral. Sub-topics shift the hue from 0° (the topic colour) to +24° in the order of the topic's own menu; a grey topic's (DT Courses, most senior course first) get lighter instead, in OKLab. No hand-kept lists: reorder a sidebar and the colours follow (`core/topic.js`).
 - **Page topic variables** (theme.css, a `body { }` block - they're built from the page's `--topic-shade`, which `topic.js` sets on `<body>`, so they can't live on `:root`): `--topic-tint` (the shade as a background: 40% in light, 25% in dark, `--topic-tint-strength`) and `--topic-deep` (the same hue darker in light, lighter in dark: mixed 45% in **OKLab** towards `--topic-deepen`, black / white - mixing in OKLCh towards the text colour shifted the hue, e.g. green to olive). Hero backgrounds and titles and the sidebar's group icons use them.
 - **Sidebar:** see phase 8 - a topic rail plus a panel that drills down by folder.
 - **Breadcrumb** (`core/breadcrumb.js`) built from the route and the parent sidebars - the manual "Home ↓ Topic ↓" chains are gone from every `_sidebar.md`. Hidden on a landing page with a hero (its one crumb repeats the panel's back link).
-- **Home:** "My class" chips (top on desktop; after the hero on the DT Courses grey on phones), brand hero, topic cards in their colours, "More to Explore" neutral cards, a quiet footer on the ground (Digital Technologies @ Waimea College and the GitHub repo on the left, "Built with" credits with links on the right; stacked on phones).
+- **Home:** "My class" chips (top on desktop; after the hero on the DT Courses grey on phones), theme blue hero, topic cards in their colours, "More to Explore" neutral cards, a quiet footer on the ground (Digital Technologies @ Waimea College and the GitHub repo on the left, "Built with" credits with links on the right; stacked on phones).
 - **Topic and sub-topic landing pages:** a hero (title, intro, Mac) tinted in the page's shade, then "Explore ..." and the cards, on the ground (no page panel). Every topic and sub-topic done (phase 8 step 6).
 - **Icons:** Lucide, plus Tabler's webfont (`ti ti-*`) for brand icons - outline, like Lucide.
 - **Code:** light palette in the light theme (background `--theme-color-1`), dark in the dark theme. Borders in `--code-border-color` (`--code-color-border`: `--theme-color-3` light, `--border-color` dark).
@@ -33,7 +33,7 @@ Redesign of the site on the `fresh-theme` branch. Read this before carrying on. 
 - **Easter eggs:** the trophy is a faint plain icon at the foot of the rail, above the theme toggle (intentionally hard to spot). A click opens the achievements panel - a native `popover` beside the rail (top layer, so the rail's scroll doesn't clip it); click outside / Esc / the trophy closes it; quick taps keep it open for the 5-tap console unlock. Built on `ready`: `easter.js` mounts before `rail.js` builds the rail.
 - **Theme mode:** `persistTheme` also saves light / dark as `theme-mode` (`getThemeMode()`, utils); novelty themes leave it alone. Turning a novelty theme off - its secret again, or the rail's toggle, which then acts as an exit - returns to that mode.
 
-## Colour system (planned - next)
+## Colour system (agreed - next)
 
 Trialled on `_tests/palette.md` (proposed tokens on the page as `--pt-*`, live contrast ratios, both themes). Steve's verdict: "a great palette". The plan:
 
@@ -42,24 +42,36 @@ Trialled on `_tests/palette.md` (proposed tokens on the page as `--pt-*`, live c
     - **Palette** (content parts): tints and edges, never solid tiles, only inside the page. Plugins take slots in order, never pick by name.
     - **Status** (callouts, buttons, good / warning / error): hues picked from the same set by meaning; a tint + icon-tile form that's theirs alone.
     - **Highlight:** its own tokens - a highlighter pen in light (yellow fill, amber edge), a bright yellow edge in dark.
-    - **Neutrals:** named by job, with a trace of the brand blue.
-- **One hue set** (OKLCH angles): the topic hues - orange 34, amber 78, lime 120, green 160, aqua 200, sky 242, violet 298, pink 350 - plus brand blue 264 and magenta 324 in the two widest gaps.
-- **Palette slots** (busiest first: little status meaning, ~100° apart, neighbours ≥96° apart): 1 aqua, 2 violet, 3 orange, 4 green, 5 magenta, 6 amber, 7 sky (late: near the link blue), 8 pink, 9 lime (late: olive fills in light; the brand accent), 10 blue (the brand / headings).
+    - **Neutrals:** named by job, with a trace of the theme blue.
+- **One hue set** (OKLCH angles): the topic hues - orange 34, amber 78, lime 120, green 160, aqua 200, sky 242, violet 298, pink 350 - plus the theme blue 264 and magenta 324 in the two widest gaps.
+- **Palette slots** (busiest first: little status meaning, ~100° apart, neighbours ≥96° apart): 1 aqua, 2 violet, 3 orange, 4 green, 5 magenta, 6 amber, 7 sky (late: near the link blue), 8 pink, 9 lime (late: olive fills in light; the hero's accent), 10 blue (the theme blue).
 - **Roles per hue** (same lightness and chroma for every hue, per theme; values from the trial page):
     - `fill` - small chips, badges, icon tiles; text in a per-theme fill ink (white in light, dark in dark). Light L 0.55 C 0.17, dark L 0.72 C 0.15. Light-theme nudge: aqua -0.04, green -0.03 (cool hues look lighter; white text then passes 4.5).
     - `tint` - a part's background: the fill mixed into the page bg, 12% light / 20% dark.
     - `soft` - headers, hover: 24% light / 34% dark.
     - `edge` - borders, lines, arrows: light L 0.60 C 0.16, dark L 0.68 C 0.14 (3:1 on the page).
     - `ink` - text and icons on the page: light L 0.46 C 0.14, dark L 0.84 C 0.11 (4.5:1).
-    - The brand blue gets the same roles (replacing most of `--theme-color-0…8`).
+    - The theme blue gets the same roles (replacing most of `--theme-color-0…8`).
 - **Status hues:** note blue, tip green, important violet (as GitHub), warning amber, attention pink, danger / caution orange, question aqua, example lime. Callouts: tile = fill, icon = fill ink, title = ink, box = tint.
 - **Neutrals** (by job): ground, page, widget, sunken, line, border, muted text, text - OKLCH chroma ~0.005-0.015 at hue 260. Values on the trial page.
-- **Naming** (proposed, to confirm): per hue `--hue-<name>` (the angle), slot tokens `--palette-<n>-fill / -tint / -soft / -edge / -ink` and `--palette-fill-ink`, status `--status-<type>-*` (or the callout vars pointing at slots by name), `--highlight-fill / -edge`, neutrals `--surface-ground / -page / -widget / -sunken`, `--line`, `--border`, `--text-muted`, `--text`. Plain OKLCH with `calc()` for the nudge - no relative colour syntax needed.
+- **Naming** (agreed; demo with every token and a contrast check: `_tests/colour-tokens.md`). Three tiers - colours defined first, uses set from them, components read the uses (the usual design-token pattern: Material, Primer, Atlassian):
+    - **Tier 1, colours** (theme.css only - nothing else reads them):
+        - Frame colours, as now in both themes: `--orange --amber --lime --green --aqua --sky --violet --pink` (the topic colours), `--blue` (#2d5ddc, the theme blue), `--lime-bright` (the hero's accent), `--black` / `--white` (text on them).
+        - Palette roles per hue: `--<hue>-fill / -tint / -soft / -edge / -ink` for all ten hues (magenta and blue included), from the per-theme settings `--fill-l / -c`, `--edge-l / -c`, `--ink-l / -c`, `--tint`, `--soft` and the hue's angle. Tints / softs mix the fill into the page grey **in OKLab** (OKLCh drags the hue towards the grey's angle: lime came out pink).
+        - Greys `--grey-0…7`, furthest from the text to the text (the approved neutrals, per theme); `--yellow-fill / -edge` for the highlight.
+    - **Tier 2, uses** (theme.css; plugins read only these): `--<bg|text|border>-<meaning>[-soft|-fill]`, the suffixes being tier 1's role words - `--bg-x` = tint, `--bg-x-soft` = soft, `--bg-x-fill` = fill, `--border-x` = edge, `--text-x` = ink.
+        - Meanings: status (`note tip important warning attention danger question example good error`), `palette-1…10` (slot order above), `theme`, `highlight`.
+        - Neutral jobs: `--bg-ground / -page / -widget / -sunken` (the one per-theme mapping: dark's ground and sunken sit below the page), `--border-line` (dividers, hairlines), `--border` (inputs), `--text`, `--text-muted`, `--text-on-fill` (white in light, the page grey in dark).
+        - Frame: `--bg-theme-fill` (hero) + `--text-on-theme` (white), `--text-title` (h1, the theme blue), `--text-accent` (hero lime); `--bg-topic-fill` (rail tiles, cards) + `--text-on-topic` (black), `--bg-topic` (hero tint), `--border-topic` (h2 rule), `--text-topic` (hero titles, group icons) - today's `--topic-shade / -tint / -light / -deep` formulas, renamed, still on `body`. `topic.js` keeps giving out `--topic-1…9`, now set from tier 1 (`--topic-2: var(--orange)`; `--topic-1`, the courses' grey, as now).
+        - "theme", not "brand": not a business site. `--brand-*` is renamed.
+    - **Tier 3, components:** a component's own variables in its own CSS (Docsify's pattern, `--<component>[-<part>]-<property>`), set from tier 2 per variant; its rules read only those. E.g. `.callout.note { --callout-bg: var(--bg-note); --callout-icon-bg: var(--bg-note-fill); --callout-title-color: var(--text-note); }`. Button hover: `color-mix(in oklab, var(--butt-action-color), var(--text) 15%)` once in buttons.css - darker in light, lighter in dark (the dark theme-blue Reset's white text drops to 4.3 - accepted).
+    - **Docsify's names become outputs**, set once from tier 2 (`--color-bg: var(--bg-page)`, `--color-text: var(--text)`, `--theme-color: var(--text-theme)`, `--border-color: var(--border-line)`, `--mark-bg: var(--bg-highlight)`); our CSS stops reading them, `--color-mono-*` and `--theme-color-N` included. Size tokens (`--font-size-*`, `--border-radius`, `--space-*`) stay as they are.
+    - Why a new scheme: Docsify's colour names mix two word orders (`--color-bg` / `--border-color`) and two differently numbered scales (`--color-mono-1…9`, `--theme-color-1…8`), and ours added more (`-back-color` vs `-bg`, `--butt-` vs `--button-`, "ink" meaning text *on* a fill).
 - **Steps:**
-    1. Add the tokens to `theme.css` beside the old ones (the trial page then reads them instead of its `--pt-*`).
+    1. Add tiers 1 and 2 to `theme.css` beside the old ones (`_tests/colour-tokens.md` then reads them instead of its own copies). Keep every test page (palette.md, the panel trials ...) until Steve says otherwise.
     2. Move plugins over a family at a time: structures, hierarchies, requests first (the main palette users), then callouts, highlight users (tables, code lines), buttons' state colours.
     3. The widget shading review on the neutral tokens (the "Check the flat widgets" item below).
-    4. Phase 9: delete `--palette-color-N(-dark)`, `--secondary-color-*`, the old numbered steps and `--highlight-color` / `--mark-bg` once unused.
+    4. Point Docsify's names at tier 2, then phase 9: delete `--palette-color-N(-dark)`, `--secondary-color-*`, `--color-good / important / warning / attention`, `--brand-*`, the old topic tone names and `--highlight-color` once unused.
 - **Accessibility:** equal lightness means red-green colour blindness can't separate orange / green / aqua by colour alone - labels or icons carry meaning in diagrams.
 
 ## Done (phases)
