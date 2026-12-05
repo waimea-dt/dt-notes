@@ -22,8 +22,9 @@
     --sub-cipher-input-border-hover: var(--color-mono-5);
     --sub-cipher-input-border-focus: var(--theme-color);
 
-    --sub-cipher-highlight-color: var(--highlight-color);
-    --sub-cipher-highlight-bg: color-mix(in srgb, var(--highlight-color), var(--color-mono-min) 90%);
+    --sub-cipher-highlight-color: var(--border-highlight);
+    --sub-cipher-highlight-text: var(--text-highlight);
+    --sub-cipher-highlight-bg: var(--bg-highlight);
 
     --sub-cipher-grid-a-color: var(--color-warning);
     --sub-cipher-grid-plain-color: var(--sub-cipher-accent);
@@ -64,7 +65,7 @@
                 margin: 0;
 
                 .sub-cipher-title-decrypt {
-                    color: var(--sub-cipher-highlight-color);
+                    color: var(--sub-cipher-highlight-text);
                 }
             }
         }
@@ -335,7 +336,7 @@
 
                                 &.sub-cipher-grid-keystream-char-active {
                                     background: var(--sub-cipher-highlight-bg);
-                                    color: var(--sub-cipher-highlight-color);
+                                    color: var(--sub-cipher-highlight-text);
                                     font-weight: 700;
                                     /* transform: scale(1.15); */
                                     box-shadow: 0 0 0 2px var(--sub-cipher-highlight-color);

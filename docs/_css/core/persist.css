@@ -38,7 +38,7 @@
 
     /* Custom widgets mark the elements holding the student's saved answer with data-persist-answer */
     .persist-edited [data-persist-answer]:not([hidden]) {
-        outline: 1px solid var(--highlight-color);
+        outline: 1px solid var(--border-highlight);
     }
 
     /* Edited code editors: highlight outline, plus a "Reset code" button top-right */
@@ -67,7 +67,7 @@
         }
 
         &.persist-edited {
-            outline: 1px solid var(--highlight-color);
+            outline: 1px solid var(--border-highlight);
             outline-offset: -1px;
 
             .persist-reset-code {

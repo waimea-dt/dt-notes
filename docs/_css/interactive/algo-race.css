@@ -25,7 +25,7 @@
     /* Cell state colors */
     --ar-value-color:       var(--color-mono-4);
     --ar-target-color:      var(--palette-color-9);
-    --ar-inspecting-color:  var(--highlight-color);
+    --ar-inspecting-color:  var(--border-highlight);
     --ar-found-color:       var(--palette-color-1);
     --ar-checked-color:     var(--palette-color-4);
     --ar-rejected-color:    var(--color-mono-2);

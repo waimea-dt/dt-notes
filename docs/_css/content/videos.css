@@ -27,7 +27,7 @@
     --video-thumb-text-hover-color: var(--color-text);
     --video-thumb-border-color:     var(--color-mono-3);
     --video-thumb-hover-color:      var(--theme-color);
-    --video-thumb-current-color:    var(--highlight-color);
+    --video-thumb-current-color:    var(--border-highlight);
 
     container-type: inline-size;
     display: flex;

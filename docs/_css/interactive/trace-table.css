@@ -19,8 +19,8 @@
     --trace-value-color: var(--color-text);
     --trace-empty: var(--color-mono-4);
 
-    --trace-line-active: var(--highlight-color);
-    --trace-line-active-bg: color-mix(in srgb, var(--highlight-color) 10%, transparent);
+    --trace-line-active: var(--border-highlight);
+    --trace-line-active-bg: var(--bg-highlight);
     --trace-row-active-bg: color-mix(in srgb, var(--theme-color) 15%, transparent);
 
 
@@ -212,7 +212,7 @@
                 &.trace-table-cell-changed,
                 &.trace-table-output-active {
                     font-weight: 700;
-                    box-shadow: inset 0 0 0 2px var(--highlight-color);
+                    box-shadow: inset 0 0 0 2px var(--trace-line-active);
                 }
 
                 &.trace-table-line-number {

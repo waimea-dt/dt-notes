@@ -38,7 +38,7 @@
 .markdown-section .sim-block {
     /* Design tokens - all sims share these; override per-sim */
     --sim-header-color:     var(--theme-color-6);
-    --sim-highlight-color:  var(--highlight-color);
+    --sim-highlight-color:  var(--border-highlight);
 
     /* Update animations */
     --sim-flash-duration:   1000ms;
@@ -154,7 +154,7 @@
         &.executed { opacity: 0.7; }
 
         &.current {
-            background-color: color-mix(in srgb, var(--sim-highlight-color), transparent 90%);
+            background-color: var(--bg-highlight);
             border-left-color: var(--sim-highlight-color);
             opacity: 1;
             font-weight: 500;
@@ -465,12 +465,12 @@
 
 @keyframes sim-value-flash {
     0%   { background-color: transparent; }
-    30%  { background-color: var(--sim-highlight-color, var(--highlight-color)); }
+    30%  { background-color: var(--sim-highlight-color); }
     100% { background-color: transparent; }
 }
 
 @keyframes sim-object-flash {
     0%   { border-color: var(--sim-heap-color); box-shadow: none; }
-    30%  { border-color: var(--highlight-color); box-shadow: 0 0 0 2px var(--highlight-color); }
+    30%  { border-color: var(--border-highlight); box-shadow: 0 0 0 2px var(--border-highlight); }
     100% { border-color: var(--sim-heap-color); box-shadow: none; }
 }

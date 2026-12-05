@@ -17,7 +17,7 @@
     --file-tree-file-color-low:     var(--theme-color-3);
     --file-tree-line-color:         var(--color-mono-4);
 
-    --file-tree-focus-color:        var(--highlight-color);
+    --file-tree-focus-color:        var(--border-highlight);
     --file-tree-focus-width:        3px;
 
     --file-tree-comment-color:      var(--color-mono-5);

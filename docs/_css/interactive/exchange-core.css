@@ -35,7 +35,7 @@
     --exchange-accent-party1:       var(--theme-color);
     --exchange-accent-party2:       var(--secondary-color);
     --exchange-accent-shared:       var(--color-good);
-    --exchange-accent-secret:       var(--highlight-color);
+    --exchange-accent-secret:       var(--border-highlight);
     --exchange-accent-public:       var(--palette-color-6);
 
     --exchange-step-bg:             var(--color-mono-1);
@@ -438,7 +438,7 @@
 
         &.exchange-secret-badge {
             background: color-mix(in srgb, var(--exchange-accent-secret), var(--plugin-wrapper-bg) 90%);
-            color: var(--exchange-accent-secret);
+            color: var(--text-highlight);
             border: 1px solid var(--exchange-accent-secret);
 
             &::before {
@@ -528,7 +528,7 @@
             }
 
             &.exchange-status-warning {
-                color: var(--highlight-color, var(--color-attention));
+                color: var(--text-highlight);
             }
         }
 

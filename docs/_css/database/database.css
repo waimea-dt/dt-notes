@@ -29,7 +29,7 @@
     --schema-table-border-color3:       var(--palette-color-3);
     --schema-table-border-color4:       var(--palette-color-4);
 
-    --schema-highlight-color:           var(--highlight-color);
+    --schema-highlight-color:           var(--border-highlight);
 
     --schema-table-color--dark:         color-mix(in srgb, var(--schema-table-color),  var(--color-mono-min) 70%);
     --schema-table-color1--dark:        color-mix(in srgb, var(--schema-table-color1), var(--color-mono-min) 70%);
@@ -242,8 +242,8 @@ table.db-schema {
 
 
 table.db-data {
-    --db-highlight-color: var(--highlight-color);
-    --db-highlight-cell-color: color-mix(in srgb, var(--highlight-color), transparent 90%);
+    --db-highlight-color: var(--border-highlight);
+    --db-highlight-cell-color: var(--bg-highlight);
     --db-focus-width: 3px;
 
     td {

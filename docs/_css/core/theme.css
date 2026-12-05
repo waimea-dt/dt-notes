@@ -209,6 +209,7 @@
     --bg-page:      var(--grey-0);
     --bg-widget:    var(--grey-1);
     --text-on-fill: var(--grey-0);
+    --text-highlight: var(--amber-ink);   /* the yellow edge is too light for text on white */
 }
 
 :root {
@@ -380,7 +381,7 @@
     --text-accent:   var(--lime-bright);   /* the hero's accent */
 
     /* Highlight, and text on the topic colours */
-    --bg-highlight:  var(--yellow-fill);  --border-highlight: var(--yellow-edge);
+    --bg-highlight:  var(--yellow-fill);  --border-highlight: var(--yellow-edge);  --text-highlight: var(--yellow-edge);
     --text-on-topic: var(--black);
 
     /* Links */

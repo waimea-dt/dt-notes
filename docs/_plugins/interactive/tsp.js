@@ -1323,7 +1323,7 @@
                     if (nnResult && diff) {
                         const absDiff = Math.abs(nnResult.totalDistance - result.bestDistance)
                         const pct = ((nnResult.totalDistance / result.bestDistance - 1) * 100).toFixed(1)
-                        let diffHtml = `NN was <span style="color: var(--highlight-color)">${absDiff.toFixed(1)}</span> longer (+${pct}%)`
+                        let diffHtml = `NN was <span style="color: var(--text-highlight)">${absDiff.toFixed(1)}</span> longer (+${pct}%)`
 
                         if (absDiff < 0.01) {
                             // Perfect match - show both messages!
@@ -1524,7 +1524,7 @@
                     if (twoOptResult && diff) {
                         const absDiff = Math.abs(twoOptResult.distance - result.bestDistance)
                         const pct = ((twoOptResult.distance / result.bestDistance - 1) * 100).toFixed(1)
-                        let diffHtml = `2-Opt was <span style="color: var(--highlight-color)">${absDiff.toFixed(1)}</span> longer (+${pct}%)`
+                        let diffHtml = `2-Opt was <span style="color: var(--text-highlight)">${absDiff.toFixed(1)}</span> longer (+${pct}%)`
 
                         if (absDiff < 0.01) {
                             // Perfect match - show both messages!

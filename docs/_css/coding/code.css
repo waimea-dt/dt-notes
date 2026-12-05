@@ -25,7 +25,7 @@
     --code-warning-color:        var(--color-important);
     --code-error-color:          var(--color-attention);
 
-    --code-high-mark:            var(--highlight-color);
+    --code-high-mark:            var(--border-highlight);
 
     --code-control-color:        var(--code-color-muted);
     --code-control-color--high:  var(--code-color-normal);

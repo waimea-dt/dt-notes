@@ -18,10 +18,10 @@
 
     --tsp-canvas-route-exploring: var(--color-mono-4);
     --tsp-canvas-route-best: var(--theme-color);
-    --tsp-canvas-route-searching: var(--highlight-color);
-    --tsp-canvas-route-building: var(--highlight-color);
+    --tsp-canvas-route-searching: var(--border-highlight);
+    --tsp-canvas-route-building: var(--border-highlight);
     --tsp-canvas-route-comparison-nn: var(--palette-color-4);
-    --tsp-canvas-2opt-testing: var(--highlight-color);
+    --tsp-canvas-2opt-testing: var(--border-highlight);
     --tsp-canvas-2opt-swapping: var(--color-attention);
     --tsp-canvas-city: var(--color-text);
     --tsp-canvas-city-label: var(--color-bg);
@@ -283,7 +283,7 @@
             }
 
             .tsp-history-city {
-                color: color-mix(in srgb, var(--highlight-color), var(--color-text) 30%);
+                color: var(--text-highlight);
                 font-weight: 500;
             }
 
@@ -371,7 +371,7 @@
         .tsp-comparison-optimal {
             font-size: var(--font-size-s);
             font-weight: 700;
-            color: var(--highlight-color);
+            color: var(--text-highlight);
             margin-top: var(--space-xxs);
         }
     }

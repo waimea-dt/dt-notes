@@ -50,8 +50,8 @@
     --table-hover-row-color:        var(--theme-color-2);
     --table-hover-cell-color:       var(--theme-color-3);
 
-    --table-highlight-color:        var(--highlight-color);
-    --table-highlight-cell-color:   color-mix(in srgb, var(--highlight-color), transparent 90%);
+    --table-highlight-color:        var(--border-highlight);
+    --table-highlight-cell-color:   var(--bg-highlight);
 
     --table-cell-inline-padding:    min(1rem, 3vw);
 

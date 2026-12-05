@@ -295,7 +295,7 @@
 
     /* Active digit during animation */
     .calc-stack-active {
-        box-shadow: inset 0 0 1px 2px var(--highlight-color);
+        box-shadow: inset 0 0 1px 2px var(--border-highlight);
         animation: calcPulseActive 0.8s ease-in-out infinite;
         transform: scale(1.1);
     }
@@ -310,7 +310,7 @@
 
     /* Make 1-bits pop with highlight color when active - needs higher specificity */
     .calc-stack-digit.calc-stack-bit-one {
-        color: var(--highlight-color) !important;   /* needed: the page changes without it (checked) */
+        color: var(--text-highlight) !important;   /* needed: the page changes without it (checked) */
         font-weight: 600;
     }
 
@@ -321,7 +321,7 @@
     }
 
     .calc-stack-carry-bit.calc-stack-active {
-        color: var(--highlight-color);
+        color: var(--text-highlight);
         font-weight: 600;
         opacity: 1;
         transform: scale(1.2);
@@ -559,11 +559,11 @@
 @keyframes calcPulseActive {
     0%,
     100% {
-        box-shadow: inset 0 0 1px 2px var(--highlight-color);
+        box-shadow: inset 0 0 1px 2px var(--border-highlight);
     }
 
     50% {
-        box-shadow: inset 0 0 2px 3px var(--highlight-color);
+        box-shadow: inset 0 0 2px 3px var(--border-highlight);
     }
 }
 

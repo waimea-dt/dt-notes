@@ -35,7 +35,7 @@
     --mod-clock-bg:         var(--theme-color-0);
     --mod-clock-border:     var(--theme-color-4);
     --mod-clock-marker:     var(--theme-color-5);
-    --mod-clock-high:       var(--highlight-color);
+    --mod-clock-high:       var(--border-highlight);
 
 
 
@@ -195,7 +195,7 @@
             font-size: var(--font-size-l);
 
             &.high {
-                color: var(--highlight-color);
+                color: var(--text-highlight);
             }
         }
     }

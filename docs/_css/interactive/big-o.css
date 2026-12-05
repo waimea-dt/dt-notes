@@ -23,7 +23,7 @@
     --bigo-font-mono:        var(--font-family-mono);
 
     --bigo-color-tractable:         color-mix(in srgb, var(--color-good),      transparent 90%);
-    --bigo-color-near-intractable:  color-mix(in srgb, var(--highlight-color), transparent 80%);
+    --bigo-color-near-intractable:  color-mix(in srgb, var(--border-highlight), transparent 80%);
     --bigo-color-intractable:       color-mix(in srgb, var(--color-attention), transparent 70%);
 
     /* Component micro-geometry */

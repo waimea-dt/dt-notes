@@ -12,8 +12,8 @@
     --recommendations-item-bg: var(--plugin-panel-bg);
     --recommendations-border: var(--plugin-panel-border);
     --recommendations-border-hover: var(--theme-color-4);
-    --recommendations-border-high: color-mix(in srgb, var(--highlight-color) 50%, var(--plugin-panel-border));
-    --recommendations-border-high-hover: var(--highlight-color);
+    --recommendations-border-high: color-mix(in srgb, var(--border-highlight) 50%, var(--plugin-panel-border));
+    --recommendations-border-high-hover: var(--border-highlight);
     --recommendations-muted: var(--color-mono-6);
 
     --recommendations-icon-size: 1em;
@@ -204,7 +204,7 @@
                 position: absolute;
                 left: -0.4em;
                 top: -0.5em;
-                color: var(--highlight-color);
+                color: var(--border-highlight);
                 font-size: var(--font-size-xxl);
                 line-height: 1;
                 z-index: 1;

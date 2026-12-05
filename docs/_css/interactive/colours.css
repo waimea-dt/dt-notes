@@ -338,7 +338,7 @@
                 &.cp-shade-highlighted {
                     transform: translateY(-4px) scale(1.1);
                     box-shadow: var(--box-shadow-l);
-                    border-color: var(--highlight-color);
+                    border-color: var(--border-highlight);
                     border-width: 3px;
                     z-index: 20;
 
@@ -433,7 +433,7 @@
                 cursor: help;
 
                 &:hover {
-                    outline: 2px solid var(--highlight-color);
+                    outline: 2px solid var(--border-highlight);
                     outline-offset: -2px;
                 }
             }

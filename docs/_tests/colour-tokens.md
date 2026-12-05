@@ -300,9 +300,9 @@ Every part below reads tier 2 only (or tier 3, set from it). The small line unde
 | <span class="ct-hl-target">Bob</span> | 34 | Paris |
 | Carol | 42 | Berlin |
 
-Inline: <span class="ct-mark">a highlighted phrase</span> in a sentence.
+Inline: <span class="ct-mark">a highlighted phrase</span> in a sentence. The <span style="color: var(--text-highlight); font-weight: 600">answer is 42</span>.
 
-<small class="ct-reads">--bg-highlight, --border-highlight</small>
+<small class="ct-reads">--bg-highlight, --border-highlight, --text-highlight (amber ink in light: the yellow edge is too light for text)</small>
 </div>
 
 </div>
@@ -382,7 +382,7 @@ Inline: <span class="ct-mark">a highlighted phrase</span> in a sentence.
             cell(bg, 'bg') + cell(soft, 'bg') + cell(fill, 'fill', fill === '--bg-theme-fill' ? 'var(--text-on-theme)' : undefined) + cell(border, 'border') + cell(text, 'text')
         }</tr>`).join('')
         const topic = `<tr style="--topic-shade: var(--topic-2)"><td><b>topic</b></td>${cell('--bg-topic', 'bg')}<td></td>${cell('--bg-topic-fill', 'fill', 'var(--text-on-topic)')}${cell('--border-topic', 'border')}${cell('--text-topic', 'text')}</tr>`
-        const highlight = `<tr><td><b>highlight</b></td>${cell('--bg-highlight', 'bg')}<td></td><td></td>${cell('--border-highlight', 'border')}<td></td></tr>`
+        const highlight = `<tr><td><b>highlight</b></td>${cell('--bg-highlight', 'bg')}<td></td><td></td>${cell('--border-highlight', 'border')}${cell('--text-highlight', 'text')}</tr>`
         document.getElementById('ct-meanings').innerHTML = `<table><thead><tr><th>Meaning</th><th>bg (tint)</th><th>bg …-soft</th><th>bg …-fill</th><th>border (edge)</th><th>text (ink)</th></tr></thead><tbody>${rows}${topic}${highlight}</tbody></table>`
     }
 

@@ -26,9 +26,10 @@
     --logic-in-lo-color:        var(--color-mono-5);
     --logic-in-hi-color:        var(--theme-color);
     --logic-out-lo-color:       var(--color-mono-5);
-    --logic-out-hi-color:       var(--highlight-color);
+    --logic-out-hi-color:       var(--border-highlight);
+    --logic-out-hi-text:        var(--text-highlight);
     --logic-in-hi-back-color:   color-mix(in srgb, var(--logic-in-hi-color)  10%, transparent);
-    --logic-out-hi-back-color:  color-mix(in srgb, var(--logic-out-hi-color) 10%, transparent);
+    --logic-out-hi-back-color:  var(--bg-highlight);
 }
 
 .logic-scroll {
@@ -316,7 +317,7 @@
     }
 
     .logic-op {
-        color: var(--logic-out-hi-color);
+        color: var(--logic-out-hi-text);
         font-size: 0.9em;
     }
 
@@ -338,7 +339,7 @@
         }
 
         &.true {
-            color: var(--logic-out-hi-color);
+            color: var(--logic-out-hi-text);
             background-color: var(--logic-out-hi-back-color);
             font-weight: bold;
         }
