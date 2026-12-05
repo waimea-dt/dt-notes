@@ -14,36 +14,6 @@ The approved palette ([Palette](/_tests/palette.md)) as implemented: the naming,
         --text-topic:    color-mix(in oklab, var(--topic-shade), var(--topic-deepen) 45%);
     }
 
-    /* ── Tier 3: components ──────────────────────────────────────────────────────
-       A component's own variables (Docsify's pattern: --<component>[-<part>]-<property>),
-       set from tier 2 per variant. The rules below read only these. */
-    .markdown-section .ct .callout {
-        &.note      { --callout-bg: var(--bg-note);      --callout-icon-bg: var(--bg-note-fill);      --callout-title-text: var(--text-note); }
-        &.tip       { --callout-bg: var(--bg-tip);       --callout-icon-bg: var(--bg-tip-fill);       --callout-title-text: var(--text-tip); }
-        &.important { --callout-bg: var(--bg-important); --callout-icon-bg: var(--bg-important-fill); --callout-title-text: var(--text-important); }
-        &.warning   { --callout-bg: var(--bg-warning);   --callout-icon-bg: var(--bg-warning-fill);   --callout-title-text: var(--text-warning); }
-        &.danger    { --callout-bg: var(--bg-danger);    --callout-icon-bg: var(--bg-danger-fill);    --callout-title-text: var(--text-danger); }
-        &.question  { --callout-bg: var(--bg-question);  --callout-icon-bg: var(--bg-question-fill);  --callout-title-text: var(--text-question); }
-
-        background-color: var(--callout-bg);
-        color: var(--text);
-
-        .callout-title { color: var(--callout-title-text); }
-        .callout-title .icon { background: var(--callout-icon-bg); color: var(--text-on-fill); }
-    }
-
-    .markdown-section .ct .ct-buttons {
-        button:not(:disabled) { color: var(--text-on-fill); }   /* the demo only: a base rule beats buttons.css's :where() colour */
-
-        /* Hover: one small step towards the text colour for every button (darker in light, lighter in dark) */
-        button { --butt-action-color-hover: color-mix(in oklab, var(--butt-action-color), var(--text) 15%); }
-
-        .btn-go    { --butt-action-color: var(--bg-good-fill); }
-        .btn-stop  { --butt-action-color: var(--bg-error-fill); }
-        .btn-reset { --butt-action-color: var(--bg-theme-fill); }
-        .btn-reset:not(:disabled) { color: var(--text-on-theme); }
-    }
-
     /* ── The demos (they read tier 2 only) ── */
     .ct {
         table { width: 100%; }
@@ -63,6 +33,7 @@ The approved palette ([Palette](/_tests/palette.md)) as implemented: the naming,
 
         .ct-reads { display: block; margin-top: var(--space-xs); font-size: var(--font-size-xxs); color: var(--text-muted); }
         .ct-demo { margin-block: var(--space-l); }
+        .ct-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s); }
 
         /* Shell: panels on the ground */
         .ct-ground {
@@ -255,11 +226,28 @@ Every part below reads tier 2 only (or tier 3, set from it). The small line unde
 ### Buttons (tier 3)
 
 <div class="ct-demo ct-buttons">
+    <button>Normal</button>
     <button class="btn-go">Run</button>
     <button class="btn-reset">Reset</button>
     <button class="btn-stop">Stop</button>
-    <button class="btn-go" disabled>Disabled</button>
-<small class="ct-reads">--butt-action-color from --bg-good-fill / --bg-theme-fill / --bg-error-fill; hover: the fill 15% towards --text (buttons.css); text --text-on-fill / --text-on-theme</small>
+</div>
+<div class="ct-demo ct-buttons">
+    <button disabled>Normal</button>
+    <button class="btn-go" disabled>Run</button>
+    <button class="btn-reset" disabled>Reset</button>
+    <button class="btn-stop" disabled>Stop</button>
+</div>
+<div class="ct-demo ct-buttons">
+    <div class="btn-segments" role="group" aria-label="Speed">
+        <button aria-pressed="false">Slow</button>
+        <button aria-pressed="true">Normal</button>
+        <button aria-pressed="false">Fast</button>
+    </div>
+    <div class="btn-segments" role="group" aria-label="Sound">
+        <button aria-pressed="true">Off</button>
+        <button aria-pressed="false">On</button>
+    </div>
+<small class="ct-reads">--butt-action-color: --bg-theme-fill (normal), --bg-good-fill / --bg-warning-fill / --bg-error-fill; text --text-on-theme / --text-on-fill; hover: 15% towards --text; disabled: the colour 35% into --bg-page, text --text-muted; toggles: --bg-sunken, selected --bg-theme-fill (buttons.css)</small>
 </div>
 
 ### Structure parts (palette slots)
@@ -309,6 +297,9 @@ Inline: <span class="ct-mark">a highlighted phrase</span> in a sentence. The <sp
 
 <script>
 (function () {
+    // The demo toggles: pick one option per group
+    document.querySelectorAll('.ct .btn-segments > button').forEach(b => b.addEventListener('click', () => DocsifyUtils.selectSegment(b)))
+
     const hues = ['orange', 'amber', 'lime', 'green', 'aqua', 'sky', 'blue', 'violet', 'magenta', 'pink']
 
     // What a token is set from, read from theme.css's rules (the light block wins in light)

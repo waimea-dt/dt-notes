@@ -15,7 +15,7 @@
 /* Button base state - low specificity using :where() for better cascade control */
 :where(.markdown-section button, .markdown-section [role="button"]) {
     --butt-action-color: var(--butt-bg);
-    --butt-action-color-hover: var(--butt-bg-hover);
+    --butt-action-color-hover: color-mix(in oklab, var(--butt-action-color), var(--text) 15%);   /* darker in light, lighter in dark */
 
     display: inline-flex;
     align-items: center;
@@ -52,29 +52,37 @@
     }
 }
 
-/* Button disabled state */
-:where(.markdown-section button:disabled, .markdown-section [role="button"]:disabled) {
-    background: var(--butt-bg-disabled);
-    border-color: var(--butt-bg-disabled);
-    color: color-mix(in srgb, var(--butt-text), transparent 35%);
-    cursor: not-allowed;
-    opacity: 0.8;
-}
-
 /* Semantic button colors - establish --butt-action-color for theme consistency */
-:where(.markdown-section .btn-go:not(:disabled)) {
+:where(.markdown-section .btn-go) {
     --butt-action-color: var(--butt-go-bg);
-    --butt-action-color-hover: var(--butt-go-hover);
+    --butt-text: var(--text-on-fill);
 }
 
-:where(.markdown-section .btn-stop:not(:disabled)) {
+:where(.markdown-section .btn-stop) {
     --butt-action-color: var(--butt-stop-bg);
-    --butt-action-color-hover: var(--butt-stop-hover);
+    --butt-text: var(--text-on-fill);
 }
 
-:where(.markdown-section .btn-reset:not(:disabled)) {
+:where(.markdown-section .btn-reset) {
     --butt-action-color: var(--butt-reset-bg);
-    --butt-action-color-hover: var(--butt-reset-hover);
+    --butt-text: var(--text-on-fill);
+}
+
+/* Button disabled state: its own colour faded into the page (a disabled Go still reads as Go),
+   with muted text. After the semantic rules, so its --butt-text wins */
+:where(.markdown-section button:disabled, .markdown-section [role="button"]:disabled) {
+    --butt-text: var(--text-muted);
+
+    background: color-mix(in oklab, var(--butt-action-color) 35%, var(--bg-page));
+    border-color: transparent;
+    color: var(--butt-text);
+    cursor: not-allowed;
+}
+
+/* Docsify core's button:not([type]) { color: inherit } (0,1,1) beats the :where() colours above;
+   this matches it, later in the cascade, so plugins' own rules still win */
+button:where(.markdown-section *):not([type]) {
+    color: var(--butt-text);
 }
 
 /* Icon button layout - flex alignment for text + icon combinations */
@@ -128,12 +136,12 @@
 :where(.markdown-section .btn-bordered:not(:disabled)) {
     background: color-mix(in srgb, var(--butt-action-color) 10%, transparent) !important;   /* modifier class: must beat plugins' own button styles */
     border-color: var(--butt-action-color) !important;   /* modifier class: must beat plugins' own button styles */
-    color: var(--butt-text) !important;   /* modifier class: must beat plugins' own button styles */
+    color: var(--text) !important;   /* modifier class: must beat plugins' own button styles */
 
     &:hover {
         background: color-mix(in srgb, var(--butt-action-color) 33%, transparent) !important;   /* modifier class: must beat plugins' own button styles */
-        border-color: color-mix(in srgb, var(--butt-action-color), var(--color-mono-max) 15%) !important;   /* modifier class: must beat plugins' own button styles */
-        color: var(--butt-text) !important;   /* modifier class: must beat plugins' own button styles */
+        border-color: var(--butt-action-color-hover) !important;   /* modifier class: must beat plugins' own button styles */
+        color: var(--text) !important;   /* modifier class: must beat plugins' own button styles */
     }
 }
 
@@ -149,13 +157,13 @@
     padding: var(--space-xxxs);
     border: 1px solid var(--plugin-wrapper-border);
     border-radius: calc(var(--butt-radius) + var(--space-xxxs));
-    background: var(--color-mono-2);
+    background: var(--bg-sunken);
 
     > button {
         padding: var(--space-xxs) var(--space-s);
         background: transparent;
         border-color: transparent;
-        color: var(--color-text);
+        color: var(--text);
         font-size: var(--font-size-s);
 
         svg {
@@ -167,7 +175,7 @@
         &:hover {
             background: color-mix(in srgb, var(--butt-segment-color) 15%, transparent);
             border-color: transparent;
-            color: var(--color-text);
+            color: var(--text);
         }
 
         &[aria-pressed="true"] {

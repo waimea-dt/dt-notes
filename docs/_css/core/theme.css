@@ -446,27 +446,23 @@
     --plugin-value-color:         var(--theme-color);
     --plugin-stat-bg:             var(--color-mono-2);
 
-    --butt-bg:                     var(--theme-color-3);
-    --butt-bg-hover:               var(--theme-color-4);
-    --butt-bg-disabled:            var(--color-mono-4);
+    /* Buttons (core/buttons.css): colours from tier 2; hover is a step towards the text (buttons.css) */
+    --butt-bg:                     var(--bg-theme-fill);
 
-    --butt-text:                   var(--color-text);
+    --butt-text:                   var(--text-on-theme);
     --butt-font-size:              var(--font-size-s);
     --butt-font-weight:            500;
 
-    --butt-border:                 var(--border-color);
+    --butt-border:                 var(--border-line);
     --butt-radius:                 var(--border-radius-xs);
     --butt-padding-block:          var(--space-xs);
     --butt-padding-inline:         var(--space-xs);
     --butt-transition:             all 0.16s ease;
     --butt-shadow-hover:           var(--box-shadow-s);
 
-    --butt-go-bg:                  color-mix(in srgb, var(--color-good),      var(--color-mono-min) 35%);
-    --butt-reset-bg:               color-mix(in srgb, var(--color-warning),   var(--color-mono-min) 35%);
-    --butt-stop-bg:                color-mix(in srgb, var(--color-attention), var(--color-mono-min) 35%);
-    --butt-go-hover:               var(--color-good);
-    --butt-reset-hover:            var(--color-warning);
-    --butt-stop-hover:             var(--color-attention);
+    --butt-go-bg:                  var(--bg-good-fill);
+    --butt-stop-bg:                var(--bg-error-fill);
+    --butt-reset-bg:               var(--bg-warning-fill);
 
     --butt-icon-size:              1.2em;
 
