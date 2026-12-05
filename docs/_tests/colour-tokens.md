@@ -189,7 +189,7 @@ Every part below reads tier 2 only (or tier 3, set from it). The small line unde
         <div class="ct-muted">Rail, sidebar, page and headings are all panels on the ground.</div>
     </div>
 </div>
-<small class="ct-reads">--bg-ground, --bg-page, --bg-widget, --bg-sunken, --border-line, --border, --text, --text-muted</small>
+<small class="ct-reads">--bg-ground, --bg-page, --bg-widget, --bg-sunken, --bg-panel, --bg-well, --border-line, --border-widget, --border, --text, --text-muted</small>
 </div>
 
 ### Callouts (tier 3)
@@ -336,7 +336,7 @@ Inline: <span class="ct-mark">a highlighted phrase</span> in a sentence. The <sp
     }
 
     function renderTier2() {
-        const neutrals = [['--bg-ground', 'bg'], ['--bg-page', 'bg'], ['--bg-widget', 'bg'], ['--bg-sunken', 'bg'], ['--border-line', 'border'], ['--border', 'border'], ['--text-muted', 'text'], ['--text', 'text'], ['--text-on-fill', 'plain']]
+        const neutrals = [['--bg-ground', 'bg'], ['--bg-page', 'bg'], ['--bg-widget', 'bg'], ['--bg-sunken', 'bg'], ['--bg-panel', 'bg'], ['--bg-well', 'bg'], ['--border-line', 'border'], ['--border-widget', 'border'], ['--border', 'border'], ['--text-muted', 'text'], ['--text', 'text'], ['--text-on-fill', 'plain']]
         document.getElementById('ct-neutrals').innerHTML = `<table><thead><tr><th>Token</th><th>Colour</th></tr></thead><tbody>${neutrals.map(([t, k]) => `<tr><td><code>${t}</code></td>${cell(t, k)}</tr>`).join('')}</tbody></table>`
 
         // Every token by its full name (the CSS lint counts a name written here as read)

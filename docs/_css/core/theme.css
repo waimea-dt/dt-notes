@@ -14,7 +14,9 @@
  *                palette roles --<hue>-fill / -tint / -soft / -edge / -ink; --grey-0…7; --yellow-fill / -edge
  *             2. Uses - what plugins read: --<bg|text|border>-<meaning>[-soft|-fill] (meanings: note tip
  *                important warning attention danger question example good error palette-1…10 theme
- *                highlight topic), --bg-ground / -page / -widget / -sunken, --border-line, --border,
+ *                highlight topic), --bg-ground / -page / -widget / -panel / -well / -sunken (a widget
+ *                steps towards the text, a panel in it a step further; a well - input, output -
+ *                steps away), --border-line, --border,
  *                --text, --text-muted, --text-on-fill / -on-theme / -on-topic, --text-title, --text-accent
  *           Topic    --topic-1…9 (palette slots, taken in root sidebar menu order), --topic-neutral,
  *                    --topic-tint / --topic-deep (the page's: its shade as a background tint, and
@@ -41,9 +43,9 @@
 /* Base colors */
 :root {
     --color-min:        #000;
-    --color-ground:     #0d0d0f;   /* ours: the page behind the panels (base.css) */
-    --color-bg:         #1c1c20;
-    --color-text:       #f2f3f5;
+    --color-ground:     var(--bg-ground);   /* ours: the page behind the panels (base.css) */
+    --color-bg:         var(--bg-page);     /* Docsify's names, set from tier 2 */
+    --color-text:       var(--text);
 
     --theme-color:      #4f75df;
     --secondary-color:  #ff8368;
@@ -85,7 +87,7 @@
 
     /* Code syntax palette (code.css, codemirror.css, Mermaid) */
     --code-color-back:   #0e0f11;
-    --code-color-border: var(--border-color);
+    --code-color-border: var(--border);   /* the input border */
     --code-color-normal: #cdd3df;
     --code-color-bright: #ABB2BF;
     --code-color-muted:  #7F848E;
@@ -123,6 +125,10 @@
     --bg-sunken:    var(--grey-1);
     --bg-page:      var(--grey-2);
     --bg-widget:    var(--grey-3);
+    --bg-panel:     color-mix(in oklab, var(--grey-3), var(--grey-4));   /* a step lighter: grey-4 is the divider */
+    --bg-well:      var(--grey-1);
+    --border-widget: color-mix(in oklab, var(--grey-4), var(--grey-5) 15%);   /* a touch past the divider */
+    --border:        color-mix(in oklab, var(--grey-4) 40%, var(--grey-5));   /* softer than grey-5 against the dark wells */
     --text-on-fill: var(--grey-2);
 }
 
@@ -130,9 +136,6 @@
     color-scheme: light;
 
     --color-min:        #fff;
-    --color-ground:     #f1f2f4;
-    --color-bg:         #fff;
-    --color-text:       #151313;
 
     --theme-color:      #2d5ddc;
     --secondary-color:  #fe6341;
@@ -210,6 +213,10 @@
     --bg-sunken:    var(--grey-3);
     --bg-page:      var(--grey-0);
     --bg-widget:    var(--grey-1);
+    --bg-panel:     var(--grey-3);
+    --bg-well:      var(--grey-0);
+    --border-widget: color-mix(in oklab, var(--grey-4), var(--grey-5) 40%);   /* a touch past the divider */
+    --border:        var(--grey-5);
     --text-on-fill: var(--grey-0);
     --text-highlight: var(--amber-ink);   /* the yellow edge is too light for text on white */
 }
@@ -343,8 +350,7 @@
        --border-x = edge, --text-x = ink. The surfaces and --text-on-fill are set per theme above. */
 
     /* Neutral jobs */
-    --border-line: var(--grey-4);   /* dividers, a widget's hairline */
-    --border:      var(--grey-5);   /* inputs */
+    --border-line: var(--grey-4);   /* dividers (--border-widget: a widget's and a panel's hairline; --border: inputs, wells, code editors - both per theme above) */
     --text:        var(--grey-7);
     --text-muted:  var(--grey-6);
 

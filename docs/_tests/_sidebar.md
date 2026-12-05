@@ -5,6 +5,7 @@
     - [Utils Library](/_tests/_utils.md)
     - [Palette](/_tests/palette.md)
     - [Colour Tokens](/_tests/colour-tokens.md)
+    - [Widget Surfaces](/_tests/surfaces.md)
     - [Breadcrumb](/_tests/breadcrumb.md)
     - [Topic Rail](/_tests/rail.md)
     - [Panel Shadow](/_tests/panel-shadow.md)
