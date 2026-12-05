@@ -3,7 +3,7 @@
  * headings, paragraphs, lists, images, block quotes, rules, keyboard keys, text formatting and
  * the cover page
  *
- * Scope:    html, .content, main > .content, .markdown-section, em, .cover-main, iframe
+ * Scope:    html, .content, main > .content, .markdown-section, em, .cover-main, iframe, select
  * Gotchas:  Values come from the tokens in theme.css; this file holds no theme values of its own.
  *           Headings use @scope (.markdown-section) to (.reveal) so they stop at slide decks.
  */
@@ -188,4 +188,20 @@ iframe *,
 iframe[src],
 iframe[src] * {
   color-scheme: light;
+}
+
+/* Select menus: a chevron in the text colour (Docsify core's arrow is faint and follows the OS
+   colour scheme, not the theme toggle). Two gradient triangles make the chevron; (0,0,1) beats
+   core's select rule, later in the cascade, so plugins' own rules still win. A plugin that sets
+   the background shorthand on a select loses the chevron: set background-color instead */
+select:where(.markdown-section *) {
+    padding-right: var(--space-xl);
+    background-image:
+        linear-gradient(45deg, transparent 50%, currentColor 50%),
+        linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position:
+        right calc(var(--space-s) + var(--space-xs) / 2) center,
+        right var(--space-s) center;
+    background-size: calc(var(--space-xs) / 2) var(--space-xs);   /* each half of the chevron: half as wide as tall */
+    background-repeat: no-repeat;
 }

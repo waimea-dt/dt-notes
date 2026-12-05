@@ -41,14 +41,10 @@
 
     .pnp-select {
         padding: var(--space-xs) var(--space-m);
-        border: 1px solid var(--plugin-wrapper-border);
-        border-radius: var(--border-radius-xs);
-        background: var(--butt-bg);
         font-size: var(--font-size-m);
         cursor: pointer;
         flex: 1;
         min-width: 180px;
-        accent-color: var(--theme-color);
     }
 
     .pnp-comparison {

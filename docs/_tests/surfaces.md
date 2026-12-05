@@ -73,6 +73,7 @@ The options switch what isn't settled yet. Use the rail's theme toggle to compar
             padding: var(--space-xxs) var(--space-xs);
             font-size: var(--font-size-s);
         }
+        select { padding-right: var(--space-xl); }   /* room for the chevron (base.css) */
         input[type="number"] { width: 5em; }
 
         .sf-code, .sf-output {
