@@ -9,7 +9,7 @@
 
 /* ---- Design tokens ---- */
 .markdown-section sub-cipher {
-    --sub-cipher-accent: var(--border-theme);
+    --sub-cipher-accent: var(--text-theme);
     --sub-cipher-secondary: var(--palette-color-1);
 
     --sub-cipher-bg-textarea: var(--bg-well);

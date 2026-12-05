@@ -31,7 +31,7 @@
     --ar-rejected-color:    var(--border);
 
     /* Button & controls */
-    --ar-slider-accent:     var(--bg-theme-fill);
+    --ar-slider-accent:     var(--text-theme);
     --ar-slider-track:      var(--border-line);
 
     /* Shadows */

@@ -19,7 +19,7 @@
 .markdown-section modulus {
 
     /* ---- Design tokens ---- */
-    --mod-accent:           var(--border-theme);
+    --mod-accent:           var(--text-theme);
     --mod-accent-dark:      var(--text-theme);
 
     --mod-bg:               var(--bg-well);

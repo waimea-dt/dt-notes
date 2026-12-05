@@ -9,7 +9,7 @@
 .markdown-section hasher {
 
     /* ---- Design tokens (mapped from theme vars) ---- */
-    --hasher-accent:             var(--border-theme);
+    --hasher-accent:             var(--text-theme);
     --hasher-output-accent:      var(--palette-color-1);
     --hasher-label-color:        var(--text-theme);
     --hasher-label-note-color:   var(--text-muted);

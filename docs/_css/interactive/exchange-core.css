@@ -31,8 +31,8 @@
     --exchange-text-secondary:      var(--text-muted);
 
     /* Party-specific accent colors (can be overridden by plugins) */
-    --exchange-accent:              var(--border-theme);
-    --exchange-accent-party1:       var(--border-theme);
+    --exchange-accent:              var(--text-theme);
+    --exchange-accent-party1:       var(--text-theme);
     --exchange-accent-party2:       var(--secondary-color);
     --exchange-accent-shared:       var(--color-good);
     --exchange-accent-secret:       var(--border-highlight);

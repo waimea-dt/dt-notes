@@ -18,7 +18,7 @@
 .markdown-section .frequency-chart {
     --frequency-bg-stat: var(--bg-panel);
     --frequency-label-color: var(--text);
-    --frequency-value-color: var(--frequency-accent);
+    --frequency-value-color: var(--text-theme);
     --frequency-muted: var(--text-muted);
 
 
@@ -30,7 +30,7 @@
 
 .markdown-section frequency {
     --frequency-bar-fill: var(--frequency-accent);
-    --frequency-bar-count-color: var(--frequency-accent);
+    --frequency-bar-count-color: var(--text-theme);
 
     display: block;
     margin: var(--margin-block) 0;

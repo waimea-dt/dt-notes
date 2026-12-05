@@ -10,8 +10,8 @@
 
 .markdown-section convertor {
     /* Component-specific colors */
-    --convertor-source-color:             var(--border-theme);
-    --convertor-source-color-light:       var(--bg-theme-soft);
+    --convertor-source-color:             var(--text-theme);
+    --convertor-source-color-light:       var(--text-theme);
     --convertor-target-color:             var(--secondary-color);
     --convertor-target-color-light:       var(--secondary-color-5);
     --convertor-steps-color:              var(--palette-color-1);

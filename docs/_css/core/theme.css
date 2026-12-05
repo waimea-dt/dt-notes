@@ -442,7 +442,7 @@
 
     --plugin-header-bg:           transparent;
     --plugin-header-border:       var(--border-widget);
-    --plugin-header-title:        var(--text-title);
+    --plugin-header-title:        var(--text-theme);   /* not the h1 blue: on the widget grey it fails 4.5 in dark */
     --plugin-header-subtitle:     var(--text-muted);
 
     /* Shared plugin parts (core/plugin-parts.css) */

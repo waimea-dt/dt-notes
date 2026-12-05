@@ -14,7 +14,7 @@
 
 .markdown-section calculator {
     /* Component-specific colors */
-    --calc-operand1-color: var(--border-theme);
+    --calc-operand1-color: var(--text-theme);
     --calc-operand2-color: var(--palette-color-1);
     --calc-plus-one-color: var(--palette-color-2);
     --calc-result-color: var(--secondary-color);
