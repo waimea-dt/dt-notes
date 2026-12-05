@@ -14,26 +14,12 @@
  * Each capture starts with saved plugin state cleared; the HTTP cache is shared so libraries load.
  */
 
-const fs = require('fs')
-const os = require('os')
 const path = require('path')
-const http = require('http')
-const { execSync } = require('child_process')
+const { REPO, loadPuppeteer, serve, testPages, changedPages, exportDocs } = require('../shared')
 
-const REPO = path.resolve(__dirname, '../..')
 const PROPS = ['color', 'background-color', 'background-image', 'border-color', 'border-width', 'border-radius',
   'padding', 'margin', 'gap', 'font-family', 'font-size', 'font-weight', 'line-height', 'box-shadow', 'width', 'height', 'opacity', 'display']
 const FREEZE = '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}'
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.md': 'text/markdown', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.jpg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp', '.json': 'application/json' }
-
-// puppeteer is installed globally (NODE_PATH on Fedora; npm root -g otherwise)
-function loadPuppeteer() {
-  try { return require('puppeteer') } catch {
-    return require(path.join(execSync('npm root -g', { encoding: 'utf8' }).trim(), 'puppeteer'))
-  }
-}
-
 function parseArgs(argv) {
   const opts = { ref: 'HEAD', themes: ['light', 'dark'], all: false, detail: false, pages: [] }
   for (let i = 0; i < argv.length; i++) {
@@ -44,30 +30,6 @@ function parseArgs(argv) {
     else opts.pages.push(argv[i])
   }
   return opts
-}
-
-const testPages = () => fs.readdirSync(path.join(REPO, 'docs/_tests'))
-  .filter((f) => f.endsWith('.md') && f !== '_sidebar.md').map((f) => f.replace(/\.md$/, ''))
-
-// Default pages: _tests pages named like a changed CSS file, plus README (sidebar + theme)
-function changedPages(ref) {
-  const changed = execSync(`git diff --name-only ${ref} -- docs/_css`, { cwd: REPO, encoding: 'utf8' })
-    .split('\n').filter(Boolean).map((f) => path.basename(f, '.css'))
-  const available = new Set(testPages())
-  return [...new Set(['README', ...changed.filter((n) => available.has(n))])]
-}
-
-function serve(root) {
-  const server = http.createServer((req, res) => {
-    const p = path.join(root, decodeURIComponent(req.url.split('?')[0]))
-    const file = fs.existsSync(p) && fs.statSync(p).isDirectory() ? path.join(p, 'index.html') : p
-    fs.readFile(file, (err, data) => {
-      if (err) { res.writeHead(404); return res.end() }
-      res.writeHead(200, { 'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream' })
-      res.end(data)
-    })
-  })
-  return new Promise((resolve) => server.listen(0, () => resolve(server)))
 }
 
 // Runs in the page: computed styles of the content (and sidebar on README), keyed by DOM path.
@@ -163,17 +125,16 @@ function summarise(before, after, detail) {
 
 async function main() {
   const opts = parseArgs(process.argv.slice(2))
-  const pages = opts.all ? testPages() : opts.pages.length ? opts.pages : changedPages(opts.ref)
+  const pages = opts.all ? testPages() : opts.pages.length ? opts.pages : ['README', ...changedPages(opts.ref)]   // README: sidebar + theme
   const total = pages.length * opts.themes.length * 2
   console.log(`${pages.length} page(s) x ${opts.themes.length} theme(s), ${opts.ref} against the working tree: ${pages.join(', ')}`)
 
-  const refDir = fs.mkdtempSync(path.join(os.tmpdir(), 'css-compare-'))
+  const ref = exportDocs(opts.ref, 'css-compare')
   const servers = []
   const puppeteer = loadPuppeteer()
   const browser = await puppeteer.launch()
   try {
-    execSync(`git archive ${opts.ref} docs | tar -x -C "${refDir}"`, { cwd: REPO, stdio: ['ignore', 'ignore', 'inherit'] })
-    const [refServer, workServer] = await Promise.all([serve(path.join(refDir, 'docs')), serve(path.join(REPO, 'docs'))])
+    const [refServer, workServer] = await Promise.all([serve(ref.docs), serve(path.join(REPO, 'docs'))])
     servers.push(refServer, workServer)
     let done = 0
     const progress = (label, key) => console.log(`PROGRESS ${++done}/${total} (${Math.round(100 * done / total)}%) ${label} ${key}`)
@@ -188,7 +149,7 @@ async function main() {
   } finally {
     await browser.close()
     for (const s of servers) s.close()
-    fs.rmSync(refDir, { recursive: true, force: true })
+    ref.remove()
   }
 }
 

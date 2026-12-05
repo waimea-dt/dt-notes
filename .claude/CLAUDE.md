@@ -49,6 +49,7 @@ CSS checks, after any change in `docs/_css`:
 
 - `node tools/css/lint.js` - the conventions above (undefined / unused vars, hard-coded colours, literal sizes and shadows instead of tokens, uncommented `!important`, token aliases, prefixes, headers...). A literal that has to stay gets a comment on its line saying why.. Must be clean.
 - `node tools/css/compare.js [pages]` - computed styles before / after against HEAD (default: the `_tests` pages named like the changed CSS files). A refactor should change nothing; widgets with random or animated content differ run to run.
+- `node tools/css/contrast.js [pages]` - text contrast (WCAG 4.5 / 3) and page errors, both themes, against HEAD: lists the failures the change adds. After colour changes. `--all` for every page, `--ref <commit>`, `--list` for every failure, `--shots <dir>` for screenshots.
 
 ## Animation plugin
 

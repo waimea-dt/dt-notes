@@ -11,14 +11,11 @@
  * A refactor should change nothing; a feature only its own animations.
  */
 
-const fs = require('fs')
-const os = require('os')
 const path = require('path')
 const crypto = require('crypto')
-const { execSync } = require('child_process')
+const { REPO, exportDocs } = require('../shared')
 const { El, ser, loadEngine, testAnimations, compileSteps } = require('./engine')
 
-const REPO = path.resolve(__dirname, '../..')
 const MOMENTS = [0, 0.25, 0.5, 0.75, 1]
 
 // The engine's Maps and Sets come from another realm (the vm), so they're found by their tag
@@ -59,10 +56,9 @@ function hashes(docs) {
 }
 
 const ref = process.argv[2] || 'HEAD'
-const base = fs.mkdtempSync(path.join(os.tmpdir(), 'anim-compare-'))
+const base = exportDocs(ref, 'anim-compare')
 try {
-  execSync(`git archive ${ref} docs | tar -x -C "${base}"`, { cwd: REPO, stdio: ['ignore', 'ignore', 'inherit'] })
-  const [before, after] = [hashes(path.join(base, 'docs')), hashes(path.join(REPO, 'docs'))]
+  const [before, after] = [hashes(base.docs), hashes(path.join(REPO, 'docs'))]
   let differ = 0
   for (const [key, b] of before) {
     const a = after.get(key)
@@ -74,5 +70,5 @@ try {
   for (const key of after.keys()) if (!before.has(key)) console.log(`new       ${key}`)
   console.log(`${before.size} animations against ${ref}, ${differ} differ`)
 } finally {
-  fs.rmSync(base, { recursive: true, force: true })
+  base.remove()
 }
