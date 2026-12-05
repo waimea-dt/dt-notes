@@ -36,7 +36,6 @@
             if (this.headerConfig.show) {
                 wrapper.appendChild(renderHeader(this.headerConfig, UI_TEXT.title, UI_TEXT.subtitle, explorer.tabs))
             } else {
-                explorer.tabs.classList.add('pnp-standalone-tabs')
                 explorer.container.insertBefore(explorer.tabs, explorer.container.firstChild)
             }
 

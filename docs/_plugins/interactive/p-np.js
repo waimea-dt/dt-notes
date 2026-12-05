@@ -258,16 +258,7 @@
                 ctx.fill()
                 ctx.stroke()
 
-                // NP
-                ctx.fillStyle = withAlpha(colorNP, 0.7)
-                ctx.strokeStyle = colorNP
-                ctx.lineWidth = 3
-                ctx.beginPath()
-                ctx.arc(npCx, npCy, npR, 0, Math.PI * 2)
-                ctx.fill()
-                ctx.stroke()
-
-                // P
+                // P (= NP: one set, one circle - two stacked fills hid NP-Hard)
                 ctx.fillStyle = withAlpha(colorP, 0.7)
                 ctx.strokeStyle = colorP
                 ctx.lineWidth = 3
