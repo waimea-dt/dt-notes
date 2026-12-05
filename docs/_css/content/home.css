@@ -5,7 +5,7 @@
  * Scope:    .markdown-section:has(> :is(.home-hero, .topic-hero)), .markdown-section > .topic-hero
  * Features: No page panel on either (its parts are the panels), Hero (title, intro, the Mac's speech
  *           bubble), Course chips, Section headings, Topic hero
- * Gotchas:  The home hero is brand blue in both themes (--brand-* in theme.css).
+ * Gotchas:  The home hero is the theme blue in both themes (--bg-theme-fill in theme.css).
  *           The heroes share one layout rule; each one's colours come after it.
  *           The course chips come after the hero in README.md (their place on phones); on wider
  *           screens order: -1 lifts them to the top.
@@ -84,13 +84,13 @@
     }
 
     .home-hero {
-        color: var(--brand-ink);
-        background: var(--brand-color);
+        color: var(--text-on-theme);
+        background: var(--bg-theme-fill);
 
         h1 em {
             display: block;
             font-style: normal;
-            color: var(--brand-accent);
+            color: var(--text-accent);
         }
     }
 
@@ -211,7 +211,7 @@
         transition: all 250ms;
 
         &:hover {
-            fill: var(--brand-accent-2);
+            fill: var(--orange);   /* fixed look: the frame's orange, both themes */
         }
     }
 

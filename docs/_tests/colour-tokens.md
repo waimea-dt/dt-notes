@@ -1,211 +1,17 @@
 # Colour Tokens
 
-How the approved palette ([Palette](/_tests/palette.md)) would be implemented: the naming, and the cascade from colours to what's on screen, in three tiers. **Colours** are defined first, **uses** are set from them, and **components** read the uses. Everything here is defined on this page only (in the style block below, scoped to `.ct`). Toggle the theme to compare. Contrast ratios are worked out live: **AA** text needs 4.5, borders 3.
+The approved palette ([Palette](/_tests/palette.md)) as implemented: the naming, and the cascade from colours to what's on screen, in three tiers. **Colours** are defined first, **uses** are set from them, and **components** read the uses. Tiers 1 and 2 are the real tokens in `_css/core/theme.css`; tier 3 and the demos are on this page only (scoped to `.ct`). Toggle the theme to compare. Contrast ratios are worked out live: **AA** text needs 4.5, borders 3.
 
 <style>
-    /* ── Tier 1: colours ─────────────────────────────────────────────────────────
-       The approved palette (palette.md), values unchanged. Only theme.css reads these.
-       - Frame colours: the topic hues at full strength, the theme blue and its accent - as now, both themes.
-       - Palette roles, per hue: -fill (chips, tiles), -tint / -soft (backgrounds), -edge (lines, 3:1),
-         -ink (text, 4.5:1). Every role is one lightness and chroma for all hues, so a hue is its angle.
-       - Greys 0-7, from furthest from the text to the text. */
+    /* Tiers 1 and 2 live in _css/core/theme.css: this page reads them from there. */
 
-    /* Dark theme (the site's default block) */
-    .ct {
-        --fill-l: 0.72;  --fill-c: 0.15;
-        --edge-l: 0.68;  --edge-c: 0.14;
-        --ink-l:  0.84;  --ink-c:  0.11;
-        --tint: 20%;     --soft: 34%;
-        --tint-base: var(--grey-2);   /* the page grey: tints are mixed into it */
-
-        --grey-0: oklch(0.15 0.006 260);
-        --grey-1: oklch(0.18 0.008 260);
-        --grey-2: oklch(0.21 0.008 260);
-        --grey-3: oklch(0.25 0.010 260);
-        --grey-4: oklch(0.32 0.012 260);
-        --grey-5: oklch(0.42 0.014 260);
-        --grey-6: oklch(0.72 0.012 260);
-        --grey-7: oklch(0.95 0.005 260);
-
-        --yellow-fill: oklch(0.88 0.17 100 / 0.16);
-        --yellow-edge: oklch(0.88 0.17 100);
-    }
-
-    :root[data-theme="light"] .ct {
-        --fill-l: 0.55;  --fill-c: 0.17;
-        --nudge-aqua: 0.04;  --nudge-green: 0.03;   /* cool hues look lighter: these fills go a little darker so white text passes 4.5 */
-        --edge-l: 0.60;  --edge-c: 0.16;
-        --ink-l:  0.46;  --ink-c:  0.14;
-        --tint: 12%;     --soft: 24%;
-        --tint-base: var(--grey-0);
-
-        --grey-0: oklch(1 0 0);
-        --grey-1: oklch(0.975 0.006 260);
-        --grey-2: oklch(0.965 0.005 260);
-        --grey-3: oklch(0.945 0.008 260);
-        --grey-4: oklch(0.91 0.010 260);
-        --grey-5: oklch(0.84 0.012 260);
-        --grey-6: oklch(0.50 0.015 260);
-        --grey-7: oklch(0.20 0.010 260);
-
-        --yellow-fill: oklch(0.95 0.11 98);
-        --yellow-edge: oklch(0.74 0.16 80);
-    }
-
-    /* Frame colours: as now, the same in both themes */
-    .ct {
-        --orange: oklch(0.695 0.196  34);
-        --amber:  oklch(0.81  0.165  78);
-        --lime:   oklch(0.84  0.20  120);
-        --green:  oklch(0.79  0.17  160);
-        --aqua:   oklch(0.80  0.135 200);
-        --sky:    oklch(0.74  0.145 242);
-        --blue:   #2d5ddc;                 /* the theme blue: hero, h1 */
-        --violet: oklch(0.71  0.174 298);
-        --pink:   oklch(0.71  0.21  350);
-        --lime-bright: #c4f03b;            /* the hero's accent */
-        --black: #151313;                  /* text on the frame colours */
-        --white: #fff;                     /* text on the theme blue */
-    }
-
-    /* Palette roles: the same five lines per hue. Tints mix in OKLab (OKLCh would drag the hue towards the grey's) */
-    .ct {
-        --orange-fill: oklch(var(--fill-l) var(--fill-c) 34);
-        --orange-tint: color-mix(in oklab, var(--orange-fill) var(--tint), var(--tint-base));
-        --orange-soft: color-mix(in oklab, var(--orange-fill) var(--soft), var(--tint-base));
-        --orange-edge: oklch(var(--edge-l) var(--edge-c) 34);
-        --orange-ink:  oklch(var(--ink-l) var(--ink-c) 34);
-
-        --amber-fill: oklch(var(--fill-l) var(--fill-c) 78);
-        --amber-tint: color-mix(in oklab, var(--amber-fill) var(--tint), var(--tint-base));
-        --amber-soft: color-mix(in oklab, var(--amber-fill) var(--soft), var(--tint-base));
-        --amber-edge: oklch(var(--edge-l) var(--edge-c) 78);
-        --amber-ink:  oklch(var(--ink-l) var(--ink-c) 78);
-
-        --lime-fill: oklch(var(--fill-l) var(--fill-c) 120);
-        --lime-tint: color-mix(in oklab, var(--lime-fill) var(--tint), var(--tint-base));
-        --lime-soft: color-mix(in oklab, var(--lime-fill) var(--soft), var(--tint-base));
-        --lime-edge: oklch(var(--edge-l) var(--edge-c) 120);
-        --lime-ink:  oklch(var(--ink-l) var(--ink-c) 120);
-
-        --green-fill: oklch(calc(var(--fill-l) - var(--nudge-green, 0)) var(--fill-c) 160);
-        --green-tint: color-mix(in oklab, var(--green-fill) var(--tint), var(--tint-base));
-        --green-soft: color-mix(in oklab, var(--green-fill) var(--soft), var(--tint-base));
-        --green-edge: oklch(var(--edge-l) var(--edge-c) 160);
-        --green-ink:  oklch(var(--ink-l) var(--ink-c) 160);
-
-        --aqua-fill: oklch(calc(var(--fill-l) - var(--nudge-aqua, 0)) var(--fill-c) 200);
-        --aqua-tint: color-mix(in oklab, var(--aqua-fill) var(--tint), var(--tint-base));
-        --aqua-soft: color-mix(in oklab, var(--aqua-fill) var(--soft), var(--tint-base));
-        --aqua-edge: oklch(var(--edge-l) var(--edge-c) 200);
-        --aqua-ink:  oklch(var(--ink-l) var(--ink-c) 200);
-
-        --sky-fill: oklch(var(--fill-l) var(--fill-c) 242);
-        --sky-tint: color-mix(in oklab, var(--sky-fill) var(--tint), var(--tint-base));
-        --sky-soft: color-mix(in oklab, var(--sky-fill) var(--soft), var(--tint-base));
-        --sky-edge: oklch(var(--edge-l) var(--edge-c) 242);
-        --sky-ink:  oklch(var(--ink-l) var(--ink-c) 242);
-
-        --blue-fill: oklch(var(--fill-l) var(--fill-c) 264);
-        --blue-tint: color-mix(in oklab, var(--blue-fill) var(--tint), var(--tint-base));
-        --blue-soft: color-mix(in oklab, var(--blue-fill) var(--soft), var(--tint-base));
-        --blue-edge: oklch(var(--edge-l) var(--edge-c) 264);
-        --blue-ink:  oklch(var(--ink-l) var(--ink-c) 264);
-
-        --violet-fill: oklch(var(--fill-l) var(--fill-c) 298);
-        --violet-tint: color-mix(in oklab, var(--violet-fill) var(--tint), var(--tint-base));
-        --violet-soft: color-mix(in oklab, var(--violet-fill) var(--soft), var(--tint-base));
-        --violet-edge: oklch(var(--edge-l) var(--edge-c) 298);
-        --violet-ink:  oklch(var(--ink-l) var(--ink-c) 298);
-
-        --magenta-fill: oklch(var(--fill-l) var(--fill-c) 324);
-        --magenta-tint: color-mix(in oklab, var(--magenta-fill) var(--tint), var(--tint-base));
-        --magenta-soft: color-mix(in oklab, var(--magenta-fill) var(--soft), var(--tint-base));
-        --magenta-edge: oklch(var(--edge-l) var(--edge-c) 324);
-        --magenta-ink:  oklch(var(--ink-l) var(--ink-c) 324);
-
-        --pink-fill: oklch(var(--fill-l) var(--fill-c) 350);
-        --pink-tint: color-mix(in oklab, var(--pink-fill) var(--tint), var(--tint-base));
-        --pink-soft: color-mix(in oklab, var(--pink-fill) var(--soft), var(--tint-base));
-        --pink-edge: oklch(var(--edge-l) var(--edge-c) 350);
-        --pink-ink:  oklch(var(--ink-l) var(--ink-c) 350);
-    }
-
-    /* ── Tier 2: uses ────────────────────────────────────────────────────────────
-       --<bg|text|border>-<meaning>[-soft|-fill], with the role words from tier 1:
-       --bg-x = tint, --bg-x-soft = soft, --bg-x-fill = fill, --border-x = edge, --text-x = ink.
-       Plugins read only these. */
-
-    /* Dark theme */
-    .ct {
-        --bg-ground: var(--grey-0);
-        --bg-sunken: var(--grey-1);
-        --bg-page:   var(--grey-2);
-        --bg-widget: var(--grey-3);
-        --text-on-fill: var(--grey-2);   /* the fill ink: dark in dark, white in light */
-    }
-
-    :root[data-theme="light"] .ct {
-        --bg-ground: var(--grey-2);
-        --bg-sunken: var(--grey-3);
-        --bg-page:   var(--grey-0);
-        --bg-widget: var(--grey-1);
-        --text-on-fill: var(--grey-0);
-    }
-
-    .ct {
-        /* Neutral jobs (and the surfaces above) */
-        --border-line: var(--grey-4);   /* dividers, a widget's hairline */
-        --border:      var(--grey-5);   /* inputs */
-        --text:        var(--grey-7);
-        --text-muted:  var(--grey-6);
-
-        /* Status */
-        --bg-note:      var(--blue-tint);    --bg-note-soft:      var(--blue-soft);    --bg-note-fill:      var(--blue-fill);    --border-note:      var(--blue-edge);    --text-note:      var(--blue-ink);
-        --bg-tip:       var(--green-tint);   --bg-tip-soft:       var(--green-soft);   --bg-tip-fill:       var(--green-fill);   --border-tip:       var(--green-edge);   --text-tip:       var(--green-ink);
-        --bg-important: var(--violet-tint);  --bg-important-soft: var(--violet-soft);  --bg-important-fill: var(--violet-fill);  --border-important: var(--violet-edge);  --text-important: var(--violet-ink);
-        --bg-warning:   var(--amber-tint);   --bg-warning-soft:   var(--amber-soft);   --bg-warning-fill:   var(--amber-fill);   --border-warning:   var(--amber-edge);   --text-warning:   var(--amber-ink);
-        --bg-attention: var(--pink-tint);    --bg-attention-soft: var(--pink-soft);    --bg-attention-fill: var(--pink-fill);    --border-attention: var(--pink-edge);    --text-attention: var(--pink-ink);
-        --bg-danger:    var(--orange-tint);  --bg-danger-soft:    var(--orange-soft);  --bg-danger-fill:    var(--orange-fill);  --border-danger:    var(--orange-edge);  --text-danger:    var(--orange-ink);
-        --bg-question:  var(--aqua-tint);    --bg-question-soft:  var(--aqua-soft);    --bg-question-fill:  var(--aqua-fill);    --border-question:  var(--aqua-edge);    --text-question:  var(--aqua-ink);
-        --bg-example:   var(--lime-tint);    --bg-example-soft:   var(--lime-soft);    --bg-example-fill:   var(--lime-fill);    --border-example:   var(--lime-edge);    --text-example:   var(--lime-ink);
-        --bg-good:      var(--green-tint);   --bg-good-soft:      var(--green-soft);   --bg-good-fill:      var(--green-fill);   --border-good:      var(--green-edge);   --text-good:      var(--green-ink);
-        --bg-error:     var(--orange-tint);  --bg-error-soft:     var(--orange-soft);  --bg-error-fill:     var(--orange-fill);  --border-error:     var(--orange-edge);  --text-error:     var(--orange-ink);
-
-        /* Palette slots: content parts take them in order */
-        --bg-palette-1:  var(--aqua-tint);     --bg-palette-1-soft:  var(--aqua-soft);     --bg-palette-1-fill:  var(--aqua-fill);     --border-palette-1:  var(--aqua-edge);     --text-palette-1:  var(--aqua-ink);
-        --bg-palette-2:  var(--violet-tint);   --bg-palette-2-soft:  var(--violet-soft);   --bg-palette-2-fill:  var(--violet-fill);   --border-palette-2:  var(--violet-edge);   --text-palette-2:  var(--violet-ink);
-        --bg-palette-3:  var(--orange-tint);   --bg-palette-3-soft:  var(--orange-soft);   --bg-palette-3-fill:  var(--orange-fill);   --border-palette-3:  var(--orange-edge);   --text-palette-3:  var(--orange-ink);
-        --bg-palette-4:  var(--green-tint);    --bg-palette-4-soft:  var(--green-soft);    --bg-palette-4-fill:  var(--green-fill);    --border-palette-4:  var(--green-edge);    --text-palette-4:  var(--green-ink);
-        --bg-palette-5:  var(--magenta-tint);  --bg-palette-5-soft:  var(--magenta-soft);  --bg-palette-5-fill:  var(--magenta-fill);  --border-palette-5:  var(--magenta-edge);  --text-palette-5:  var(--magenta-ink);
-        --bg-palette-6:  var(--amber-tint);    --bg-palette-6-soft:  var(--amber-soft);    --bg-palette-6-fill:  var(--amber-fill);    --border-palette-6:  var(--amber-edge);    --text-palette-6:  var(--amber-ink);
-        --bg-palette-7:  var(--sky-tint);      --bg-palette-7-soft:  var(--sky-soft);      --bg-palette-7-fill:  var(--sky-fill);      --border-palette-7:  var(--sky-edge);      --text-palette-7:  var(--sky-ink);
-        --bg-palette-8:  var(--pink-tint);     --bg-palette-8-soft:  var(--pink-soft);     --bg-palette-8-fill:  var(--pink-fill);     --border-palette-8:  var(--pink-edge);     --text-palette-8:  var(--pink-ink);
-        --bg-palette-9:  var(--lime-tint);     --bg-palette-9-soft:  var(--lime-soft);     --bg-palette-9-fill:  var(--lime-fill);     --border-palette-9:  var(--lime-edge);     --text-palette-9:  var(--lime-ink);
-        --bg-palette-10: var(--blue-tint);     --bg-palette-10-soft: var(--blue-soft);     --bg-palette-10-fill: var(--blue-fill);     --border-palette-10: var(--blue-edge);     --text-palette-10: var(--blue-ink);
-
-        /* Theme: the frame's blue as now (hero, h1); its palette roles for links and the like */
-        --bg-theme:   var(--blue-tint);  --bg-theme-soft: var(--blue-soft);  --bg-theme-fill: var(--blue);  --border-theme: var(--blue-edge);  --text-theme: var(--blue-ink);
-        --text-title: var(--blue);          /* h1 */
-        --text-on-theme: var(--white);      /* on --bg-theme-fill */
-        --text-accent: var(--lime-bright);  /* the hero's accent */
-
-        /* Highlight */
-        --bg-highlight: var(--yellow-fill);  --border-highlight: var(--yellow-edge);
-
-        /* Topic slots: topic.js gives them out in root menu order (--topic-1, DT Courses' grey, stays as now) */
-        --topic-2: var(--orange);  --topic-3: var(--lime);   --topic-4: var(--aqua);  --topic-5: var(--violet);
-        --topic-6: var(--amber);   --topic-7: var(--sky);    --topic-8: var(--pink);  --topic-9: var(--green);
-        --text-on-topic: var(--black);
-    }
-
-    /* The page's topic: from --topic-shade (topic.js sets it on <body>; here, per demo). Today's formulas, renamed;
-       declared where the shade is, so they follow it */
-    .ct, .ct [style*="--topic-shade"] {
-        --bg-topic:      color-mix(in srgb, var(--topic-shade) var(--topic-tint-strength), var(--bg-page));   /* heroes */
-        --bg-topic-fill: var(--topic-shade);                                                                   /* rail tiles, cards */
-        --border-topic:  color-mix(in srgb, var(--topic-shade) 60%, var(--bg-page));                          /* the h2 rule */
-        --text-topic:    color-mix(in oklab, var(--topic-shade), var(--topic-deepen) 45%);                    /* hero titles, group icons */
+    /* Demo only: the topic uses again, so each demo can show its own shade (on the site, topic.js
+       sets one shade on <body>, where theme.css declares these) */
+    .ct [style*="--topic-shade"] {
+        --bg-topic:      color-mix(in srgb, var(--topic-shade) var(--topic-tint-strength), var(--bg-page));
+        --bg-topic-fill: var(--topic-shade);
+        --border-topic:  color-mix(in srgb, var(--topic-shade) 60%, var(--bg-page));
+        --text-topic:    color-mix(in oklab, var(--topic-shade), var(--topic-deepen) 45%);
     }
 
     /* ── Tier 3: components ──────────────────────────────────────────────────────
@@ -504,11 +310,10 @@ Inline: <span class="ct-mark">a highlighted phrase</span> in a sentence.
 <script>
 (function () {
     const hues = ['orange', 'amber', 'lime', 'green', 'aqua', 'sky', 'blue', 'violet', 'magenta', 'pink']
-    const tier2Rules = ['.ct', '.ct, .ct [style*="--topic-shade"]']
 
-    // What a token is set from, read from this page's own rules (the light override wins in light)
+    // What a token is set from, read from theme.css's rules (the light block wins in light)
     function sourceOf(token) {
-        const selectors = [...tier2Rules, ...(document.documentElement.dataset.theme === 'light' ? [':root[data-theme="light"] .ct'] : [])]
+        const selectors = [':root', 'body', ...(document.documentElement.dataset.theme === 'light' ? [':root[data-theme="light"]'] : [])]
         let found = ''
         for (const sheet of document.styleSheets) {
             let rules
@@ -549,10 +354,32 @@ Inline: <span class="ct-mark">a highlighted phrase</span> in a sentence.
         const neutrals = [['--bg-ground', 'bg'], ['--bg-page', 'bg'], ['--bg-widget', 'bg'], ['--bg-sunken', 'bg'], ['--border-line', 'border'], ['--border', 'border'], ['--text-muted', 'text'], ['--text', 'text'], ['--text-on-fill', 'plain']]
         document.getElementById('ct-neutrals').innerHTML = `<table><thead><tr><th>Token</th><th>Colour</th></tr></thead><tbody>${neutrals.map(([t, k]) => `<tr><td><code>${t}</code></td>${cell(t, k)}</tr>`).join('')}</tbody></table>`
 
-        const meanings = ['note', 'tip', 'important', 'warning', 'attention', 'danger', 'question', 'example', 'good', 'error',
-            ...Array.from({ length: 10 }, (_, i) => `palette-${i + 1}`), 'theme']
-        const rows = meanings.map(m => `<tr><td><b>${m}</b></td>${
-            cell(`--bg-${m}`, 'bg') + cell(`--bg-${m}-soft`, 'bg') + cell(`--bg-${m}-fill`, 'fill', m === 'theme' ? 'var(--text-on-theme)' : undefined) + cell(`--border-${m}`, 'border') + cell(`--text-${m}`, 'text')
+        // Every token by its full name (the CSS lint counts a name written here as read)
+        const meanings = [
+            ['--bg-note',       '--bg-note-soft',       '--bg-note-fill',       '--border-note',       '--text-note'],
+            ['--bg-tip',        '--bg-tip-soft',        '--bg-tip-fill',        '--border-tip',        '--text-tip'],
+            ['--bg-important',  '--bg-important-soft',  '--bg-important-fill',  '--border-important',  '--text-important'],
+            ['--bg-warning',    '--bg-warning-soft',    '--bg-warning-fill',    '--border-warning',    '--text-warning'],
+            ['--bg-attention',  '--bg-attention-soft',  '--bg-attention-fill',  '--border-attention',  '--text-attention'],
+            ['--bg-danger',     '--bg-danger-soft',     '--bg-danger-fill',     '--border-danger',     '--text-danger'],
+            ['--bg-question',   '--bg-question-soft',   '--bg-question-fill',   '--border-question',   '--text-question'],
+            ['--bg-example',    '--bg-example-soft',    '--bg-example-fill',    '--border-example',    '--text-example'],
+            ['--bg-good',       '--bg-good-soft',       '--bg-good-fill',       '--border-good',       '--text-good'],
+            ['--bg-error',      '--bg-error-soft',      '--bg-error-fill',      '--border-error',      '--text-error'],
+            ['--bg-palette-1',  '--bg-palette-1-soft',  '--bg-palette-1-fill',  '--border-palette-1',  '--text-palette-1'],
+            ['--bg-palette-2',  '--bg-palette-2-soft',  '--bg-palette-2-fill',  '--border-palette-2',  '--text-palette-2'],
+            ['--bg-palette-3',  '--bg-palette-3-soft',  '--bg-palette-3-fill',  '--border-palette-3',  '--text-palette-3'],
+            ['--bg-palette-4',  '--bg-palette-4-soft',  '--bg-palette-4-fill',  '--border-palette-4',  '--text-palette-4'],
+            ['--bg-palette-5',  '--bg-palette-5-soft',  '--bg-palette-5-fill',  '--border-palette-5',  '--text-palette-5'],
+            ['--bg-palette-6',  '--bg-palette-6-soft',  '--bg-palette-6-fill',  '--border-palette-6',  '--text-palette-6'],
+            ['--bg-palette-7',  '--bg-palette-7-soft',  '--bg-palette-7-fill',  '--border-palette-7',  '--text-palette-7'],
+            ['--bg-palette-8',  '--bg-palette-8-soft',  '--bg-palette-8-fill',  '--border-palette-8',  '--text-palette-8'],
+            ['--bg-palette-9',  '--bg-palette-9-soft',  '--bg-palette-9-fill',  '--border-palette-9',  '--text-palette-9'],
+            ['--bg-palette-10', '--bg-palette-10-soft', '--bg-palette-10-fill', '--border-palette-10', '--text-palette-10'],
+            ['--bg-theme',      '--bg-theme-soft',      '--bg-theme-fill',      '--border-theme',      '--text-theme'],
+        ]
+        const rows = meanings.map(([bg, soft, fill, border, text]) => `<tr><td><b>${bg.slice(5)}</b></td>${
+            cell(bg, 'bg') + cell(soft, 'bg') + cell(fill, 'fill', fill === '--bg-theme-fill' ? 'var(--text-on-theme)' : undefined) + cell(border, 'border') + cell(text, 'text')
         }</tr>`).join('')
         const topic = `<tr style="--topic-shade: var(--topic-2)"><td><b>topic</b></td>${cell('--bg-topic', 'bg')}<td></td>${cell('--bg-topic-fill', 'fill', 'var(--text-on-topic)')}${cell('--border-topic', 'border')}${cell('--text-topic', 'text')}</tr>`
         const highlight = `<tr><td><b>highlight</b></td>${cell('--bg-highlight', 'bg')}<td></td><td></td>${cell('--border-highlight', 'border')}<td></td></tr>`

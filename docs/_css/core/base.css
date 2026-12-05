@@ -160,11 +160,11 @@ html {
                 font-weight: 600;
             }
 
-            /* The page title in brand blue, every other heading in the text colour */
+            /* The page title in the theme blue, every other heading in the text colour */
             color: var(--color-text);
 
             &:is(h1) {
-                color: var(--brand-color);
+                color: var(--text-title);
             }
         }
 

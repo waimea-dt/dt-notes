@@ -8,8 +8,14 @@
  * Vars:     Colour   --color-*, --theme-color(-N), --secondary-color(-N), --palette-color-N,
  *                    --color-on-fill (text on fills), --shadow-color (shadows / overlays),
  *                    --code-color-* (syntax highlighting palette)
- *           Brand    --brand-color / --brand-ink / --brand-accent / --brand-accent-2 (the home hero
- *                    and speech bubbles, both themes)
+ *           Colour system (dev/fresh-theme.md, demo: _tests/colour-tokens.md), in tiers:
+ *             1. Colours - only this file reads them: frame colours --orange --amber --lime --green
+ *                --aqua --sky --violet --pink --blue --lime-bright --black --white (both themes);
+ *                palette roles --<hue>-fill / -tint / -soft / -edge / -ink; --grey-0…7; --yellow-fill / -edge
+ *             2. Uses - what plugins read: --<bg|text|border>-<meaning>[-soft|-fill] (meanings: note tip
+ *                important warning attention danger question example good error palette-1…10 theme
+ *                highlight topic), --bg-ground / -page / -widget / -sunken, --border-line, --border,
+ *                --text, --text-muted, --text-on-fill / -on-theme / -on-topic, --text-title, --text-accent
  *           Topic    --topic-1…9 (palette slots, taken in root sidebar menu order), --topic-neutral,
  *                    --topic-tint / --topic-deep (the page's: its shade as a background tint, and
  *                    darker / lighter for text and icons; from --topic-tint-strength / --topic-deepen),
@@ -90,6 +96,32 @@
     --code-color-blue:   #75a5e0;
     --code-color-purple: #b28adf;
     --code-color-pink:   #e79cce;
+
+    /* Colour system, dark: how the palette roles are made (one lightness and chroma per role, for every hue) */
+    --fill-l: 0.72;  --fill-c: 0.15;
+    --edge-l: 0.68;  --edge-c: 0.14;
+    --ink-l:  0.84;  --ink-c:  0.11;
+    --tint: 20%;     --soft: 34%;
+    --tint-base: var(--grey-2);   /* the page grey: tints and softs are mixed into it */
+
+    --grey-0: oklch(0.15 0.006 260);
+    --grey-1: oklch(0.18 0.008 260);
+    --grey-2: oklch(0.21 0.008 260);
+    --grey-3: oklch(0.25 0.010 260);
+    --grey-4: oklch(0.32 0.012 260);
+    --grey-5: oklch(0.42 0.014 260);
+    --grey-6: oklch(0.72 0.012 260);
+    --grey-7: oklch(0.95 0.005 260);
+
+    --yellow-fill: oklch(0.88 0.17 100 / 0.16);
+    --yellow-edge: oklch(0.88 0.17 100);
+
+    /* Uses that differ per theme: dark's ground and sunken sit below the page */
+    --bg-ground:    var(--grey-0);
+    --bg-sunken:    var(--grey-1);
+    --bg-page:      var(--grey-2);
+    --bg-widget:    var(--grey-3);
+    --text-on-fill: var(--grey-2);
 }
 
 :root[data-theme="light"] {
@@ -151,6 +183,32 @@
     --code-color-blue:   #004aa3;
     --code-color-purple: #4b00a1;
     --code-color-pink:   #a4006d;
+
+    /* Colour system, light */
+    --fill-l: 0.55;  --fill-c: 0.17;
+    --nudge-aqua: 0.04;  --nudge-green: 0.03;   /* cool hues look lighter: these fills go a little darker so white text passes 4.5 */
+    --edge-l: 0.60;  --edge-c: 0.16;
+    --ink-l:  0.46;  --ink-c:  0.14;
+    --tint: 12%;     --soft: 24%;
+    --tint-base: var(--grey-0);
+
+    --grey-0: oklch(1 0 0);
+    --grey-1: oklch(0.975 0.006 260);
+    --grey-2: oklch(0.965 0.005 260);
+    --grey-3: oklch(0.945 0.008 260);
+    --grey-4: oklch(0.91 0.010 260);
+    --grey-5: oklch(0.84 0.012 260);
+    --grey-6: oklch(0.50 0.015 260);
+    --grey-7: oklch(0.20 0.010 260);
+
+    --yellow-fill: oklch(0.95 0.11 98);
+    --yellow-edge: oklch(0.74 0.16 80);
+
+    --bg-ground:    var(--grey-2);
+    --bg-sunken:    var(--grey-3);
+    --bg-page:      var(--grey-0);
+    --bg-widget:    var(--grey-1);
+    --text-on-fill: var(--grey-0);
 }
 
 :root {
@@ -179,22 +237,16 @@
     --palette-color-9-dark:       color-mix(in srgb, var(--palette-color-9), var(--color-mono-min) 50%);
     --palette-color-10-dark:      color-mix(in srgb, var(--palette-color-10), var(--color-mono-min) 50%);
 
-    /* Brand: the home page hero (content/home.css), the same in both themes */
-    --brand-color:                #2d5ddc;
-    --brand-ink:                  #fff;
-    --brand-accent:               #c4f03b;
-    --brand-accent-2:             #fe6341;
-
     /* Topic palette: topics take the slots in root _sidebar.md menu order (core/topic.js).
-       Bright fills that all take dark text, the same in both themes. */
-    --topic-2:                    oklch(0.695 0.196  34);   /* orange */
-    --topic-3:                    oklch(0.84  0.20  120);   /* lime */
-    --topic-4:                    oklch(0.80  0.135 200);   /* aqua */
-    --topic-5:                    oklch(0.71  0.174 298);   /* violet */
-    --topic-6:                    oklch(0.81  0.165  78);   /* amber */
-    --topic-7:                    oklch(0.74  0.145 242);   /* sky */
-    --topic-8:                    oklch(0.71  0.21  350);   /* pink */
-    --topic-9:                    oklch(0.79  0.17  160);   /* green */
+       The frame colours: bright fills that all take dark text, the same in both themes. */
+    --topic-2:                    var(--orange);
+    --topic-3:                    var(--lime);
+    --topic-4:                    var(--aqua);
+    --topic-5:                    var(--violet);
+    --topic-6:                    var(--amber);
+    --topic-7:                    var(--sky);
+    --topic-8:                    var(--pink);
+    --topic-9:                    var(--green);
     --topic-fill-ink:             #151313;                 /* text on the fills; a slot can override with --topic-N-ink */
     --topic-neutral:              var(--color-mono-3);
     --topic-color:                var(--topic-neutral);    /* topic.js sets the page's on <body> */
@@ -207,6 +259,129 @@
     --error-color:                var(--color-attention);
     --color-on-fill:              #fff;   /* text and icons on coloured fills */
     --shadow-color:               #000;   /* shadows and overlays; alpha via color-mix */
+
+    /* ── Colour system, tier 1: colours. Only this file reads them. ── */
+
+    /* Frame colours: the topic hues at full strength, the theme blue and its accent - both themes */
+    --orange: oklch(0.695 0.196  34);
+    --amber:  oklch(0.81  0.165  78);
+    --lime:   oklch(0.84  0.20  120);
+    --green:  oklch(0.79  0.17  160);
+    --aqua:   oklch(0.80  0.135 200);
+    --sky:    oklch(0.74  0.145 242);
+    --blue:   #2d5ddc;                 /* the theme blue: hero, h1 */
+    --violet: oklch(0.71  0.174 298);
+    --pink:   oklch(0.71  0.21  350);
+    --lime-bright: #c4f03b;            /* the hero's accent */
+    --black: #151313;                  /* text on the frame colours */
+    --white: #fff;                     /* text on the theme blue */
+
+    /* Palette roles, from the per-theme settings above and each hue's angle: -fill (chips, tiles),
+       -tint / -soft (backgrounds), -edge (lines, 3:1), -ink (text, 4.5:1). Tints mix in OKLab:
+       OKLCh would drag the hue towards the grey's angle */
+    --orange-fill: oklch(var(--fill-l) var(--fill-c) 34);
+    --orange-tint: color-mix(in oklab, var(--orange-fill) var(--tint), var(--tint-base));
+    --orange-soft: color-mix(in oklab, var(--orange-fill) var(--soft), var(--tint-base));
+    --orange-edge: oklch(var(--edge-l) var(--edge-c) 34);
+    --orange-ink:  oklch(var(--ink-l) var(--ink-c) 34);
+
+    --amber-fill: oklch(var(--fill-l) var(--fill-c) 78);
+    --amber-tint: color-mix(in oklab, var(--amber-fill) var(--tint), var(--tint-base));
+    --amber-soft: color-mix(in oklab, var(--amber-fill) var(--soft), var(--tint-base));
+    --amber-edge: oklch(var(--edge-l) var(--edge-c) 78);
+    --amber-ink:  oklch(var(--ink-l) var(--ink-c) 78);
+
+    --lime-fill: oklch(var(--fill-l) var(--fill-c) 120);
+    --lime-tint: color-mix(in oklab, var(--lime-fill) var(--tint), var(--tint-base));
+    --lime-soft: color-mix(in oklab, var(--lime-fill) var(--soft), var(--tint-base));
+    --lime-edge: oklch(var(--edge-l) var(--edge-c) 120);
+    --lime-ink:  oklch(var(--ink-l) var(--ink-c) 120);
+
+    --green-fill: oklch(calc(var(--fill-l) - var(--nudge-green, 0)) var(--fill-c) 160);
+    --green-tint: color-mix(in oklab, var(--green-fill) var(--tint), var(--tint-base));
+    --green-soft: color-mix(in oklab, var(--green-fill) var(--soft), var(--tint-base));
+    --green-edge: oklch(var(--edge-l) var(--edge-c) 160);
+    --green-ink:  oklch(var(--ink-l) var(--ink-c) 160);
+
+    --aqua-fill: oklch(calc(var(--fill-l) - var(--nudge-aqua, 0)) var(--fill-c) 200);
+    --aqua-tint: color-mix(in oklab, var(--aqua-fill) var(--tint), var(--tint-base));
+    --aqua-soft: color-mix(in oklab, var(--aqua-fill) var(--soft), var(--tint-base));
+    --aqua-edge: oklch(var(--edge-l) var(--edge-c) 200);
+    --aqua-ink:  oklch(var(--ink-l) var(--ink-c) 200);
+
+    --sky-fill: oklch(var(--fill-l) var(--fill-c) 242);
+    --sky-tint: color-mix(in oklab, var(--sky-fill) var(--tint), var(--tint-base));
+    --sky-soft: color-mix(in oklab, var(--sky-fill) var(--soft), var(--tint-base));
+    --sky-edge: oklch(var(--edge-l) var(--edge-c) 242);
+    --sky-ink:  oklch(var(--ink-l) var(--ink-c) 242);
+
+    --blue-fill: oklch(var(--fill-l) var(--fill-c) 264);
+    --blue-tint: color-mix(in oklab, var(--blue-fill) var(--tint), var(--tint-base));
+    --blue-soft: color-mix(in oklab, var(--blue-fill) var(--soft), var(--tint-base));
+    --blue-edge: oklch(var(--edge-l) var(--edge-c) 264);
+    --blue-ink:  oklch(var(--ink-l) var(--ink-c) 264);
+
+    --violet-fill: oklch(var(--fill-l) var(--fill-c) 298);
+    --violet-tint: color-mix(in oklab, var(--violet-fill) var(--tint), var(--tint-base));
+    --violet-soft: color-mix(in oklab, var(--violet-fill) var(--soft), var(--tint-base));
+    --violet-edge: oklch(var(--edge-l) var(--edge-c) 298);
+    --violet-ink:  oklch(var(--ink-l) var(--ink-c) 298);
+
+    --magenta-fill: oklch(var(--fill-l) var(--fill-c) 324);
+    --magenta-tint: color-mix(in oklab, var(--magenta-fill) var(--tint), var(--tint-base));
+    --magenta-soft: color-mix(in oklab, var(--magenta-fill) var(--soft), var(--tint-base));
+    --magenta-edge: oklch(var(--edge-l) var(--edge-c) 324);
+    --magenta-ink:  oklch(var(--ink-l) var(--ink-c) 324);
+
+    --pink-fill: oklch(var(--fill-l) var(--fill-c) 350);
+    --pink-tint: color-mix(in oklab, var(--pink-fill) var(--tint), var(--tint-base));
+    --pink-soft: color-mix(in oklab, var(--pink-fill) var(--soft), var(--tint-base));
+    --pink-edge: oklch(var(--edge-l) var(--edge-c) 350);
+    --pink-ink:  oklch(var(--ink-l) var(--ink-c) 350);
+
+    /* ── Colour system, tier 2: uses. Plugins read only these. ──
+       --<bg|text|border>-<meaning>[-soft|-fill]: --bg-x = tint, --bg-x-soft = soft, --bg-x-fill = fill,
+       --border-x = edge, --text-x = ink. The surfaces and --text-on-fill are set per theme above. */
+
+    /* Neutral jobs */
+    --border-line: var(--grey-4);   /* dividers, a widget's hairline */
+    --border:      var(--grey-5);   /* inputs */
+    --text:        var(--grey-7);
+    --text-muted:  var(--grey-6);
+
+    /* Status */
+    --bg-note:      var(--blue-tint);    --bg-note-soft:      var(--blue-soft);    --bg-note-fill:      var(--blue-fill);    --border-note:      var(--blue-edge);    --text-note:      var(--blue-ink);
+    --bg-tip:       var(--green-tint);   --bg-tip-soft:       var(--green-soft);   --bg-tip-fill:       var(--green-fill);   --border-tip:       var(--green-edge);   --text-tip:       var(--green-ink);
+    --bg-important: var(--violet-tint);  --bg-important-soft: var(--violet-soft);  --bg-important-fill: var(--violet-fill);  --border-important: var(--violet-edge);  --text-important: var(--violet-ink);
+    --bg-warning:   var(--amber-tint);   --bg-warning-soft:   var(--amber-soft);   --bg-warning-fill:   var(--amber-fill);   --border-warning:   var(--amber-edge);   --text-warning:   var(--amber-ink);
+    --bg-attention: var(--pink-tint);    --bg-attention-soft: var(--pink-soft);    --bg-attention-fill: var(--pink-fill);    --border-attention: var(--pink-edge);    --text-attention: var(--pink-ink);
+    --bg-danger:    var(--orange-tint);  --bg-danger-soft:    var(--orange-soft);  --bg-danger-fill:    var(--orange-fill);  --border-danger:    var(--orange-edge);  --text-danger:    var(--orange-ink);
+    --bg-question:  var(--aqua-tint);    --bg-question-soft:  var(--aqua-soft);    --bg-question-fill:  var(--aqua-fill);    --border-question:  var(--aqua-edge);    --text-question:  var(--aqua-ink);
+    --bg-example:   var(--lime-tint);    --bg-example-soft:   var(--lime-soft);    --bg-example-fill:   var(--lime-fill);    --border-example:   var(--lime-edge);    --text-example:   var(--lime-ink);
+    --bg-good:      var(--green-tint);   --bg-good-soft:      var(--green-soft);   --bg-good-fill:      var(--green-fill);   --border-good:      var(--green-edge);   --text-good:      var(--green-ink);
+    --bg-error:     var(--orange-tint);  --bg-error-soft:     var(--orange-soft);  --bg-error-fill:     var(--orange-fill);  --border-error:     var(--orange-edge);  --text-error:     var(--orange-ink);
+
+    /* Palette slots: content parts take them in order, never by name */
+    --bg-palette-1:  var(--aqua-tint);     --bg-palette-1-soft:  var(--aqua-soft);     --bg-palette-1-fill:  var(--aqua-fill);     --border-palette-1:  var(--aqua-edge);     --text-palette-1:  var(--aqua-ink);
+    --bg-palette-2:  var(--violet-tint);   --bg-palette-2-soft:  var(--violet-soft);   --bg-palette-2-fill:  var(--violet-fill);   --border-palette-2:  var(--violet-edge);   --text-palette-2:  var(--violet-ink);
+    --bg-palette-3:  var(--orange-tint);   --bg-palette-3-soft:  var(--orange-soft);   --bg-palette-3-fill:  var(--orange-fill);   --border-palette-3:  var(--orange-edge);   --text-palette-3:  var(--orange-ink);
+    --bg-palette-4:  var(--green-tint);    --bg-palette-4-soft:  var(--green-soft);    --bg-palette-4-fill:  var(--green-fill);    --border-palette-4:  var(--green-edge);    --text-palette-4:  var(--green-ink);
+    --bg-palette-5:  var(--magenta-tint);  --bg-palette-5-soft:  var(--magenta-soft);  --bg-palette-5-fill:  var(--magenta-fill);  --border-palette-5:  var(--magenta-edge);  --text-palette-5:  var(--magenta-ink);
+    --bg-palette-6:  var(--amber-tint);    --bg-palette-6-soft:  var(--amber-soft);    --bg-palette-6-fill:  var(--amber-fill);    --border-palette-6:  var(--amber-edge);    --text-palette-6:  var(--amber-ink);
+    --bg-palette-7:  var(--sky-tint);      --bg-palette-7-soft:  var(--sky-soft);      --bg-palette-7-fill:  var(--sky-fill);      --border-palette-7:  var(--sky-edge);      --text-palette-7:  var(--sky-ink);
+    --bg-palette-8:  var(--pink-tint);     --bg-palette-8-soft:  var(--pink-soft);     --bg-palette-8-fill:  var(--pink-fill);     --border-palette-8:  var(--pink-edge);     --text-palette-8:  var(--pink-ink);
+    --bg-palette-9:  var(--lime-tint);     --bg-palette-9-soft:  var(--lime-soft);     --bg-palette-9-fill:  var(--lime-fill);     --border-palette-9:  var(--lime-edge);     --text-palette-9:  var(--lime-ink);
+    --bg-palette-10: var(--blue-tint);     --bg-palette-10-soft: var(--blue-soft);     --bg-palette-10-fill: var(--blue-fill);     --border-palette-10: var(--blue-edge);     --text-palette-10: var(--blue-ink);
+
+    /* Theme: the frame's blue as now (hero, h1), and its palette roles for links and the like */
+    --bg-theme:   var(--blue-tint);  --bg-theme-soft: var(--blue-soft);  --bg-theme-fill: var(--blue);  --border-theme: var(--blue-edge);  --text-theme: var(--blue-ink);
+    --text-title:    var(--blue);          /* h1 */
+    --text-on-theme: var(--white);         /* on --bg-theme-fill */
+    --text-accent:   var(--lime-bright);   /* the hero's accent */
+
+    /* Highlight, and text on the topic colours */
+    --bg-highlight:  var(--yellow-fill);  --border-highlight: var(--yellow-edge);
+    --text-on-topic: var(--black);
 
     /* Links */
     --link-color:                 var(--theme-color);
@@ -361,6 +536,12 @@
 /* The page's topic tint and deep shade, from its --topic-shade (core/topic.js sets that on <body>):
    declared on body, not :root, so they resolve against the page's shade */
 body {
+    /* Colour system, tier 2: the page's topic uses (today's tones below, renamed - plugins move over in step 2) */
+    --bg-topic:      color-mix(in srgb, var(--topic-shade) var(--topic-tint-strength), var(--bg-page));   /* heroes */
+    --bg-topic-fill: var(--topic-shade);                                                                   /* tiles, cards */
+    --border-topic:  color-mix(in srgb, var(--topic-shade) 60%, var(--bg-page));                          /* the h2 rule */
+    --text-topic:    color-mix(in oklab, var(--topic-shade), var(--topic-deepen) 45%);                    /* hero titles, group icons */
+
     --topic-tint:  color-mix(in srgb, var(--topic-shade) var(--topic-tint-strength), var(--color-bg));
     --topic-light: color-mix(in srgb, var(--topic-shade) 60%, var(--color-bg));
     --topic-dark:  color-mix(in oklab, var(--topic-shade), var(--topic-deepen) 25%);

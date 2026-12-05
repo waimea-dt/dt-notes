@@ -19,8 +19,8 @@ figure.speech {
     --speech-back-color:        #fff;
     --speech-border-color:      #000;
     --speech-text-color:        #222;
-    --speech-text-color-em:     var(--brand-color);
-    --speech-text-color-strong: var(--brand-accent-2);
+    --speech-text-color-em:     var(--blue);     /* fixed look: the frame's theme blue on a white bubble */
+    --speech-text-color-strong: var(--orange);   /* fixed look: the frame's orange */
 
     --speech-border-width:      4px;
 

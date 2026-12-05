@@ -3,7 +3,6 @@
 - <i data-lucide="smile"></i> General
     - [Components](/_tests/_components.md)
     - [Utils Library](/_tests/_utils.md)
-    - [Topic Colours](/_tests/topic.md)
     - [Palette](/_tests/palette.md)
     - [Colour Tokens](/_tests/colour-tokens.md)
     - [Breadcrumb](/_tests/breadcrumb.md)
