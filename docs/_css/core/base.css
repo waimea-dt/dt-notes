@@ -150,7 +150,7 @@ html {
                     padding-top: var(--space-l);
                     border-top: 3px solid var(--topic-light);
 
-                    body[data-grey-topic] & {
+                    body:is(.topic-1, .topic-neutral) & {   /* a grey topic (theme.css) */
                         border-top-color: var(--theme-color-3);
                     }
                 }

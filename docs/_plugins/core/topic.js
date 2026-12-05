@@ -6,60 +6,34 @@
  *     _sidebar.md Menu list. Anything else (after the menu's ---, _tests, home) is neutral.
  *   - Sub-topics shift the topic hue from 0° (the first: the topic colour itself) up to +24°, in the
  *     order of the topic's own _sidebar.md Menu list; a grey topic's (DT Courses) get lighter
- *     instead. Reordering a sidebar reassigns the colours: there is no list to keep up to date.
+ *     instead (theme.css: slot 1 is the grey). Reordering a sidebar reassigns the colours: there
+ *     is no list to keep up to date.
  *
- * Sets on <body>:  --topic-color (the topic's colour), --topic-shade (the sub-topic's shade),
- *                  --topic-ink (text / icons on either), --topic-name: the name of the menu the
- *                  panel shows (a sub-topic with its own _sidebar.md, else its topic's root menu
+ * Marks <body>:    .topic and the topic's slot class (.topic-2...) or .topic-neutral, and
+ *                  .topic-shaded with --topic-step (0 to 1) for a sub-topic past the first: theme.css
+ *                  turns those into --topic-color / --topic-shade / --topic-ink and the topic uses.
+ *                  .own-menu when the panel shows a sub-topic's own menu. --topic-name: the
+ *                  name of the menu the panel shows (a sub-topic with its own _sidebar.md, else its topic's root menu
  *                  label: Computer Science, Useful Tools...) as a CSS string for content,
- *                  --topic-panel-color / data-menu-icon / data-menu-home (that menu's colour, the
- *                  icon from its menu label and its landing page: core/rail.js's header),
+ *                  data-menu-icon / data-menu-home (the icon from that menu's label and its
+ *                  landing page: core/rail.js's header),
  *                  data-menu-parent / data-menu-parent-name (the topic, when the panel shows a
  *                  sub-topic's menu: core/rail.js's back link), data-root-page on a page in
- *                  the docs root (/_glossary), and data-grey-topic when the page's colour is a
- *                  grey (DT Courses, or neutral).
- * Sets on links:   --topic-color and --topic-ink on each sidebar / content link to a topic's folder
- *                  (#/cs/) or a sub-topic's (#/cs/complexity/, in its shade), so lists of topics
- *                  show each one in its own colour; these links also get the class topic-link.
+ *                  the docs root (/_glossary).
+ * Marks links:     the same classes on each sidebar / content link to a topic's folder (#/cs/) or a
+ *                  sub-topic's (#/cs/complexity/, in its shade), so lists of topics show each one in
+ *                  its own colour; these links also get .topic-link. Other links to a top-level
+ *                  folder (#/history/) are marked neutral.
  *
  * Usage in markdown:
- *   No markdown syntax. Style with var(--topic-color) / var(--topic-shade).
+ *   No markdown syntax. Style with var(--topic-color) / var(--topic-shade) or the tier 2 topic uses.
  */
 ;(function () {
     const { fetchSidebarLinks, fetchSidebarMenu } = window.DocsifyUtils
 
-    const HUE_RANGE = 24           // degrees from the topic hue to the last sub-topic's
-    const LIGHTNESS_RANGE = 0.2    // greys: OKLCH lightness from the topic's to the last sub-topic's
-
     // /cs/complexity/big-o → ['cs', 'complexity', 'big-o']. Without .md: sidebar links name pages
     // with it (/_glossary.md), routes typed or followed from the page don't (/_glossary).
     const folders = path => path.replace(/\.md$/, '').split('/').filter(Boolean)
-    const greys = new Map()
-
-    // A grey topic (DT Courses) has no hue to shift. Checked on the colour the theme gives the
-    // slot: its red, green and blue are within a few steps of each other.
-    function isGrey(slot) {
-        if (!slot) return false
-        if (!greys.has(slot)) {
-            const probe = document.createElement('span')
-            probe.style.color = `var(--topic-${slot})`
-            document.body.append(probe)
-            const [r, g, b] = getComputedStyle(probe).color.match(/[\d.]+/g).map(Number)
-            probe.remove()
-            greys.set(slot, Math.max(r, g, b) - Math.min(r, g, b) < 24)
-        }
-        return greys.get(slot)
-    }
-
-    // A sub-topic's shade of its topic's colour: step 0 is the topic colour, step 1 the last
-    // sub-topic's - further round the hue, or lighter for a grey. Greys use OKLab, which has no
-    // hue: OKLCH treats a grey's hue as missing (0°, red), so lightening there tints it brown.
-    function shade(colour, step, grey) {
-        if (!step) return colour
-        return grey
-            ? `oklab(from ${colour} calc(l + ${LIGHTNESS_RANGE * step}) a b)`
-            : `oklch(from ${colour} l c calc(h + ${HUE_RANGE * step}))`
-    }
 
     // { cs: { slot: 2, name: 'Computer Science' }, ..., tools: { name: 'Useful Tools' }, _glossary: ... }:
     // each folder or root page the root menu links to. Only the topics (before its first ---) take slots.
@@ -89,12 +63,14 @@
         return { step, name: menu[index].text, icon: iconOf(menu[index].label), path: menu[index].path }
     }
 
-    // The slot's colour (shaded for a sub-topic), and the text colour that reads on it
-    // (most slots share --topic-fill-ink)
-    function paint(el, slot, step = 0) {
-        const colour = slot ? `var(--topic-${slot})` : 'var(--topic-neutral)'
-        el.style.setProperty('--topic-color', shade(colour, step, isGrey(slot)))
-        el.style.setProperty('--topic-ink', slot ? `var(--topic-${slot}-ink, var(--topic-fill-ink))` : 'var(--color-text)')
+    // Mark an element with its topic's classes (theme.css colours them): the slot's, or neutral,
+    // and a sub-topic's shade step
+    function mark(el, slot, step = 0) {
+        el.classList.remove(...[...el.classList].filter(c => /^topic-(\d+|neutral|shaded)$/.test(c)))
+        el.classList.add('topic', slot ? `topic-${slot}` : 'topic-neutral')
+        el.classList.toggle('topic-shaded', step > 0)
+        if (step > 0) el.style.setProperty('--topic-step', step)
+        else el.style.removeProperty('--topic-step')
     }
 
     // A CSS string custom property (for content: var(...)), or none when there's no text
@@ -103,19 +79,13 @@
         else document.body.style.removeProperty(prop)
     }
 
-    function colourPage(topic, subtopic) {
-        paint(document.body, topic?.slot)
-        document.body.style.setProperty('--topic-shade', shade('var(--topic-color)', subtopic.step, isGrey(topic?.slot)))
-        document.body.toggleAttribute('data-grey-topic', !topic?.slot || isGrey(topic.slot))   // neutral is grey too
-    }
-
     // The panel shows the sub-topic's own menu when its folder has a _sidebar.md (Docsify falls
     // back to the topic's otherwise): name the panel after it, with the topic as the way back
     async function nameMenu(topicFolder, topic, subtopicFolder, subtopic) {
         const hasOwnMenu = Boolean(subtopic.name) && (await fetchSidebarLinks(`${topicFolder}/${subtopicFolder}`)).length > 0
         const menu = hasOwnMenu ? subtopic : topic
         setText('--topic-name', menu?.name)
-        document.body.style.setProperty('--topic-panel-color', hasOwnMenu ? 'var(--topic-shade)' : 'var(--topic-color)')
+        document.body.classList.toggle('own-menu', hasOwnMenu)
         if (menu?.icon) document.body.dataset.menuIcon = menu.icon
         else delete document.body.dataset.menuIcon
         if (menu?.path) document.body.dataset.menuHome = menu.path
@@ -138,7 +108,7 @@
             const slot = topics.get(topic)?.slot
 
             if (!subtopic) {
-                paint(link, slot)
+                mark(link, slot)
                 link.classList.toggle('topic-link', Boolean(slot))
                 continue
             }
@@ -146,7 +116,7 @@
             if (!slot || deeper.length || !path.endsWith('/')) continue
             const { name, step } = await findSubtopic(topic, subtopic)
             if (!name) continue
-            paint(link, slot, step)
+            mark(link, slot, step)
             link.classList.add('topic-link')
         }
     }
@@ -159,7 +129,7 @@
             const [topic, subtopic] = folders(vm.route.path)
             Promise.all([topicsByFolder(), findSubtopic(topic, subtopic)]).then(async ([topicMap, sub]) => {
                 topics = topicMap
-                colourPage(topics.get(topic), sub)
+                mark(document.body, topics.get(topic)?.slot, sub.step)
                 await nameMenu(topic, topics.get(topic), subtopic, sub)
                 document.body.toggleAttribute('data-root-page', isRootPage(vm.route.path))
                 next(content)

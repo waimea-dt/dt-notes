@@ -55,17 +55,14 @@
     }
 
     // A rail link: the menu item's icon, its name as the label and tooltip
-    function railLink(link, className, style = '') {
+    function railLink(link, className) {
         const icon = link.label.match(/<i [^>]*><\/i>/)?.[0] ?? ''
         const name = escapeHtml(link.text)
-        return `<a class="${className}" href="#${link.path}" aria-label="${name}" title="${name}" style="${style}">${icon}</a>`
+        return `<a class="${className}" href="#${link.path}" aria-label="${name}" title="${name}">${icon}</a>`
     }
 
-    // Topics take the palette slots in menu order, as in core/topic.js
-    function topicTile(link, index) {
-        const slot = index + 1
-        return railLink(link, 'rail-tile', `--topic-color: var(--topic-${slot}); --topic-ink: var(--topic-${slot}-ink, var(--topic-fill-ink))`)
-    }
+    // Topics take the palette slots in menu order, as in core/topic.js (theme.css colours the classes)
+    const topicTile = (link, index) => railLink(link, `rail-tile topic topic-${index + 1}`)
 
     function markCurrent(routePath) {
         const current = topicFolder(routePath)

@@ -7,12 +7,6 @@ The approved palette ([Palette](/_tests/palette.md)) as implemented: the naming,
 
     /* Demo only: the topic uses again, so each demo can show its own shade (on the site, topic.js
        sets one shade on <body>, where theme.css declares these) */
-    .ct [style*="--topic-shade"] {
-        --bg-topic:      color-mix(in srgb, var(--topic-shade) var(--topic-tint-strength), var(--bg-page));
-        --bg-topic-fill: var(--topic-shade);
-        --border-topic:  color-mix(in srgb, var(--topic-shade) 60%, var(--bg-page));
-        --text-topic:    color-mix(in oklab, var(--topic-shade), var(--topic-deepen) 45%);
-    }
 
     /* ── The demos (they read tier 2 only) ── */
     .ct {
@@ -127,7 +121,7 @@ The surfaces are the one place the mapping differs per theme: in dark, the groun
 
 <div id="ct-meanings"></div>
 
-Frame uses that don't follow the five roles: `--text-title` (h1, the theme blue), `--text-on-theme` (white, on `--bg-theme-fill`), `--text-accent` (the hero's lime), `--text-on-topic` (black, on the topic colours). The **topic** row follows the page's topic (orange here) with today's formulas, renamed; topic.js still gives out `--topic-2…9`, now set from the frame colours (`--topic-2: var(--orange)`).
+Frame uses that don't follow the five roles: `--text-title` (h1, the theme blue), `--text-on-theme` (white, on `--bg-theme-fill`), `--text-accent` (the hero's lime), `--text-on-topic` (black, on the topic colours). The **topic** row follows the page's topic (orange here) with today's formulas, renamed; topic.js / rail.js mark elements `.topic .topic-<slot>`, and theme.css turns those into the topic colours (`--topic-2: var(--orange)`) and these uses - as on this page's demos.
 
 ## Tier 3: Components
 
@@ -159,20 +153,20 @@ Every part below reads tier 2 only (or tier 3, set from it). The small line unde
 
 <div class="ct-demo">
 <div class="ct-cards">
-    <div class="ct-card" style="--topic-shade: var(--topic-2)"><b>Computer Science</b>Learn about the technology</div>
-    <div class="ct-card" style="--topic-shade: var(--topic-3)"><b>Programming</b>Learn how to code</div>
-    <div class="ct-card" style="--topic-shade: var(--topic-4)"><b>Game Development</b>Design, build and playtest</div>
-    <div class="ct-card" style="--topic-shade: var(--topic-5)"><b>Web Development</b>Create and design websites</div>
+    <div class="ct-card topic topic-2"><b>Computer Science</b>Learn about the technology</div>
+    <div class="ct-card topic topic-3"><b>Programming</b>Learn how to code</div>
+    <div class="ct-card topic topic-4"><b>Game Development</b>Design, build and playtest</div>
+    <div class="ct-card topic topic-5"><b>Web Development</b>Create and design websites</div>
 </div>
 <small class="ct-reads">--bg-topic-fill, --text-on-topic</small>
 </div>
 
 <div class="ct-demo">
-<div class="ct-hero topic" style="--topic-shade: var(--topic-2)"><b>Computer Science</b>A topic landing page's hero, tinted in its shade.</div>
+<div class="ct-hero topic topic-2"><b>Computer Science</b>A topic landing page's hero, tinted in its shade.</div>
 <small class="ct-reads">--bg-topic, --text-topic, --text</small>
 </div>
 
-<div class="ct-demo" style="--topic-shade: var(--topic-5)">
+<div class="ct-demo topic topic-5">
 <div class="ct-h1">A page title</div>
 <div class="ct-h2">A section heading</div>
 <p>Body text with <span class="ct-link">a link</span> in it.</p>
@@ -304,7 +298,7 @@ Inline: <span class="ct-mark">a highlighted phrase</span> in a sentence. The <sp
 
     // What a token is set from, read from theme.css's rules (the light block wins in light)
     function sourceOf(token) {
-        const selectors = [':root', 'body', ...(document.documentElement.dataset.theme === 'light' ? [':root[data-theme="light"]'] : [])]
+        const selectors = [':root', '.topic', ...(document.documentElement.dataset.theme === 'light' ? [':root[data-theme="light"]'] : [])]
         let found = ''
         for (const sheet of document.styleSheets) {
             let rules
@@ -372,7 +366,7 @@ Inline: <span class="ct-mark">a highlighted phrase</span> in a sentence. The <sp
         const rows = meanings.map(([bg, soft, fill, border, text]) => `<tr><td><b>${bg.slice(5)}</b></td>${
             cell(bg, 'bg') + cell(soft, 'bg') + cell(fill, 'fill', fill === '--bg-theme-fill' ? 'var(--text-on-theme)' : undefined) + cell(border, 'border') + cell(text, 'text')
         }</tr>`).join('')
-        const topic = `<tr style="--topic-shade: var(--topic-2)"><td><b>topic</b></td>${cell('--bg-topic', 'bg')}<td></td>${cell('--bg-topic-fill', 'fill', 'var(--text-on-topic)')}${cell('--border-topic', 'border')}${cell('--text-topic', 'text')}</tr>`
+        const topic = `<tr class="topic topic-2"><td><b>topic</b></td>${cell('--bg-topic', 'bg')}<td></td>${cell('--bg-topic-fill', 'fill', 'var(--text-on-topic)')}${cell('--border-topic', 'border')}${cell('--text-topic', 'text')}</tr>`
         const highlight = `<tr><td><b>highlight</b></td>${cell('--bg-highlight', 'bg')}<td></td><td></td>${cell('--border-highlight', 'border')}${cell('--text-highlight', 'text')}</tr>`
         document.getElementById('ct-meanings').innerHTML = `<table><thead><tr><th>Meaning</th><th>bg (tint)</th><th>bg …-soft</th><th>bg …-fill</th><th>border (edge)</th><th>text (ink)</th></tr></thead><tbody>${rows}${topic}${highlight}</tbody></table>`
     }

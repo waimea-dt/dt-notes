@@ -20,9 +20,11 @@
  *                    --topic-tint / --topic-deep (the page's: its shade as a background tint, and
  *                    darker / lighter for text and icons; from --topic-tint-strength / --topic-deepen),
  *                    --topic-fill-ink / --topic-1-ink (text on the fills),
- *                    --topic-color / --topic-shade / --topic-ink (the page's, set by core/topic.js),
- *                    --topic-name / --topic-panel-color (the panel's menu: its name, as a string,
- *                    and its colour)
+ *                    --topic-color / --topic-shade / --topic-ink / --topic-panel-color (an element's,
+ *                    from its classes: core/topic.js and core/rail.js mark the page and topic links /
+ *                    tiles .topic .topic-<slot> or .topic-neutral, a sub-topic past the first .topic-shaded
+ *                    with its --topic-step, a page whose panel shows the sub-topic's own menu .own-menu),
+ *                    --topic-name (the panel's menu name, a string set by core/topic.js)
  *           Size     --font-size-xxs/xs/s/m/l/xl/xxl (Docsify names + xxs),
  *                    --space-xxxs/xxs/xs/s/m/l/xl/xxl/xxxl
  *           Shape    --border-radius-xs/s, --border-radius (smaller inside a rounded box:
@@ -250,11 +252,7 @@
     --topic-9:                    var(--green);
     --topic-fill-ink:             #151313;                 /* text on the fills; a slot can override with --topic-N-ink */
     --topic-neutral:              var(--color-mono-3);
-    --topic-color:                var(--topic-neutral);    /* topic.js sets the page's on <body> */
-    --topic-shade:                var(--topic-color);      /* topic.js: the sub-topic's hue shift */
-    --topic-ink:                  var(--color-text);       /* topic.js: text / icons on the two above */
     --topic-name:                 "Menu";                  /* topic.js: a string, for content */
-    --topic-panel-color:          var(--topic-color);      /* topic.js: the colour of the menu the panel shows */
 
     --highlight-color:            var(--color-important);
     --error-color:                var(--color-attention);
@@ -530,10 +528,16 @@
 }
 
 
-/* The page's topic tint and deep shade, from its --topic-shade (core/topic.js sets that on <body>):
-   declared on body, not :root, so they resolve against the page's shade */
-body {
-    /* Colour system, tier 2: the page's topic uses (today's tones below, renamed - plugins move over in step 2) */
+/* Topics: core/topic.js marks <body> and topic links, core/rail.js its tiles, with .topic and the
+   topic's slot class; this turns those into colours. Declared on each marked element, so a tile or
+   link works out its own shade and uses, not the page's. */
+.topic {
+    --topic-color: var(--topic-base);
+    --topic-shade: var(--topic-color);
+    --topic-ink:   var(--topic-fill-ink);
+    --topic-panel-color: var(--topic-color);   /* the colour of the menu the panel shows */
+
+    /* Colour system, tier 2: the topic uses */
     --bg-topic:      color-mix(in srgb, var(--topic-shade) var(--topic-tint-strength), var(--bg-page));   /* heroes */
     --bg-topic-fill: var(--topic-shade);                                                                   /* tiles, cards */
     --border-topic:  color-mix(in srgb, var(--topic-shade) 60%, var(--bg-page));                          /* the h2 rule */
@@ -544,3 +548,24 @@ body {
     --topic-dark:  color-mix(in oklab, var(--topic-shade), var(--topic-deepen) 25%);
     --topic-deep:  color-mix(in oklab, var(--topic-shade), var(--topic-deepen) 45%);
 }
+
+.topic-1 { --topic-base: var(--topic-1); --topic-ink: var(--topic-1-ink); }
+.topic-2 { --topic-base: var(--topic-2); }
+.topic-3 { --topic-base: var(--topic-3); }
+.topic-4 { --topic-base: var(--topic-4); }
+.topic-5 { --topic-base: var(--topic-5); }
+.topic-6 { --topic-base: var(--topic-6); }
+.topic-7 { --topic-base: var(--topic-7); }
+.topic-8 { --topic-base: var(--topic-8); }
+.topic-9 { --topic-base: var(--topic-9); }
+.topic-neutral { --topic-base: var(--topic-neutral); --topic-ink: var(--color-text); }
+
+/* A sub-topic's shade (.topic-shaded: every sub-topic but the first): --topic-step (0 to 1, set by
+   topic.js in menu order) turns the hue up to 24°,
+   or lightens a grey (slot 1 and neutral: OKLab, as OKLCH reads a grey's missing hue as red).
+   A sub-topic link shows its shade as its colour; the page keeps the topic colour beside it. */
+.topic-shaded { --topic-shade: oklch(from var(--topic-base) l c calc(h + 24 * var(--topic-step))); }
+.topic-shaded:is(.topic-1, .topic-neutral) { --topic-shade: oklab(from var(--topic-base) calc(l + 0.2 * var(--topic-step)) a b); }
+.topic-link.topic-shaded { --topic-color: var(--topic-shade); }
+
+.own-menu { --topic-panel-color: var(--topic-shade); }

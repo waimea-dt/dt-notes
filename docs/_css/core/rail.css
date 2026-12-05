@@ -8,7 +8,8 @@
  *           Theme toggle at the foot
  * Vars:     --rail-width, --rail-tile (the tiles' and buttons' size; also the panel's hide button)
  * Gotchas:  The sidebar and the page sit to its right (sidebar.css, base.css): --rail-width is
- *           on :root for them. Tiles get --topic-color / --topic-ink from rail.js, by menu position.
+ *           on :root for them. Tiles get .topic .topic-<slot> from rail.js, by menu position
+ *           (theme.css turns those into --topic-color / --topic-ink).
  *           Docsify colours hovered links and outlines hovered buttons: the hover rules undo both.
  *           When it doesn't fit, it scrolls with fades (sidebar.css, core/sidebar-scroll.js).
  *           At 640px and below the rail only shows with the open sidebar (Docsify's drawer), joined

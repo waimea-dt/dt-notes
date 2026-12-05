@@ -16,7 +16,8 @@
  * Gotchas:  Docsify shows and hides the sidebar with translate, which makes it the containing block
  *           for fixed children: on wide screens the shown sidebar gets translate: none so the
  *           headings panel pins to the window.
- *           Topic tiles use --topic-color / --topic-ink, set on each topic link by core/topic.js.
+ *           Topic tiles use --topic-color / --topic-ink: theme.css sets them from the classes
+ *           core/topic.js puts on each topic link.
  */
 
 /* The menu's scroll fades (.sidebar-nav, core/sidebar-scroll.js): 0 (none) to 1 (full), registered
@@ -113,8 +114,8 @@
     --sidebar-link-color:                  var(--color-text);
     --sidebar-link-spacing:                0;
 
-    /* The menu's colour (core/topic.js) for the rule above each group. Declared here, under <body>,
-       where --topic-panel-color is set. */
+    /* The menu's colour (theme.css, from core/topic.js's classes on <body>) for the rule above each
+       group. Declared here, under <body>, where --topic-panel-color is set. */
     --sidebar-group-rule:                  color-mix(in oklch, var(--topic-panel-color) 100%, var(--color-bg));
     --sidebar-group-border:                1px solid var(--sidebar-group-rule);   /* Docsify's: the rule above each group */
     --sidebar-group-spacing:               var(--space-xs);
@@ -418,12 +419,12 @@ body.sticky :is(.sidebar) {
     }
 
     /* Bold in a menu: the page's shade, darker / lighter (theme.css), as the group icons - or the
-       theme's bold colour in a grey or neutral topic (core/topic.js), where the shade is near-black. Italic:
+       theme's bold colour in a grey or neutral topic (theme.css: slot 1), where the shade is near-black. Italic:
        the text colour, not the page's --em-color. */
     strong {
         color: var(--topic-dark);
 
-        body[data-grey-topic] & {
+        body:is(.topic-1, .topic-neutral) & {
             color: var(--strong-color);
         }
     }

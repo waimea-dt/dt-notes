@@ -3,7 +3,8 @@
  *
  * Scope:    .markdown-section .menu-container
  * Features: Neutral cards; cards linking to a topic or sub-topic in its colour with an "Explore"
- *           pill (core/topic.js gives those links --topic-color / --topic-ink and .topic-link)
+ *           pill (core/topic.js marks those links .topic-link and
+ *           their topic's classes; theme.css gives them --topic-color / --topic-ink)
  * Vars:     --topic-menu-min-width, --topic-menu-icon-size, --topic-menu-easing
  */
 
