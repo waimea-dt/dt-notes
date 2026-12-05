@@ -82,8 +82,6 @@
 
             const cardInfo = document.createElement('p')
             cardInfo.textContent = `Card 1 of ${numCards}`
-            const cardInstruct = document.createElement('p')
-            cardInstruct.textContent = `Move LEFT / RIGHT. Click or UP to flip. A to autoplay`
 
             const cardNumbered = (num) => cardList.querySelector(`li[data-card-num="${num}"]`)
             const currentNum = () => parseInt(cardList.dataset.currentCard)
@@ -212,7 +210,7 @@
                 convertImagesToParaBacks(card)
             })
 
-            addControls(cardList, cardInfo, cardInstruct, userChangeCard, togglePlay)
+            addControls(cardList, cardInfo, userChangeCard, togglePlay)
 
             // Keys and the wheel act on the deck with focus (clicking a card or a control gives it focus)
             cardList.tabIndex = 0
@@ -289,7 +287,7 @@
         if (document.fullscreenElement) document.exitFullscreen()
     }
 
-    function addControls(cardList, cardInfo, cardInstruct, changeCard, togglePlay) {
+    function addControls(cardList, cardInfo, changeCard, togglePlay) {
         const controlPanel = document.createElement('div')
         const controls     = document.createElement('p')
         const firstButton  = document.createElement('span')
@@ -299,8 +297,8 @@
         const zoomButton   = document.createElement('span')
 
         controlPanel.classList.add('card-control-panel')
+        controlPanel.title = 'Move LEFT / RIGHT. Click or UP to flip. A to autoplay'
         cardInfo.classList.add('card-info')
-        cardInstruct.classList.add('card-instructions')
         controls.classList.add('card-controls')
         firstButton.classList.add('control', 'card-first')
         prevButton.classList.add('control', 'card-previous')
@@ -309,7 +307,7 @@
         zoomButton.classList.add('control', 'card-zoom')
 
         cardList.append(controlPanel)
-        controlPanel.append(cardInfo, cardInstruct, controls)
+        controlPanel.append(cardInfo, controls)
         controls.append(firstButton, prevButton, nextButton, playButton, zoomButton)
 
         firstButton.innerHTML = lucideIcon(ICONS.FIRST)

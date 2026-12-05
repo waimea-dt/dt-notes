@@ -9,12 +9,12 @@
 
 .markdown-section .flash-cards {
     /* Colors */
-    --flash-question-back-color:    var(--color-mono-1);
-    --flash-answer-back-color:      var(--theme-color-1);
+    --flash-question-back-color:    var(--bg-widget);
+    --flash-answer-back-color:      var(--bg-theme);
 
     /* Borders */
-    --flash-border-color:           var(--border-color);
-    --flash-border-color-focus:     var(--theme-color-3);
+    --flash-border-color:           var(--border-widget);
+    --flash-border-color-focus:     var(--border-theme);
     --flash-border-width:           2px;
 
     /* Typography */
@@ -32,9 +32,10 @@
     --flash-flip-time:              300ms;
 
     /* Controls */
-    --flash-control-color--low:     var(--color-mono-4);
-    --flash-control-color:          var(--color-mono-5);
-    --flash-control-color--high:    var(--color-mono-7);
+    --flash-control-color--low:     var(--border);
+    --flash-control-color:          var(--text-muted);
+    --flash-control-color--high:    var(--text);
+    --flash-control-color--hover:   var(--text-theme);
 
     /* Fullscreen overlay */
     --flash-overlay-color:          #000e;
@@ -161,12 +162,6 @@
 
         p { margin: 0; }
 
-        .card-instructions {
-            color: inherit;
-            font-size: var(--font-size-xs);
-            font-style: italic;
-        }
-
         .card-controls {
             display: flex;
             align-items: center;
@@ -179,7 +174,7 @@
             transition: transform 200ms;
 
             &:hover {
-                color: var(--theme-color);
+                color: var(--flash-control-color--hover);
                 transform: scale(1.2);
             }
         }
