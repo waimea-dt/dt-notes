@@ -91,7 +91,7 @@ button:where(.markdown-section *):not([type]) {
     align-items: center;
     justify-content: center;
     gap: var(--space-xs);
-    min-block-size: calc((var(--line-height) * 1em) + (2 * var(--butt-padding-block)));
+    min-block-size: var(--butt-height);
 }
 
 /* Icon-only button sizing */
@@ -153,14 +153,16 @@ button:where(.markdown-section *):not([type]) {
 
     display: inline-flex;
     flex-wrap: wrap;
-    gap: var(--space-xxxs);
-    padding: var(--space-xxxs);
-    border: 1px solid var(--plugin-wrapper-border);
-    border-radius: calc(var(--butt-radius) + var(--space-xxxs));
-    background: var(--bg-sunken);
+    gap: 1px;       /* a hairline of track between and around the thumbs: thinner than --space-xxxs */
+    padding: 1px;   /* as gap */
+    border: 1px solid var(--border-widget);
+    border-radius: calc(var(--butt-radius) + 1px);   /* the thumbs' corners, plus the padding */
+    background: var(--butt-segments-bg);
 
     > button {
-        padding: var(--space-xxs) var(--space-s);
+        min-block-size: var(--butt-height);   /* the thumb matches a button (the track is a little taller); icon-only options stretch to it */
+        box-sizing: border-box;
+        padding: 0 var(--space-s);   /* the height comes from min-block-size; content is centred */
         background: transparent;
         border-color: transparent;
         color: var(--text);

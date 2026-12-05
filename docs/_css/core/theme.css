@@ -458,8 +458,10 @@
     --butt-font-weight:            500;
 
     --butt-border:                 var(--border-line);
+    --butt-segments-bg:            var(--bg-sunken);   /* toggle track on the page; a widget sets it to --bg-well (plugin-parts.css) */
     --butt-radius:                 var(--border-radius-xs);
-    --butt-padding-block:          var(--space-xs);
+    --butt-height:                 2rem;      /* buttons and toggle groups: one height, about an input's */
+    --butt-padding-block:          calc((var(--butt-height) - var(--line-height) * 1em) / 2 - 1px);   /* centres a line of text, inside a 1px border, in --butt-height (1em: em on purpose, the button's own font size) */
     --butt-padding-inline:         var(--space-xs);
     --butt-transition:             all 0.16s ease;
     --butt-shadow-hover:           var(--box-shadow-s);

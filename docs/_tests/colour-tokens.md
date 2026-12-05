@@ -241,7 +241,17 @@ Every part below reads tier 2 only (or tier 3, set from it). The small line unde
         <button aria-pressed="true">Off</button>
         <button aria-pressed="false">On</button>
     </div>
-<small class="ct-reads">--butt-action-color: --bg-theme-fill (normal), --bg-good-fill / --bg-warning-fill / --bg-error-fill; text --text-on-theme / --text-on-fill; hover: 15% towards --text; disabled: the colour 35% into --bg-page, text --text-muted; toggles: --bg-sunken, selected --bg-theme-fill (buttons.css)</small>
+    <div class="btn-segments" role="group" aria-label="Theme">
+        <button aria-pressed="true"><i data-lucide="sun"></i> Light</button>
+        <button aria-pressed="false"><i data-lucide="moon"></i> Dark</button>
+        <button aria-pressed="false"><i data-lucide="monitor"></i> Auto</button>
+    </div>
+    <div class="btn-segments" role="group" aria-label="Alignment">
+        <button aria-pressed="false" aria-label="Left"><i data-lucide="align-left"></i></button>
+        <button aria-pressed="true" aria-label="Centre"><i data-lucide="align-center"></i></button>
+        <button aria-pressed="false" aria-label="Right"><i data-lucide="align-right"></i></button>
+    </div>
+<small class="ct-reads">--butt-action-color: --bg-theme-fill (normal), --bg-good-fill / --bg-warning-fill / --bg-error-fill; text --text-on-theme / --text-on-fill; hover: 15% towards --text; disabled: the colour 35% into --bg-page, text --text-muted; toggles: --bg-sunken on the page, --bg-well in a widget, selected --bg-theme-fill (buttons.css)</small>
 </div>
 
 ### Structure parts (palette slots)
