@@ -10,33 +10,34 @@
 
 .markdown-section convertor {
     /* Component-specific colors */
-    --convertor-source-color:             var(--theme-color);
-    --convertor-source-color-light:       var(--theme-color-5);
+    --convertor-source-color:             var(--border-theme);
+    --convertor-source-color-light:       var(--bg-theme-soft);
     --convertor-target-color:             var(--secondary-color);
     --convertor-target-color-light:       var(--secondary-color-5);
     --convertor-steps-color:              var(--palette-color-1);
 
     /* Background colors */
-    --convertor-input-bg:                 var(--color-mono-0);
-    --convertor-place-value-bg:           var(--color-mono-0);
+    --convertor-input-bg:                 var(--bg-well);
+    --convertor-place-value-bg:           var(--bg-well);
 
     /* Border colors */
-    --convertor-input-border:             var(--color-mono-4);
-    --convertor-input-border-hover:       var(--color-mono-5);
-    --convertor-input-border-focus:       var(--theme-color);
+    --convertor-input-border:             var(--border);
+    --convertor-input-border-hover:       var(--text-muted);
+    --convertor-input-border-focus:       var(--border-theme);
 
     /* Place values */
-    --convertor-place-value-border:       var(--color-mono-3);
+    --convertor-place-value-border:       var(--border-widget);
+    --convertor-steps-border:             var(--border-widget);
     --convertor-place-value-nibble-1:     var(--palette-color-1);
     --convertor-place-value-nibble-2:     var(--palette-color-2);
 
     /* Text colors */
-    --convertor-input-color:              var(--color-text);
-    --convertor-title-color:              var(--color-mono-7);
-    --convertor-conversion-title-color:   var(--color-mono-9);
-    --convertor-info-color:               var(--color-mono-6);
-    --convertor-place-exponent-color:     var(--color-mono-6);
-    --convertor-place-operator-color:     var(--color-mono-6);
+    --convertor-input-color:              var(--text);
+    --convertor-title-color:              var(--text);
+    --convertor-conversion-title-color:   var(--text);
+    --convertor-info-color:               var(--text-muted);
+    --convertor-place-exponent-color:     var(--text-muted);
+    --convertor-place-operator-color:     var(--text-muted);
 
     /* Typography - base size for scaling. em on purpose: this widget's font size is responsive, so its spacing scales with it */
     --convertor-base-font-size: 0.45rem;
@@ -320,7 +321,7 @@
         grid-area: steps;
         background: var(--plugin-panel-bg);
         border-radius: var(--border-radius-s);
-        border: 1px solid var(--color-mono-3);
+        border: 1px solid var(--convertor-steps-border);
         padding: 1em;
         margin-block: 0;
         transition: border-color 100ms;

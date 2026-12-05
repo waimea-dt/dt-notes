@@ -11,7 +11,7 @@
 
 :is(.markdown-section pre[data-lang="scratch-stage"]) {
     --stage-back-color:          #eceff1;
-    --stage-border-color:        var(--color-mono-4);
+    --stage-border-color:        var(--border);
     --stage-info-back-color:     #444;
     --stage-move-back-color:     #3373CC;
     --stage-look-back-color:     #774dcb;

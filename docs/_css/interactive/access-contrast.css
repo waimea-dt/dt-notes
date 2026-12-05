@@ -48,7 +48,7 @@
             padding: var(--space-xxs) var(--space-xs) var(--space-xxs);
             border: 2px solid var(--access-border);
             border-radius: var(--border-radius);
-            background-color: var(--color-mono-1);
+            background-color: var(--access-item-bg);
             display: grid;
             gap: 0 var(--space-xs);
             grid-template-columns: 2.5rem 1fr;
@@ -134,7 +134,7 @@
             flex: 1;
             font-weight: 700;
             font-variant-numeric: tabular-nums;
-            color: var(--theme-color);
+            color: var(--access-value-text);
             min-width: 3.5rem;
             text-align: left;
         }
@@ -148,12 +148,12 @@
 
             &.access-contrast-badge--pass {
                 background-color: color-mix(in srgb, var(--access-pass), transparent 50%);
-                color: color-mix(in srgb, var(--access-pass), var(--color-text) 30%);
+                color: color-mix(in srgb, var(--access-pass), var(--access-text) 30%);
             }
 
             &.access-contrast-badge--fail {
                 background-color: color-mix(in srgb, var(--access-fail), transparent 50%);
-                color: color-mix(in srgb, var(--access-fail), var(--color-text) 30%);
+                color: color-mix(in srgb, var(--access-fail), var(--access-text) 30%);
             }
         }
     }

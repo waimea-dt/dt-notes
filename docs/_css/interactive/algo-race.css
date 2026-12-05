@@ -14,24 +14,25 @@
        ======================================================================== */
 
     /* Colors */
-    --ar-border-hover:      var(--color-mono-6);
-    --ar-label-color:       var(--color-text);
-    --ar-muted:             var(--color-mono-4);
+    --ar-border-hover:      var(--border);
+    --ar-label-color:       var(--text);
+    --ar-muted:             var(--text-muted);
 
     /* Algorithm colors */
     --ar-linear-color:      var(--secondary-color);
     --ar-binary-color:      var(--secondary-color);
 
     /* Cell state colors */
-    --ar-value-color:       var(--color-mono-4);
+    --ar-value-color:       var(--text-muted);
     --ar-target-color:      var(--palette-color-9);
     --ar-inspecting-color:  var(--border-highlight);
     --ar-found-color:       var(--palette-color-1);
     --ar-checked-color:     var(--palette-color-4);
-    --ar-rejected-color:    var(--color-mono-2);
+    --ar-rejected-color:    var(--border);
 
     /* Button & controls */
-    --ar-slider-accent:     var(--theme-color);
+    --ar-slider-accent:     var(--bg-theme-fill);
+    --ar-slider-track:      var(--border-line);
 
     /* Shadows */
     /* Typography */
@@ -210,7 +211,7 @@
                             font-family: var(--ar-font-mono);
                             font-weight: 700;
                             font-size: var(--font-size-m);
-                            color: var(--theme-color);
+                            color: var(--plugin-value-color);
                             min-width: 2rem;
                             text-align: right;
                         }
@@ -460,7 +461,7 @@
                                 min-width: 120px;
                                 height: 8px;
                                 border-radius: 100vh;
-                                background: var(--color-mono-2);
+                                background: var(--ar-slider-track);
                                 outline: none;
                                 appearance: none;
                                 cursor: pointer;

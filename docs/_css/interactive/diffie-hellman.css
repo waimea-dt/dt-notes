@@ -22,8 +22,8 @@
     /* --exchange-accent-shared: var(--color-good); */
 
     /* DH-specific design tokens */
-    --dh-swatch-color:        var(--theme-color-5);
-    --dh-formula-bg:          var(--color-mono-0);
+    --dh-swatch-color:        var(--border-theme);
+    --dh-formula-bg:          var(--bg-well);
 
     /* ---- Public parameters display ---- */
 

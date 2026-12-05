@@ -16,7 +16,7 @@
     --cpu-sim-execute-color:        var(--palette-color-1);
 
     /* Code display colors */
-    --cpu-sim-code-linenum-color:       var(--color-mono-6);
+    --cpu-sim-code-linenum-color:       var(--text-muted);
     --cpu-sim-code-instruction-color:   var(--code-fg-color);
     --cpu-sim-code-comment-color:       var(--code-color-muted);
     --cpu-sim-code-directive-color:     var(--code-fg-color);
@@ -31,23 +31,28 @@
     --cpu-sim-code-executed-opacity:    0.5;
 
     /* Memory display colors */
-    --cpu-sim-memory-addr-color:        var(--color-mono-6);
-    --cpu-sim-memory-value-color:       var(--color-text);
+    --cpu-sim-memory-addr-color:        var(--text-muted);
+    --cpu-sim-memory-value-color:       var(--text);
 
     /* Register display colors */
-    --cpu-sim-register-label-color:     var(--color-mono-6);
-    --cpu-sim-register-value-color:     var(--color-text);
+    --cpu-sim-register-label-color:     var(--text-muted);
+    --cpu-sim-register-value-color:     var(--text);
 
     /* Flag colors */
-    --cpu-sim-flag-inactive-bg:         var(--color-mono-1);
+    --cpu-sim-flag-inactive-bg:         var(--bg-widget);
     --cpu-sim-flag-active-color:        var(--color-important);
 
     /* Status colors */
-    --cpu-sim-status-text-color:        var(--color-text);
-    --cpu-sim-status-secondary-color:   var(--color-mono-6);
+    --cpu-sim-status-text-color:        var(--text);
+    --cpu-sim-status-secondary-color:   var(--text-muted);
 
     /* Section header colors */
-    --cpu-sim-section-header-color:     var(--theme-color-6);
+    --cpu-sim-section-header-color:     var(--text-theme);
+    --cpu-sim-border:                   var(--border-widget);
+    --cpu-sim-cell-bg:                  var(--bg-well);   /* registers, memory, steps: outputs */
+    --cpu-sim-line-bg:                  var(--bg-panel);  /* the current code line */
+    --cpu-sim-accent:                   var(--border-theme);
+    --cpu-sim-error-bg:                 var(--bg-error);
     --cpu-sim-directive-header-color:   var(--secondary-color-6);
 
     /* em on purpose: this widget's font size is responsive, so its spacing scales with it */
@@ -75,7 +80,7 @@
 
 /* Assembly Error Display */
 .markdown-section .cpu-simulator-error {
-    background: color-mix(in srgb, var(--error-color), var(--color-bg) 85%);
+    background: var(--cpu-sim-error-bg);
     border: 2px solid var(--error-color);
     border-radius: var(--border-radius);
     padding: var(--space-m);
@@ -93,7 +98,7 @@
     .error-message {
         margin: 0;
         white-space: pre-wrap;
-        color: var(--color-text);
+        color: var(--cpu-sim-status-text-color);
         font-size: 0.9em;
         font-family: var(--font-family-mono);
     }
@@ -169,7 +174,7 @@
 
     .cpu-sim-panel {
         background: var(--plugin-panel-bg);
-        border: 1px solid var(--border-color);
+        border: 1px solid var(--cpu-sim-border);
         border-radius: var(--border-radius-s);
         padding: var(--cpu-sim-padding-panel);
         overflow: auto;
@@ -211,15 +216,15 @@
         grid-template-columns: 2em 1fr;
         gap: var(--cpu-sim-gap-normal);
         padding: var(--cpu-sim-padding-cell);
-        background: var(--color-mono-1);
-        border: 1px solid var(--border-color);
+        background: var(--cpu-sim-cell-bg);
+        border: 1px solid var(--cpu-sim-border);
         border-radius: var(--border-radius-s);
         transition: all 0.3s ease;
 
         &.highlight {
-            background: color-mix(in srgb, var(--theme-color) 15%, var(--color-mono-1));
-            border-color: var(--theme-color);
-            box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-color) 20%, transparent);
+            background: color-mix(in srgb, var(--cpu-sim-accent) 15%, var(--cpu-sim-cell-bg));
+            border-color: var(--cpu-sim-accent);
+            box-shadow: 0 0 0 2px color-mix(in srgb, var(--cpu-sim-accent) 20%, transparent);
         }
 
         .reg-label {
@@ -249,14 +254,14 @@
         grid-template-columns: 2em 2.5em 1fr;
         gap: var(--cpu-sim-gap-normal);
         padding: var(--cpu-sim-padding-cell);
-        background: var(--color-mono-1);
-        border: 1px solid var(--border-color);
+        background: var(--cpu-sim-cell-bg);
+        border: 1px solid var(--cpu-sim-border);
         border-radius: var(--border-radius-s);
         transition: all 0.3s ease;
         align-items: center;
 
         &.highlight {
-            background: color-mix(in srgb, var(--cpu-sim-execute-color) 15%, var(--color-mono-1));
+            background: color-mix(in srgb, var(--cpu-sim-execute-color) 15%, var(--cpu-sim-cell-bg));
             border-color: var(--cpu-sim-execute-color);
             box-shadow: 0 0 0 2px color-mix(in srgb, var(--cpu-sim-execute-color) 20%, transparent);
             transform: scale(1.02);
@@ -276,7 +281,7 @@
 
         .reg-alt-value {
             font-size: var(--cpu-sim-font-size-xs);
-            color: var(--color-mono-6);
+            color: var(--cpu-sim-register-label-color);
             font-family: var(--font-family-mono);
 
             sub {
@@ -296,20 +301,20 @@
     .cpu-flag {
         padding: var(--cpu-sim-padding-button);
         background: var(--cpu-sim-flag-inactive-bg);
-        border: 1px solid var(--border-color);
+        border: 1px solid var(--cpu-sim-border);
         border-radius: var(--border-radius-s);
         font-family: var(--font-family-mono);
         font-size: var(--cpu-sim-font-size-sm);
         transition: all 0.3s ease;
 
         &.active {
-            background: color-mix(in srgb, var(--cpu-sim-flag-active-color) 20%, var(--color-mono-1));
+            background: color-mix(in srgb, var(--cpu-sim-flag-active-color) 20%, var(--cpu-sim-cell-bg));
             border-color: var(--cpu-sim-flag-active-color);
             font-weight: 600;
         }
 
         &.highlight {
-            box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-color) 30%, transparent);
+            box-shadow: 0 0 0 2px color-mix(in srgb, var(--cpu-sim-accent) 30%, transparent);
         }
     }
 
@@ -333,13 +338,13 @@
         align-items: center;
         gap: var(--cpu-sim-gap-normal);
         padding: var(--cpu-sim-padding-cell);
-        background: var(--color-mono-1);
-        border: 1px solid var(--border-color);
+        background: var(--cpu-sim-cell-bg);
+        border: 1px solid var(--cpu-sim-border);
         border-radius: var(--border-radius-s);
         transition: all 0.3s ease;
 
         &.highlight {
-            background: color-mix(in srgb, var(--cpu-sim-execute-color) 15%, var(--color-mono-1));
+            background: color-mix(in srgb, var(--cpu-sim-execute-color) 15%, var(--cpu-sim-cell-bg));
             border-color: var(--cpu-sim-execute-color);
             box-shadow: 0 0 0 2px color-mix(in srgb, var(--cpu-sim-execute-color) 20%, transparent);
         }
@@ -353,7 +358,7 @@
 
         .mem-label {
             font-size: var(--cpu-sim-font-size-xs);
-            color: var(--color-mono-6);
+            color: var(--cpu-sim-register-label-color);
             font-weight: 600;
             font-style: italic;
             overflow: hidden;
@@ -401,12 +406,12 @@
         }
 
         &.current-line {
-            background: var(--color-mono-1);
+            background: var(--cpu-sim-line-bg);
             font-weight: 600;
 
             &.fetching {
                 border-left-color: var(--cpu-sim-fetch-color);
-                background: color-mix(in srgb, var(--cpu-sim-fetch-color) 8%, var(--color-mono-1));
+                background: color-mix(in srgb, var(--cpu-sim-fetch-color) 8%, var(--cpu-sim-line-bg));
 
                 .line-marker {
                     color: var(--cpu-sim-fetch-color);
@@ -415,7 +420,7 @@
 
             &.decoding {
                 border-left-color: var(--cpu-sim-decode-color);
-                background: color-mix(in srgb, var(--cpu-sim-decode-color) 8%, var(--color-mono-1));
+                background: color-mix(in srgb, var(--cpu-sim-decode-color) 8%, var(--cpu-sim-line-bg));
 
                 .line-marker {
                     color: var(--cpu-sim-decode-color);
@@ -424,7 +429,7 @@
 
             &.executing {
                 border-left-color: var(--cpu-sim-execute-color);
-                background: color-mix(in srgb, var(--cpu-sim-execute-color) 8%, var(--color-mono-1));
+                background: color-mix(in srgb, var(--cpu-sim-execute-color) 8%, var(--cpu-sim-line-bg));
 
                 .line-marker {
                     color: var(--cpu-sim-execute-color);
@@ -436,7 +441,7 @@
             font-style: normal;
             font-weight: 600;
             color: var(--cpu-sim-directive-header-color);
-            border-bottom: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--cpu-sim-border);
             margin-bottom: 0.5em;
 
             &:not(:first-of-type) {
@@ -540,8 +545,8 @@
         flex-direction: column;
         gap: var(--cpu-sim-gap-normal);
         padding: var(--cpu-sim-padding-panel);
-        background: var(--color-mono-min);
-        border: 1px solid var(--border-color);
+        background: var(--plugin-panel-bg);
+        border: 1px solid var(--cpu-sim-border);
         border-radius: var(--border-radius-s);
     }
 
@@ -584,8 +589,8 @@
 
     .phase-step {
         padding: var(--cpu-sim-padding-button);
-        background: var(--color-mono-1);
-        border: 1px solid var(--border-color);
+        background: var(--cpu-sim-cell-bg);
+        border: 1px solid var(--cpu-sim-border);
         border-radius: var(--border-radius-s);
         font-size: var(--cpu-sim-font-size-xs);
         font-weight: 600;
@@ -599,19 +604,19 @@
             transform: scale(1.05);
 
             &.fetch {
-                background: color-mix(in srgb, var(--cpu-sim-fetch-color) 20%, var(--color-mono-1));
+                background: color-mix(in srgb, var(--cpu-sim-fetch-color) 20%, var(--cpu-sim-cell-bg));
                 border-color: var(--cpu-sim-fetch-color);
                 color: var(--cpu-sim-fetch-color);
             }
 
             &.decode {
-                background: color-mix(in srgb, var(--cpu-sim-decode-color) 20%, var(--color-mono-1));
+                background: color-mix(in srgb, var(--cpu-sim-decode-color) 20%, var(--cpu-sim-cell-bg));
                 border-color: var(--cpu-sim-decode-color);
                 color: var(--cpu-sim-decode-color);
             }
 
             &.execute {
-                background: color-mix(in srgb, var(--cpu-sim-execute-color) 20%, var(--color-mono-1));
+                background: color-mix(in srgb, var(--cpu-sim-execute-color) 20%, var(--cpu-sim-cell-bg));
                 border-color: var(--cpu-sim-execute-color);
                 color: var(--cpu-sim-execute-color);
             }
@@ -625,7 +630,7 @@
 
     .status-message {
         padding: var(--cpu-sim-padding-cell);
-        background: var(--color-mono-1);
+        background: var(--cpu-sim-cell-bg);
         border-radius: var(--border-radius-s);
         font-size: var(--cpu-sim-font-size-base);
         color: var(--cpu-sim-status-text-color);
@@ -641,8 +646,8 @@
         align-items: center;
         justify-content: flex-start;
         padding: var(--cpu-sim-padding-panel);
-        background: var(--color-mono-min);
-        border: 1px solid var(--border-color);
+        background: var(--plugin-panel-bg);
+        border: 1px solid var(--cpu-sim-border);
         border-radius: var(--border-radius-s);
     }
 
@@ -664,7 +669,7 @@
         margin-left: auto;
 
         label {
-            color: var(--color-mono-6);
+            color: var(--cpu-sim-register-label-color);
             font-weight: 600;
         }
 
@@ -675,16 +680,14 @@
 
     .cpu-speed-select {
         padding: var(--cpu-sim-padding-button);
-        background: var(--color-mono-min);
-        border: 1px solid var(--border-color);
+        padding-right: var(--space-xl);   /* room for the select chevron (base.css) */
         border-radius: var(--border-radius-s);
-        color: var(--color-text);
         font-family: inherit;
         font-size: var(--cpu-sim-font-size-base);
         cursor: pointer;
 
         &:hover {
-            border-color: var(--theme-color);
+            border-color: var(--cpu-sim-accent);
         }
     }
 
@@ -697,10 +700,10 @@
 
 @keyframes cpuPulseHighlight {
     0%, 100% {
-        box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-color) 20%, transparent);
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--cpu-sim-accent) 20%, transparent);
     }
     50% {
-        box-shadow: 0 0 0 4px color-mix(in srgb, var(--theme-color) 40%, transparent);
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--cpu-sim-accent) 40%, transparent);
     }
 }
 

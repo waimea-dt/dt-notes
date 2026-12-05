@@ -10,11 +10,11 @@
 /* ---- Design tokens ---- */
 .markdown-section erd {
 
-    --erd-bg-sub-header: var(--color-mono-1);
-    --erd-bg-section: var(--color-mono-0);
-    --erd-border: var(--color-mono-3);
-    --erd-label-color: var(--color-text);
-    --erd-muted: var(--color-mono-6);
+    --erd-bg-sub-header: var(--bg-widget);
+    --erd-bg-section: var(--bg-panel);
+    --erd-border: var(--border-widget);
+    --erd-label-color: var(--text);
+    --erd-muted: var(--text-muted);
 
 
     display: block;
@@ -136,15 +136,16 @@
 }
 
 .erd-diagram {
-    --erd-pk-color: var(--theme-color);
+    --erd-pk-color: var(--text-theme);
     --erd-fk-color: var(--secondary-color);
-    --erd-field-color: var(--color-text);
-    --erd-type-color: var(--color-mono-6);
+    --erd-field-color: var(--text);
+    --erd-type-color: var(--text-muted);
 
-    --erd-table-bg: var(--color-mono-0);
-    --erd-table-header-text: var(--color-bg);
+    --erd-table-bg: var(--bg-well);
+    --erd-table-header-text: var(--text-on-theme);
     --erd-field-bg: transparent;
-    --erd-field-bg-hover: var(--color-mono-2);
+    --erd-field-bg-hover: var(--bg-theme);
+    --erd-table-default: var(--bg-theme-fill);   /* a table with no colour of its own */
 
     width: 100%;
     height: auto;
@@ -172,17 +173,17 @@
 
     .erd-table-bg {
         fill: var(--erd-table-bg);
-        stroke: var(--erd-table-color, var(--theme-color));
+        stroke: var(--erd-table-color, var(--erd-table-default));
         stroke-width: 3;
     }
 
     .erd-table-header {
-        fill: var(--erd-table-color, var(--theme-color));
+        fill: var(--erd-table-color, var(--erd-table-default));
         stroke: none;
     }
 
     .erd-table-header-fill {
-        fill: var(--erd-table-color, var(--theme-color));
+        fill: var(--erd-table-color, var(--erd-table-default));
         stroke: none;
     }
 

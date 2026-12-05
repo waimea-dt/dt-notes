@@ -8,20 +8,20 @@
  */
 
 .markdown-section .file-tree {
-    --file-tree-back-color:         var(--color-mono-0);
-    --file-tree-border-color:       var(--color-mono-3);
+    --file-tree-back-color:         var(--bg-widget);
+    --file-tree-border-color:       var(--border-widget);
 
     --file-tree-folder-color:       var(--secondary-color-5);
     --file-tree-folder-color-low:   var(--secondary-color-3);
-    --file-tree-file-color:         var(--theme-color-5);
-    --file-tree-file-color-low:     var(--theme-color-3);
-    --file-tree-line-color:         var(--color-mono-4);
+    --file-tree-file-color:         var(--text-theme);
+    --file-tree-file-color-low:     var(--border-theme);
+    --file-tree-line-color:         var(--border);
 
     --file-tree-focus-color:        var(--border-highlight);
     --file-tree-focus-width:        3px;
 
-    --file-tree-comment-color:      var(--color-mono-5);
-    --file-tree-comment-line-color: var(--color-mono-3);
+    --file-tree-comment-color:      var(--text-muted);
+    --file-tree-comment-line-color: var(--border-line);
     --file-tree-comment-gap:        3rem;
 
     --file-tree-icon-size:          1.2em;

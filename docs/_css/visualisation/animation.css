@@ -10,14 +10,16 @@
 
 .markdown-section .animation {
     /* Same surface as a slide deck, so the two sit together on a page */
-    --anim-bg:          var(--theme-color-0);
-    --anim-fg:          var(--color-text);
+    --anim-bg:          var(--bg-widget);
+    --anim-fg:          var(--text);
 
-    --anim-accent:      var(--theme-color);
-    --anim-muted:       var(--color-mono-5);
+    --anim-accent:      var(--border-theme);
+    --anim-muted:       var(--text-muted);
     --anim-faint:       color-mix(in srgb, var(--anim-muted) 30%, var(--anim-bg)); /* muted, further towards the backdrop */
 
-    --anim-line:        var(--border-color);
+    --anim-line:        var(--border-line);
+    --anim-border:      var(--border-widget);
+    --anim-title:       var(--text-theme);
     --anim-shape:       color-mix(in srgb, var(--anim-bg), var(--color-min) 25%);
 
     --anim-highlight:   color-mix(in srgb, var(--anim-accent) 55%, transparent);
@@ -30,7 +32,7 @@
     width: 100%;
     margin-block: var(--margin-block);
     background: var(--anim-bg);
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--anim-border);
     border-radius: var(--border-radius);
     overflow: hidden;
     color: var(--anim-fg);
@@ -57,7 +59,7 @@
         font-size: var(--font-size-xl);
         font-weight: var(--font-weight-heading);
         line-height: 1.2;
-        color: var(--theme-color-5, var(--theme-color));
+        color: var(--anim-title);
     }
 
     /* Drawing */

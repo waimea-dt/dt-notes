@@ -2,8 +2,9 @@
  * 0/1 Knapsack Problem Visualizer
  *
  * Scope:    .markdown-section knapsack
- * Vars:     --knapsack-bg-stat, --knapsack-track-border, --knapsack-slice-bg,
- *           --knapsack-label-color, --knapsack-value-color, --knapsack-muted
+ * Vars:     --knapsack-track-bg, --knapsack-track-border, --knapsack-slice-bg,
+ *           --knapsack-label-color, --knapsack-value-color, --knapsack-muted,
+ *           --knapsack-tile-text, --knapsack-ring
  * Notes:    Layout and controls shared with bin-packing live in packing-core.css; the wrapper,
  *           header, panel titles and stats in core/plugin-parts.css. This file keeps the sacks,
  *           slices, item tiles and comparison.
@@ -12,12 +13,14 @@
 .markdown-section knapsack {
 
     /* ---- Design tokens ---- */
-    --knapsack-bg-stat: var(--color-mono-2);
-    --knapsack-track-border: var(--color-mono-6);
+    --knapsack-track-bg: var(--bg-well);
+    --knapsack-track-border: var(--border);
     --knapsack-slice-bg: var(--palette-color-2);
-    --knapsack-label-color: var(--color-mono-7);
-    --knapsack-value-color: var(--theme-color);
-    --knapsack-muted: var(--color-mono-6);
+    --knapsack-label-color: var(--text);
+    --knapsack-value-color: var(--text-theme);
+    --knapsack-muted: var(--text-muted);
+    --knapsack-tile-text: var(--text);
+    --knapsack-ring: var(--text);   /* the current / candidate tile's outline */
 
 
 
@@ -118,7 +121,7 @@
             border: 2px solid var(--knapsack-track-border);
             border-radius: var(--border-radius);
             overflow: hidden;
-            background: color-mix(in srgb, var(--knapsack-bg-stat), transparent 50%);
+            background: var(--knapsack-track-bg);
             position: relative;
 
             &.is-overweight {
@@ -216,8 +219,8 @@
     }
 
     @keyframes pulse-current {
-        0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-text), transparent 50%); }
-        50% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-text), transparent 10%); }
+        0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--knapsack-ring), transparent 50%); }
+        50% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--knapsack-ring), transparent 10%); }
     }
 
     /* ---- Inventory ---- */
@@ -241,11 +244,11 @@
         }
 
         &.is-candidate {
-            border-color: color-mix(in srgb, var(--color-text), transparent 40%);
+            border-color: color-mix(in srgb, var(--knapsack-ring), transparent 40%);
         }
 
         &.is-current {
-            box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-text), transparent 50%);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--knapsack-ring), transparent 50%);
             animation: pulse-current 1.5s ease-in-out infinite;
         }
 
@@ -265,7 +268,7 @@
         .knapsack-item-tile-label {
             font-size: var(--font-size-l);
             font-weight: 700;
-            color: var(--color-text);
+            color: var(--knapsack-tile-text);
             text-shadow: var(--text-shadow);
             user-select: none;
             line-height: 1;
@@ -284,7 +287,7 @@
             line-height: 1;
 
             strong {
-                color: var(--color-text);
+                color: var(--knapsack-tile-text);
             }
         }
 
@@ -316,8 +319,8 @@
 
     .knapsack-comparison {
         grid-area: comparison;
-        background: var(--knapsack-bg-stat);
-        border: 1px solid var(--plugin-wrapper-border);
+        background: var(--plugin-panel-bg);
+        border: 1px solid var(--plugin-panel-border);
         border-radius: var(--border-radius-xs);
         padding: var(--space-m);
 

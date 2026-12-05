@@ -431,24 +431,25 @@
     --border-radius-nested:       var(--border-radius-s);   /* --border-radius inside a rounded box (plugin-parts.css: nested radii) */
     --margin-block:               1.75rem;
 
-    /* Plugin primitives */
-    --plugin-wrapper-bg:          var(--color-mono-2);   /* a step darker than the page panel, with a hairline border: no shadow */
-    --plugin-wrapper-border:      var(--color-mono-3);
+    /* Plugin primitives (core/plugin-parts.css): the widget levels from tier 2 - a widget box, a
+       panel in it a step towards the text, a panel in a panel back to the widget (plugins set that) */
+    --plugin-wrapper-bg:          var(--bg-widget);
+    --plugin-wrapper-border:      var(--border-widget);
 
-    --plugin-panel-bg:            var(--color-mono-0);
-    --plugin-panel-border:        var(--color-mono-3);
+    --plugin-panel-bg:            var(--bg-panel);
+    --plugin-panel-border:        var(--border-widget);
     --plugin-panel-radius:        var(--border-radius-xs);
 
     --plugin-header-bg:           transparent;
-    --plugin-header-border:       var(--color-mono-3);
-    --plugin-header-title:        var(--theme-color);
-    --plugin-header-subtitle:     var(--color-mono-6);
+    --plugin-header-border:       var(--border-widget);
+    --plugin-header-title:        var(--text-title);
+    --plugin-header-subtitle:     var(--text-muted);
 
     /* Shared plugin parts (core/plugin-parts.css) */
-    --plugin-muted:               var(--color-mono-6);
-    --plugin-label-color:         var(--color-mono-7);
-    --plugin-value-color:         var(--theme-color);
-    --plugin-stat-bg:             var(--color-mono-2);
+    --plugin-muted:               var(--text);         /* panel titles, stat labels: their size and caps set them apart */
+    --plugin-label-color:         var(--text-muted);   /* a stat's status line: secondary */
+    --plugin-value-color:         var(--text-theme);
+    --plugin-stat-bg:             var(--bg-panel);     /* a stat is a panel; in a panel, a plugin sets it back to --bg-widget */
 
     /* Buttons (core/buttons.css): colours from tier 2; hover is a step towards the text (buttons.css) */
     --butt-bg:                     var(--bg-theme-fill);
@@ -528,7 +529,9 @@
     --blockquote-bg:              var(--color-mono-0);
     --blockquote-padding:         var(--space-m);
 
-    --form-element-bg:            var(--color-mono-0);
+    --form-element-bg:            var(--bg-well);   /* inputs are wells */
+    --form-element-border-color:  var(--border);
+    --form-element-color:         var(--text);
 
     --rule-color:                 var(--color-mono-4);
 

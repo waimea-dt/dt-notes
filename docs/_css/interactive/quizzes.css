@@ -10,24 +10,26 @@
 .markdown-section .quiz {
     /* Colors */
     --quiz-title-color:                 var(--secondary-color);
-    --quiz-title-back-color:            color-mix(in srgb, var(--theme-color-1), transparent 10%);
+    --quiz-title-back-color:            var(--bg-theme);
 
-    --quiz-heading-color:               var(--theme-color);
-    --quiz-heading-num-color:           var(--theme-color-4);
+    --quiz-heading-color:               var(--text-theme);
+    --quiz-heading-num-color:           var(--border-theme);
 
-    --quiz-back-color:                  var(--color-mono-0);
-    --quiz-border-color:                var(--color-mono-3);
+    --quiz-back-color:                  var(--bg-widget);
+    --quiz-border-color:                var(--border-widget);
 
-    --quiz-border-color--bright:        var(--color-mono-5);
-    --quiz-answered-border-color:       var(--theme-color-5);
+    --quiz-border-color--bright:        var(--border);
+    --quiz-answered-border-color:       var(--border-theme);
 
-    --quiz-question-back-color:         var(--color-mono-1);
+    --quiz-question-back-color:         var(--bg-panel);
 
     --quiz-answer-num-color:            var(--secondary-color-5);
-    --quiz-answer-back-color:           var(--color-mono-3);
-    --quiz-answer-back-color--bright:   var(--theme-color-2);
-    --quiz-answer-border-color:         var(--color-mono-3);
-    --quiz-answer-border-color--bright: var(--theme-color);
+    --quiz-answer-back-color:           var(--bg-well);
+    --quiz-answer-back-color--bright:   var(--bg-theme-soft);
+    --quiz-answer-border-color:         var(--border);
+    --quiz-answer-border-color--bright: var(--border-theme);
+    --quiz-text:                        var(--text);
+    --quiz-value-color:                 var(--text-theme);
 
     --quiz-border-width:                2px;
 
@@ -84,7 +86,7 @@
         grid-template-columns: auto auto;
         align-items: center;
         gap: 0 var(--space-l);
-        color: var(--color-text);
+        color: var(--quiz-text);
 
         @container (min-width: 700px) {
             display: flex;
@@ -110,7 +112,7 @@
         .progress-value {
             /* font-size: 1.2em; */
             font-weight: bold;
-            color: var(--theme-color);
+            color: var(--quiz-value-color);
         }
 
         &.pulse .score-stars,

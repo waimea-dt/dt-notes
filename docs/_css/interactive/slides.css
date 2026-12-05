@@ -15,23 +15,23 @@
    created .reveal-viewport wrapper - an ancestor, unreachable via CSS - picks
    these up too. */
 :root {
-    --r-background:                 var(--theme-color-0);
-    --r-background-color:           var(--theme-color-0);
+    --r-background:                 var(--bg-widget);
+    --r-background-color:           var(--bg-widget);
 
-    --r-highlight-color:            color-mix(in srgb, var(--theme-color) 33%, transparent);
+    --r-highlight-color:            color-mix(in srgb, var(--border-theme) 33%, transparent);
 
     --r-main-font:                  var(--font-family);
     --r-main-font-size:             42px;
-    --r-main-color:                 var(--color-text);
+    --r-main-color:                 var(--text);
 
     --r-heading-font:               var(--font-family);
-    --r-heading-color:              var(--theme-color);
-    --r-heading-color-h1:           var(--theme-color-5);
+    --r-heading-color:              var(--text-theme);
+    --r-heading-color-h1:           var(--text-title);
 
     --r-bold-color:                 var(--strong-color);
     --r-italic-color:               var(--em-color);
 
-    --r-list-bullet-color:          var(--theme-color-5);
+    --r-list-bullet-color:          var(--border-theme);
 
     --r-link-color:                 var(--link-color);
     --r-link-color-dark:            var(--link-color-hover);
@@ -40,8 +40,11 @@
     --r-code-font:                  var(--font-family-mono);
     --r-inline-code-color:          var(--code-color-normal);
 
-    --r-selection-background-color: var(--theme-color-3);
-    --r-selection-color:            var(--color-text);
+    --r-selection-background-color: var(--bg-theme-soft);
+    --r-selection-color:            var(--text);
+
+    --slides-border:                var(--border-widget);
+    --slides-code-color:            var(--text-theme);
 }
 
 /* Speaker-view preview frames: show only the one initialised deck, full-window */
@@ -72,7 +75,7 @@ html.slides-receiver {
     width: 100%;
     aspect-ratio: 16/9;
     margin-block: var(--margin-block);
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--slides-border);
     border-radius: var(--border-radius);
 
     /* Subtle highlight on the deck reveal.js is listening to for keys (it adds .focused to the
@@ -249,7 +252,7 @@ html.slides-receiver {
             line-height: inherit !important;   /* beats reveal.js's own styles */
 
             &:not([class*="language-"]) {
-                color: var(--theme-color);
+                color: var(--slides-code-color);
             }
         }
 

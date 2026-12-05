@@ -12,26 +12,27 @@
 .markdown-section rainbow {
 
     /* ---- Design tokens (mapped from theme vars) ---- */
-    --rt-accent:              var(--theme-color);
+    --rt-accent:              var(--border-theme);
     --rt-crack-accent:        var(--palette-color-4);
     --rt-found-color:         var(--color-good);
-    --rt-label-color:         var(--color-mono-6);
-    --rt-note-color:          var(--color-mono-4);
-    --rt-hint-color:          var(--color-mono-5);
+    --rt-label-color:         var(--text-muted);
+    --rt-note-color:          var(--text-muted);
+    --rt-hint-color:          var(--text-muted);
 
-    --rt-table-head-bg:       var(--color-mono-2);
-    --rt-table-row-bg:        var(--color-mono-1);
-    --rt-table-row-alt-bg:    var(--color-mono-0);
-    --rt-table-border:        var(--color-mono-2);
+    --rt-table-head-bg:       var(--bg-panel);
+    --rt-table-row-bg:        var(--bg-well);
+    --rt-table-row-alt-bg:    var(--bg-widget);
+    --rt-table-border:        var(--border-line);
 
     --rt-checking-bg:         color-mix(in srgb, var(--rt-accent),      transparent 82%);
     --rt-checking-border:     var(--rt-accent);
     --rt-found-bg:            color-mix(in srgb, var(--rt-found-color),  transparent 82%);
     --rt-found-border:        var(--rt-found-color);
 
-    --rt-input-bg:            var(--color-mono-0);
-    --rt-input-border:        var(--color-mono-4);
-    --rt-input-border-hover:  var(--color-mono-5);
+    --rt-input-bg:            var(--bg-well);
+    --rt-input-border:        var(--border);
+    --rt-input-border-hover:  var(--text-muted);
+    --rt-text:                var(--text);
     --rt-input-border-focus:  var(--rt-crack-accent);
 
     --rt-result-found-bg:     color-mix(in srgb, var(--rt-found-color),  transparent 88%);
@@ -81,7 +82,7 @@
         border: 2px solid var(--rt-input-border);
         border-radius: var(--border-radius-s);
         padding: var(--space-xs) var(--space-s);
-        color: var(--color-text);
+        color: var(--rt-text);
         font-family: var(--rt-font-mono);
         font-size: var(--font-size-xs);
         transition: border-color 150ms, box-shadow 150ms;

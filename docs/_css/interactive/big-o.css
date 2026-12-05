@@ -9,16 +9,18 @@
 .markdown-section big-o {
 
     /* ---- Design tokens ---- */
-    --bigo-border:           var(--color-mono-3);
-    --bigo-border-high:      var(--color-mono-5);
-    --bigo-card-bg:          var(--color-mono-1);
-    --bigo-card-hover:       var(--color-mono-0);
+    --bigo-border:           var(--border-widget);
+    --bigo-border-high:      var(--border);
+    --bigo-card-bg:          var(--bg-panel);
+    --bigo-card-hover:       var(--bg-theme);
 
     --bigo-title-color:      var(--secondary-color-6);
-    --bigo-label-color:      var(--theme-color-6);
-    --bigo-note-color:       var(--color-mono-6);
-    --bigo-complexity-color: var(--theme-color);
-    --bigo-muted:            var(--color-mono-6);
+    --bigo-label-color:      var(--text-theme);
+    --bigo-note-color:       var(--text-muted);
+    --bigo-complexity-color: var(--text-theme);
+    --bigo-muted:            var(--text-muted);
+    --bigo-text:             var(--text);
+    --bigo-card-border-hover: var(--border-theme);
 
     --bigo-font-mono:        var(--font-family-mono);
 
@@ -131,15 +133,15 @@
         transition: all 120ms;
         display: flex;
         gap: var(--space-m);
-        color: var(--color-text);
+        color: var(--bigo-text);
 
         &:hover {
             background: var(--bigo-card-hover);
-            border-color: var(--theme-color);
+            border-color: var(--bigo-card-border-hover);
         }
 
         &:not(.is-disabled) {
-            border-color: var(--theme-color);
+            border-color: var(--bigo-card-border-hover);
             border-width: 2px;
         }
 
@@ -160,7 +162,7 @@
         flex: 1;
         /* font-size: 0.9rem; */
         font-weight: 400;
-        color: var(--color-text);
+        color: var(--bigo-text);
     }
 
     .bigo-algo-complexity {
@@ -307,7 +309,7 @@
         text-align: center;
         font-family: var(--bigo-font-mono);
         font-size: var(--font-size-s);
-        color: var(--color-text);
+        color: var(--bigo-text);
         background-color: var(--bigo-color-tractable);
 
         .exponent {

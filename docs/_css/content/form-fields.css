@@ -8,14 +8,14 @@
 .markdown-section {
     textarea.response,
     input.value {
-        --form-element-border-color: var(--theme-color-3);
+        --form-element-border-color: var(--border-theme);
 
         &.persist-edited {
             --form-element-border-color: var(--border-highlight);
         }
 
         &:focus {
-            --form-element-border-color: var(--theme-color);
+            --form-element-border-color: var(--text-theme);
             outline: none;
         }
 

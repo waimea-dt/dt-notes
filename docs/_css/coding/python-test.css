@@ -10,6 +10,9 @@
  */
 
 .markdown-section .python-test-container {
+    --python-test-text: var(--text);
+    --python-test-label: var(--text-theme);
+    --python-test-muted: var(--text-muted);
     /* Wrapper */
     /* Sections */
     /* Coverage color palette */
@@ -363,7 +366,7 @@
                 }
 
                 .test-type {
-                    color: var(--color-text);
+                    color: var(--python-test-text);
                     opacity: 0.7;
                 }
             }
@@ -393,7 +396,7 @@
         strong {
             display: block;
             margin-bottom: var(--space-xs);
-            color: var(--theme-color-6);
+            color: var(--python-test-label);
         }
 
         pre {
@@ -421,7 +424,7 @@
         margin-bottom: var(--space-xs);
         font-size: var(--font-size-s);
         font-weight: 600;
-        color: var(--theme-color-6);
+        color: var(--python-test-label);
         text-transform: uppercase;
         letter-spacing: 0.05em;
         opacity: 0.8;
@@ -438,7 +441,7 @@
         grid-area: output;
         padding: var(--space-s);
         text-align: center;
-        color: var(--color-mono-6);
+        color: var(--python-test-muted);
         font-style: italic;
         opacity: 0.7;
         animation: pyTestPulse 1.5s ease-in-out infinite;
@@ -452,7 +455,7 @@
     .python-test-error {
         grid-area: output;
         padding: var(--space-s);
-        color: var(--color-text);
+        color: var(--python-test-text);
         background: var(--python-test-coverage-miss-bg);
         border: 1px solid var(--python-test-coverage-miss-color);
         border-radius: var(--border-radius-s);
@@ -476,7 +479,7 @@
                 border-radius: var(--border-radius-s);
                 font-family: var(--font-family-mono);
                 font-size: var(--font-size-s);
-                color: var(--color-text);
+                color: var(--python-test-text);
             }
         }
     }

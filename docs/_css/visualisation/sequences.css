@@ -9,10 +9,10 @@
  */
 
 .markdown-section .sequence {
-    --sequence-block-back-color: var(--color-mono-1);
-    --sequence-block-border-color: var(--color-mono-3);
-    --sequence-block-border-color--focus: var(--theme-color);
-    --sequence-arrow-color: var(--theme-color);
+    --sequence-block-back-color: var(--bg-widget);
+    --sequence-block-border-color: var(--border-widget);
+    --sequence-block-border-color--focus: var(--border-theme);
+    --sequence-arrow-color: var(--border-theme);
 
     /* Base layout */
     display: flex;

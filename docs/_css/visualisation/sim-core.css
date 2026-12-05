@@ -37,7 +37,12 @@
 
 .markdown-section .sim-block {
     /* Design tokens - all sims share these; override per-sim */
-    --sim-header-color:     var(--theme-color-6);
+    --sim-header-color:     var(--text-theme);
+    --sim-header-text:      var(--text-on-fill);   /* on the heap and class colour bars */
+    --sim-text:             var(--text);
+    --sim-link-hover:       var(--text-theme);
+    --sim-border:           var(--border-widget);
+    --sim-code-bg:          var(--code-color-back);
     --sim-highlight-color:  var(--border-highlight);
 
     /* Update animations */
@@ -54,8 +59,8 @@
     /* Value type colors */
     --sim-primitive-color:  var(--palette-color-2);
     --sim-reference-color:  var(--sim-heap-color);
-    --sim-null-color:       var(--color-mono-5);
-    --sim-fieldname-color:  var(--color-mono-6);
+    --sim-null-color:       var(--text-muted);
+    --sim-fieldname-color:  var(--text-muted);
 
     /* em on purpose: this widget's font size is responsive, so its spacing scales with it */
     /* Spacing */
@@ -94,7 +99,7 @@
 
     .sim-panel {
         background: var(--plugin-panel-bg);
-        border: 1px solid var(--border-color);
+        border: 1px solid var(--sim-border);
         border-radius: var(--border-radius-s);
         padding: var(--space-s);
 
@@ -126,7 +131,7 @@
 
     .code-listing {
         margin: 0;
-        background: var(--code-bg-color, var(--color-mono-1));
+        background: var(--code-bg-color, var(--sim-code-bg));
         border-radius: var(--border-radius-xs);
         border: 1px solid var(--plugin-wrapper-border);
         font-family: var(--font-family-mono);
@@ -137,7 +142,7 @@
         code {
             background-color: transparent;
             padding: var(--space-s);
-            color: var(--code-fg-color, var(--color-text));
+            color: var(--code-fg-color, var(--sim-text));
             border: none;
             display: block;
             width: fit-content;
@@ -193,7 +198,7 @@
 
         &:hover {
             text-decoration: underline;
-            color: var(--theme-color);
+            color: var(--sim-link-hover);
             opacity: 0.8;
         }
 
@@ -222,7 +227,7 @@
             box-shadow: var(--box-shadow-s);
         }
 
-        .var-name  { font-weight: 600; color: var(--color-text); font-size: var(--sim-font-sm); }
+        .var-name  { font-weight: 600; color: var(--sim-text); font-size: var(--sim-font-sm); }
         .var-value { font-family: var(--font-family-mono); font-size: var(--sim-font-sm); text-align: right; }
     }
 
@@ -248,7 +253,7 @@
         .field-value {
             font-family: var(--font-family-mono);
             font-size: var(--sim-font-sm);
-            color: var(--color-text);
+            color: var(--sim-text);
             text-align: right;
             font-weight: 500;
 
@@ -256,7 +261,7 @@
                 color: var(--sim-reference-color);
                 transition: all 150ms;
 
-                &:hover  { color: var(--theme-color); }
+                &:hover  { color: var(--sim-link-hover); }
                 &:active { transform: scale(0.95); opacity: 0.6; }
             }
         }
@@ -314,7 +319,7 @@
             gap: var(--sim-gap);
             padding: var(--sim-padding-cell);
             background: var(--sim-heap-color);
-            color: var(--color-mono-min);
+            color: var(--sim-header-text);
             font-weight: 600;
             font-size: var(--sim-font-sm);
             border-radius: var(--border-radius-s) var(--border-radius-s) 0 0;
@@ -358,7 +363,7 @@
         .class-header {
             padding: var(--sim-padding-cell);
             background: var(--sim-classes-color);
-            color: var(--color-mono-min);
+            color: var(--sim-header-text);
             font-weight: 700;
             font-size: var(--sim-font-sm);
             border-radius: var(--border-radius-s) var(--border-radius-s) 0 0;
@@ -417,12 +422,12 @@
         align-items: center;
         padding: var(--space-s);
         background: var(--plugin-panel-bg);
-        border: 1px solid var(--border-color);
+        border: 1px solid var(--sim-border);
         border-radius: var(--border-radius-s);
 
         .step-info {
             font-size: var(--sim-font-base);
-            color: var(--color-text);
+            color: var(--sim-text);
             font-weight: 500;
         }
     }
@@ -436,7 +441,7 @@
         gap: var(--sim-gap);
         padding: var(--space-s);
         background: var(--plugin-panel-bg);
-        border: 1px solid var(--border-color);
+        border: 1px solid var(--sim-border);
         border-radius: var(--border-radius-s);
         flex-wrap: wrap;
         align-items: center;

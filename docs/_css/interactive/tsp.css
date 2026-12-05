@@ -10,25 +10,29 @@
 .markdown-section tsp {
 
     /* ---- Design tokens ---- */
-    --tsp-bg-stat: var(--color-mono-2);
-    --tsp-label-color: var(--color-text);
-    --tsp-value-color: var(--theme-color);
-    --tsp-factorial-color: color-mix(in srgb, var(--theme-color), var(--color-text) 55%);
-    --tsp-muted: var(--color-mono-6);
+    --tsp-bg-stat: var(--bg-panel);
+    --tsp-label-color: var(--text);
+    --tsp-value-color: var(--text-theme);
+    --tsp-factorial-color: color-mix(in srgb, var(--text-theme), var(--text) 55%);
+    --tsp-muted: var(--text-muted);
+    --tsp-item-hover-bg: var(--bg-theme);
+    --tsp-item-hover-border: var(--border-theme);
+    --tsp-summary-bg: var(--bg-theme);
+    --tsp-summary-border: var(--border-theme);
 
-    --tsp-canvas-route-exploring: var(--color-mono-4);
-    --tsp-canvas-route-best: var(--theme-color);
+    --tsp-canvas-route-exploring: var(--border);
+    --tsp-canvas-route-best: var(--border-theme);
     --tsp-canvas-route-searching: var(--border-highlight);
     --tsp-canvas-route-building: var(--border-highlight);
     --tsp-canvas-route-comparison-nn: var(--palette-color-4);
     --tsp-canvas-2opt-testing: var(--border-highlight);
     --tsp-canvas-2opt-swapping: var(--color-attention);
-    --tsp-canvas-city: var(--color-text);
-    --tsp-canvas-city-label: var(--color-bg);
-    --tsp-canvas-city-visited: var(--color-text);
-    --tsp-canvas-city-unvisited: var(--color-mono-4);
-    --tsp-canvas-city-current: var(--theme-color);
-    --tsp-canvas-city-current-label: var(--color-bg);
+    --tsp-canvas-city: var(--text);
+    --tsp-canvas-city-label: var(--bg-page);
+    --tsp-canvas-city-visited: var(--text);
+    --tsp-canvas-city-unvisited: var(--border);
+    --tsp-canvas-city-current: var(--border-theme);
+    --tsp-canvas-city-current-label: var(--bg-page);
 
 
     --tsp-status-bg: rgba(0, 0, 0, 0.5);
@@ -168,7 +172,7 @@
             left: var(--space-m);
             padding: var(--space-xs);
             background: var(--tsp-status-bg);
-            color: var(--color-text);
+            color: var(--tsp-label-color);
             font-size: var(--font-size-s);
             font-weight: 500;
             border-radius: var(--border-radius-xs);
@@ -288,7 +292,7 @@
             }
 
             .tsp-history-city-final {
-                color: var(--theme-color);
+                color: var(--tsp-value-color);
                 font-weight: 600;
             }
 
@@ -328,16 +332,16 @@
             transition: all 200ms ease;
 
             &:hover:not(.tsp-comparison-summary) {
-                background: color-mix(in srgb, var(--theme-color), transparent 92%);
-                border-color: var(--theme-color);
+                background: var(--tsp-item-hover-bg);
+                border-color: var(--tsp-item-hover-border);
                 transform: translateY(-2px);
                 box-shadow: var(--box-shadow-s);
             }
 
             &.tsp-comparison-summary {
                 grid-column: 1 / -1;
-                background: color-mix(in srgb, var(--theme-color), transparent 95%);
-                border-color: color-mix(in srgb, var(--theme-color), transparent 70%);
+                background: var(--tsp-summary-bg);
+                border-color: var(--tsp-summary-border);
 
                 @container (min-width: 800px) {
                     grid-column: unset;

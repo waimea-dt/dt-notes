@@ -8,8 +8,8 @@
  */
 
 .markdown-section .cards-container {
-    --card-back-color:   var(--color-mono-1);
-    --card-border-color: var(--color-mono-3);
+    --card-back-color:   var(--bg-widget);
+    --card-border-color: var(--border-widget);
     --card-min-width:    20rem;
 
     display: grid;

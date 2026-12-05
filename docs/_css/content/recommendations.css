@@ -11,10 +11,12 @@
 .markdown-section .recommendations {
     --recommendations-item-bg: var(--plugin-panel-bg);
     --recommendations-border: var(--plugin-panel-border);
-    --recommendations-border-hover: var(--theme-color-4);
+    --recommendations-border-hover: var(--border-theme);
     --recommendations-border-high: color-mix(in srgb, var(--border-highlight) 50%, var(--plugin-panel-border));
     --recommendations-border-high-hover: var(--border-highlight);
-    --recommendations-muted: var(--color-mono-6);
+    --recommendations-muted: var(--text-muted);
+    --recommendations-link: var(--text-theme);
+    --recommendations-link-underline: var(--border-line);
 
     --recommendations-icon-size: 1em;
     --recommendations-icon-col: var(--secondary-color-4);
@@ -137,8 +139,8 @@
         >p>a,
         >a {
             text-decoration: underline;
-            text-decoration-color: var(--color-mono-3);
-            color: var(--theme-color);
+            text-decoration-color: var(--recommendations-link-underline);
+            color: var(--recommendations-link);
 
             em {
                 font-weight: normal;
@@ -242,10 +244,10 @@
 .markdown-section .recommendations-filter {
     --recommendations-filter-width: 8rem;
     --recommendations-filter-icon:  var(--secondary-color);
-    --recommendations-filter-count: var(--color-mono-5);
-    --recommendations-filter-off:   var(--color-mono-5);
-    --recommendations-filter-hover: var(--theme-color);
-    --recommendations-filter-on:    var(--color-text);
+    --recommendations-filter-count: var(--text-muted);
+    --recommendations-filter-off:   var(--text-muted);
+    --recommendations-filter-hover: var(--text-theme);
+    --recommendations-filter-on:    var(--text);
 
     position: sticky;
     top: calc(-1 * var(--space-xs));

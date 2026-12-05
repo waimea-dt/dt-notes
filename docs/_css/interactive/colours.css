@@ -12,11 +12,14 @@
     /* ---- Design tokens ---- */
 
     /* Colors */
-    --cp-border-hover:      var(--color-mono-4);
-    --cp-label-color:       var(--color-text);
+    --cp-border-hover:      var(--border);
+    --cp-label-color:       var(--text);
 
-    --cp-input-bg:          var(--color-mono-0);
-    --cp-input-border:      var(--color-mono-3);
+    --cp-input-bg:          var(--bg-well);
+    --cp-input-border:      var(--border);
+    --cp-accent:            var(--border-theme);
+    --cp-active-bg:         var(--bg-theme-soft);
+    --cp-active-text:       var(--text-theme);
 
     /* Shadows */
 
@@ -111,7 +114,7 @@
                 transition: border-color 0.2s ease;
 
                 &:focus-within {
-                    border-color: var(--theme-color);
+                    border-color: var(--cp-accent);
                 }
 
                 &.cp-linked {
@@ -218,8 +221,8 @@
             }
 
             &.active {
-                background: var(--theme-color-3);
-                color: var(--theme-color);
+                background: var(--cp-active-bg);
+                color: var(--cp-active-text);
             }
         }
     }
@@ -233,9 +236,9 @@
         }
 
         &.active {
-            background: var(--theme-color-3);
-            color: var(--theme-color);
-            border-color: var(--theme-color);
+            background: var(--cp-active-bg);
+            color: var(--cp-active-text);
+            border-color: var(--cp-accent);
 
             &::before {
                 opacity: 1;

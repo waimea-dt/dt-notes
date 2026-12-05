@@ -16,16 +16,16 @@
 
     --logic-gate-line-width:    5px;
 
-    --logic-gate-text-color:    var(--theme-color);
-    --logic-gate-line-color:    var(--theme-color-6);
-    --logic-gate-back-color:    var(--color-mono-0);
+    --logic-gate-text-color:    var(--text-theme);
+    --logic-gate-line-color:    var(--border-theme);
+    --logic-gate-back-color:    var(--bg-widget);
 
-    --logic-table-back-color:   var(--color-mono-0);
-    --logic-table-border-color: var(--theme-color-6);
+    --logic-table-back-color:   var(--bg-widget);
+    --logic-table-border-color: var(--border-theme);
 
-    --logic-in-lo-color:        var(--color-mono-5);
-    --logic-in-hi-color:        var(--theme-color);
-    --logic-out-lo-color:       var(--color-mono-5);
+    --logic-in-lo-color:        var(--text-muted);
+    --logic-in-hi-color:        var(--text-theme);
+    --logic-out-lo-color:       var(--text-muted);
     --logic-out-hi-color:       var(--border-highlight);
     --logic-out-hi-text:        var(--text-highlight);
     --logic-in-hi-back-color:   color-mix(in srgb, var(--logic-in-hi-color)  10%, transparent);

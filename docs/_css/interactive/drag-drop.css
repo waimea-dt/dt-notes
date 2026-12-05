@@ -9,10 +9,12 @@
  */
 
 .markdown-section drag-drop {
-    --drag-drop-bg-item: var(--plugin-panel-bg);
-    --drag-drop-border-high: var(--color-mono-6);
-    --drag-drop-text: var(--color-text);
-    --drag-drop-feedback: var(--color-mono-7);
+    --drag-drop-bg-item: var(--bg-well);       /* items are styled like inputs */
+    --drag-drop-item-border: var(--border);
+    --drag-drop-border-high: var(--border);
+    --drag-drop-text: var(--text);
+    --drag-drop-feedback: var(--text-muted);
+    --drag-drop-move-bg: var(--bg-panel);
 
     --drag-drop-feedback-correct: var(--color-good);
     --drag-drop-feedback-almost: var(--color-warning);
@@ -130,7 +132,7 @@
 
                 color: var(--drag-drop-text);
                 background-color: var(--drag-drop-bg-item);
-                border: var(--drag-drop-border-size) solid var(--plugin-wrapper-border);
+                border: var(--drag-drop-border-size) solid var(--drag-drop-item-border);
                 border-radius: var(--drag-drop-border-radius, var(--border-radius));   /* 0 in the code layout */
                 padding: var(--drag-drop-list-padding);
 
@@ -273,7 +275,7 @@
                             height: 1.5rem;
                             border: 1px solid var(--plugin-wrapper-border);
                             border-radius: var(--border-radius-xs);
-                            background-color: var(--color-mono-2);
+                            background-color: var(--drag-drop-move-bg);
                             color: var(--drag-drop-border-high);
                             padding: 0;
                             margin: 0;

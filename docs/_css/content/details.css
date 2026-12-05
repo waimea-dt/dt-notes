@@ -7,14 +7,14 @@
  */
 
 .markdown-section details {
-    --details-back-color:               var(--color-mono-0);
-    --details-border-color:             var(--color-mono-3);
+    --details-back-color:               var(--bg-widget);
+    --details-border-color:             var(--border-widget);
 
-    --details-summary-color:            var(--theme-color-5);
-    --details-summary-back-color:       var(--color-mono-1);
-    --details-summary-back-color-high:  var(--theme-color-1);
-    --details-summary-icon-color:       var(--color-mono-6);
-    --details-summary-icon-color-high:  var(--color-mono-8);
+    --details-summary-color:            var(--text-theme);
+    --details-summary-back-color:       var(--bg-widget);
+    --details-summary-back-color-high:  var(--bg-theme);
+    --details-summary-icon-color:       var(--text-muted);
+    --details-summary-icon-color-high:  var(--text);
 
 
     background-color: var(--details-back-color);

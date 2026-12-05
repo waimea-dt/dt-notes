@@ -15,13 +15,13 @@
 
     --timeline-border-width: 3px;
 
-    --timeline-line-color: var(--theme-color);
-    --timeline-marker-color: var(--theme-color);
-    --timeline-marker-bg-color: var(--theme-color-2);
-    --timeline-marker-hi-color: var(--theme-color-4);
+    --timeline-line-color: var(--border-theme);
+    --timeline-marker-color: var(--border-theme);
+    --timeline-marker-bg-color: var(--bg-theme-soft);
+    --timeline-marker-hi-color: var(--border-theme);
 
     --timeline-date-fg-color: var(--secondary-color-5);
-    --timeline-title-fg-color: var(--theme-color-5);
+    --timeline-title-fg-color: var(--text-theme);
 
     max-width: var(--timeline-max-width);
     margin: var(--margin-block) var(--space-m);

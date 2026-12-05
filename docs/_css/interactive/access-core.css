@@ -8,19 +8,21 @@
  */
 
 .markdown-section :is(access-reader, access-contrast, access-sim) {
-    --access-bg-panel: var(--color-mono-0);
-    --access-border: var(--color-mono-3);
-    --access-border-high: var(--color-mono-6);
+    --access-bg-panel: var(--bg-panel);
+    --access-item-bg: var(--bg-widget);   /* items in a panel: back to the widget */
+    --access-border: var(--border-widget);
+    --access-border-high: var(--border);
 
-    --access-subtitle: var(--color-mono-6);
-    --access-text: var(--color-text);
-    --access-text-muted: var(--color-mono-7);
+    --access-subtitle: var(--text-muted);
+    --access-text: var(--text);
+    --access-text-muted: var(--text-muted);
+    --access-value-text: var(--text-theme);
 
     --access-pass: var(--color-good);
     --access-warn: var(--color-warning);
     --access-fail: var(--color-attention);
 
-    --access-accent: var(--theme-color);
+    --access-accent: var(--bg-theme-fill);
 
     --access-preview-min-height: 10rem;
     --access-preview-page-bg: #fff;   /* fixed look: the simulated web page stays white */

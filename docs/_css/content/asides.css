@@ -17,7 +17,7 @@
 .markdown-section :not(.reveal) aside {
     /* Color palette for aside variants */
     --aside-note-color:           var(--secondary-color);
-    --aside-tip-color:            var(--theme-color);
+    --aside-tip-color:            var(--border-theme);
     --aside-question-color:       var(--palette-color-2);
     --aside-example-color:        var(--palette-color-1);
     --aside-important-color:      var(--color-important);
@@ -26,7 +26,7 @@
     --aside-danger-color:         var(--color-attention);
 
     /* Default colors */
-    --aside-color:                var(--theme-color-5);
+    --aside-color:                var(--text-theme);
     --aside-border-width:         1px;
 
     /* Type variants - attribute selectors */

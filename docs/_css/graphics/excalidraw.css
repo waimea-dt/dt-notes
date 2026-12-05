@@ -5,22 +5,24 @@
  */
 
 .markdown-section excalidraw {
+    --excalidraw-border: var(--border-widget);
+    --excalidraw-text: var(--text);
     display: block;
     margin: var(--margin-block) 0;
 
 
     .excalidraw-loading,
     .excalidraw-error {
-        border: 1px solid var(--border-color);
+        border: 1px solid var(--excalidraw-border);
         border-radius: var(--border-radius);
         background: var(--plugin-panel-bg);
-        color: var(--color-text);
+        color: var(--excalidraw-text);
         padding: var(--space-m);
         font-size: var(--font-size-s);
     }
 
     .excalidraw-error {
-        border-color: color-mix(in srgb, var(--color-attention) 45%, var(--border-color));
+        border-color: color-mix(in srgb, var(--color-attention) 45%, var(--excalidraw-border));
         color: var(--color-attention);
     }
 

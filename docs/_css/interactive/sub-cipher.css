@@ -9,18 +9,18 @@
 
 /* ---- Design tokens ---- */
 .markdown-section sub-cipher {
-    --sub-cipher-accent: var(--theme-color);
+    --sub-cipher-accent: var(--border-theme);
     --sub-cipher-secondary: var(--palette-color-1);
 
-    --sub-cipher-bg-textarea: var(--color-mono-0);
-    --sub-cipher-border: var(--color-mono-3);
+    --sub-cipher-bg-textarea: var(--bg-well);
+    --sub-cipher-border: var(--border-widget);
 
-    --sub-cipher-label-color: var(--color-text);
-    --sub-cipher-muted: var(--color-mono-6);
+    --sub-cipher-label-color: var(--text);
+    --sub-cipher-muted: var(--text-muted);
 
-    --sub-cipher-input-border: var(--color-mono-4);
-    --sub-cipher-input-border-hover: var(--color-mono-5);
-    --sub-cipher-input-border-focus: var(--theme-color);
+    --sub-cipher-input-border: var(--border);
+    --sub-cipher-input-border-hover: var(--text-muted);
+    --sub-cipher-input-border-focus: var(--border-theme);
 
     --sub-cipher-highlight-color: var(--border-highlight);
     --sub-cipher-highlight-text: var(--text-highlight);
@@ -29,11 +29,15 @@
     --sub-cipher-grid-a-color: var(--color-warning);
     --sub-cipher-grid-plain-color: var(--sub-cipher-accent);
     --sub-cipher-grid-cipher-color: var(--sub-cipher-secondary);
-    --sub-cipher-grid-bg: var(--color-mono-2);
-    --sub-cipher-grid-cell-bg: var(--color-mono-0);
-    --sub-cipher-grid-cell-hover: var(--theme-color-2);
+    --sub-cipher-grid-bg: var(--bg-panel);
+    --sub-cipher-grid-cell-bg: var(--bg-well);
+    --sub-cipher-grid-cell-hover: var(--bg-theme-soft);
 
-    --sub-cipher-chart-bg: var(--color-mono-0);
+    --sub-cipher-chart-bg: var(--bg-well);
+    --sub-cipher-text: var(--text);
+    --sub-cipher-scroll-track: var(--border-line);
+    --sub-cipher-scroll-thumb: var(--border);
+    --sub-cipher-scroll-thumb-hover: var(--text-muted);
 
 
     display: block;
@@ -98,7 +102,7 @@
                     background: var(--sub-cipher-bg-textarea);
                     border: 1px solid var(--sub-cipher-input-border);
                     border-radius: var(--border-radius-xs);
-                    color: var(--color-text);
+                    color: var(--sub-cipher-text);
                     transition: border-color 0.2s;
 
                     &:hover {
@@ -173,7 +177,7 @@
                     background: var(--sub-cipher-bg-textarea);
                     border: 1px solid var(--sub-cipher-border);
                     border-radius: var(--border-radius-xs);
-                    color: var(--color-text);
+                    color: var(--sub-cipher-text);
                     resize: vertical;
                     min-height: 3rem;
                     height: 100%;
@@ -282,16 +286,16 @@
                 }
 
                 &::-webkit-scrollbar-track {
-                    background: var(--color-mono-4);
+                    background: var(--sub-cipher-scroll-track);
                     border-radius: var(--border-radius-xs);
                 }
 
                 &::-webkit-scrollbar-thumb {
-                    background: var(--color-mono-2);
+                    background: var(--sub-cipher-scroll-thumb);
                     border-radius: var(--border-radius-xs);
 
                     &:hover {
-                        background: var(--color-mono-1);
+                        background: var(--sub-cipher-scroll-thumb-hover);
                     }
                 }
 
@@ -326,7 +330,7 @@
                             .sub-cipher-grid-keystream-char {
                                 display: inline-block;
                                 padding: var(--space-xxs) var(--space-xs);
-                                background: var(--color-mono-0);
+                                background: var(--sub-cipher-grid-cell-bg);
                                 border-radius: var(--border-radius-xs);
                                 font-family: var(--font-family-mono);
                                 font-size: var(--font-size-s);

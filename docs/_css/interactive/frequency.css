@@ -9,22 +9,22 @@
 
 :root {
     /* Default accent colour - can be overridden */
-    --frequency-accent: var(--theme-color);
+    --frequency-accent: var(--bg-theme-fill);
 }
 
 
 /* ---- Design tokens (shared across all frequency components) ---- */
 .markdown-section frequency,
 .markdown-section .frequency-chart {
-    --frequency-bg-stat: var(--color-mono-2);
-    --frequency-label-color: var(--color-text);
+    --frequency-bg-stat: var(--bg-panel);
+    --frequency-label-color: var(--text);
     --frequency-value-color: var(--frequency-accent);
-    --frequency-muted: var(--color-mono-6);
+    --frequency-muted: var(--text-muted);
 
 
-    --frequency-bar-track: var(--color-mono-2);
-    --frequency-bar-label-color: var(--color-text);
-    --frequency-bar-inactive: var(--color-mono-3);
+    --frequency-bar-track: var(--bg-well);
+    --frequency-bar-label-color: var(--text);
+    --frequency-bar-inactive: var(--border-line);
 
 }
 
@@ -77,14 +77,14 @@
         background: var(--plugin-panel-bg);
         border: 1px solid var(--plugin-wrapper-border);
         border-radius: var(--border-radius);
-        color: var(--color-text);
+        color: var(--frequency-label-color);
         resize: vertical;
         min-height: 150px;
         transition: border-color 0.2s;
 
         &:focus {
             outline: none;
-            border-color: var(--theme-color);
+            border-color: var(--frequency-accent);
         }
 
         &::placeholder {

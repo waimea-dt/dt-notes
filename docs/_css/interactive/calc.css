@@ -14,7 +14,7 @@
 
 .markdown-section calculator {
     /* Component-specific colors */
-    --calc-operand1-color: var(--theme-color);
+    --calc-operand1-color: var(--border-theme);
     --calc-operand2-color: var(--palette-color-1);
     --calc-plus-one-color: var(--palette-color-2);
     --calc-result-color: var(--secondary-color);
@@ -22,24 +22,29 @@
     --calc-overflow-color: var(--error-color);
 
     /* Background colors */
-    --calc-wrapper-bg: var(--color-mono-1);
+    --calc-wrapper-bg: var(--bg-widget);
     --calc-operand1-bg: color-mix(in srgb, var(--calc-operand1-color), transparent 85%);
     --calc-operand2-bg: color-mix(in srgb, var(--calc-operand2-color), transparent 85%);
     --calc-plus-one-bg: color-mix(in srgb, var(--calc-plus-one-color), transparent 85%);
     --calc-result-bg: color-mix(in srgb, var(--calc-result-color), transparent 85%);
     --calc-overflow-bg: color-mix(in srgb, var(--calc-overflow-color), transparent 80%);
-    --calc-input-bg: var(--color-mono-0);
+    --calc-input-bg: var(--bg-well);
 
     /* Border colors */
-    --calc-wrapper-border: var(--color-mono-3);
-    --calc-input-border: var(--color-mono-4);
-    --calc-input-border-hover: var(--color-mono-5);
-    --calc-input-border-focus: var(--theme-color);
+    --calc-wrapper-border: var(--border-widget);
+    --calc-input-border: var(--border);
+    --calc-input-border-hover: var(--text-muted);
+    --calc-input-border-focus: var(--border-theme);
 
     /* Text colors */
-    --calc-input-color: var(--color-text);
-    --calc-label-color: var(--color-mono-7);
-    --calc-steps-title-color: var(--color-mono-8);
+    --calc-input-color: var(--text);
+    --calc-label-color: var(--text-muted);
+    --calc-steps-title-color: var(--text);
+    --calc-text: var(--text);
+    --calc-code-bg: var(--bg-panel);
+    --calc-table-border: var(--border-line);
+    --calc-table-head-bg: var(--bg-panel);
+    --calc-table-hover-bg: var(--bg-theme);
 
     /* Font settings */
     --calc-font-mono: var(--font-family-mono);
@@ -170,7 +175,7 @@
             }
 
             &:hover:not(:focus) {
-                border-color: color-mix(in srgb, var(--calc-operand1-color), var(--color-text) 20%);
+                border-color: color-mix(in srgb, var(--calc-operand1-color), var(--calc-text) 20%);
             }
         }
 
@@ -183,7 +188,7 @@
             }
 
             &:hover:not(:focus) {
-                border-color: color-mix(in srgb, var(--calc-operand2-color), var(--color-text) 20%);
+                border-color: color-mix(in srgb, var(--calc-operand2-color), var(--calc-text) 20%);
             }
         }
     }
@@ -194,7 +199,7 @@
         justify-content: flex-start;
         padding: var(--calc-padding-stack);
         overflow-x: auto;
-        background: color-mix(in srgb, var(--color-mono-0), transparent 50%);
+        background: color-mix(in srgb, var(--calc-input-bg), transparent 50%);
         border: 1px solid var(--calc-wrapper-border);
         border-radius: var(--border-radius);
     }
@@ -316,7 +321,7 @@
 
     /* Unknown/pending result digit during animation */
     .calc-stack-unknown {
-        color: var(--color-mono-5) !important;   /* needed: the page changes without it (checked) */
+        color: var(--calc-label-color) !important;   /* needed: the page changes without it (checked) */
         opacity: 0.4;
     }
 
@@ -479,7 +484,7 @@
     .calc-steps-list {
         font-family: var(--calc-font-mono);
         font-size: 0.9em;
-        color: var(--color-text);
+        color: var(--calc-text);
         padding-top: var(--space-m);
 
         p {
@@ -504,7 +509,7 @@
             li {
                 margin: 0;
                 padding-left: 0.5em;
-                color: var(--color-mono-7);
+                color: var(--calc-label-color);
             }
         }
 
@@ -519,7 +524,7 @@
         }
 
         code {
-            background: var(--color-mono-3);
+            background: var(--calc-code-bg);
             padding: 0.2em 0.4em;
             border-radius: var(--border-radius-xs);
             font-family: var(--calc-font-mono);
@@ -534,11 +539,11 @@
             td {
                 padding: 0.4em 0.8em;
                 text-align: center;
-                border: 1px solid var(--color-mono-4);
+                border: 1px solid var(--calc-table-border);
             }
 
             th {
-                background: var(--color-mono-3);
+                background: var(--calc-table-head-bg);
                 font-weight: 600;
                 color: var(--calc-steps-title-color);
             }
@@ -548,7 +553,7 @@
             }
 
             tr:hover td {
-                background: var(--color-mono-2);
+                background: var(--calc-table-hover-bg);
             }
         }
     }

@@ -27,27 +27,27 @@
     container-type: inline-size;
 
     /* Design tokens */
-    --exchange-text-primary:        var(--color-text);
-    --exchange-text-secondary:      var(--color-mono-6);
+    --exchange-text-primary:        var(--text);
+    --exchange-text-secondary:      var(--text-muted);
 
     /* Party-specific accent colors (can be overridden by plugins) */
-    --exchange-accent:              var(--theme-color);
-    --exchange-accent-party1:       var(--theme-color);
+    --exchange-accent:              var(--border-theme);
+    --exchange-accent-party1:       var(--border-theme);
     --exchange-accent-party2:       var(--secondary-color);
     --exchange-accent-shared:       var(--color-good);
     --exchange-accent-secret:       var(--border-highlight);
     --exchange-accent-public:       var(--palette-color-6);
 
-    --exchange-step-bg:             var(--color-mono-1);
-    --exchange-step-border:         var(--color-mono-3);
-    --exchange-step-active-border:  var(--theme-color);
-    --exchange-step-active-bg:      color-mix(in srgb, var(--theme-color), var(--color-mono-min) 75%);
-    --exchange-step-complete-bg:    color-mix(in srgb, var(--theme-color), var(--color-mono-min) 90%);
+    --exchange-step-bg:             var(--bg-panel);
+    --exchange-step-border:         var(--border-widget);
+    --exchange-step-active-border:  var(--border-theme);
+    --exchange-step-active-bg:      var(--bg-theme-soft);
+    --exchange-step-complete-bg:    var(--bg-theme);
 
-    --exchange-value-bg:            var(--color-mono-0);
-    --exchange-value-border:        var(--theme-color-4);
-    --exchange-value-var:           var(--theme-color-6);
-    --exchange-value-value:         var(--color-text);
+    --exchange-value-bg:            var(--bg-well);
+    --exchange-value-border:        var(--border-theme);
+    --exchange-value-var:           var(--text-theme);
+    --exchange-value-value:         var(--text);
 
     --exchange-eve-bg:              color-mix(in srgb, var(--color-attention), transparent 95%);
     --exchange-eve-border:          color-mix(in srgb, var(--color-attention), transparent 10%);
@@ -491,8 +491,7 @@
     .exchange-footer {
         display: flex;
         flex-direction: column;
-        border-top: 2px solid var(--plugin-wrapper-border);
-        background: var(--plugin-panel-bg);
+        border-top: 1px solid var(--plugin-header-border);   /* on the widget, like the header */
 
         @container (min-width: 960px) {
             flex-direction: row;
@@ -519,7 +518,7 @@
             }
 
             &.exchange-status-info {
-                color: var(--color-text);
+                color: var(--exchange-text-primary);
             }
 
             &.exchange-status-success {

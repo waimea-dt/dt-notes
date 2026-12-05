@@ -8,11 +8,11 @@
 
 .markdown-section web-playground {
 
-    --wp-panel-label:       var(--color-mono-7);
-    --wp-panel-label-bg:    var(--theme-color-2);
+    --wp-panel-label:       var(--text);
+    --wp-panel-label-bg:    var(--bg-theme-soft);
     --wp-panel-gutter-bg:   var(--code-border-color);   /* the resize bars: dark enough to spot */
 
-    --wp-border-color:      var(--border-color);
+    --wp-border-color:      var(--border-widget);
 
 
     /* Mobile-first: editors stacked above preview */

@@ -2,8 +2,8 @@
  * 1D Bin Packing Problem Visualizer
  *
  * Scope:    .markdown-section bin-packing
- * Vars:     --bin-packing-bg-stat, --bin-packing-bin-border, --bin-packing-slice-bg,
- *           --bin-packing-slice-bg2, --bin-packing-label-color, … (11 in all)
+ * Vars:     --bin-packing-bin-bg, --bin-packing-bin-border, --bin-packing-slice-bg,
+ *           --bin-packing-slice-bg2, --bin-packing-label-color, … (13 in all)
  * Notes:    Layout and controls shared with knapsack live in packing-core.css; the wrapper,
  *           header, panel titles and stats in core/plugin-parts.css. This file keeps the bins,
  *           slices, item tiles and comparison.
@@ -12,15 +12,17 @@
 .markdown-section bin-packing {
 
     /* ---- Design tokens ---- */
-    --bin-packing-bg-stat: var(--color-mono-2);
-    --bin-packing-bin-border: var(--color-mono-6);
+    --bin-packing-bin-bg: var(--bg-well);
+    --bin-packing-bin-border: var(--border);
     --bin-packing-slice-bg: var(--palette-color-5);
     --bin-packing-slice-bg2: var(--palette-color-8);
-    --bin-packing-label-color: var(--color-mono-7);
-    --bin-packing-value-color: var(--theme-color);
-    --bin-packing-muted: var(--color-mono-6);
+    --bin-packing-label-color: var(--text);
+    --bin-packing-value-color: var(--text-theme);
+    --bin-packing-muted: var(--text-muted);
+    --bin-packing-result-bg: var(--bg-widget);   /* in a panel: back to the widget */
+    --bin-packing-summary-bg: var(--bg-theme);
 
-    --bin-packing-comparison-equal: var(--theme-color);
+    --bin-packing-comparison-equal: var(--text-theme);
     --bin-packing-comparison-different: var(--color-attention);
 
 
@@ -133,7 +135,7 @@
             border: 2px solid var(--bin-packing-bin-border);
             border-radius: var(--border-radius);
             overflow: hidden;
-            background: color-mix(in srgb, var(--bin-packing-bg-stat), transparent 50%);
+            background: var(--bin-packing-bin-bg);
             position: relative;
             min-width: var(--bin-width);
         }
@@ -267,8 +269,8 @@
         }
 
         .bin-packing-comparison-item {
-            background: var(--bin-packing-bg-stat);
-            border: 1px solid var(--plugin-wrapper-border);
+            background: var(--bin-packing-result-bg);
+            border: 1px solid var(--plugin-panel-border);
             border-radius: var(--border-radius-xs);
             padding: var(--space-xs) var(--space-m);
             display: flex;
@@ -278,7 +280,7 @@
             text-align: center;
 
             &.is-summary {
-                background: color-mix(in srgb, var(--bin-packing-bg-stat), var(--theme-color) 5%);
+                background: var(--bin-packing-summary-bg);
             }
         }
 

@@ -9,16 +9,17 @@
 .markdown-section hasher {
 
     /* ---- Design tokens (mapped from theme vars) ---- */
-    --hasher-accent:             var(--theme-color);
+    --hasher-accent:             var(--border-theme);
     --hasher-output-accent:      var(--palette-color-1);
-    --hasher-label-color:        var(--theme-color-6);
-    --hasher-label-note-color:   var(--color-mono-6);
-    --hasher-empty-color:        var(--color-mono-4);
+    --hasher-label-color:        var(--text-theme);
+    --hasher-label-note-color:   var(--text-muted);
+    --hasher-empty-color:        var(--text-muted);
     --hasher-arrow-color:        var(--palette-color-1);
 
-    --hasher-input-bg:           var(--color-mono-0);
-    --hasher-input-border:       var(--color-mono-4);
-    --hasher-input-border-hover: var(--color-mono-5);
+    --hasher-input-bg:           var(--bg-well);
+    --hasher-input-border:       var(--border);
+    --hasher-input-border-hover: var(--text-muted);
+    --hasher-text:              var(--text);
     --hasher-input-border-focus: var(--hasher-accent);
 
     --hasher-hash-color:         var(--hasher-output-accent);
@@ -79,7 +80,7 @@
                 border: 2px solid var(--hasher-input-border);
                 border-radius: var(--border-radius-s);
                 padding: var(--space-xs) var(--space-m);
-                color: var(--color-text);
+                color: var(--hasher-text);
                 font-size: var(--font-size-m);
                 font-family: var(--font-family);
                 transition: border-color 150ms, box-shadow 150ms;
@@ -171,7 +172,7 @@
                         }
 
                         .hasher-salted-colon {
-                            color: var(--color-text);
+                            color: var(--hasher-text);
                         }
 
                         .hasher-salted-password {
@@ -323,7 +324,7 @@
                     }
 
                     .hasher-separator {
-                        color: var(--color-text);
+                        color: var(--hasher-text);
                     }
                 }
             }

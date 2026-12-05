@@ -29,7 +29,9 @@
         padding: 0 var(--space-m);
         font-style: italic;
         font-size: var(--font-size-xs);
-        color: var(--theme-color-6);
+        --caption-color: var(--text-theme);
+
+        color: var(--caption-color);
         line-height: 1.4;
 
         > :first-child {

@@ -14,7 +14,9 @@
     width: 100%;
     max-width: 45rem;
     aspect-ratio: 16 / 9;
-    border: 1px solid var(--border-color);
+    --video-border-color: var(--border-widget);
+
+    border: 1px solid var(--video-border-color);
 }
 
 
@@ -22,11 +24,11 @@
 * Interactive grid of video thumbnails with player
 */
 .markdown-section .playlist-grid-container {
-    --video-thumb-back-color:       var(--color-mono-1);
-    --video-thumb-text-color:       var(--color-mono-7);
-    --video-thumb-text-hover-color: var(--color-text);
-    --video-thumb-border-color:     var(--color-mono-3);
-    --video-thumb-hover-color:      var(--theme-color);
+    --video-thumb-back-color:       var(--bg-widget);
+    --video-thumb-text-color:       var(--text-muted);
+    --video-thumb-text-hover-color: var(--text);
+    --video-thumb-border-color:     var(--border-widget);
+    --video-thumb-hover-color:      var(--border-theme);
     --video-thumb-current-color:    var(--border-highlight);
 
     container-type: inline-size;

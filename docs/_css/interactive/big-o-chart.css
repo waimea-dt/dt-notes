@@ -13,7 +13,7 @@
 .markdown-section big-o-chart {
 
     /* ---- Design tokens ---- */
-    --bigo-chart-border:          var(--color-mono-3);
+    --bigo-chart-border:          var(--border-widget);
 
     /* Big-O line colors */
     --bigo-chart-line-color-1:    var(--palette-color-2);
@@ -25,21 +25,21 @@
     --bigo-chart-line-color-7:    var(--palette-color-3);
     --bigo-chart-line-color-8:    var(--palette-color-6);
 
-    --bigo-chart-title-color:     var(--theme-color);
-    --bigo-chart-label-color:     var(--theme-color-6);
-    --bigo-chart-note-color:      var(--color-mono-6);
-    --bigo-chart-muted:           var(--color-mono-4);
+    --bigo-chart-title-color:     var(--text-theme);
+    --bigo-chart-label-color:     var(--text-theme);
+    --bigo-chart-note-color:      var(--text-muted);
+    --bigo-chart-muted:           var(--text-muted);
 
-    --bigo-chart-axis-color:      var(--color-mono-5);
-    --bigo-chart-grid-color:      var(--color-mono-2);
-    --bigo-chart-marker-color:    var(--color-mono-5);
+    --bigo-chart-axis-color:      var(--border);
+    --bigo-chart-grid-color:      var(--border-line);
+    --bigo-chart-marker-color:    var(--border);
 
-    --bigo-chart-tick-color:      var(--color-mono-6);
+    --bigo-chart-tick-color:      var(--text-muted);
 
-    --bigo-chart-slider-accent:   var(--theme-color);
+    --bigo-chart-slider-accent:   var(--bg-theme-fill);
     --bigo-chart-font-mono:       var(--font-family-mono);
 
-    --bigo-chart-legend-color:     var(--color-text);
+    --bigo-chart-legend-color:     var(--text);
 
     display: block;
     margin: var(--margin-block) 0;
@@ -143,7 +143,7 @@
                 font-family:  var(--bigo-chart-font-mono);
                 font-size:    var(--font-size-s);
                 font-weight:  600;
-                color:        var(--color-text);
+                color:        var(--bigo-chart-legend-color);
                 min-width:    2.5ch;
                 text-align:   right;
             }
@@ -250,7 +250,8 @@
         font-size: var(--font-size-xs);
         letter-spacing: 0.05em;
         font-weight: 400;
-        fill: var(--bigo-chart-label-color);        opacity: 0.92;
+        fill: var(--bigo-chart-label-color);
+        opacity: 0.92;
         dominant-baseline: middle;
         pointer-events: none;
     }

@@ -8,13 +8,17 @@
  */
 
 .markdown-section primm {
-    --primm-text: var(--color-text);
+    --primm-text: var(--text);
 
     --primm-code-bg: var(--code-bg-color);
     --primm-code-border: var(--code-border-color);
 
-    --primm-prediction-bg: var(--color-mono-0);
-    --primm-prediction-border: var(--color-mono-4);
+    --primm-prediction-bg: var(--bg-well);
+    --primm-prediction-border: var(--border);
+    --primm-focus: var(--border-theme);
+    --primm-disabled-bg: var(--bg-panel);
+    --primm-status-waiting: var(--text-muted);
+    --primm-status-reflect: var(--text-theme);
 
 
     display: block;
@@ -116,12 +120,12 @@
 
         &:focus {
             outline: none;
-            border-color: var(--theme-color);
-            box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-color) 10%, transparent);
+            border-color: var(--primm-focus);
+            box-shadow: 0 0 0 2px color-mix(in srgb, var(--primm-focus) 10%, transparent);
         }
 
         &:disabled {
-            background-color: var(--color-mono-2);
+            background-color: var(--primm-disabled-bg);
             opacity: 0.6;
         }
     }
@@ -216,7 +220,7 @@
         }
 
         &[data-status="waiting"] {
-            color: var(--color-mono-7);
+            color: var(--primm-status-waiting);
         }
 
         &[data-status="saved"] {
@@ -224,7 +228,7 @@
         }
 
         &[data-status="reflect"] {
-            color: var(--theme-color);
+            color: var(--primm-status-reflect);
         }
 
         &[data-status="unavailable"] {

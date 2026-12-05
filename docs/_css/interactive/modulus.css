@@ -19,22 +19,22 @@
 .markdown-section modulus {
 
     /* ---- Design tokens ---- */
-    --mod-accent:           var(--theme-color);
-    --mod-accent-dark:      var(--theme-color-6);
+    --mod-accent:           var(--border-theme);
+    --mod-accent-dark:      var(--text-theme);
 
-    --mod-bg:               var(--color-mono-0);
-    --mod-card-bg:          var(--color-mono-1);
-    --mod-border:           var(--color-mono-3);
-    --mod-border-light:     var(--color-mono-2);
+    --mod-bg:               var(--bg-well);
+    --mod-card-bg:          var(--bg-panel);
+    --mod-border:           var(--border-widget);
+    --mod-border-light:     var(--border-line);
 
-    --mod-text-primary:     var(--color-text);
-    --mod-text-secondary:   var(--color-mono-6);
+    --mod-text-primary:     var(--text);
+    --mod-text-secondary:   var(--text-muted);
 
     --mod-font-mono:        var(--font-family-mono);
 
-    --mod-clock-bg:         var(--theme-color-0);
-    --mod-clock-border:     var(--theme-color-4);
-    --mod-clock-marker:     var(--theme-color-5);
+    --mod-clock-bg:         var(--bg-theme);
+    --mod-clock-border:     var(--border-theme);
+    --mod-clock-marker:     var(--border-theme);
     --mod-clock-high:       var(--border-highlight);
 
 
@@ -79,7 +79,6 @@
         display: flex;
         gap: var(--space-xl);
         padding: var(--space-m);
-        background: var(--mod-card-bg);
         border-bottom: 1px solid var(--mod-border-light);
 
         @media (max-width: 600px) {

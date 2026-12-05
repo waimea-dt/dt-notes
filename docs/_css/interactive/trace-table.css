@@ -12,16 +12,17 @@
 
     /* ---- Design tokens ---- */
     --trace-bg-code: var(--code-bg-color);
-    --trace-muted: var(--color-mono-5);
+    --trace-muted: var(--text-muted);
 
     --trace-bg-table: var(--plugin-panel-bg);   /* data, not code: follows the page theme */
-    --trace-bg-table-line: var(--color-mono-min);
-    --trace-value-color: var(--color-text);
-    --trace-empty: var(--color-mono-4);
+    --trace-bg-table-line: var(--bg-well);
+    --trace-value-color: var(--text);
+    --trace-empty: var(--text-muted);
 
     --trace-line-active: var(--border-highlight);
     --trace-line-active-bg: var(--bg-highlight);
-    --trace-row-active-bg: color-mix(in srgb, var(--theme-color) 15%, transparent);
+    --trace-row-active-bg: var(--bg-theme-soft);
+    --trace-focus: var(--border-theme);
 
 
     display: block;
@@ -169,7 +170,7 @@
                 }
 
                 &:focus {
-                    outline: 3px solid var(--theme-color);
+                    outline: 3px solid var(--trace-focus);
                 }
             }
         }

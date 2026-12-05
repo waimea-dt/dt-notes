@@ -79,7 +79,7 @@
             font-size: var(--font-size-xxs);
             font-weight: 500;
             color: var(--access-subtitle);
-            background-color: var(--color-mono-1);
+            background-color: var(--access-item-bg);
             cursor: help;
         }
 
@@ -96,7 +96,7 @@
             padding: var(--space-xxs) var(--space-xs);
             border: 2px solid var(--access-border);
             border-radius: var(--border-radius);
-            background-color: var(--color-mono-1);
+            background-color: var(--access-item-bg);
             color: var(--access-text);
             display: flex;
             gap: var(--space-xs);
