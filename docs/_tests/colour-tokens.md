@@ -18,17 +18,17 @@ The approved palette ([Palette](/_tests/palette.md)) as implemented: the naming,
        A component's own variables (Docsify's pattern: --<component>[-<part>]-<property>),
        set from tier 2 per variant. The rules below read only these. */
     .markdown-section .ct .callout {
-        &.note      { --callout-bg: var(--bg-note);      --callout-icon-bg: var(--bg-note-fill);      --callout-title-color: var(--text-note); }
-        &.tip       { --callout-bg: var(--bg-tip);       --callout-icon-bg: var(--bg-tip-fill);       --callout-title-color: var(--text-tip); }
-        &.important { --callout-bg: var(--bg-important); --callout-icon-bg: var(--bg-important-fill); --callout-title-color: var(--text-important); }
-        &.warning   { --callout-bg: var(--bg-warning);   --callout-icon-bg: var(--bg-warning-fill);   --callout-title-color: var(--text-warning); }
-        &.danger    { --callout-bg: var(--bg-danger);    --callout-icon-bg: var(--bg-danger-fill);    --callout-title-color: var(--text-danger); }
-        &.question  { --callout-bg: var(--bg-question);  --callout-icon-bg: var(--bg-question-fill);  --callout-title-color: var(--text-question); }
+        &.note      { --callout-bg: var(--bg-note);      --callout-icon-bg: var(--bg-note-fill);      --callout-title-text: var(--text-note); }
+        &.tip       { --callout-bg: var(--bg-tip);       --callout-icon-bg: var(--bg-tip-fill);       --callout-title-text: var(--text-tip); }
+        &.important { --callout-bg: var(--bg-important); --callout-icon-bg: var(--bg-important-fill); --callout-title-text: var(--text-important); }
+        &.warning   { --callout-bg: var(--bg-warning);   --callout-icon-bg: var(--bg-warning-fill);   --callout-title-text: var(--text-warning); }
+        &.danger    { --callout-bg: var(--bg-danger);    --callout-icon-bg: var(--bg-danger-fill);    --callout-title-text: var(--text-danger); }
+        &.question  { --callout-bg: var(--bg-question);  --callout-icon-bg: var(--bg-question-fill);  --callout-title-text: var(--text-question); }
 
         background-color: var(--callout-bg);
         color: var(--text);
 
-        .callout-title { color: var(--callout-title-color); }
+        .callout-title { color: var(--callout-title-text); }
         .callout-title .icon { background: var(--callout-icon-bg); color: var(--text-on-fill); }
     }
 
@@ -164,11 +164,11 @@ A component's own variables, in its own CSS file, set from tier 2 for each varia
 
 ```css
 .callout {
-    &.note    { --callout-bg: var(--bg-note);    --callout-icon-bg: var(--bg-note-fill);    --callout-title-color: var(--text-note); }
-    &.warning { --callout-bg: var(--bg-warning); --callout-icon-bg: var(--bg-warning-fill); --callout-title-color: var(--text-warning); }
+    &.note    { --callout-bg: var(--bg-note);    --callout-icon-bg: var(--bg-note-fill);    --callout-title-text: var(--text-note); }
+    &.warning { --callout-bg: var(--bg-warning); --callout-icon-bg: var(--bg-warning-fill); --callout-title-text: var(--text-warning); }
 
     background-color: var(--callout-bg);
-    .callout-title { color: var(--callout-title-color); }
+    .callout-title { color: var(--callout-title-text); }
     .callout-title .icon { background: var(--callout-icon-bg); color: var(--text-on-fill); }
 }
 ```
@@ -249,7 +249,7 @@ Every part below reads tier 2 only (or tier 3, set from it). The small line unde
 > [!QUESTION]
 > A question: something to think about.
 
-<small class="ct-reads">--callout-bg / --callout-icon-bg / --callout-title-color, set from --bg-&lt;type&gt;, --bg-&lt;type&gt;-fill, --text-&lt;type&gt;; the icon in --text-on-fill</small>
+<small class="ct-reads">--callout-bg / --callout-icon-bg / --callout-title-text, set from --bg-&lt;type&gt;, --bg-&lt;type&gt;-fill, --text-&lt;type&gt;; the icon in --text-on-fill</small>
 </div>
 
 ### Buttons (tier 3)

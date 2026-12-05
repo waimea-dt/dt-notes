@@ -3,20 +3,17 @@
  *
  * Scope:    .markdown-section .callout
  * Features: Type variants, a tinted box in the type's colour with its icon on a tile
- * Vars:     --callout-note-color, --callout-tip-color, --callout-question-color,
- *           --callout-example-color, … (10 in all)
+ * Vars:     Colours (from tier 2, read by the rules): --callout-bg, --callout-text,
+ *           --callout-title-text, --callout-icon-bg / -text; each type sets the bg, title text and icon bg
+ *           from its status tokens (caution shares danger's, as in GitHub's alert set)
  */
 
 .markdown-section .callout {
-    --callout-note-color:             var(--theme-color);
-    --callout-tip-color:              var(--color-good);
-    --callout-question-color:         var(--palette-color-2);
-    --callout-example-color:          var(--palette-color-1);
-    --callout-important-color:        var(--color-important);
-    --callout-warning-color:          var(--color-warning);
-    --callout-attention-color:        var(--color-attention);
-    --callout-danger-color:           var(--color-attention);
-    --callout-caution-color:          var(--color-attention);   /* GitHub's alert set */
+    --callout-bg:           var(--bg-note);
+    --callout-text:         var(--text);
+    --callout-title-text:   var(--text-note);
+    --callout-icon-bg:      var(--bg-note-fill);
+    --callout-icon-text:    var(--text-on-fill);
 
     /* Remove default Docsify styling */
     border: none;
@@ -26,25 +23,23 @@
     }
 
     /* Type variants */
-    &.note      { --callout-color: var(--callout-note-color); }
-    &.tip       { --callout-color: var(--callout-tip-color); }
-    &.question  { --callout-color: var(--callout-question-color); }
-    &.example   { --callout-color: var(--callout-example-color); }
-    &.important { --callout-color: var(--callout-important-color); }
-    &.warning   { --callout-color: var(--callout-warning-color); }
-    &.attention { --callout-color: var(--callout-attention-color); }
-    &.danger    { --callout-color: var(--callout-danger-color); }
-    &.caution   { --callout-color: var(--callout-caution-color); }
-
-    --callout-color: currentColor;
+    &.note      { --callout-bg: var(--bg-note);        --callout-title-text: var(--text-note);        --callout-icon-bg: var(--bg-note-fill); }
+    &.tip       { --callout-bg: var(--bg-tip);         --callout-title-text: var(--text-tip);         --callout-icon-bg: var(--bg-tip-fill); }
+    &.question  { --callout-bg: var(--bg-question);    --callout-title-text: var(--text-question);    --callout-icon-bg: var(--bg-question-fill); }
+    &.example   { --callout-bg: var(--bg-example);     --callout-title-text: var(--text-example);     --callout-icon-bg: var(--bg-example-fill); }
+    &.important { --callout-bg: var(--bg-important);   --callout-title-text: var(--text-important);   --callout-icon-bg: var(--bg-important-fill); }
+    &.warning   { --callout-bg: var(--bg-warning);     --callout-title-text: var(--text-warning);     --callout-icon-bg: var(--bg-warning-fill); }
+    &.attention { --callout-bg: var(--bg-attention);   --callout-title-text: var(--text-attention);   --callout-icon-bg: var(--bg-attention-fill); }
+    &.danger    { --callout-bg: var(--bg-danger);      --callout-title-text: var(--text-danger);      --callout-icon-bg: var(--bg-danger-fill); }
+    &.caution   { --callout-bg: var(--bg-danger);      --callout-title-text: var(--text-danger);      --callout-icon-bg: var(--bg-danger-fill); }
 
     /* Base styling */
 
-    background-color: color-mix(in srgb, var(--callout-color) 12%, var(--color-bg));
+    background-color: var(--callout-bg);
     border-radius: var(--border-radius);
     padding: var(--space-m);
     margin: var(--margin-block) 0;
-    color: var(--color-text);
+    color: var(--callout-text);
 
     .callout-title {
         display: flex;
@@ -56,7 +51,7 @@
         letter-spacing: 0.06em;
         text-transform: uppercase;
         gap: var(--space-s);
-        color: color-mix(in srgb, var(--callout-color), var(--color-text) 40%);   /* readable for the light colours (important, tip) */
+        color: var(--callout-title-text);
 
         /* The icon on a tile in the type's colour */
         .icon {
@@ -66,8 +61,8 @@
             height: 1.25em;
             padding: var(--space-xs);
             border-radius: var(--border-radius-s);
-            background: var(--callout-color);
-            color: var(--topic-fill-ink);
+            background: var(--callout-icon-bg);
+            color: var(--callout-icon-text);
         }
     }
 
