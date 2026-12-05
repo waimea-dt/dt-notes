@@ -27,7 +27,8 @@
     .quiz,
     .sim-block,
     .cpu-simulator,
-    .python-test-container
+    .python-test-container,
+    .structure-item
 ) {
     --border-radius-inside: var(--border-radius-nested);   /* taken here: the size this box's contents get */
 

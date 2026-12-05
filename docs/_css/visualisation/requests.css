@@ -4,21 +4,33 @@
  * Scope:    .markdown-section .request-sequence
  * Features: Container, Endpoints, Vertical layout styling, Horizontal layout adjustments,
  *           Requests lists, Message items
- * Vars:     --requests-end-point-color1, --requests-end-point-color2,
- *           --requests-end-point-color3, --requests-end-point-back-color,
- *           --requests-border-color, … (16 in all)
+ * Vars:     Colours (from tier 2, read by the rules): --requests-end-point-1…3-border / -text / -bg
+ *           (each end-point's edge for borders and arrows, its name, its info bubbles; palette
+ *           slots 1, 2, 3), --requests-end-point-bg / -border, --requests-number-text,
+ *           --requests-line, --requests-info-text, --requests-flash; the current one's:
+ *           --requests-endpoint-border / -text, --requests-message-border / -bg.
+ *           Sizes: --requests-border-width, --requests-line-width, --requests-arrow-head-size,
+ *           --requests-dimmed-opacity
  */
 
 /* Container */
 .markdown-section .request-sequence {
-    --requests-end-point-color1:     var(--palette-color-3);
-    --requests-end-point-color2:     var(--palette-color-1);
-    --requests-end-point-color3:     var(--palette-color-2);
+    --requests-end-point-1-border:    var(--border-palette-1);
+    --requests-end-point-2-border:    var(--border-palette-2);
+    --requests-end-point-3-border:    var(--border-palette-3);
+    --requests-end-point-1-text:      var(--text-palette-1);
+    --requests-end-point-2-text:      var(--text-palette-2);
+    --requests-end-point-3-text:      var(--text-palette-3);
+    --requests-end-point-1-bg:        var(--bg-palette-1-soft);
+    --requests-end-point-2-bg:        var(--bg-palette-2-soft);
+    --requests-end-point-3-bg:        var(--bg-palette-3-soft);
 
-    --requests-end-point-back-color: var(--color-mono-1);
-    --requests-border-color:         var(--color-mono-3);
-
-    --requests-number-color:         var(--color-mono-4);
+    --requests-end-point-bg:          var(--bg-widget);
+    --requests-end-point-border:      var(--border);
+    --requests-number-text:           var(--text-muted);
+    --requests-line:                  var(--border);
+    --requests-info-text:             var(--text);
+    --requests-flash:                 var(--border-highlight);
 
     --requests-border-width:         2px;
     --requests-line-width:           3px;
@@ -58,8 +70,8 @@
     text-align: center;
     align-content: center;
     padding: var(--space-s) var(--space-m);
-    background-color: var(--requests-end-point-back-color);
-    border: var(--requests-border-width) solid var(--requests-border-color);
+    background-color: var(--requests-end-point-bg);
+    border: var(--requests-border-width) solid var(--requests-end-point-border);
     border-radius: var(--border-radius);
     width: fit-content;
     max-width: 15ch;
@@ -108,7 +120,7 @@
             content: "";
             position: absolute;
             width: 500%;
-            border-top: var(--requests-border-width) solid var(--requests-endpoint-color);
+            border-top: var(--requests-border-width) solid var(--requests-endpoint-border);
         }
 
         &::before {
@@ -151,26 +163,30 @@
 /* Endpoint colors - assign color variable to each endpoint */
 .markdown-section .request-sequence .end-point {
     &.left {
-        --requests-endpoint-color: var(--requests-end-point-color1);
+        --requests-endpoint-border: var(--requests-end-point-1-border);
+        --requests-endpoint-text: var(--requests-end-point-1-text);
     }
 
     &.middle {
-        --requests-endpoint-color: var(--requests-end-point-color2);
+        --requests-endpoint-border: var(--requests-end-point-2-border);
+        --requests-endpoint-text: var(--requests-end-point-2-text);
     }
 
     &.right {
-        --requests-endpoint-color: var(--requests-end-point-color3);
+        --requests-endpoint-border: var(--requests-end-point-3-border);
+        --requests-endpoint-text: var(--requests-end-point-3-text);
     }
 
-    border-color: var(--requests-endpoint-color);
+    border-color: var(--requests-endpoint-border);
     > * {
-        color: color-mix(in srgb, var(--requests-endpoint-color) 50%, var(--color-mono-max));
+        color: var(--requests-endpoint-text);
     }
 }
 
 /* Two-endpoint mode: right uses color2 instead of color3 */
 .markdown-section .request-sequence:not(:has(.end-point.middle)) .end-point.right {
-    --requests-endpoint-color: var(--requests-end-point-color2);
+    --requests-endpoint-border: var(--requests-end-point-2-border);
+    --requests-endpoint-text: var(--requests-end-point-2-text);
 }
 
 
@@ -189,15 +205,15 @@
     justify-content: space-between;
 
     /* Default: left list borders */
-    --requests-left-border-color: var(--requests-end-point-color1);
-    --requests-right-border-color: var(--requests-end-point-color2);
+    --requests-left-border-color: var(--requests-end-point-1-border);
+    --requests-right-border-color: var(--requests-end-point-2-border);
 
     border-left: var(--requests-border-width) solid var(--requests-left-border-color);
     border-right: var(--requests-border-width) solid var(--requests-right-border-color);
 
     &.right {
-        --requests-left-border-color: var(--requests-end-point-color2);
-        --requests-right-border-color: var(--requests-end-point-color3);
+        --requests-left-border-color: var(--requests-end-point-2-border);
+        --requests-right-border-color: var(--requests-end-point-3-border);
     }
 }
 
@@ -220,7 +236,7 @@
 .markdown-section .request-sequence .requests .message {
     margin: 0;
     padding: 0 var(--space-m) var(--space-xxs);
-    border-bottom: var(--requests-line-width) solid var(--color-mono-4);
+    border-bottom: var(--requests-line-width) solid var(--requests-line);
     line-height: 1.2;
     align-content: flex-end;
     text-wrap-style: balance;
@@ -238,7 +254,7 @@
     }
 
     .number {
-        color: var(--requests-number-color);
+        color: var(--requests-number-text);
     }
 
     /* Left-aligned messages */
@@ -267,8 +283,8 @@
         min-width: 10ch;
         max-width: 75%;
         padding-block: var(--space-xxs);
-        background-color: color-mix(in srgb, var(--requests-message-color) 25%, transparent);
-        --requests-animation-text: color-mix(in srgb, var(--requests-message-color) 25%, var(--color-mono-max));
+        background-color: var(--requests-message-bg);
+        --requests-animation-text: var(--requests-info-text);
     }
 
     &.info-left {
@@ -302,17 +318,19 @@
 
 /* Message color variables - set on each message type */
 .markdown-section .request-sequence .requests .message {
-    --requests-animation-border: var(--requests-message-color);
+    --requests-animation-border: var(--requests-message-border);
     --requests-animation-text: currentColor;
 
     &.info-left,
     &.left-to-right {
-        --requests-message-color: var(--requests-end-point-color1);
+        --requests-message-border: var(--requests-end-point-1-border);
+        --requests-message-bg: var(--requests-end-point-1-bg);
     }
 
     &.info-right,
     &.right-to-left {
-        --requests-message-color: var(--requests-end-point-color2);
+        --requests-message-border: var(--requests-end-point-2-border);
+        --requests-message-bg: var(--requests-end-point-2-bg);
     }
 }
 
@@ -320,12 +338,14 @@
 .markdown-section .request-sequence .requests.right .message {
     &.info-left,
     &.left-to-right {
-        --requests-message-color: var(--requests-end-point-color2);
+        --requests-message-border: var(--requests-end-point-2-border);
+        --requests-message-bg: var(--requests-end-point-2-bg);
     }
 
     &.info-right,
     &.right-to-left {
-        --requests-message-color: var(--requests-end-point-color3);
+        --requests-message-border: var(--requests-end-point-3-border);
+        --requests-message-bg: var(--requests-end-point-3-bg);
     }
 }
 
@@ -371,27 +391,27 @@
     0% {
         opacity: var(--requests-dimmed-opacity);
         --requests-animation-text: currentColor;
-        --requests-animation-border: var(--requests-message-color);
+        --requests-animation-border: var(--requests-message-border);
     }
     0.1% {
         opacity: 1;
-        --requests-animation-text: var(--highlight-color);
-        --requests-animation-border: var(--highlight-color);
+        --requests-animation-text: var(--requests-flash);
+        --requests-animation-border: var(--requests-flash);
     }
     8% {
         opacity: 1;
-        --requests-animation-text: var(--highlight-color);
-        --requests-animation-border: var(--highlight-color);
+        --requests-animation-text: var(--requests-flash);
+        --requests-animation-border: var(--requests-flash);
     }
     8.1% {
         opacity: var(--requests-dimmed-opacity);
         --requests-animation-text: currentColor;
-        --requests-animation-border: var(--requests-message-color);
+        --requests-animation-border: var(--requests-message-border);
     }
     100% {
         opacity: var(--requests-dimmed-opacity);
         --requests-animation-text: currentColor;
-        --requests-animation-border: var(--requests-message-color);
+        --requests-animation-border: var(--requests-message-border);
     }
 }
 
@@ -399,27 +419,27 @@
     0% {
         opacity: var(--requests-dimmed-opacity);
         --requests-animation-text: currentColor;
-        --requests-animation-border: var(--requests-message-color);
+        --requests-animation-border: var(--requests-message-border);
     }
     0.1% {
         opacity: 1;
-        --requests-animation-text: var(--highlight-color);
-        --requests-animation-border: var(--highlight-color);
+        --requests-animation-text: var(--requests-flash);
+        --requests-animation-border: var(--requests-flash);
     }
     16% {
         opacity: 1;
-        --requests-animation-text: var(--highlight-color);
-        --requests-animation-border: var(--highlight-color);
+        --requests-animation-text: var(--requests-flash);
+        --requests-animation-border: var(--requests-flash);
     }
     16.1% {
         opacity: var(--requests-dimmed-opacity);
         --requests-animation-text: currentColor;
-        --requests-animation-border: var(--requests-message-color);
+        --requests-animation-border: var(--requests-message-border);
     }
     100% {
         opacity: var(--requests-dimmed-opacity);
         --requests-animation-text: currentColor;
-        --requests-animation-border: var(--requests-message-color);
+        --requests-animation-border: var(--requests-message-border);
     }
 }
 
@@ -451,7 +471,7 @@
 .markdown-section .request-sequence.animated:hover .requests .message:not(.dummy) {
     opacity: 1;
     --requests-animation-text: currentColor;
-    --requests-animation-border: var(--requests-message-color);
+    --requests-animation-border: var(--requests-message-border);
     animation: none;
 }
 

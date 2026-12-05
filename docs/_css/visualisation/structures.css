@@ -3,28 +3,23 @@
  *
  * Scope:    .markdown-section .structure
  * Features: Container, Structure items, Headings - positioned absolutely at top, Items
- *           without paragraphs (just heading), Notes (non-first paragraphs), Top-level
- *           items
- * Vars:     --structure-outer-color, --structure-color-1, --structure-color-2,
- *           --structure-color-3, --structure-color-4, … (18 in all)
+ *           without paragraphs (just heading), Notes (non-first paragraphs), Level min-widths
+ * Gotchas:  Items are in plugin-parts.css's nested radii list, so each level's corners step down a
+ *           size (--border-radius, then -s, then -xs).
+ * Vars:     Colours (from tier 2, read by the rules): --structure-bg (the outer box),
+ *           --structure-item-border / -bg / -heading-bg / -heading-text (neutral at the top;
+ *           depth and branch levels set palette slots 1-4), --structure-focus.
+ *           Sizes: --structure-border-width, --structure-focus-width, --structure-item-min-width
  */
 
 /* Container */
 .markdown-section .structure {
-    --structure-outer-color: var(--theme-color-3);
-    --structure-color-1:     var(--palette-color-1-dark);
-    --structure-color-2:     var(--palette-color-2-dark);
-    --structure-color-3:     var(--palette-color-3-dark);
-    --structure-color-4:     var(--palette-color-4-dark);
-    --structure-focus-color: var(--highlight-color);
-
-    --structure-back-color:       color-mix(in srgb, var(--structure-outer-color), var(--color-mono-min) 95%);
-    --structure-back-color1:      color-mix(in srgb, var(--structure-color-1),     var(--color-mono-min) 85%);
-    --structure-back-color2:      color-mix(in srgb, var(--structure-color-2),     var(--color-mono-min) 85%);
-    --structure-back-color3:      color-mix(in srgb, var(--structure-color-3),     var(--color-mono-min) 85%);
-    --structure-back-color4:      color-mix(in srgb, var(--structure-color-4),     var(--color-mono-min) 85%);
-
-    --structure-heading-color: var(--color-text);
+    --structure-bg:                   var(--bg-widget);
+    --structure-item-border:          var(--border);
+    --structure-item-bg:              var(--bg-widget);
+    --structure-item-heading-bg:      var(--bg-sunken);
+    --structure-item-heading-text:    var(--text);
+    --structure-focus:                var(--border-highlight);
 
     --structure-border-width: 2px;
     --structure-focus-width:  4px;
@@ -35,7 +30,8 @@
     width: fit-content;
     padding: 0;
     list-style: none;
-    background-color: var(--structure-back-color);
+    background-color: var(--structure-bg);
+    border-radius: var(--border-radius);   /* matches the top item's corners */
 }
 
 .markdown-section .structure .structure-container {
@@ -65,8 +61,9 @@
     overflow: hidden;
     min-width: var(--structure-item-min-width);
     flex: 1;
-    border: var(--structure-border-width) solid var(--structure-item-border-color, var(--structure-outer-color));
-    background-color: var(--structure-item-back-color, var(--structure-back-color));
+    border: var(--structure-border-width) solid var(--structure-item-border);
+    border-radius: var(--border-radius);   /* steps down a size per level: nested radii (plugin-parts.css) */
+    background-color: var(--structure-item-bg);
 
     /* Remove default spacing from first and last children */
     > :first-child {
@@ -95,8 +92,8 @@
         padding: calc(var(--space-m) / 2) var(--space-m);
         font-weight: 500;
         line-height: 1.2;
-        color: var(--structure-heading-color);
-        background-color: var(--structure-item-heading-color, var(--structure-outer-color));
+        color: var(--structure-item-heading-text);
+        background-color: var(--structure-item-heading-bg);
     }
 
     /* Items without paragraphs (just heading) */
@@ -104,8 +101,8 @@
         padding-block: calc(var(--space-m) / 2);
         font-weight: 500;
         line-height: 1.2;
-        color: var(--structure-heading-color);
-        background-color: var(--structure-item-heading-color, var(--structure-outer-color));
+        color: var(--structure-item-heading-text);
+        background-color: var(--structure-item-heading-bg);
     }
 
     /* Notes (non-first paragraphs) */
@@ -114,32 +111,23 @@
     }
 }
 
-/* Top-level items */
-.markdown-section .structure > .structure-item {
-    border-radius: var(--border-radius-xs);
-}
-
 /* Level 2 items */
 .markdown-section .structure > .structure-item > .structure-container > .structure-item {
-    border-radius: var(--border-radius-xs);
     min-width: calc(var(--structure-item-min-width) - calc(2 * var(--space-m)));
 }
 
 /* Level 3 items */
 .markdown-section .structure > .structure-item > .structure-container > .structure-item > .structure-container > .structure-item {
-    border-radius: var(--border-radius-xs);
     min-width: calc(var(--structure-item-min-width) - calc(4.2 * var(--space-m)));
 }
 
 /* Level 4 items */
 .markdown-section .structure > .structure-item > .structure-container > .structure-item > .structure-container > .structure-item > .structure-container > .structure-item {
-    border-radius: calc(var(--border-radius-xs) * 0.8);
     min-width: calc(var(--structure-item-min-width) - calc(6.4 * var(--space-m)));
 }
 
 /* Level 5 items */
 .markdown-section .structure > .structure-item > .structure-container > .structure-item > .structure-container > .structure-item > .structure-container > .structure-item > .structure-container > .structure-item {
-    border-radius: calc(var(--border-radius-xs) * 0.4);
     min-width: calc(var(--structure-item-min-width) - calc(8.6 * var(--space-m)));
 }
 
@@ -148,24 +136,28 @@
 
 .markdown-section .structure.depth {
     > .structure-item > .structure-container > .structure-item {
-        --structure-item-border-color: var(--structure-color-1);
-        --structure-item-back-color: var(--structure-back-color1);
-        --structure-item-heading-color: var(--structure-color-1);
+        --structure-item-border: var(--border-palette-1);
+        --structure-item-bg: var(--bg-palette-1);
+        --structure-item-heading-bg: var(--bg-palette-1-soft);
+        --structure-item-heading-text: var(--text-palette-1);
 
         & > .structure-container > .structure-item {
-            --structure-item-border-color: var(--structure-color-2);
-            --structure-item-back-color: var(--structure-back-color2);
-            --structure-item-heading-color: var(--structure-color-2);
+            --structure-item-border: var(--border-palette-2);
+            --structure-item-bg: var(--bg-palette-2);
+            --structure-item-heading-bg: var(--bg-palette-2-soft);
+            --structure-item-heading-text: var(--text-palette-2);
 
             & > .structure-container > .structure-item {
-                --structure-item-border-color: var(--structure-color-3);
-                --structure-item-back-color: var(--structure-back-color3);
-                --structure-item-heading-color: var(--structure-color-3);
+                --structure-item-border: var(--border-palette-3);
+                --structure-item-bg: var(--bg-palette-3);
+                --structure-item-heading-bg: var(--bg-palette-3-soft);
+                --structure-item-heading-text: var(--text-palette-3);
 
                 & > .structure-container > .structure-item {
-                    --structure-item-border-color: var(--structure-color-4);
-                    --structure-item-back-color: var(--structure-back-color4);
-                    --structure-item-heading-color: var(--structure-color-4);
+                    --structure-item-border: var(--border-palette-4);
+                    --structure-item-bg: var(--bg-palette-4);
+                    --structure-item-heading-bg: var(--bg-palette-4-soft);
+                    --structure-item-heading-text: var(--text-palette-4);
                 }
             }
         }
@@ -178,27 +170,31 @@
 .markdown-section .structure.branch {
     > .structure-item > .structure-container .structure-item {
         &:nth-of-type(4n+1) {
-            --structure-item-border-color: var(--structure-color-1);
-            --structure-item-back-color: var(--structure-back-color1);
-            --structure-item-heading-color: var(--structure-color-1);
+            --structure-item-border: var(--border-palette-1);
+            --structure-item-bg: var(--bg-palette-1);
+            --structure-item-heading-bg: var(--bg-palette-1-soft);
+            --structure-item-heading-text: var(--text-palette-1);
         }
 
         &:nth-of-type(4n+2) {
-            --structure-item-border-color: var(--structure-color-2);
-            --structure-item-back-color: var(--structure-back-color2);
-            --structure-item-heading-color: var(--structure-color-2);
+            --structure-item-border: var(--border-palette-2);
+            --structure-item-bg: var(--bg-palette-2);
+            --structure-item-heading-bg: var(--bg-palette-2-soft);
+            --structure-item-heading-text: var(--text-palette-2);
         }
 
         &:nth-of-type(4n+3) {
-            --structure-item-border-color: var(--structure-color-3);
-            --structure-item-back-color: var(--structure-back-color3);
-            --structure-item-heading-color: var(--structure-color-3);
+            --structure-item-border: var(--border-palette-3);
+            --structure-item-bg: var(--bg-palette-3);
+            --structure-item-heading-bg: var(--bg-palette-3-soft);
+            --structure-item-heading-text: var(--text-palette-3);
         }
 
         &:nth-of-type(4n+4) {
-            --structure-item-border-color: var(--structure-color-4);
-            --structure-item-back-color: var(--structure-back-color4);
-            --structure-item-heading-color: var(--structure-color-4);
+            --structure-item-border: var(--border-palette-4);
+            --structure-item-bg: var(--bg-palette-4);
+            --structure-item-heading-bg: var(--bg-palette-4-soft);
+            --structure-item-heading-text: var(--text-palette-4);
         }
     }
 }
@@ -207,5 +203,5 @@
 /* FOCUS */
 
 .markdown-section .structure .structure-item.focus {
-    box-shadow: 0 0 0 var(--structure-focus-width) var(--structure-focus-color);
+    box-shadow: 0 0 0 var(--structure-focus-width) var(--structure-focus);
 }
