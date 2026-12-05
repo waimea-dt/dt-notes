@@ -153,6 +153,7 @@ button:where(.markdown-section *):not([type]) {
 
     display: inline-flex;
     flex-wrap: wrap;
+    inline-size: fit-content;   /* its options' width, also as a flex or grid item */
     gap: 1px;       /* a hairline of track between and around the thumbs: thinner than --space-xxxs */
     padding: 1px;   /* as gap */
     border: 1px solid var(--border-widget);
