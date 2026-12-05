@@ -136,14 +136,17 @@ Docsify's own features wherever they fit; new code only for the rail.
 
 ## Next
 
-- **Colour system** (above): tokens into `theme.css`, then the plugins family by family.
-- **Check the flat widgets** (`node` puppeteer screenshots of `_tests/_smoke`, both themes): commit 6c4e78e removed resting shadows and darkened the widget tint. Plugins that draw their own box (slides, animation, flash cards, cpu-sim, `sim-block`, quizzes, cards) may now need a hairline border too - not yet checked.
-- Dark theme pass of the whole smoke page after the radius / flat changes - including the code runners (borders only checked in light).
-- Code runners not yet checked after the border rework: PRIMM with a Kotlin or JS runner, and the other code-block plugins (web-playground, python-test, rolling-code).
+- **Colour system, what's left** (in order; check each with `node tools/css/contrast.js`):
+    1. **Tables** - next: their styling no longer fits the theme (content/tables.css, plus plugin tables in calc, rainbow, data).
+    2. **Code colours to tier 2** - code.css / codemirror.css: the light code background is still the old pale theme blue; `--code-color-*` are old tokens; cpu-sim's syntax colours (`hl-*`) fail contrast in light.
+    3. **Hue pass** - plugins' own `--palette-color-N`, `--secondary-color*`, `--color-good / warning / attention`, `--error-color` to tier 2 palette slots / status uses. Pick slots by hue, not by the old number (the old and new slot orders differ: old 8 cyan is new 1 aqua). Also the tints mixed from `--color-mono-min / max` (exchange parties, quiz right / wrong, mermaid nodes, database tables). Contrast failures waiting on it: text on palette tiles (bin-packing, knapsack), tls / rolling-code chips, algo-race target cell, status badges (access-contrast, exchange public / shared), animation error / warning lists, database foreign keys, sim heap / variable headings, p-np legend titles (fill as text, 4.46).
+    4. **Step 4: Docsify's names and the site chrome** - sidebar, rail, home, breadcrumb, tooltips, links (github-repo's title fails in dark), heading colours (a flash card heading fails in dark).
+    5. **Per-plugin adjustments** - every plugin got the same surfaces for now (step 3); tune each one after.
+    6. **Phase 9 clean-up** (below).
+- Selects: the open option list is drawn by the browser (its highlight colour can't be styled); Chrome's customisable select (`appearance: base-select`) could, later.
+- Kotlin blocks: the playground's fold button (shows the hidden `fun main` wrapper) sits on the top border at 10% opacity, a small pill in dark - kept.
 - The rail needs a window 914px tall to fit without scrolling; shorter, it scrolls with fades - accepted.
-- Phone panel is narrow (~255px on a 400px phone): long names wrap (sooner now the header has its icon tile); the back link wraps on very narrow phones. Accepted for now; revisit if it becomes a problem.
 - **Phase 9, clean-up** (confirm each removal): the old `--palette-color-*` and `--secondary-color` (tan) still used by em, pagination and some plugins; anything else the new layout replaced.
-    - Search: Docsify 5.1's search indexes heading titles as raw markdown (`token.text`), so `**` / `*` / `_` show in result titles and mid-word bold (`## **P**redict`) doesn't match "predict". Body text is plain. Fix: strip the markers from titles before indexing (no config or hook for it - check how to reach the plugin's index first).
 
 ## Checks
 
