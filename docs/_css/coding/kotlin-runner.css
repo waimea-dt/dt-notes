@@ -110,16 +110,18 @@
                 }
             }
 
+            /* Close: a ✕ in the code control colour, like codapi's, for the playground's fixed white icon */
             .console-close {
-                background-color: transparent !important;   /* output panel (shown after Run) over Kotlin Playground's styles: not yet tested without it */
+                background: none !important;   /* output panel (shown after Run) over Kotlin Playground's styles: not yet tested without it */
                 right: 0.3em !important;   /* output panel (shown after Run) over Kotlin Playground's styles: not yet tested without it */
                 top: 0.3em;
+                display: grid;
+                place-items: center;
+                color: var(--code-control-color);
                 cursor: pointer;
-                opacity: 0.7;
 
-                &:hover {
-                    opacity: 1;
-                }
+                &::before { content: "\2715"; }
+                &:hover { color: var(--code-control-color--high); }
             }
         }
 

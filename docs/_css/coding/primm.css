@@ -73,7 +73,12 @@
             overflow-x: auto;
             margin: 0;
             height: 100%;
-            background: none;   /* codapi makes it the .codapi-runner, whose background shows past the output's rounded corners */
+
+            /* codapi makes it the .codapi-runner, whose background shows past the output's rounded corners
+               (the JS runner's background is wanted: it fills behind its output) */
+            &.codapi-runner {
+                background: none;
+            }
 
             :is(.codapi-runner, codapi-snippet) {
                 margin-block: 0;
