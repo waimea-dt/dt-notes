@@ -4,15 +4,18 @@
  * Scope:    .markdown-section form.demo-form
  * Vars:     --demo-form-accent-color, --demo-form-back-color, --demo-form-text-color,
  *           --demo-form-border-color, --demo-form-input-back-color
+ * Notes:    Inverted on purpose (a dark box in light, a light one in dark), so it reads as an app's screen,
+ *           not the page. The accent is the violet edge mixed towards the page colour - the form's text -
+ *           so it stays readable on the inverted background in both themes.
  */
 
 .markdown-section form.demo-form {
-    --demo-form-accent-color:       var(--palette-color-5-dark);
+    --demo-form-accent-color:       color-mix(in oklab, var(--border-important), var(--bg-page) 40%);
 
-    --demo-form-back-color:         var(--color-mono-max);
-    --demo-form-text-color:         var(--color-mono-min);
-    --demo-form-border-color:       var(--palette-color-5-dark);
-    --demo-form-input-back-color:   color-mix(in srgb, var(--demo-form-accent-color), var(--color-mono-max) 90%);
+    --demo-form-back-color:         var(--text);
+    --demo-form-text-color:         var(--bg-page);
+    --demo-form-border-color:       var(--demo-form-accent-color);
+    --demo-form-input-back-color:   color-mix(in oklab, var(--demo-form-accent-color) 15%, var(--demo-form-back-color));
 
 
     color: var(--demo-form-text-color);
