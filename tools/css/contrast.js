@@ -122,11 +122,13 @@ function added(before, after) {
 
 function report(failures) {
   const tally = new Map()
+  const example = new Map()
   for (const f of failures) {
     const key = `${f.where} ${f.ratio} / ${f.need}`
     tally.set(key, (tally.get(key) || 0) + 1)
+    if (!example.has(key)) example.set(key, f.text)
   }
-  return [...tally].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, n]) => `    ${n}x ${k}`).join('\n')
+  return [...tally].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, n]) => `    ${n}x ${k}  "${example.get(k)}"`).join('\n')
 }
 
 async function main() {
