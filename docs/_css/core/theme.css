@@ -92,14 +92,7 @@
     --code-color-bright: #ABB2BF;
     --code-color-muted:  #7F848E;
     --code-color-dark:   #3f4146;
-    --code-color-red:    #e18c8c;
-    --code-color-orange: #e3b489;
-    --code-color-yellow: #dfda87;
-    --code-color-green:  #aee387;
-    --code-color-cyan:   #81e0e3;
-    --code-color-blue:   #75a5e0;
-    --code-color-purple: #b28adf;
-    --code-color-pink:   #e79cce;
+    --code-ink-l: 0.78;  --code-ink-c: 0.15;   /* the syntax hues' lightness and chroma: richer than --ink */
 
     /* Colour system, dark: how the palette roles are made (one lightness and chroma per role, for every hue) */
     --fill-l: 0.72;  --fill-c: 0.15;
@@ -178,16 +171,9 @@
     --code-color-border: var(--theme-color-3);
     --code-color-normal: #232325;
     --code-color-bright: #3f4146;
-    --code-color-muted:  #7F848E;
+    --code-color-muted:  #656a73;   /* 4.5 on the code back */
     --code-color-dark:   #ABB2BF;
-    --code-color-red:    #a80000;
-    --code-color-orange: #a24e00;
-    --code-color-yellow: #a49c00;
-    --code-color-green:  #47a900;
-    --code-color-cyan:   #009ca1;
-    --code-color-blue:   #004aa3;
-    --code-color-purple: #4b00a1;
-    --code-color-pink:   #a4006d;
+    --code-ink-l: 0.48;  --code-ink-c: 0.17;   /* the syntax hues' lightness and chroma: aqua sets the limit (4.7 on the code back) */
 
     /* Colour system, light */
     --fill-l: 0.55;  --fill-c: 0.17;
@@ -344,6 +330,17 @@
     --pink-soft: color-mix(in oklab, var(--pink-fill) var(--soft), var(--tint-base));
     --pink-edge: oklch(var(--edge-l) var(--edge-c) 350);
     --pink-ink:  oklch(var(--ink-l) var(--ink-c) 350);
+
+    /* Code syntax hues: one lightness and chroma (--code-ink-l / -c, per theme above); the palette's angles where they
+       match (aqua, blue, violet, pink), their own for red, orange, yellow and green (the palette has no red or yellow) */
+    --code-color-red:    oklch(var(--code-ink-l) var(--code-ink-c)  25);
+    --code-color-orange: oklch(var(--code-ink-l) var(--code-ink-c)  60);
+    --code-color-yellow: oklch(var(--code-ink-l) var(--code-ink-c) 105);
+    --code-color-green:  oklch(var(--code-ink-l) var(--code-ink-c) 140);
+    --code-color-cyan:   oklch(var(--code-ink-l) var(--code-ink-c) 200);
+    --code-color-blue:   oklch(var(--code-ink-l) var(--code-ink-c) 264);
+    --code-color-purple: oklch(var(--code-ink-l) var(--code-ink-c) 298);
+    --code-color-pink:   oklch(var(--code-ink-l) var(--code-ink-c) 350);
 
     /* ── Colour system, tier 2: uses. Plugins read only these. ──
        --<bg|text|border>-<meaning>[-soft|-fill]: --bg-x = tint, --bg-x-soft = soft, --bg-x-fill = fill,
