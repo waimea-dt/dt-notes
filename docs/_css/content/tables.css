@@ -5,9 +5,10 @@
  * Features: Scroll container, Table styling, Table headers, Table body, Manually
  *           highlighted columns, Manually highlighted rows
  * Vars:     --table-back-color, --table-border-color, --table-vert-border-color,
- *           --table-head-back-color, --table-hover-row-color, … (9 in all)
+ *           --table-head-back-color, --table-head-color, --table-hover-row-color, … (10 in all)
  * Gotchas:  1× !important is needed: the page changes without it
  *            1× !important is on an interactive state, not yet tested without it
+ * Notes:    Tables inside a .plugin-wrapper or .callout sit on the well colour, not the widget's.
  */
 
 /* Scroll container */
@@ -18,60 +19,47 @@
     overflow-y: hidden;
     margin: var(--margin-block) 0;
     padding: var(--space-xs) 0;
-    -webkit-overflow-scrolling: touch;
-
-    /* Scrollbar styling */
-    &::-webkit-scrollbar {
-        height: 8px;
-    }
-
-    &::-webkit-scrollbar-track {
-        background: var(--color-mono-4);
-        border-radius: var(--border-radius-xs);
-    }
-
-    &::-webkit-scrollbar-thumb {
-        background: var(--color-mono-2);
-        border-radius: var(--border-radius-xs);
-
-        &:hover {
-            background: var(--color-mono-1);
-        }
-    }
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
 }
 
 /* Table styling */
 :is(.markdown-section table) {
-    --table-back-color:             var(--color-mono-1);
-    --table-border-color:           var(--color-mono-5);
-    --table-vert-border-color:      var(--color-mono-4);
-    --table-head-back-color:        var(--theme-color-1);
+    --table-back-color:             var(--bg-widget);
+    --table-border-color:           var(--border-widget);
+    --table-vert-border-color:      var(--border-widget);
+    --table-head-back-color:        var(--bg-theme-soft);
+    --table-head-color:             var(--text-theme);
 
-    --table-hover-row-color:        var(--theme-color-2);
-    --table-hover-cell-color:       var(--theme-color-3);
+    --table-hover-row-color:        color-mix(in oklab, var(--text-theme) 6%, transparent);
+    --table-hover-cell-color:       color-mix(in oklab, var(--text-theme) 12%, transparent);
 
     --table-highlight-color:        var(--border-highlight);
     --table-highlight-cell-color:   var(--bg-highlight);
 
     --table-cell-inline-padding:    min(1rem, 3vw);
 
-    border-collapse: collapse;
-    border-style: solid;
-    width: fit-content;
-    margin: 0 auto;
-    background-color: var(--table-back-color);
-    border: 1px solid var(--table-border-color);
-    display: table;
-
-    tr {
-        border-left: none;
-        border-right: none;
+    /* Inside another box (a widget, a callout): a well, a step deeper than what it sits on */
+    :is(.plugin-wrapper, .callout) & {
+        --table-back-color: var(--bg-well);
     }
 
+    border-collapse: separate;   /* collapsed borders can't be rounded */
+    border-spacing: 0;
+    width: fit-content;
+    margin: 0 auto;
+    overflow: hidden;   /* clips the header's fill to the rounded corners */
+    background-color: var(--table-back-color);
+    border: 1px solid var(--table-border-color);
+    border-radius: var(--border-radius-s);
+    display: table;
+
+    /* Separate borders: each cell draws the line below it and the one to its left */
     th, td {
         padding: var(--space-xs) var(--table-cell-inline-padding);
         text-align: left;
-        border: 1px solid var(--table-border-color);
+        border: none;
+        border-bottom: 1px solid var(--table-border-color);
 
         &[align="left"] {
             text-align: left;
@@ -85,20 +73,8 @@
             text-align: right;
         }
 
-        &:first-child {
-            border-left: none;
-        }
-
-        &:last-child {
-            border-right: none;
-        }
-
         &:not(:first-child) {
-            border-left-color: var(--table-vert-border-color);
-        }
-
-        &:not(:last-child) {
-            border-right-color: var(--table-vert-border-color);
+            border-left: 1px solid var(--table-vert-border-color);
         }
 
         &:hover {
@@ -106,17 +82,16 @@
         }
     }
 
+    /* Corner cells follow the table's rounded corners, so highlight outlines and fills do too */
+    thead tr:first-child > :first-child { border-top-left-radius: calc(var(--border-radius-s) - 1px); }   /* the table's corners, inside its 1px border */
+    thead tr:first-child > :last-child { border-top-right-radius: calc(var(--border-radius-s) - 1px); }   /* the table's corners, inside its 1px border */
+    tbody tr:last-child > :first-child { border-bottom-left-radius: calc(var(--border-radius-s) - 1px); }   /* the table's corners, inside its 1px border */
+    tbody tr:last-child > :last-child { border-bottom-right-radius: calc(var(--border-radius-s) - 1px); }   /* the table's corners, inside its 1px border */
+
     /* Table headers */
     thead {
         background-color: var(--table-head-back-color);
-        border-bottom: 1px solid var(--table-border-color);
-
-        tr {
-            &:first-child,
-            &:first-child th {
-                border-top: none;
-            }
-        }
+        color: var(--table-head-color);
 
         th {
             font-weight: 600;
@@ -140,12 +115,6 @@
             &:hover {
                 background-color: var(--table-hover-row-color);
             }
-
-            /* Manual row highlighting */
-            &.highlight-row {
-                background-color: var(--theme-color-1);
-                box-shadow: inset 3px 0 0 0 var(--theme-color);
-            }
         }
     }
 
@@ -160,7 +129,6 @@
     &:has([data-col-num="8"]:hover)  [data-col-num="8"],
     &:has([data-col-num="9"]:hover)  [data-col-num="9"],
     &:has([data-col-num="10"]:hover) [data-col-num="10"] {
-        /* box-shadow: inset 0 0 0 2px var(--theme-color-3); */
         background-color: var(--table-hover-row-color);
     }
 

@@ -281,15 +281,13 @@
 
         .bigo-th-algo-sublabel {
             font-size: var(--font-size-xxs);
-            font-weight: 500;
-            color: var(--bigo-muted);
+            font-weight: 500;   /* the header's ink, as muted text fails on its fill */
         }
 
         .bigo-th-algo-subcol .bigo-th-algo-complexity {
             font-size: var(--font-size-xs);
 
             em {
-                color: var(--bigo-muted);
                 font-style: normal;
             }
         }
