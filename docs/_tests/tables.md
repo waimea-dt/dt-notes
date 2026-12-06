@@ -13,6 +13,18 @@ Hover over any row to see it highlight:
 | Eve   | 29  | Rome   | Analyst    |
 
 
+## Table in a Callout
+
+> [!TIP]
+> Pick your loadout before the boss fight:
+>
+> | Weapon       | Damage | Speed  |
+> | ------------ | ------ | ------ |
+> | Plasma rifle | 40     | Medium |
+> | Rubber duck  | 1      | Fast   |
+> | Laser sword  | 75     | Slow   |
+
+
 ## Highlight Cols
 
 Hover over any row to see it highlight. The City column is highlighted:
