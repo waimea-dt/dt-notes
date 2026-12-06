@@ -1,6 +1,7 @@
 # Code Tests
 
 
+
 ## Python
 
 ```python
@@ -102,3 +103,133 @@ def greet(name):
     else:
         print("Hello, world!")
 ```
+
+
+## Code in plugins
+
+### Python runner
+
+```python run
+lives = 3
+boss = "Dragon"
+if lives > 0:
+    print(f"Fighting the {boss}")  # cue boss music
+```
+
+### JavaScript runner
+
+```js run
+const loot = ["sword", "shield", null, true, 42]
+console.log(`Found ${loot.length} items`)
+```
+
+### Kotlin runner
+
+```kotlin run
+val xp = 1337
+println("Level ${xp / 100}")   // integer division
+```
+
+### PRIMM
+
+<primm>
+
+```python
+scores = [10, 20, 30]
+print(sum(scores) / len(scores))
+```
+
+</primm>
+
+### Python test
+
+```python test
+def calculate_grade(score):
+    if score >= 90:
+        return "A"
+    elif score >= 70:
+        return "B"
+    return "F"
+
+# Tests
+# Valid Values
+95 -> "A"
+75 -> "B"
+# Boundary Values
+90 -> "A"
+```
+
+### Trace table
+
+```python trace
+total = 0
+for i in range(3):
+    total = total + i
+```
+
+### Memory simulator
+
+```memory-sim
+// ClassDefs
+class Player(val name: String, var hp: Int)
+
+// Step: Create a player
+val hero = Player("Pixel", 100)
+
+// Step: Copy the reference
+val copy = hero
+```
+
+### CPU simulator
+
+```cpu-sim
+.code
+        LOAD  R0, 5
+        LOAD  R1, 3
+        ADD   R0, R1
+        STORE R0, [result]
+        HALT
+
+.data
+result: 0
+```
+
+### Web playground
+
+<web-playground data-height="12em">
+
+```html
+<h1 class="title">Game over</h1>
+```
+
+```css
+.title { color: crimson; font-family: monospace; }
+```
+
+```js
+document.querySelector(".title").textContent += " - insert coin"
+```
+
+</web-playground>
+
+### Slides
+
+<slides name="Code on a slide">
+
+## Accessing items
+
+```js
+const loot = ['sword', 'shield', 'potion']
+console.log(loot[0]) // 'sword' - zero-indexed!
+```
+
+</slides>
+
+### Callout
+
+> [!TIP]
+> Save often - the boss has a one-hit kill.
+>
+> ```python
+> save_game(slot=1)  # just in case
+> ```
