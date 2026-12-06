@@ -139,13 +139,18 @@ Docsify's own features wherever they fit; new code only for the rail.
 ## Next
 
 - **Colour system, what's left** (in order; check each with `node tools/css/contrast.js`):
-    1. **Hue pass** - plugins' own `--palette-color-N`, `--secondary-color*`, `--color-good / warning / attention`, `--error-color` to tier 2 palette slots / status uses. Mapping agreed (compare on `_tests/hue-map.md`, temporary):
+    1. **Hue pass** - mostly done (a commit per family). Left, needing a decision: `content/forms.css` (the inverted demo form: keep the inverted look?), mermaid and the plugins reading code hues (cpu-sim, pseudo-highlighter, codemirror: keep the code palette or move to the site's), and the chrome uses (pagination, site-search, tooltips) for step 4. To look at:
+        - Light accent-2 reads red-orange, close to the error red; a hue nudge to 40-45° is possible.
+        - Asides now follow the callout meanings' colours.
+        - Animation named colours map to the nearest new hue's line colour, so `blue` is now the theme's blue; cheat-sheet swatches redone.
+        - Database schema tables: header palette-N soft, second header row / hover its tint.
+        - algo-race grids spill out of their panels at 1200px (looks older than the pass).
+       Then remove `_tests/hue-map.md`, and the old names in theme.css and `_tests/_components.md` (Phase 9). The agreed mapping, for reference:
         - `--palette-color-N` → `palette-N` by number (slots are taken in order; blue, the theme's hue, comes last). Exceptions: big-o-chart's curves run cool to warm, so map them by hue (the slowest can be red); the forms demo's blue accent → theme.
         - `--color-good` → good, `--color-warning` → warning, `--color-attention` → danger (or error where it marks an error), `--error-color` → error. Error and danger are **red**: an extra hue, not a topic one, off the recipe (at the shared lightness and chroma it's salmon) - `--red-fill / -edge / -ink` set per theme, tint / soft mixed as the others.
         - `--color-important`, `--highlight-color` (the old yellow) → highlight, not the new important (violet).
         - `--secondary-color*` (the old tan / orange accent) → **accent-2**: `--bg-accent-2(-soft)`, `--border-accent-2`, `--text-accent-2` - the frame orange (bright) in dark, `oklch(from var(--orange) 0.54 c h)` in light (passes as text); no -fill. Site chrome uses (pagination, search, tooltips, file trees) may move to theme / neutral in step 4 instead.
         - Each use takes its role: text → ink (`--text-x`), solid background → `--bg-x-fill`, line → `--border-x`, a light mix → tint / soft.
-       Also to do in the pass: the tints mixed from `--color-mono-min / max` (exchange parties, quiz right / wrong, mermaid nodes, database tables), and the plugins still reading code hues (cpu-sim, pseudo-highlighter, mermaid, codemirror). Contrast failures waiting on it: text on palette tiles (bin-packing, knapsack), tls / rolling-code chips, algo-race target cell, status badges (access-contrast, exchange public / shared), animation error / warning lists, database foreign keys, sim heap / variable headings, p-np legend titles (fill as text, 4.46).
     2. **Step 4: Docsify's names and the site chrome** - sidebar, rail, home, breadcrumb, tooltips, links (github-repo's title fails in dark), heading colours (a flash card heading fails in dark).
     3. **Per-plugin adjustments** - every plugin got the same surfaces for now (step 3); tune each one after.
     4. **Phase 9 clean-up** (below).
@@ -154,7 +159,7 @@ Docsify's own features wherever they fit; new code only for the rail.
 - Touch: a tap fires the mouse events hover uses, so the trace table's linking works by tap (checked with touch emulation); plain table row hover relies on the browser keeping `:hover` after a tap - check on a real phone.
 - Tables in callouts get the well colour, untested (no example yet).
 - The rail needs a window 914px tall to fit without scrolling; shorter, it scrolls with fades - accepted.
-- **Phase 9, clean-up** (confirm each removal): the old `--palette-color-*` and `--secondary-color` (tan) still used by em, pagination and some plugins; anything else the new layout replaced.
+- **Phase 9, clean-up** (confirm each removal): the old `--palette-color-*`, `--secondary-color*`, `--color-good / warning / attention / important`, `--error-color`, `--highlight-color` once forms, mermaid and the chrome are off them; anything else the new layout replaced.
 
 ## Checks
 
