@@ -2,7 +2,7 @@
  * Design tokens for the whole site: the one file a new theme edits (element defaults are in base.css)
  *
  * Scope:    :root (tokens, dark values), :root[data-theme="light"] (the default theme: index.html
- *           sets data-theme before first paint), body (the page's topic tint and deep shade)
+ *           sets data-theme before first paint; the light novelty themes candy and 90s share it), body (the page's topic tint and deep shade)
  * Features: Colours and their shades, typography, spacing, radii and shadows, plugin
  *           building blocks (wrapper, panel, header, buttons), element settings (kbd, blockquote…)
  * Vars:     Colour   --color-*, --theme-color(-N), --secondary-color(-N), --palette-color-N,
@@ -126,7 +126,8 @@
     --text-on-fill: var(--grey-2);
 }
 
-:root[data-theme="light"] {
+/* The light novelty themes (easter.css) start from light, then change its colours */
+:root:is([data-theme="light"], [data-theme="candy"], [data-theme="90s"]) {
     color-scheme: light;
 
     --color-min:        #fff;

@@ -308,7 +308,7 @@ Inline: <span class="ct-mark">a highlighted phrase</span> in a sentence. The <sp
 
     // What a token is set from, read from theme.css's rules (the light block wins in light)
     function sourceOf(token) {
-        const selectors = [':root', '.topic', ...(document.documentElement.dataset.theme === 'light' ? [':root[data-theme="light"]'] : [])]
+        const selectors = [':root', '.topic', ...(document.documentElement.dataset.theme === 'light' ? [':root:is([data-theme="light"], [data-theme="candy"], [data-theme="90s"])'] : [])]
         let found = ''
         for (const sheet of document.styleSheets) {
             let rules

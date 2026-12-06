@@ -20,31 +20,42 @@
     --strong-font-weight: 800;
     --font-weight-heading: 800;
 
-    /* Base colors */
+    /* Base colors (Docsify's, for the chrome until it moves to the colour system) */
     --color-min:         #fff;
-    --color-bg:          #fdf;
-    --color-text:        #037;
-
     --theme-color:       #f08;
     --secondary-color:   #09f;
     --strong-color:      #b0f;
 
-    --palette-color-1:   #27d9c9;
-    --palette-color-2:   #ad8dfd;
-    --palette-color-3:   #fc8a61;
-    --palette-color-4:   #4ee75f;
-    --palette-color-5:   #63a7fc;
-    --palette-color-6:   #fd83b6;
-    --palette-color-7:   #e3d625;
-    --palette-color-8:   #23c2f3;
-    --palette-color-9:   #f46deb;
-    --palette-color-10:  #fdb356;
+    /* Colour system, tier 1 (light's, changed): pink greys and navy text */
+    --grey-0: oklch(0.97 0.025 330);
+    --grey-1: oklch(0.95 0.035 330);
+    --grey-2: oklch(0.93 0.045 330);
+    --grey-3: oklch(0.91 0.05  330);
+    --grey-4: oklch(0.86 0.06  330);
+    --grey-5: oklch(0.78 0.07  330);
+    --grey-6: oklch(0.48 0.08  250);
+    --grey-7: oklch(0.33 0.11  250);
 
-    /* Semantic colors */
-    --color-good:        #00b460;
-    --color-important:   #ceb300;
-    --color-warning:     #d07200;
-    --color-attention:   #d80000;
+    /* Topics in pastels, navy text on them; stronger heroes so the pastels show */
+    --orange:  oklch(0.85 0.09  40);   /* peach */
+    --amber:   oklch(0.93 0.09 100);   /* lemon */
+    --lime:    oklch(0.90 0.09 150);   /* mint */
+    --green:   oklch(0.88 0.08 180);   /* seafoam */
+    --aqua:    oklch(0.86 0.08 230);   /* sky blue */
+    --sky:     oklch(0.82 0.09 270);   /* periwinkle */
+    --violet:  oklch(0.84 0.09 310);   /* lilac */
+    --pink:    oklch(0.85 0.10 350);   /* pink */
+    --black:   oklch(0.33 0.11 250);   /* text on the topics: the candy navy */
+    --topic-1: oklch(0.85 0.04 330);   /* the courses: pink-grey */
+    --topic-1-ink: var(--black);
+    --topic-tint-strength: 70%;
+
+    /* Sweeter: stronger hues, and hot pink for the theme blue */
+    --fill-c: 0.20;  --edge-c: 0.19;  --ink-c: 0.16;
+    --blue:      #f08;
+    --blue-fill: oklch(var(--fill-l) var(--fill-c) 0);
+    --blue-edge: oklch(var(--edge-l) var(--edge-c) 0);
+    --blue-ink:  oklch(var(--ink-l) var(--ink-c) 0);
 
     /* Code */
     --code-font-family:  var(--font-family);
@@ -94,32 +105,49 @@
     --strong-font-weight: 700;
     --font-weight-heading: 700;
 
-    /* Base colours */
+    /* Base colours (Docsify's, for the chrome until it moves to the colour system) */
     --color-min:        #fff;
-    --color-bg:         #fff;
-    --color-text:       #000;
-
     --theme-color:      #040;
     --secondary-color:  #044;
     --strong-color:     #404;
 
-    /* The 16 web colours */
-    --palette-color-1:  #f00;
-    --palette-color-2:  #ff0;
-    --palette-color-3:  #0f0;
-    --palette-color-4:  #0ff;
-    --palette-color-5:  #f0f;
-    --palette-color-6:  #f00;
-    --palette-color-7:  #ff0;
-    --palette-color-8:  #0f0;
-    --palette-color-9:  #0ff;
-    --palette-color-10: #f0f;
+    /* Colour system, tier 1 (light's, changed): plain greys, black text */
+    --grey-0: #fff;
+    --grey-1: #eee;
+    --grey-2: #ddd;
+    --grey-3: #ccc;
+    --grey-4: #aaa;
+    --grey-5: #888;
+    --grey-6: #555;
+    --grey-7: #000;
 
-    /* Semantic colours */
-    --color-good:       #0f0;
-    --color-important:  #ff0;
-    --color-warning:    #f80;
-    --color-attention:  #f00;
+    /* The web colours: chroma past the screen's, so every hue clips to its most garish */
+    --fill-c: 0.40;  --edge-c: 0.40;  --ink-c: 0.40;
+    --tint: 30%;     --soft: 50%;
+
+    /* Topics and heroes in the 16 VGA colours: no tints, no sub-topic shades (contrast is moot - a novelty) */
+    --orange:  #f00;      /* red */
+    --amber:   #ff0;      /* yellow */
+    --lime:    #0f0;      /* lime */
+    --green:   #008000;   /* green */
+    --aqua:    #0ff;      /* aqua */
+    --sky:     #00f;      /* blue */
+    --violet:  #f0f;      /* fuchsia */
+    --pink:    #800080;   /* purple */
+    --blue:    #000080;   /* navy: the home hero */
+    --topic-1: #c0c0c0;   /* silver */
+    --topic-1-ink: #000;
+    --topic-neutral: #808080;   /* gray */
+    --topic-tint-strength: 100%;
+
+    .topic-shaded {
+        --topic-shade: var(--topic-base);
+    }
+
+    /* White text on the dark ones: blue (Databases), purple (Digital Media), green (Design Process) */
+    :is(.topic-7, .topic-8, .topic-9) {
+        --topic-ink: #fff;
+    }
 
     /* Code */
     --code-font-family:  monospace;
@@ -319,7 +347,8 @@
 
     }
 
-    :not(h1, h2, h3, h4, h5, h6)>a {
+    /* Not the menu cards or rail tiles: blue text vanished on the blue and purple ones */
+    :not(h1, h2, h3, h4, h5, h6, .menu-item)>a:not(.rail-tile) {
         color: #00f !important;
         text-decoration: underline !important;
 
@@ -352,32 +381,64 @@
     --font-weight: 100;
     --font-weight-heading: 200;
 
-    /* Base colors */
+    /* Base colors (Docsify's, for the chrome until it moves to the colour system) */
     --color-min:         #040800;
-    --color-bg:          #081100;
-    --color-text:        #ccc;
-
     --theme-color:       #390;
     --secondary-color:   #4a0;
     --strong-color:      #5c0;
 
-    /* Palette: HEX fallback */
-    --palette-color-1:   #270;
-    --palette-color-2:   #260;
-    --palette-color-3:   #270;
-    --palette-color-4:   #260;
-    --palette-color-5:   #270;
-    --palette-color-6:   #260;
-    --palette-color-7:   #270;
-    --palette-color-8:   #260;
-    --palette-color-9:   #270;
-    --palette-color-10:  #260;
+    /* Colour system, tier 1 (dark's, changed): a green screen - green-black greys, grey text */
+    --grey-0: #040800;
+    --grey-1: oklch(0.15 0.04 135);
+    --grey-2: #081100;
+    --grey-3: oklch(0.21 0.05 135);
+    --grey-4: oklch(0.29 0.06 135);
+    --grey-5: oklch(0.40 0.08 135);
+    --grey-6: oklch(0.68 0.10 135);
+    --grey-7: #ccc;
 
-    /* Semantic colors */
-    --color-good:        #490;
-    --color-important:   #5c0;
-    --color-warning:     #380;
-    --color-attention:   #8f0;
+    /* Every hue is the phosphor green (one angle): parts differ by their place and labels, not colour */
+    --orange-fill:  oklch(var(--fill-l) var(--fill-c) 135);  --orange-edge:  oklch(var(--edge-l) var(--edge-c) 135);  --orange-ink:  oklch(var(--ink-l) var(--ink-c) 135);
+    --amber-fill:   oklch(var(--fill-l) var(--fill-c) 135);  --amber-edge:   oklch(var(--edge-l) var(--edge-c) 135);  --amber-ink:   oklch(var(--ink-l) var(--ink-c) 135);
+    --lime-fill:    oklch(var(--fill-l) var(--fill-c) 135);  --lime-edge:    oklch(var(--edge-l) var(--edge-c) 135);  --lime-ink:    oklch(var(--ink-l) var(--ink-c) 135);
+    --green-fill:   oklch(var(--fill-l) var(--fill-c) 135);  --green-edge:   oklch(var(--edge-l) var(--edge-c) 135);  --green-ink:   oklch(var(--ink-l) var(--ink-c) 135);
+    --aqua-fill:    oklch(var(--fill-l) var(--fill-c) 135);  --aqua-edge:    oklch(var(--edge-l) var(--edge-c) 135);  --aqua-ink:    oklch(var(--ink-l) var(--ink-c) 135);
+    --sky-fill:     oklch(var(--fill-l) var(--fill-c) 135);  --sky-edge:     oklch(var(--edge-l) var(--edge-c) 135);  --sky-ink:     oklch(var(--ink-l) var(--ink-c) 135);
+    --blue-fill:    oklch(var(--fill-l) var(--fill-c) 135);  --blue-edge:    oklch(var(--edge-l) var(--edge-c) 135);  --blue-ink:    oklch(var(--ink-l) var(--ink-c) 135);
+    --violet-fill:  oklch(var(--fill-l) var(--fill-c) 135);  --violet-edge:  oklch(var(--edge-l) var(--edge-c) 135);  --violet-ink:  oklch(var(--ink-l) var(--ink-c) 135);
+    --magenta-fill: oklch(var(--fill-l) var(--fill-c) 135);  --magenta-edge: oklch(var(--edge-l) var(--edge-c) 135);  --magenta-ink: oklch(var(--ink-l) var(--ink-c) 135);
+    --pink-fill:    oklch(var(--fill-l) var(--fill-c) 135);  --pink-edge:    oklch(var(--edge-l) var(--edge-c) 135);  --pink-ink:    oklch(var(--ink-l) var(--ink-c) 135);
+    --blue:         #390;
+
+    /* Topics: greens of different strengths, black text on them; the courses grey-white */
+    --orange:  oklch(0.80 0.22 135);
+    --amber:   oklch(0.72 0.19 135);
+    --lime:    oklch(0.88 0.22 135);
+    --green:   oklch(0.65 0.17 135);
+    --aqua:    oklch(0.84 0.20 135);
+    --sky:     oklch(0.76 0.20 135);
+    --violet:  oklch(0.68 0.18 135);
+    --pink:    oklch(0.92 0.15 135);
+    --black:   #000;
+    --topic-1: #ccc;
+
+    .topic-shaded {
+        --topic-shade: var(--topic-base);   /* no sub-topic hue shift: it would leave the greens */
+    }
+
+    /* A terminal's boxes: bright green lines (tier 2, not the greys: grey-4 / -5 also make the panel surfaces), square corners */
+    --border-line:      oklch(0.78 0.22 135);
+    --border-widget:    var(--border-line);
+    --border:           var(--border-line);
+    --border-color:     var(--border-line);
+    --box-shadow-panel: 0 0 0 1px var(--border-line);
+
+    *, ::before, ::after {
+        border-radius: 0 !important;   /* beats every plugin's own radius, literal ones included (as the 90s theme); pseudo-elements too: the cards' Explore pill */
+    }
+
+    --red-fill:     #8f0;  --red-edge: #8f0;  --red-ink: #8f0;   /* errors: the brightest green */
+    --yellow-fill:  oklch(0.9 0.25 135 / 0.16);  --yellow-edge: oklch(0.9 0.25 135);
 
     /* Code */
     --code-color-back:   #000;
@@ -400,6 +461,15 @@
         }
     }
 
+    /* The rail's mascot: the original Mac's happy icon (core/rail.js draws an img: swapped for a background) */
+    .rail-home {
+        background: url('../../_assets/macs/macintosh-happy-icon.webp') center / contain no-repeat;
+
+        img {
+            visibility: hidden;
+        }
+    }
+
     /* Remove images from mouse trails */
     .mouse-trail-root {
         /* filter: sepia(100%) hue-rotate(55deg) saturate(300%) brightness(70%) contrast(150%); */
@@ -419,6 +489,16 @@
         img,
         aside:has(figure:only-child) {
             display: none !important;
+        }
+
+        /* Neutral menu cards (More to Explore): too dark on the ground without an edge */
+        .menu-container .menu-item > a:not(.topic-link) {
+            border: 1px solid var(--border-line);
+        }
+
+        /* Heroes: one column, the Mac and its bubble (the second) are gone */
+        > :is(.home-hero, .topic-hero) {
+            grid-template-columns: minmax(0, 1fr);
         }
 
         .recommendations {
