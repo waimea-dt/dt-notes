@@ -17,34 +17,34 @@
 
     --schema-table-color:               var(--bg-theme-soft);
 
-    --schema-table-color1:              var(--palette-color-1-dark);
-    --schema-table-color2:              var(--palette-color-2-dark);
-    --schema-table-color3:              var(--palette-color-3-dark);
-    --schema-table-color4:              var(--palette-color-4-dark);
+    --schema-table-color1:              var(--bg-palette-1-soft);
+    --schema-table-color2:              var(--bg-palette-2-soft);
+    --schema-table-color3:              var(--bg-palette-3-soft);
+    --schema-table-color4:              var(--bg-palette-4-soft);
 
     --schema-table-border-color:        var(--border-theme);
 
-    --schema-table-border-color1:       var(--palette-color-1);
-    --schema-table-border-color2:       var(--palette-color-2);
-    --schema-table-border-color3:       var(--palette-color-3);
-    --schema-table-border-color4:       var(--palette-color-4);
+    --schema-table-border-color1:       var(--border-palette-1);
+    --schema-table-border-color2:       var(--border-palette-2);
+    --schema-table-border-color3:       var(--border-palette-3);
+    --schema-table-border-color4:       var(--border-palette-4);
 
     --schema-highlight-color:           var(--border-highlight);
 
-    --schema-table-color--dark:         color-mix(in srgb, var(--schema-table-color),  var(--color-mono-min) 70%);
-    --schema-table-color1--dark:        color-mix(in srgb, var(--schema-table-color1), var(--color-mono-min) 70%);
-    --schema-table-color2--dark:        color-mix(in srgb, var(--schema-table-color2), var(--color-mono-min) 70%);
-    --schema-table-color3--dark:        color-mix(in srgb, var(--schema-table-color3), var(--color-mono-min) 70%);
-    --schema-table-color4--dark:        color-mix(in srgb, var(--schema-table-color4), var(--color-mono-min) 70%);
+    --schema-table-color--dark:         var(--bg-theme);
+    --schema-table-color1--dark:        var(--bg-palette-1);
+    --schema-table-color2--dark:        var(--bg-palette-2);
+    --schema-table-color3--dark:        var(--bg-palette-3);
+    --schema-table-color4--dark:        var(--bg-palette-4);
 
     --schema-heading-text-color:        var(--text);
 
     --schema-pk-color:                  var(--text-theme);
-    --schema-fk-color:                  var(--secondary-color);
+    --schema-fk-color:                  var(--text-accent-2);
 
     --schema-fieldname-color:           var(--text);
     --schema-type-color:                var(--text-theme);
-    --schema-config-color:              var(--secondary-color-6);
+    --schema-config-color:              color-mix(in oklab, var(--text-accent-2), var(--text));
 
     --schema-link-color:                var(--schema-pk-color);
 
