@@ -15,11 +15,18 @@
  */
 
 .markdown-section wifi {
-    --wifi-func-color:      var(--palette-color-10);
-    --wifi-banner-bg:       color-mix(in srgb, var(--color-good), var(--exchange-step-bg) 85%);
-    --wifi-banner-border:   var(--color-good);
-    --wifi-wpa2-color:      var(--palette-color-8, #e07b00);
-    --wifi-wpa3-color:      var(--color-good);
+    --wifi-func-text:       var(--text-palette-2);   /* violet: apart from the parties' blue / orange and the keys' yellow */
+    --wifi-func-border:     var(--border-palette-2);
+    --wifi-func-bg:         var(--bg-palette-2);
+    --wifi-banner-bg:       var(--bg-good);
+    --wifi-banner-border:   var(--border-good);
+    --wifi-banner-text:     var(--text-good);
+    --wifi-wpa2-bg:         var(--bg-warning);   /* the older standard */
+    --wifi-wpa2-border:     var(--border-warning);
+    --wifi-wpa2-text:       var(--text-warning);
+    --wifi-wpa3-bg:         var(--bg-good);
+    --wifi-wpa3-border:     var(--border-good);
+    --wifi-wpa3-text:       var(--text-good);
 
     container-type: inline-size;
 
@@ -38,8 +45,8 @@
         align-items: center;
         gap: var(--space-xs);
         padding: var(--space-xxs) var(--space-s);
-        background: color-mix(in srgb, var(--exchange-accent-shared), var(--exchange-step-bg) 88%);
-        border: 1px solid var(--exchange-accent-shared);
+        background: var(--exchange-shared-bg);
+        border: 1px solid var(--exchange-shared-border);
         border-radius: var(--border-radius);
         font-size: var(--font-size-s);
         white-space: nowrap;
@@ -66,15 +73,15 @@
     }
 
     .wifi-badge-wpa2 {
-        background: color-mix(in srgb, var(--wifi-wpa2-color), transparent 85%);
-        border-color: var(--wifi-wpa2-color);
-        color: var(--wifi-wpa2-color);
+        background: var(--wifi-wpa2-bg);
+        border-color: var(--wifi-wpa2-border);
+        color: var(--wifi-wpa2-text);
     }
 
     .wifi-badge-wpa3 {
-        background: color-mix(in srgb, var(--wifi-wpa3-color), transparent 85%);
-        border-color: var(--wifi-wpa3-color);
-        color: var(--wifi-wpa3-color);
+        background: var(--wifi-wpa3-bg);
+        border-color: var(--wifi-wpa3-border);
+        color: var(--wifi-wpa3-text);
     }
 
     /* ==================== Formula Lines ==================== */
@@ -84,15 +91,15 @@
         font-size: var(--font-size-s);
         color: var(--exchange-text-secondary);
         padding: var(--space-xxs) var(--space-xs);
-        background: color-mix(in srgb, var(--wifi-func-color), transparent 92%);
-        border-left: 2px solid var(--wifi-func-color);
+        background: var(--wifi-func-bg);
+        border-left: 2px solid var(--wifi-func-border);
         border-radius: 0 var(--border-radius-xs) var(--border-radius-xs) 0;
         margin-bottom: var(--space-xxs);
         line-height: 1.6;
     }
 
     .wifi-func {
-        color: var(--wifi-func-color);
+        color: var(--wifi-func-text);
         font-weight: 600;
     }
 
@@ -118,7 +125,7 @@
         border: 2px solid var(--wifi-banner-border);
         border-radius: var(--border-radius);
         font-weight: 600;
-        color: var(--wifi-banner-border);
+        color: var(--wifi-banner-text);
         font-size: var(--font-size-s);
 
         /* Hidden until session completes */

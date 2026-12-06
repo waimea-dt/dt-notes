@@ -205,7 +205,7 @@
     --border:        var(--grey-5);
     --text-on-fill: var(--grey-0);
     --text-highlight: var(--amber-ink);   /* the yellow edge is too light for text on white */
-    --border-accent-2: oklch(from var(--orange) 0.56 c h);  --text-accent-2: oklch(from var(--orange) 0.56 c h);   /* the frame orange is 3:1 on white: darkened just enough to pass as text */
+    --border-accent-2: oklch(from var(--orange) 0.54 c h);  --text-accent-2: oklch(from var(--orange) 0.54 c h);   /* the frame orange is 3:1 on white: darkened to pass as text on tints too */
 }
 
 :root {

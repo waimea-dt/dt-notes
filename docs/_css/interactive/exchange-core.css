@@ -6,7 +6,8 @@
  * Features: Header, Main Grid (Party1 | Exchange | Party2), General Labels, Party Sections,
  *           Steps, Exchange Column
  * Vars:     --exchange-text-primary, --exchange-text-secondary, --exchange-accent,
- *           --exchange-accent-party1, --exchange-accent-party2, … (20 in all)
+ *           --exchange-party1 / party2 / shared / public / secret-text / -border / -bg(-soft),
+ *           --exchange-eve-*, --exchange-error-*, …
  * Notes:    Used by diffie-hellman, sym-asym, wifi, rolling-code, digital-sig and tls.
  *           All plugins use common .exchange-* classes defined here.
  *           Plugin-specific styling goes in separate CSS files.
@@ -30,13 +31,18 @@
     --exchange-text-primary:        var(--text);
     --exchange-text-secondary:      var(--text-muted);
 
-    /* Party-specific accent colors (can be overridden by plugins) */
-    --exchange-accent:              var(--text-theme);
-    --exchange-accent-party1:       var(--text-theme);
-    --exchange-accent-party2:       var(--secondary-color);
-    --exchange-accent-shared:       var(--color-good);
-    --exchange-accent-secret:       var(--border-highlight);
-    --exchange-accent-public:       var(--palette-color-6);
+    /* Accents, a role set each (text, border, tint, soft); plugins read these */
+    --exchange-party1-text:   var(--text-theme);       --exchange-party1-border: var(--border-theme);
+    --exchange-party1-bg:     var(--bg-theme);         --exchange-party1-bg-soft: var(--bg-theme-soft);
+    --exchange-party2-text:   var(--text-accent-2);    --exchange-party2-border: var(--border-accent-2);
+    --exchange-party2-bg:     var(--bg-accent-2);      --exchange-party2-bg-soft: var(--bg-accent-2-soft);
+    --exchange-shared-text:   var(--text-good);        --exchange-shared-border: var(--border-good);
+    --exchange-shared-bg:     var(--bg-good);
+    --exchange-public-text:   var(--text-palette-8);   --exchange-public-border: var(--border-palette-8);   /* pink: apart from secret's yellow */
+    --exchange-public-bg:     var(--bg-palette-8);
+    --exchange-secret-text:   var(--text-highlight);   --exchange-secret-border: var(--border-highlight);
+    --exchange-secret-bg:     var(--bg-highlight);
+    --exchange-accent:        var(--exchange-party1-text);   /* the current party's text, set per party below */
 
     --exchange-step-bg:             var(--bg-panel);
     --exchange-step-border:         var(--border-widget);
@@ -49,8 +55,12 @@
     --exchange-value-var:           var(--text-theme);
     --exchange-value-value:         var(--text);
 
-    --exchange-eve-bg:              color-mix(in srgb, var(--color-attention), transparent 95%);
-    --exchange-eve-border:          color-mix(in srgb, var(--color-attention), transparent 10%);
+    --exchange-eve-bg:              var(--bg-danger);
+    --exchange-eve-border:          var(--border-danger);
+    --exchange-eve-text:            var(--text-danger);
+    --exchange-error-bg:            var(--bg-error);
+    --exchange-error-border:        var(--border-error);
+    --exchange-error-text:          var(--text-error);
 
     --exchange-font-mono:           var(--font-family-mono);
 
@@ -138,14 +148,14 @@
             grid-area: party1;
 
             /* Party 1 accent colors */
-            --exchange-accent: var(--exchange-accent-party1);
-            --exchange-step-border: color-mix(in srgb, var(--exchange-accent-party1), var(--color-mono-min) 80%);
-            --exchange-step-active-border: var(--exchange-accent-party1);
-            --exchange-step-active-bg: color-mix(in srgb, var(--exchange-accent-party1), var(--color-mono-min) 75%);
-            --exchange-step-complete-bg: color-mix(in srgb, var(--exchange-accent-party1), var(--color-mono-min) 90%);
+            --exchange-accent: var(--exchange-party1-text);
+            --exchange-step-border: var(--exchange-party1-bg-soft);
+            --exchange-step-active-border: var(--exchange-party1-border);
+            --exchange-step-active-bg: var(--exchange-party1-bg-soft);
+            --exchange-step-complete-bg: var(--exchange-party1-bg);
 
             .exchange-party-name {
-                color: var(--exchange-accent-party1);
+                color: var(--exchange-party1-text);
             }
         }
 
@@ -153,14 +163,14 @@
             grid-area: party2;
 
             /* Party 2 accent colors */
-            --exchange-accent: var(--exchange-accent-party2);
-            --exchange-step-border: color-mix(in srgb, var(--exchange-accent-party2), var(--color-mono-min) 80%);
-            --exchange-step-active-border: var(--exchange-accent-party2);
-            --exchange-step-active-bg: color-mix(in srgb, var(--exchange-accent-party2), var(--color-mono-min) 75%);
-            --exchange-step-complete-bg: color-mix(in srgb, var(--exchange-accent-party2), var(--color-mono-min) 90%);
+            --exchange-accent: var(--exchange-party2-text);
+            --exchange-step-border: var(--exchange-party2-bg-soft);
+            --exchange-step-active-border: var(--exchange-party2-border);
+            --exchange-step-active-bg: var(--exchange-party2-bg-soft);
+            --exchange-step-complete-bg: var(--exchange-party2-bg);
 
             .exchange-party-name {
-                color: var(--exchange-accent-party2);
+                color: var(--exchange-party2-text);
             }
         }
     }
@@ -325,7 +335,7 @@
             font-size: var(--font-size-l);
             font-weight: 700;
             margin-bottom: var(--space-xs);
-            color: var(--color-attention);
+            color: var(--exchange-eve-text);
         }
 
         .exchange-eve-text {
@@ -349,7 +359,7 @@
             font-weight: 500;
             padding: var(--space-xxs) var(--space-xs);
             background-color: var(--exchange-eve-bg);
-            border: 1px solid var(--color-attention);
+            border: 1px solid var(--exchange-eve-border);
             border-radius: var(--border-radius-xs);
             color: var(--exchange-text-primary);
         }
@@ -374,27 +384,27 @@
 
         /* Value color variants */
         &.exchange-value-party1 {
-            --exchange-value-border: color-mix(in srgb, var(--exchange-accent-party1), var(--color-mono-min) 30%);
-            --exchange-value-var: color-mix(in srgb, var(--exchange-accent-party1), var(--color-mono-max) 20%);
-            --exchange-value-value: color-mix(in srgb, var(--exchange-accent-party1), var(--color-mono-max) 55%);
+            --exchange-value-border: var(--exchange-party1-border);
+            --exchange-value-var: var(--exchange-party1-text);
+            --exchange-value-value: color-mix(in oklab, var(--exchange-party1-text), var(--text));
         }
 
         &.exchange-value-party2 {
-            --exchange-value-border: color-mix(in srgb, var(--exchange-accent-party2), var(--color-mono-min) 30%);
-            --exchange-value-var: color-mix(in srgb, var(--exchange-accent-party2), var(--color-mono-max) 20%);
-            --exchange-value-value: color-mix(in srgb, var(--exchange-accent-party2), var(--color-mono-max) 55%);
+            --exchange-value-border: var(--exchange-party2-border);
+            --exchange-value-var: var(--exchange-party2-text);
+            --exchange-value-value: color-mix(in oklab, var(--exchange-party2-text), var(--text));
         }
 
         &.exchange-value-shared {
-            --exchange-value-border: color-mix(in srgb, var(--exchange-accent-shared), var(--color-mono-min) 30%);
-            --exchange-value-var: color-mix(in srgb, var(--exchange-accent-shared), var(--color-mono-max) 20%);
-            --exchange-value-value: color-mix(in srgb, var(--exchange-accent-shared), var(--color-mono-max) 55%);
+            --exchange-value-border: var(--exchange-shared-border);
+            --exchange-value-var: var(--exchange-shared-text);
+            --exchange-value-value: color-mix(in oklab, var(--exchange-shared-text), var(--text));
         }
 
         &.exchange-value-success {
-            --exchange-value-border: color-mix(in srgb, var(--exchange-accent-shared), var(--color-mono-min) 30%);
-            --exchange-value-var: color-mix(in srgb, var(--exchange-accent-shared), var(--color-mono-max) 20%);
-            --exchange-value-value: color-mix(in srgb, var(--exchange-accent-shared), var(--color-mono-max) 55%);
+            --exchange-value-border: var(--exchange-shared-border);
+            --exchange-value-var: var(--exchange-shared-text);
+            --exchange-value-value: color-mix(in oklab, var(--exchange-shared-text), var(--text));
         }
 
         .exchange-var {
@@ -427,9 +437,9 @@
         }
 
         &.exchange-public-badge {
-            background: color-mix(in srgb, var(--exchange-accent-public), var(--plugin-wrapper-bg) 90%);
-            color: var(--exchange-accent-public);
-            border: 1px solid var(--exchange-accent-public);
+            background: var(--exchange-public-bg);
+            color: var(--exchange-public-text);
+            border: 1px solid var(--exchange-public-border);
 
             &::before {
                 content: "📢 ";
@@ -437,9 +447,9 @@
         }
 
         &.exchange-secret-badge {
-            background: color-mix(in srgb, var(--exchange-accent-secret), var(--plugin-wrapper-bg) 90%);
-            color: var(--text-highlight);
-            border: 1px solid var(--exchange-accent-secret);
+            background: var(--exchange-secret-bg);
+            color: var(--exchange-secret-text);
+            border: 1px solid var(--exchange-secret-border);
 
             &::before {
                 content: "🔒 ";
@@ -447,9 +457,9 @@
         }
 
         &.exchange-shared-badge {
-            background: color-mix(in srgb, var(--exchange-accent-shared), var(--plugin-wrapper-bg) 90%);
-            color: var(--exchange-accent-shared);
-            border: 1px solid var(--exchange-accent-shared);
+            background: var(--exchange-shared-bg);
+            color: var(--exchange-shared-text);
+            border: 1px solid var(--exchange-shared-border);
 
             &::before {
                 content: "🔐 ";
@@ -522,7 +532,7 @@
             }
 
             &.exchange-status-success {
-                color: var(--color-good);
+                color: var(--exchange-shared-text);
                 font-weight: 600;
             }
 
@@ -559,10 +569,10 @@
     .exchange-error {
         padding: var(--space-xl);
         text-align: center;
-        color: var(--error-color);
+        color: var(--exchange-error-text);
         font-weight: 600;
-        background: color-mix(in srgb, var(--error-color), transparent 90%);
-        border: 2px solid var(--error-color);
+        background: var(--exchange-error-bg);
+        border: 2px solid var(--exchange-error-border);
         border-radius: var(--border-radius);
     }
 }

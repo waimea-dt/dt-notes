@@ -12,15 +12,9 @@
  */
 
 .markdown-section sym-asym {
-    --sa-func-color: var(--palette-color-10);
+    --sa-func-color: var(--text-palette-2);   /* violet: apart from the parties' blue / orange */
 
     container-type: inline-size;
-
-    /* ---- Plugin-specific design token overrides ---- */
-    /* Uncomment to override default exchange-core.css tokens */
-    /* --exchange-accent-party1: var(--theme-color); */
-    /* --exchange-accent-party2: var(--secondary-color); */
-    /* --exchange-accent-shared: var(--color-good); */
 
     /* ---- Mode info (sym-asym specific) ---- */
 
@@ -29,14 +23,14 @@
         align-items: center;
         gap: var(--space-xs);
         padding: var(--space-xs);
-        background: color-mix(in srgb, var(--exchange-accent-shared), var(--exchange-step-bg) 90%);
-        border: 2px solid var(--exchange-accent-shared);
+        background: var(--exchange-shared-bg);
+        border: 2px solid var(--exchange-shared-border);
         border-radius: var(--border-radius-xs);
 
         .sa-mode-label {
             font-weight: 600;
             font-size: var(--font-size-s);
-            color: var(--exchange-accent-shared);
+            color: var(--exchange-shared-text);
             text-transform: uppercase;
             letter-spacing: 0.05em;
         }
@@ -89,17 +83,17 @@
     }
 
     .sa-var-party1 {
-        color: var(--exchange-accent-party1);
+        color: var(--exchange-party1-text);
         font-weight: 700;
     }
 
     .sa-var-party2 {
-        color: var(--exchange-accent-party2);
+        color: var(--exchange-party2-text);
         font-weight: 700;
     }
 
     .sa-str {
-        color: var(--exchange-accent-shared);
+        color: var(--exchange-shared-text);
     }
 
 

@@ -7,9 +7,9 @@
  */
 
 .markdown-section tls {
-    --tls-code-bg: color-mix(in srgb, var(--exchange-accent-public), transparent 88%);
-    --tls-chip-bg: color-mix(in srgb, var(--exchange-accent-shared), var(--exchange-step-bg) 90%);
-    --tls-chip-border: var(--exchange-accent-shared);
+    --tls-code-bg: var(--exchange-public-bg);
+    --tls-chip-bg: var(--exchange-shared-bg);
+    --tls-chip-border: var(--exchange-shared-border);
 
     container-type: inline-size;
 

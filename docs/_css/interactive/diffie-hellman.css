@@ -15,12 +15,6 @@
 .markdown-section diffie-hellman {
     container-type: inline-size;
 
-    /* ---- Plugin-specific design token overrides ---- */
-    /* Uncomment to override default exchange-core.css tokens */
-    /* --exchange-accent-party1: var(--theme-color); */
-    /* --exchange-accent-party2: var(--secondary-color); */
-    /* --exchange-accent-shared: var(--color-good); */
-
     /* DH-specific design tokens */
     --dh-swatch-color:        var(--border-theme);
     --dh-formula-bg:          var(--bg-well);
@@ -32,7 +26,7 @@
         flex-direction: column;
         gap: var(--space-xs);
         padding: var(--space-xs) var(--space-m);
-        background: color-mix(in srgb, var(--exchange-accent-public), var(--exchange-step-bg) 95%);
+        background: var(--exchange-public-bg);
         border: 2px solid var(--exchange-step-border);
         border-radius: var(--border-radius-s);
         text-align: center;
@@ -40,7 +34,7 @@
         .dh-param-label {
             font-size: var(--font-size-xs);
             font-weight: 600;
-            color: var(--exchange-accent-public);
+            color: var(--exchange-public-text);
             text-transform: uppercase;
             letter-spacing: 0.05em;
         }
@@ -62,7 +56,7 @@
         }
 
         .dh-param-name {
-            color: var(--exchange-accent-public);
+            color: var(--exchange-public-text);
             font-size: var(--font-size-l);
         }
 

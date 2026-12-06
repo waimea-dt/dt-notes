@@ -17,14 +17,20 @@
  */
 
 .markdown-section digital-sig {
-    --ds-func-color:        var(--palette-color-10);
-    --ds-hash-bg:           color-mix(in srgb, var(--exchange-accent-public), transparent 88%);
-    --ds-key-bg:            color-mix(in srgb, var(--exchange-accent-secret), transparent 88%);
-    --ds-content-bg:        color-mix(in srgb, var(--exchange-accent-party1), transparent 90%);
-    --ds-tamper-color:      var(--color-attention);
-    --ds-tamper-bg:         color-mix(in srgb, var(--color-attention), transparent 88%);
-    --ds-match-color:       var(--color-good);
-    --ds-mismatch-color:    var(--color-attention);
+    --ds-func-text:         var(--text-palette-2);   /* violet: apart from the parties' blue / orange and the keys' yellow */
+    --ds-func-border:       var(--border-palette-2);
+    --ds-func-bg:           var(--bg-palette-2);
+    --ds-hash-bg:           var(--exchange-public-bg);
+    --ds-key-bg:            var(--exchange-secret-bg);
+    --ds-content-bg:        var(--exchange-party1-bg);
+    --ds-tamper-color:      var(--text-danger);
+    --ds-tamper-border:     var(--border-danger);
+    --ds-tamper-bg:         var(--bg-danger);
+    --ds-match-color:       var(--text-good);
+    --ds-match-border:      var(--border-good);
+    --ds-match-bg:          var(--bg-good);
+    --ds-mismatch-color:    var(--text-danger);
+    --ds-mismatch-border:   var(--border-danger);
 
     container-type: inline-size;
 
@@ -65,7 +71,7 @@
         padding: var(--space-xxs) var(--space-xs);
         border-radius: 99px;
         background: var(--ds-tamper-bg);
-        border: 1px solid var(--ds-tamper-color);
+        border: 1px solid var(--ds-tamper-border);
         color: var(--ds-tamper-color);
     }
 
@@ -76,15 +82,15 @@
         font-size: var(--font-size-xs);
         color: var(--exchange-text-secondary);
         padding: var(--space-xxs) var(--space-xs);
-        background: color-mix(in srgb, var(--ds-func-color), transparent 93%);
-        border-left: 2px solid var(--ds-func-color);
+        background: var(--ds-func-bg);
+        border-left: 2px solid var(--ds-func-border);
         border-radius: 0 var(--border-radius-xs) var(--border-radius-xs) 0;
         margin: var(--space-xxs) 0 var(--space-xxxs);
         line-height: 1.5;
     }
 
     .ds-func {
-        color: var(--ds-func-color);
+        color: var(--ds-func-text);
         font-weight: 600;
     }
 
@@ -139,14 +145,14 @@
         line-height: 1.5;
 
         &.ds-compare-match {
-            background: color-mix(in srgb, var(--ds-match-color), transparent 88%);
-            border: 1px solid var(--ds-match-color);
+            background: var(--ds-match-bg);
+            border: 1px solid var(--ds-match-border);
             color: var(--ds-match-color);
         }
 
         &.ds-compare-mismatch {
             background: var(--ds-tamper-bg);
-            border: 1px solid var(--ds-mismatch-color);
+            border: 1px solid var(--ds-mismatch-border);
             color: var(--ds-mismatch-color);
         }
     }
