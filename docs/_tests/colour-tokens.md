@@ -121,7 +121,7 @@ The surfaces are the one place the mapping differs per theme: in dark, the groun
 
 <div id="ct-meanings"></div>
 
-Frame uses that don't follow the five roles: `--text-title` (h1, the theme blue), `--text-on-theme` (white, on `--bg-theme-fill`), `--text-accent` (the hero's lime), `--text-on-topic` (black, on the topic colours). The **topic** row follows the page's topic (orange here) with today's formulas, renamed; topic.js / rail.js mark elements `.topic .topic-<slot>`, and theme.css turns those into the topic colours (`--topic-2: var(--orange)`) and these uses - as on this page's demos.
+Frame uses that don't follow the five roles: `--text-title` (h1, the theme blue), `--text-on-theme` (white, on `--bg-theme-fill`), `--text-accent` (the hero's lime), accent-2 (the frame orange, a second accent; no -fill), `--text-on-topic` (black, on the topic colours). The **topic** row follows the page's topic (orange here) with today's formulas, renamed; topic.js / rail.js mark elements `.topic .topic-<slot>`, and theme.css turns those into the topic colours (`--topic-2: var(--orange)`) and these uses - as on this page's demos.
 
 ## Tier 3: Components
 
@@ -304,7 +304,7 @@ Inline: <span class="ct-mark">a highlighted phrase</span> in a sentence. The <sp
     // The demo toggles: pick one option per group
     document.querySelectorAll('.ct .btn-segments > button').forEach(b => b.addEventListener('click', () => DocsifyUtils.selectSegment(b)))
 
-    const hues = ['orange', 'amber', 'lime', 'green', 'aqua', 'sky', 'blue', 'violet', 'magenta', 'pink']
+    const hues = ['orange', 'amber', 'lime', 'green', 'aqua', 'sky', 'blue', 'violet', 'magenta', 'pink', 'red']
 
     // What a token is set from, read from theme.css's rules (the light block wins in light)
     function sourceOf(token) {
@@ -377,8 +377,9 @@ Inline: <span class="ct-mark">a highlighted phrase</span> in a sentence. The <sp
             cell(bg, 'bg') + cell(soft, 'bg') + cell(fill, 'fill', fill === '--bg-theme-fill' ? 'var(--text-on-theme)' : undefined) + cell(border, 'border') + cell(text, 'text')
         }</tr>`).join('')
         const topic = `<tr class="topic topic-2"><td><b>topic</b></td>${cell('--bg-topic', 'bg')}<td></td>${cell('--bg-topic-fill', 'fill', 'var(--text-on-topic)')}${cell('--border-topic', 'border')}${cell('--text-topic', 'text')}</tr>`
+        const accent2 = `<tr><td><b>accent-2</b></td>${cell('--bg-accent-2', 'bg')}${cell('--bg-accent-2-soft', 'bg')}<td></td>${cell('--border-accent-2', 'border')}${cell('--text-accent-2', 'text')}</tr>`
         const highlight = `<tr><td><b>highlight</b></td>${cell('--bg-highlight', 'bg')}<td></td><td></td>${cell('--border-highlight', 'border')}${cell('--text-highlight', 'text')}</tr>`
-        document.getElementById('ct-meanings').innerHTML = `<table><thead><tr><th>Meaning</th><th>bg (tint)</th><th>bg …-soft</th><th>bg …-fill</th><th>border (edge)</th><th>text (ink)</th></tr></thead><tbody>${rows}${topic}${highlight}</tbody></table>`
+        document.getElementById('ct-meanings').innerHTML = `<table><thead><tr><th>Meaning</th><th>bg (tint)</th><th>bg …-soft</th><th>bg …-fill</th><th>border (edge)</th><th>text (ink)</th></tr></thead><tbody>${rows}${accent2}${topic}${highlight}</tbody></table>`
     }
 
     document.querySelector('.ct-hl-target')?.closest('td').classList.add('ct-hl')

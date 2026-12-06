@@ -11,10 +11,10 @@
  *           Colour system (dev/fresh-theme.md, demo: _tests/colour-tokens.md), in tiers:
  *             1. Colours - only this file reads them: frame colours --orange --amber --lime --green
  *                --aqua --sky --violet --pink --blue --black --white (both themes);
- *                palette roles --<hue>-fill / -tint / -soft / -edge / -ink; --grey-0…7; --yellow-fill / -edge
+ *                palette roles --<hue>-fill / -tint / -soft / -edge / -ink (red too: errors and danger, its own values); --grey-0…7; --yellow-fill / -edge
  *             2. Uses - what plugins read: --<bg|text|border>-<meaning>[-soft|-fill] (meanings: note tip
  *                important warning attention danger question example good error palette-1…10 theme
- *                highlight topic), --bg-ground / -page / -widget / -panel / -well / -sunken (a widget
+ *                highlight topic accent-2), --bg-ground / -page / -widget / -panel / -well / -sunken (a widget
  *                steps towards the text, a panel in it a step further; a well - input, output -
  *                steps away), --border-line, --border,
  *                --text, --text-muted, --text-on-fill / -on-theme / -on-topic, --text-title, --text-accent
@@ -111,6 +111,7 @@
 
     --yellow-fill: oklch(0.88 0.17 100 / 0.16);
     --yellow-edge: oklch(0.88 0.17 100);
+    --red-fill: oklch(0.66 0.22 25);  --red-edge: oklch(0.66 0.22 25);  --red-ink: oklch(0.72 0.174 25);
 
     /* Uses that differ per theme: dark's ground and sunken sit below the page */
     --bg-ground:    var(--grey-0);
@@ -192,6 +193,7 @@
 
     --yellow-fill: oklch(0.95 0.11 98);
     --yellow-edge: oklch(0.74 0.16 80);
+    --red-fill: oklch(0.55 0.22 25);  --red-edge: oklch(0.58 0.22 25);  --red-ink: oklch(0.50 0.202 25);
 
     --bg-ground:    var(--grey-2);
     --bg-sunken:    var(--grey-3);
@@ -203,6 +205,7 @@
     --border:        var(--grey-5);
     --text-on-fill: var(--grey-0);
     --text-highlight: var(--amber-ink);   /* the yellow edge is too light for text on white */
+    --border-accent-2: oklch(from var(--orange) 0.56 c h);  --text-accent-2: oklch(from var(--orange) 0.56 c h);   /* the frame orange is 3:1 on white: darkened just enough to pass as text */
 }
 
 :root {
@@ -328,6 +331,11 @@
     --pink-edge: oklch(var(--edge-l) var(--edge-c) 350);
     --pink-ink:  oklch(var(--ink-l) var(--ink-c) 350);
 
+    /* Red, for errors and danger: not a topic hue, and off the recipe - at the shared lightness and chroma it's salmon,
+       so its fill / edge / ink are set per theme above (darker and stronger); tint and soft mix as the others */
+    --red-tint: color-mix(in oklab, var(--red-fill) var(--tint), var(--tint-base));
+    --red-soft: color-mix(in oklab, var(--red-fill) var(--soft), var(--tint-base));
+
     /* Code syntax hues: one lightness and chroma (--code-ink-l / -c, per theme above); the palette's angles where they
        match (aqua, blue, violet, pink), their own for red, orange, yellow and green (the palette has no red or yellow) */
     --code-color-red:    oklch(var(--code-ink-l) var(--code-ink-c)  25);
@@ -354,11 +362,11 @@
     --bg-important: var(--violet-tint);  --bg-important-soft: var(--violet-soft);  --bg-important-fill: var(--violet-fill);  --border-important: var(--violet-edge);  --text-important: var(--violet-ink);
     --bg-warning:   var(--amber-tint);   --bg-warning-soft:   var(--amber-soft);   --bg-warning-fill:   var(--amber-fill);   --border-warning:   var(--amber-edge);   --text-warning:   var(--amber-ink);
     --bg-attention: var(--pink-tint);    --bg-attention-soft: var(--pink-soft);    --bg-attention-fill: var(--pink-fill);    --border-attention: var(--pink-edge);    --text-attention: var(--pink-ink);
-    --bg-danger:    var(--orange-tint);  --bg-danger-soft:    var(--orange-soft);  --bg-danger-fill:    var(--orange-fill);  --border-danger:    var(--orange-edge);  --text-danger:    var(--orange-ink);
+    --bg-danger:    var(--red-tint);     --bg-danger-soft:    var(--red-soft);     --bg-danger-fill:    var(--red-fill);     --border-danger:    var(--red-edge);     --text-danger:    var(--red-ink);
     --bg-question:  var(--aqua-tint);    --bg-question-soft:  var(--aqua-soft);    --bg-question-fill:  var(--aqua-fill);    --border-question:  var(--aqua-edge);    --text-question:  var(--aqua-ink);
     --bg-example:   var(--lime-tint);    --bg-example-soft:   var(--lime-soft);    --bg-example-fill:   var(--lime-fill);    --border-example:   var(--lime-edge);    --text-example:   var(--lime-ink);
     --bg-good:      var(--green-tint);   --bg-good-soft:      var(--green-soft);   --bg-good-fill:      var(--green-fill);   --border-good:      var(--green-edge);   --text-good:      var(--green-ink);
-    --bg-error:     var(--orange-tint);  --bg-error-soft:     var(--orange-soft);  --bg-error-fill:     var(--orange-fill);  --border-error:     var(--orange-edge);  --text-error:     var(--orange-ink);
+    --bg-error:     var(--red-tint);     --bg-error-soft:     var(--red-soft);     --bg-error-fill:     var(--red-fill);     --border-error:     var(--red-edge);     --text-error:     var(--red-ink);
 
     /* Palette slots: content parts take them in order, never by name */
     --bg-palette-1:  var(--aqua-tint);     --bg-palette-1-soft:  var(--aqua-soft);     --bg-palette-1-fill:  var(--aqua-fill);     --border-palette-1:  var(--aqua-edge);     --text-palette-1:  var(--aqua-ink);
@@ -377,6 +385,7 @@
     --text-title:    var(--blue);          /* h1 */
     --text-on-theme: var(--white);         /* on --bg-theme-fill */
     --text-accent:   oklch(from var(--lime) 0.893 c h);   /* the hero's accent: the topic lime, lighter to stand out on the blue */
+    --bg-accent-2: var(--orange-tint);  --bg-accent-2-soft: var(--orange-soft);  --border-accent-2: var(--orange);  --text-accent-2: var(--orange);   /* the second accent: the frame orange, bright (no -fill: text on it fails) */
 
     /* Highlight, and text on the topic colours */
     --bg-highlight:  var(--yellow-fill);  --border-highlight: var(--yellow-edge);  --text-highlight: var(--yellow-edge);
