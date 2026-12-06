@@ -531,7 +531,10 @@ body.effect-spin-360 {
 
 /* GRAVITY ---------------------------------------- */
 
-body.effect-antigravity :is(.markdown-section>h1,
+body.effect-antigravity :is(.markdown-section>header,
+    .markdown-section>nav,
+    .markdown-section>footer,
+    .markdown-section>h1,
     .markdown-section>h2,
     .markdown-section>h3,
     .markdown-section>div,
@@ -548,6 +551,7 @@ body.effect-antigravity :is(.markdown-section>h1,
     .timeline>dd,
     .menu-item,
     .sidebar,
+    .rail,
     .sidebar-toggle,
     pagination,
     img-notes,
