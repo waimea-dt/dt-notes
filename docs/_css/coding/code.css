@@ -22,7 +22,7 @@
     --code-matching-color:       var(--color-important);
     --code-matching-back:        color-mix(in srgb, var(--code-matching-color) 10%, transparent);
 
-    --code-warning-color:        var(--color-important);
+    --code-warning-color:        var(--code-color-yellow);   /* text as well as markers: --color-important fails as text in light */
     --code-error-color:          var(--color-attention);
 
     --code-high-mark:            var(--border-highlight);

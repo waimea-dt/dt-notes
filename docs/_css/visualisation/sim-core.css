@@ -42,7 +42,7 @@
     --sim-text:             var(--text);
     --sim-link-hover:       var(--text-theme);
     --sim-border:           var(--border-widget);
-    --sim-code-bg:          var(--code-color-back);
+    --sim-code-bg:          var(--code-bg-color);
     --sim-code-border:      var(--code-border-color);
     --sim-highlight-color:  var(--border-highlight);
 
@@ -132,7 +132,7 @@
 
     .code-listing {
         margin: 0;
-        background: var(--code-bg-color, var(--sim-code-bg));
+        background: var(--sim-code-bg);
         border-radius: var(--border-radius-xs);
         border: 1px solid var(--sim-code-border);
         font-family: var(--font-family-mono);

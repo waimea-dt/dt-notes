@@ -563,10 +563,10 @@ body.effect-antigravity :is(.markdown-section>h1,
 /* data-easter-deleted is set on <html> by easter.js when the content has been deleted */
 :root[data-easter-deleted] {
     &, body {
-        background-color: var(--code-color-back) !important;
+        background-color: var(--code-bg-color) !important;
         background-image: none !important;
 
-        color: var(--code-color-normal);
+        color: var(--code-fg-color);
     }
 }
 
@@ -669,8 +669,8 @@ body.effect-antigravity :is(.markdown-section>h1,
         input {
             border: 2px solid var(--border-highlight);
             padding-left: 1.5em;
-            background-color: var(--code-color-back);
-            color: var(--code-color-bright);
+            background-color: var(--code-bg-color);
+            color: var(--code-fg-color);
 
             &:focus-within {
                 outline: none;
@@ -683,7 +683,7 @@ body.effect-antigravity :is(.markdown-section>h1,
             position: absolute;
             left: 0.7em;
             top: 0.35em;
-            color: var(--code-color-normal);
+            color: var(--code-fg-color);
         }
     }
 

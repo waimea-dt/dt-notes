@@ -38,7 +38,7 @@
     --r-link-color-hover:           var(--link-color-hover);
 
     --r-code-font:                  var(--font-family-mono);
-    --r-inline-code-color:          var(--code-color-normal);
+    --r-inline-code-color:          var(--code-fg-color);
 
     --r-selection-background-color: var(--bg-theme-soft);
     --r-selection-color:            var(--text);

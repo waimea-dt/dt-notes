@@ -91,7 +91,7 @@
         }
 
         .js-run-warn {
-            color: var(--code-color-yellow);
+            color: var(--code-warning-color);
         }
 
         .js-run-error {

@@ -18,7 +18,7 @@
     /* Code display colors */
     --cpu-sim-code-linenum-color:       var(--text-muted);
     --cpu-sim-code-instruction-color:   var(--code-fg-color);
-    --cpu-sim-code-comment-color:       var(--code-color-muted);
+    --cpu-sim-code-comment-color:       var(--code-hl-comment-color);
     --cpu-sim-code-directive-color:     var(--code-fg-color);
     --cpu-sim-code-keyword-color:       var(--code-color-blue);
     --cpu-sim-code-label-color:         var(--code-color-yellow);
