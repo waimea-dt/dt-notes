@@ -43,7 +43,7 @@
         padding: var(--space-s);
         border: 1px solid var(--pnp-card-border);
         border-radius: var(--border-radius-xs);
-        background: color-mix(in srgb, var(--pnp-card-bg) 92%, var(--color-min));
+        background: var(--pnp-card-bg);
         box-shadow: var(--box-shadow-l);
         color: var(--pnp-label-color);
         font-size: var(--font-size-s);
@@ -122,7 +122,7 @@
 
             .pnp-legend-title {
                 font-weight: 600;
-                color: var(--pnp-class-color, var(--pnp-label-color));
+                color: var(--pnp-class-text, var(--pnp-label-color));
             }
         }
     }

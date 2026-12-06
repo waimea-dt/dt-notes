@@ -12,16 +12,21 @@
     --pnp-label-color:      var(--text);
     --pnp-muted:            var(--text-muted);
 
-    --pnp-bg-canvas:        var(--color-min);
+    --pnp-bg-canvas:        var(--bg-well);
     --pnp-color-p:          var(--bg-palette-4-fill);
     --pnp-color-np:         var(--bg-palette-1-fill);
     --pnp-color-npc:        var(--bg-palette-2-fill);
     --pnp-color-nph:        var(--bg-error-fill);
+    --pnp-text-p:           var(--text-palette-4);   /* class colours as text: the fills fail */
+    --pnp-text-np:          var(--text-palette-1);
+    --pnp-text-npc:         var(--text-palette-2);
+    --pnp-text-nph:         var(--text-error);
 
-    --pnp-color-tract:      var(--color-good);
-    --pnp-color-intract:    var(--color-attention);
-    --pnp-color-tract-high:    color-mix(in srgb, var(--pnp-color-tract), var(--color-mono-max) 10%);
-    --pnp-color-intract-high:  color-mix(in srgb, var(--pnp-color-intract), var(--color-mono-max) 10%);
+    --pnp-color-tract:      var(--border-good);     /* lines */
+    --pnp-color-intract:    var(--border-danger);
+    --pnp-color-tract-high:    var(--text-good);    /* text */
+    --pnp-color-intract-high:  var(--text-danger);
+    --pnp-intract-bg:       var(--bg-danger);
 
     --pnp-card-bg:          var(--bg-panel);
     --pnp-card-border:      var(--border-widget);
@@ -37,18 +42,22 @@
 
     .pnp-class-p {
         --pnp-class-color: var(--pnp-color-p);
+        --pnp-class-text: var(--pnp-text-p);
     }
 
     .pnp-class-np {
         --pnp-class-color: var(--pnp-color-np);
+        --pnp-class-text: var(--pnp-text-np);
     }
 
     .pnp-class-npc {
         --pnp-class-color: var(--pnp-color-npc);
+        --pnp-class-text: var(--pnp-text-npc);
     }
 
     .pnp-class-nph {
         --pnp-class-color: var(--pnp-color-nph);
+        --pnp-class-text: var(--pnp-text-nph);
     }
 
     /* ---- Content ---- */
@@ -73,7 +82,7 @@
     .pnp-category-title {
         margin: 0 0 var(--space-xxs) 0;
         font-size: var(--font-size-l);
-        color: var(--pnp-class-color, var(--secondary-color));
+        color: var(--pnp-class-text, var(--text-accent-2));
     }
 
     .pnp-category-description {

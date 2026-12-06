@@ -69,7 +69,6 @@
             h4 {
                 margin: 0 0 var(--space-s) 0;
                 font-size: var(--font-size-xl);
-                color: var(--pnp-class-color, var(--pnp-label-color));
                 color: var(--pnp-label-color);
                 display: flex;
                 gap: var(--space-xs);
@@ -182,7 +181,7 @@
                     &.pnp-verify-unknown {
                         border-color: var(--pnp-color-intract);
                         border-width: 2px;
-                        background: color-mix(in srgb, var(--pnp-color-intract) 5%, var(--pnp-card-bg));
+                        background: var(--pnp-intract-bg);
 
                         .pnp-time-badge {
                             border-color: var(--pnp-color-intract);
