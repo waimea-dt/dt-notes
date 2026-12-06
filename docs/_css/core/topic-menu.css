@@ -34,8 +34,8 @@
         padding: var(--space-m);
         border-radius: var(--border-radius-l);
         text-decoration: none;
-        color: var(--color-text);
-        background-color: var(--color-mono-1);
+        color: var(--text);
+        background-color: var(--bg-widget);
 
         transition:
             transform  800ms var(--topic-menu-easing),

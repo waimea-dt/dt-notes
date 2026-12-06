@@ -20,10 +20,7 @@
     --strong-font-weight: 800;
     --font-weight-heading: 800;
 
-    /* Base colors (Docsify's, for the chrome until it moves to the colour system) */
-    --color-min:         #fff;
-    --theme-color:       #f08;
-    --secondary-color:   #09f;
+    /* Bold text */
     --strong-color:      #b0f;
 
     /* Colour system, tier 1 (light's, changed): pink greys and navy text */
@@ -105,10 +102,7 @@
     --strong-font-weight: 700;
     --font-weight-heading: 700;
 
-    /* Base colours (Docsify's, for the chrome until it moves to the colour system) */
-    --color-min:        #fff;
-    --theme-color:      #040;
-    --secondary-color:  #044;
+    /* Bold text */
     --strong-color:     #404;
 
     /* Colour system, tier 1 (light's, changed): plain greys, black text */
@@ -381,10 +375,7 @@
     --font-weight: 100;
     --font-weight-heading: 200;
 
-    /* Base colors (Docsify's, for the chrome until it moves to the colour system) */
-    --color-min:         #040800;
-    --theme-color:       #390;
-    --secondary-color:   #4a0;
+    /* Bold text */
     --strong-color:      #5c0;
 
     /* Colour system, tier 1 (dark's, changed): a green screen - green-black greys, grey text */
@@ -689,11 +680,11 @@ body.effect-antigravity :is(.markdown-section>header,
     .achieve-toggle {
         position: relative;
         margin-block: 0;
-        color: var(--color-mono-2);
+        color: var(--border-line);
         transition: all 250ms;
 
         &:hover {
-            color: var(--color-mono-5);
+            color: var(--text-muted);
         }
 
         &::after {
@@ -715,8 +706,8 @@ body.effect-antigravity :is(.markdown-section>header,
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                background-color: var(--color-mono-5);
-                color: var(--color-mono-0);
+                background-color: var(--text-muted);
+                color: var(--bg-widget);
                 border-radius: 2em;
                 box-shadow: var(--box-shadow-s);
                 transform: rotate(-5deg);
@@ -780,20 +771,20 @@ body.effect-antigravity :is(.markdown-section>header,
         margin: 0;
         padding: var(--space-s);
         font-size: var(--font-size-s);
-        color: var(--color-text);
+        color: var(--text);
         border-radius: var(--border-radius);
-        background-color: var(--color-mono-0);
+        background-color: var(--bg-widget);
         box-shadow: var(--box-shadow-m);
-        border: 2px solid var(--border-color);
+        border: 2px solid var(--border-line);
 
         h4 {
-            color: var(--theme-color);
+            color: var(--text-theme);
             font-size: var(--font-size-s);
             text-align: center;
             line-height: 1;
 
             span {
-                color: var(--color-mono-5);
+                color: var(--text-muted);
             }
         }
 
@@ -806,10 +797,10 @@ body.effect-antigravity :is(.markdown-section>header,
             list-style: none;
 
             li {
-                border: 2px solid var(--border-color);
+                border: 2px solid var(--border-line);
                 padding: var(--space-xxs) var(--space-xs) var(--space-xxs) var(--space-xxs);
                 border-radius: var(--border-radius-xs);
-                background-color: var(--color-bg);
+                background-color: var(--bg-page);
                 text-align: center;
                 display: flex;
                 align-items: center;
@@ -820,7 +811,7 @@ body.effect-antigravity :is(.markdown-section>header,
 
                 &.unlocked {
                     opacity: 1;
-                    background-color: var(--theme-color-1);
+                    background-color: var(--bg-theme);
                     cursor: pointer;
 
                     svg {

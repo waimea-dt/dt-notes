@@ -15,7 +15,7 @@
     padding-right: var(--space-l);   /* clear of the "Clear My Edits" button (persist.css) */
     font-size: var(--font-size-s);
     line-height: 1.3;
-    color: var(--color-mono-6);
+    color: var(--text-muted);
 
     ol {
         display: flex;
@@ -33,7 +33,7 @@
     li + li::before {
         content: "/";
         margin-right: var(--space-xs);
-        color: var(--color-mono-4);
+        color: var(--border);
     }
 
     a {
@@ -41,7 +41,7 @@
         text-decoration: none;
 
         &:hover {
-            color: var(--color-text);
+            color: var(--text);
             text-decoration: underline;
         }
     }

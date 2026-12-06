@@ -5,9 +5,9 @@
  *           sets data-theme before first paint; the light novelty themes candy and 90s share it), body (the page's topic tint and deep shade)
  * Features: Colours and their shades, typography, spacing, radii and shadows, plugin
  *           building blocks (wrapper, panel, header, buttons), element settings (kbd, blockquote…)
- * Vars:     Colour   --color-*, --theme-color(-N), --secondary-color(-N),
- *                    --color-on-fill (text on fills), --shadow-color (shadows / overlays),
- *                    --code-color-* (syntax highlighting palette)
+ * Vars:     Colour   --shadow-color (shadows / overlays), --code-color-* (syntax highlighting palette);
+ *                    Docsify's --color-bg / --color-text / --theme-color / --border-color / --mark-* are
+ *                    outputs, set from tier 2 - our CSS reads tier 2, never them
  *           Colour system (dev/fresh-theme.md, demo: _tests/colour-tokens.md), in tiers:
  *             1. Colours - only this file reads them: frame colours --orange --amber --lime --green
  *                --aqua --sky --violet --pink --blue --black --white (both themes);
@@ -20,8 +20,8 @@
  *                --text, --text-muted, --text-on-fill / -on-theme / -on-topic / -on-accent, --text-title,
  *                --text-accent, --bg-accent(-soft / -fill), --border-accent
  *           Topic    --topic-1…9 (palette slots, taken in root sidebar menu order), --topic-neutral,
- *                    --topic-tint / --topic-deep (the page's: its shade as a background tint, and
- *                    darker / lighter for text and icons; from --topic-tint-strength / --topic-deepen),
+ *                    --topic-tint-strength / --topic-deepen (how the topic uses --bg-topic / --text-topic
+ *                    are mixed),
  *                    --topic-fill-ink / --topic-1-ink (text on the fills),
  *                    --topic-color / --topic-shade / --topic-ink / --topic-panel-color (an element's,
  *                    from its classes: core/topic.js and core/rail.js mark the page and topic links /
@@ -43,13 +43,9 @@
 
 /* Base colors */
 :root {
-    --color-min:        #000;
-    --color-ground:     var(--bg-ground);   /* ours: the page behind the panels (base.css) */
-    --color-bg:         var(--bg-page);     /* Docsify's names, set from tier 2 */
-    --color-text:       var(--text);
-
-    --theme-color:      #4f75df;
-    --secondary-color:  #ff8368;
+    --color-bg:         var(--bg-page);     /* Docsify's names, set from tier 2: Docsify core derives */
+    --color-text:       var(--text);        /* its --color-mono-N and --theme-color-N shades from them */
+    --theme-color:      var(--text-theme);
 
     /* Topic palette slot 1 (the only one that changes with the theme) */
     --topic-1:          #c4c8cf;
@@ -101,11 +97,6 @@
 :root:is([data-theme="light"], [data-theme="candy"], [data-theme="90s"]) {
     color-scheme: light;
 
-    --color-min:        #fff;
-
-    --theme-color:      #2d5ddc;
-    --secondary-color:  #fe6341;
-
     --topic-1:          #3a3d45;
     --topic-1-ink:      #fff;
     --topic-deepen:     #000;
@@ -155,14 +146,6 @@
 }
 
 :root {
-    /* Theme color variants */
-    --color-mono-0:               color-mix(in srgb, var(--color-mono-min),  var(--color-min)      40%);
-
-    --secondary-color-2:          color-mix(in srgb, var(--secondary-color), var(--color-mono-min) 75%);
-    --secondary-color-3:          color-mix(in srgb, var(--secondary-color), var(--color-mono-min) 55%);
-    --secondary-color-5:          color-mix(in srgb, var(--secondary-color), var(--color-mono-max) 30%);
-    --secondary-color-6:          color-mix(in srgb, var(--secondary-color), var(--color-mono-max) 55%);
-
     /* Topic palette: topics take the slots in root _sidebar.md menu order (core/topic.js).
        The frame colours: bright fills that all take dark text, the same in both themes. */
     --topic-2:                    var(--orange);
@@ -174,10 +157,9 @@
     --topic-8:                    var(--pink);
     --topic-9:                    var(--green);
     --topic-fill-ink:             #151313;                 /* text on the fills; a slot can override with --topic-N-ink */
-    --topic-neutral:              var(--color-mono-3);
+    --topic-neutral:              var(--grey-5);
     --topic-name:                 "Menu";                  /* topic.js: a string, for content */
 
-    --color-on-fill:              #fff;   /* text and icons on coloured fills */
     --shadow-color:               #000;   /* shadows and overlays; alpha via color-mix */
 
     /* ── Colour system, tier 1: colours. Only this file reads them. ── */
@@ -320,11 +302,11 @@
     --bg-highlight:  var(--yellow-fill);  --border-highlight: var(--yellow-edge);  --text-highlight: var(--yellow-edge);
     --text-on-topic: var(--black);
 
-    /* Links */
-    --link-color:                 var(--theme-color);
-    --link-color-hover:           var(--theme-color-5);
-    --link-underline-color:       var(--theme-color-4);
-    --link-underline-color-hover: var(--theme-color-6);
+    /* Links: hover a step towards the text, as buttons */
+    --link-color:                 var(--text-theme);
+    --link-color-hover:           color-mix(in oklab, var(--text-theme), var(--text) 15%);
+    --link-underline-color:       var(--border-theme);
+    --link-underline-color-hover: var(--text-theme);
 
     /* Typography
        Font sizes use Docsify's own scale names (xs - xxxl); we set the values.
@@ -355,7 +337,7 @@
     --space-xxxl:                 4rem;
 
     /* Layout */
-    --border-color:               var(--color-mono-2);
+    --border-color:               var(--border-line);   /* Docsify's name, set from tier 2 */
     --border-radius-xs:           0.27rem;
     --border-radius-s:            0.4rem;
     --border-radius:              1rem;
@@ -426,7 +408,7 @@
     --content-max-width:          60rem;
     --content-margin-inline:      4%;
 
-    --cover-bg-overlay:           var(--color-bg);
+    --cover-bg-overlay:           var(--bg-page);
     --cover-title-color:          var(--strong-color);
 
     /* Effects: one shadow colour and strength, three elevations */
@@ -440,31 +422,31 @@
     --box-shadow-panel:           0 0 0 1px color-mix(in srgb, var(--shadow-color) 10%, transparent);
 
     /* Elements */
-    --button-bg:                  var(--theme-color-3);
+    --button-bg:                  var(--bg-theme-soft);
     --button-border-radius:       100vh;
 
-    --kbd-bg:                     var(--color-mono-0);
-    --kbd-color:                  var(--color-mono-9);
+    --kbd-bg:                     var(--bg-widget);
+    --kbd-color:                  var(--text);
     --kbd-border-radius:          0.3em;
 
     --mark-bg:                    var(--bg-highlight);
     --mark-color:                 var(--text);
 
-    --em-color:                   var(--secondary-color-6);
-    --strong-color:               var(--theme-color-5);   /* bold text: theme blue, 30% towards the text colour */
+    --em-color:                   var(--text-accent-2);
+    --strong-color:               var(--text-theme);   /* bold text: the theme blue's ink */
     --strong-font-weight:         600;
 
-    --table-row-alt-bg:           var(--color-mono-1);
+    --table-row-alt-bg:           var(--bg-widget);
 
-    --blockquote-color:           var(--theme-color-6);
-    --blockquote-bg:              var(--color-mono-0);
+    --blockquote-color:           var(--text);
+    --blockquote-bg:              var(--bg-widget);
     --blockquote-padding:         var(--space-m);
 
     --form-element-bg:            var(--bg-well);   /* inputs are wells */
     --form-element-border-color:  var(--border);
     --form-element-color:         var(--text);
 
-    --rule-color:                 var(--color-mono-4);
+    --rule-color:                 var(--border-line);
 
     color-scheme: dark;
 }
@@ -484,11 +466,6 @@
     --bg-topic-fill: var(--topic-shade);                                                                   /* tiles, cards */
     --border-topic:  color-mix(in srgb, var(--topic-shade) 60%, var(--bg-page));                          /* the h2 rule */
     --text-topic:    color-mix(in oklab, var(--topic-shade), var(--topic-deepen) 45%);                    /* hero titles, group icons */
-
-    --topic-tint:  color-mix(in srgb, var(--topic-shade) var(--topic-tint-strength), var(--color-bg));
-    --topic-light: color-mix(in srgb, var(--topic-shade) 60%, var(--color-bg));
-    --topic-dark:  color-mix(in oklab, var(--topic-shade), var(--topic-deepen) 25%);
-    --topic-deep:  color-mix(in oklab, var(--topic-shade), var(--topic-deepen) 45%);
 }
 
 .topic-1 { --topic-base: var(--topic-1); --topic-ink: var(--topic-1-ink); }
@@ -500,7 +477,7 @@
 .topic-7 { --topic-base: var(--topic-7); }
 .topic-8 { --topic-base: var(--topic-8); }
 .topic-9 { --topic-base: var(--topic-9); }
-.topic-neutral { --topic-base: var(--topic-neutral); --topic-ink: var(--color-text); }
+.topic-neutral { --topic-base: var(--topic-neutral); --topic-ink: var(--text); }
 
 /* A sub-topic's shade (.topic-shaded: every sub-topic but the first): --topic-step (0 to 1, set by
    topic.js in menu order) turns the hue up to 24°,

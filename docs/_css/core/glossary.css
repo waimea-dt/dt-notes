@@ -16,12 +16,12 @@
         gap: var(--space-m);
         align-items: top;
         grid-template-columns: 10rem 1fr;
-        /* border-bottom: 1px solid var(--border-color); */
+        /* border-bottom: 1px solid var(--border-line); */
         padding: 0.1em 0.5em;   /* inline term: scales with the text */
         margin: 0;
 
         &::marker {
-            color: var(--theme-color-3);
+            color: var(--border-theme);
         }
 
         > p {
@@ -29,7 +29,7 @@
 
             &:first-of-type {
                 /* Term name (first paragraph in each li) */
-                color: var(--theme-color);
+                color: var(--text-theme);
                 font-size: var(--font-size-l);
                 font-weight: 500;
             }

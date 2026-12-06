@@ -7,9 +7,9 @@
  */
 
 .rail .theme-toggle-button {
-    --theme-toggle-color:           var(--color-mono-5);
-    --theme-toggle-color-bg:        var(--color-mono-2);
-    --theme-toggle-color-bg-hover:  var(--color-mono-5);
+    --theme-toggle-color:           var(--text-muted);
+    --theme-toggle-color-bg:        var(--border-line);
+    --theme-toggle-color-bg-hover:  var(--text-muted);
     --theme-toggle-color-sun:       #ff0;
     --theme-toggle-color-moon:      #eee;
 
@@ -23,7 +23,7 @@
     margin-block: 0;
 
     background: var(--theme-toggle-color-bg);
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--border-line);
     border-radius: 50%;
     color: var(--theme-toggle-color);
     cursor: pointer;
@@ -31,7 +31,7 @@
 
     &:hover {
         background: var(--theme-toggle-color-bg-hover);
-        color: var(--theme-color);
+        color: var(--text-theme);
 
         &:has([data-lucide=moon]) {
             color: var(--theme-toggle-color-moon);

@@ -9,9 +9,9 @@
  */
 
 .dt-tooltip {
-    --tooltip-back-color:   var(--color-mono-0);
-    --tooltip-text-color:   var(--color-mono-9);
-    --tooltip-border-color: var(--secondary-color-5);
+    --tooltip-back-color:   var(--bg-panel);
+    --tooltip-text-color:   var(--text);
+    --tooltip-border-color: var(--border);
 
     position: fixed;
     top: 0;

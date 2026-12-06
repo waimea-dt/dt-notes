@@ -12,14 +12,14 @@
 .markdown-section pagination {
     --pagination-max-width: 25rem;
 
-    --pagination-dot-color: var(--secondary-color-3);
+    --pagination-dot-color: var(--bg-accent-2-soft);
     --pagination-dot-size: 1em;
 
-    --pagination-border-color: var(--secondary-color);
+    --pagination-border-color: var(--border-accent-2);
     --pagination-border-width: 2px;
 
-    --pagination-link-color: var(--secondary-color-5);
-    --pagination-current-color: var(--theme-color);
+    --pagination-link-color: var(--text-accent-2);
+    --pagination-current-color: var(--text-theme);
 
     --pagination-link-angle: -60deg;
     --pagination-link-angle-wide: -45deg;

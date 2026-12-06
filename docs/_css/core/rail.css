@@ -36,7 +36,7 @@
     box-sizing: border-box;
     padding: var(--space-m) 0 var(--space-s);   /* the scroll fades reach into this (sidebar.css): keep them in step */
     border-radius: var(--border-radius-l);
-    background: var(--color-bg);
+    background: var(--bg-page);
     box-shadow: var(--box-shadow-panel);
     overflow-y: auto;
     scrollbar-width: none;
@@ -122,7 +122,7 @@
         left: calc((var(--rail-tile) - var(--rail-width)) / 4 - var(--space-xxs) / 2);   /* centred in the gap: half of (rail - tile) / 2, less half the pip */
         width: var(--space-xxs);
         border-radius: var(--border-radius-xs);
-        background: color-mix(in srgb, var(--color-text) 50%, transparent);
+        background: color-mix(in srgb, var(--text) 50%, transparent);
         transition: inset-block 150ms ease, background-color 150ms;
     }
 
@@ -132,7 +132,7 @@
 
     &.current::before {
         inset-block: 16%;
-        background: var(--color-text);
+        background: var(--text);
     }
 }
 
@@ -146,19 +146,19 @@
     border: 0;
     border-radius: var(--border-radius-s);
     background: none;
-    color: var(--color-mono-5);
+    color: var(--text-muted);
     cursor: pointer;
     transition: background-color 150ms;
 
     &:hover {
         outline: none;   /* not Docsify's hover outline on buttons */
-        background: var(--color-mono-1);
-        color: var(--color-text);
+        background: var(--bg-widget);
+        color: var(--text);
     }
 
     &.current {
-        background: var(--color-mono-2);
-        color: var(--color-text);
+        background: var(--border-line);
+        color: var(--text);
     }
 }
 

@@ -71,8 +71,8 @@
             height: var(--rail-tile);
             margin: 0;
             border-radius: var(--border-radius-s);
-            background: var(--color-bg);
-            color: var(--color-text);
+            background: var(--bg-page);
+            color: var(--text);
             box-shadow: var(--box-shadow-s);   /* it floats over the page */
             /* Back only once the drawer has slid away, then fades in (Docsify's speed) */
             transition: opacity var(--duration-fast) var(--duration-medium), visibility 0s var(--duration-medium);
@@ -109,14 +109,14 @@
 
 
 :is(.sidebar) {
-    --sidebar-bg:                          var(--color-bg);
+    --sidebar-bg:                          var(--bg-page);
     --sidebar-border-color:                transparent;
-    --sidebar-link-color:                  var(--color-text);
+    --sidebar-link-color:                  var(--text);
     --sidebar-link-spacing:                0;
 
     /* The menu's colour (theme.css, from core/topic.js's classes on <body>) for the rule above each
        group. Declared here, under <body>, where --topic-panel-color is set. */
-    --sidebar-group-rule:                  color-mix(in oklch, var(--topic-panel-color) 100%, var(--color-bg));
+    --sidebar-group-rule:                  color-mix(in oklch, var(--topic-panel-color) 100%, var(--bg-page));
     --sidebar-group-border:                1px solid var(--sidebar-group-rule);   /* Docsify's: the rule above each group */
     --sidebar-group-spacing:               var(--space-xs);
 
@@ -125,10 +125,10 @@
     --sidebar-search-icon:                 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");
 
     --plugin-search-margin:                0;
-    --plugin-search-input-bg:              var(--color-mono-1);
+    --plugin-search-input-bg:              var(--bg-widget);
     --plugin-search-input-border-color:    transparent;
     --plugin-search-input-border-radius:   100vh;
-    --plugin-search-kbd-bg:                var(--color-bg);
+    --plugin-search-kbd-bg:                var(--bg-page);
     --plugin-search-kbd-border-radius:     100vh;   /* pills, like the search box */
 
     /* Panel beside the rail, inset from the window edges by the shell gap (base.css) */
@@ -153,7 +153,7 @@
     @media screen and (max-width: 640px) {
         & {
             left: calc(var(--space-m) + var(--rail-width));
-            border-left: 1px solid var(--border-color);
+            border-left: 1px solid var(--border-line);
             border-radius: 0 var(--border-radius-l) var(--border-radius-l) 0;
         }
     }
@@ -196,10 +196,10 @@
         margin-left: calc(0px - var(--space-xxs));   /* the chevron's own whitespace: line its stem up with the title */
         font-size: var(--font-size-s);
         font-weight: 600;
-        color: var(--color-mono-6);
+        color: var(--text-muted);
 
         &:hover {
-            color: var(--color-text);
+            color: var(--text);
         }
 
         &[hidden] {
@@ -220,7 +220,7 @@
         min-width: 0;
         color: inherit;
         text-decoration: none;
-        --link-color-hover: var(--color-text);
+        --link-color-hover: var(--text);
 
         /* A link to the menu's landing page (core/rail.js): no underline, the tile lifts a little */
         &[href]:hover .panel-icon {
@@ -282,7 +282,7 @@
                 width: 1em;   /* the icon scales with the input text */
                 height: 1em;
                 translate: 0 -50%;
-                background: var(--color-mono-5);
+                background: var(--text-muted);
                 mask: var(--sidebar-search-icon) center / contain no-repeat;
                 pointer-events: none;
             }
@@ -298,7 +298,7 @@
             /* Focus: the border, which follows the pill's ends exactly (an outline doesn't) */
             &:focus {
                 outline: none;
-                border-color: var(--theme-color);
+                border-color: var(--border-theme);
             }
         }
 
@@ -326,7 +326,7 @@
 
     .results-panel {
         scrollbar-width: thin;
-        scrollbar-color: var(--color-mono-4) transparent;
+        scrollbar-color: var(--border) transparent;
     }
 
     a[href] {
@@ -366,14 +366,14 @@
         top: 0;
         height: calc(var(--space-xxl) * var(--sidebar-fade-top));
         margin-bottom: calc(0px - var(--space-xxl) * var(--sidebar-fade-top));
-        background: linear-gradient(var(--color-bg), transparent);
+        background: linear-gradient(var(--bg-page), transparent);
     }
 
     &::after {
         bottom: 0;
         height: calc(var(--space-xxl) * var(--sidebar-fade-bottom));
         margin-top: calc(0px - var(--space-xxl) * var(--sidebar-fade-bottom));
-        background: linear-gradient(transparent, var(--color-bg));
+        background: linear-gradient(transparent, var(--bg-page));
     }
 
     /* Sticky overlays stop at the scroller's padding: the rail has some (core/rail.css), so reach
@@ -422,7 +422,7 @@ body.sticky :is(.sidebar) {
        theme's bold colour in a grey or neutral topic (theme.css: slot 1), where the shade is near-black. Italic:
        the text colour, not the page's --em-color. */
     strong {
-        color: var(--topic-dark);
+        color: var(--text-topic);
 
         body:is(.topic-1, .topic-neutral) & {
             color: var(--strong-color);
@@ -456,7 +456,7 @@ body.sticky :is(.sidebar) {
                 gap: var(--space-xs);
                 padding: var(--space-xs);
                 font-weight: 700;
-                color: var(--color-text);
+                color: var(--text);
                 background: none;
                 pointer-events: none;   /* it's this page: a heading, not a link */
 
@@ -470,7 +470,7 @@ body.sticky :is(.sidebar) {
 
     hr {
         margin: var(--space-s) var(--space-xs);
-        border-top: 1px solid var(--color-mono-2);
+        border-top: 1px solid var(--border-line);
     }
 
     /* Links: one row each; a name that wraps keeps its lines close */
@@ -481,18 +481,18 @@ body.sticky :is(.sidebar) {
         padding: var(--space-xs) var(--space-s);
         line-height: 1.25;
         border-radius: var(--border-radius);
-        color: var(--color-text);
+        color: var(--text);
         transition: background-color 150ms;
 
         &:hover {
-            background: var(--color-mono-1);
+            background: var(--bg-widget);
         }
 
         :is(svg, i.ti) {
             flex-shrink: 0;
             box-sizing: content-box;
             padding: var(--space-xxs);   /* the same box as a topic tile, so link text lines up */
-            color: var(--color-mono-5);
+            color: var(--text-muted);
         }
     }
 
@@ -501,7 +501,7 @@ body.sticky :is(.sidebar) {
         padding: 0 var(--space-s) var(--space-xs);
         font-size: var(--font-size-s);
         line-height: 1.2;
-        color: var(--color-mono-6);
+        color: var(--text-muted);
     }
 
     /* Pages (links not to a folder) in a list: no icon - the current one gets a dot instead */
@@ -512,8 +512,8 @@ body.sticky :is(.sidebar) {
     /* Current page: the ink pill (text colour fill, page colour text). a.page-link[href] matches the
        specificity of Docsify's ".active > a.page-link:only-child" rule, which clears backgrounds. */
     li[aria-current] > a.page-link[href] {
-        background: var(--color-text);
-        color: var(--color-bg);
+        background: var(--text);
+        color: var(--bg-page);
         font-weight: 700;
 
         strong {
@@ -540,7 +540,7 @@ body.sticky :is(.sidebar) {
             width: 1em;   /* the chevron scales with the link text */
             height: 1em;
             margin-left: auto;
-            background: var(--color-mono-5);
+            background: var(--text-muted);
             mask: var(--sidebar-chevron) center / contain no-repeat;
         }
     }
@@ -564,7 +564,7 @@ body.sticky :is(.sidebar) {
 
             :is(svg, i.ti) {
                 flex-shrink: 0;
-                color: var(--topic-dark);   /* the page's shade, darker / lighter (theme.css) */
+                color: var(--text-topic);   /* the page's shade, darker / lighter (theme.css) */
             }
         }
     }
@@ -573,18 +573,18 @@ body.sticky :is(.sidebar) {
     .app-sub-sidebar {
         margin: var(--space-xxs) 0 var(--space-xs) var(--space-s);
         padding-left: var(--space-s);
-        border-left: 2px solid var(--color-mono-2);
+        border-left: 2px solid var(--border-line);
         font-size: var(--font-size-s);
         line-height: 1.25;
 
         li > a[href] {
             display: block;
             padding: var(--space-xxs) var(--space-xs);
-            color: var(--color-mono-6);
+            color: var(--text-muted);
         }
 
         li.active > a[href] {
-            color: var(--color-text);
+            color: var(--text);
             font-weight: 600;
         }
 
@@ -622,7 +622,7 @@ body.sticky :is(.sidebar) {
         padding: var(--space-m);
         border: 0;
         border-radius: var(--border-radius-l);
-        background: var(--color-bg);
+        background: var(--bg-page);
         box-shadow: var(--box-shadow-panel);
 
         &::before {
@@ -633,7 +633,7 @@ body.sticky :is(.sidebar) {
             font-weight: 600;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: var(--color-mono-6);
+            color: var(--text-muted);
         }
     }
 }

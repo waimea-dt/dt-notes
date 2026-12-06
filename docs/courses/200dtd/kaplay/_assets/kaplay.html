@@ -2,7 +2,7 @@
 
 <script>
     const parentStyles = getComputedStyle(window.parent.document.documentElement);
-    const parentBg = parentStyles.getPropertyValue('--color-min');
+    const parentBg = parentStyles.getPropertyValue('--bg-page');
     document.documentElement.style.setProperty('--color-bg', parentBg);
 </script>
 

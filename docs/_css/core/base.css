@@ -9,7 +9,7 @@
  */
 /* Shell: the sidebar (sidebar.css) and the page sit as panels on the ground colour */
 html {
-    background: var(--color-ground);
+    background: var(--bg-ground);
 }
 
 .content {
@@ -36,7 +36,7 @@ html {
     margin: var(--space-m) auto;
     padding: var(--space-xl);
     border-radius: var(--border-radius-l);
-    background: var(--color-bg);
+    background: var(--bg-page);
     box-shadow: var(--box-shadow-panel);
     isolation: isolate;   /* plugins layer with negative z-index (logic gate wires): keep them above this panel's background */
     container-type: inline-size;
@@ -148,10 +148,10 @@ html {
 
                 .markdown-section > & {
                     padding-top: var(--space-l);
-                    border-top: 3px solid var(--topic-light);
+                    border-top: 3px solid var(--border-topic);
 
                     body:is(.topic-1, .topic-neutral) & {   /* a grey topic (theme.css) */
-                        border-top-color: var(--theme-color-3);
+                        border-top-color: var(--bg-theme-soft);
                     }
                 }
             }
@@ -161,7 +161,7 @@ html {
             }
 
             /* The page title in the theme blue, every other heading in the text colour */
-            color: var(--color-text);
+            color: var(--text);
 
             &:is(h1) {
                 color: var(--text-title);
@@ -178,8 +178,8 @@ em {
 
 /* Cover page */
 .cover-main a.button.secondary {
-    color: var(--color-text);
-    border-color: color-mix(in srgb, var(--color-text) 50%, transparent);
+    color: var(--text);
+    border-color: var(--border);
 }
 
 /* Force light mode for iframes */

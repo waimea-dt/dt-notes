@@ -32,7 +32,7 @@ abbr.glossary-term {
 
     /* Accessibility - ensure good contrast */
     &:focus {
-        outline: 2px solid var(--theme-color);
+        outline: 2px solid var(--border-theme);
         outline-offset: 2px;
         border-radius: var(--border-radius-xs);
     }
@@ -46,7 +46,7 @@ abbr.glossary-term {
         content: " (" attr(data-tooltip) ")";
         font-size: var(--font-size-s);
         font-style: italic;
-        color: var(--color-mono-5);
+        color: var(--text-muted);
     }
 }
 

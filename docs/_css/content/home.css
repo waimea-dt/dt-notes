@@ -62,11 +62,11 @@
    a topic's home page, the sub-topic's hue on a sub-topic's); the title the same colour, darker in
    the light theme, lighter in the dark (mixed in OKLab towards black / white: the hue stays put) */
 .markdown-section > .topic-hero {
-    color: var(--color-text);
-    background: var(--topic-tint);
+    color: var(--text);
+    background: var(--bg-topic);
 
     h1 {
-        color: var(--topic-deep);
+        color: var(--text-topic);
     }
 }
 
@@ -104,7 +104,7 @@
         gap: var(--space-s) var(--space-m);
         padding: var(--space-m) var(--space-l);
         border-radius: var(--border-radius-l);
-        background: var(--color-bg);
+        background: var(--bg-page);
 
         p {
             margin: 0;
@@ -130,14 +130,14 @@
         a {
             display: inline-block;
             padding: var(--space-xxs) var(--space-m);
-            border: 2px solid var(--color-mono-3);
+            border: 2px solid var(--border);
             border-radius: 100vh;
             font-weight: 600;
-            color: var(--color-text);
+            color: var(--text);
             text-decoration: none;
 
             &:hover {
-                border-color: var(--color-text);
+                border-color: var(--text);
             }
         }
 
@@ -169,7 +169,7 @@
 
         /* Neutral cards sit on the ground here, not on a panel: give them the panel colour */
         .menu-item > a:not(.topic-link) {
-            background-color: var(--color-bg);
+            background-color: var(--bg-page);
         }
     }
 }
@@ -182,7 +182,7 @@
     gap: var(--space-m) var(--space-xl);
     padding: var(--space-xl) var(--space-xs) 0;
     font-size: var(--font-size-s);
-    color: var(--color-mono-6);
+    color: var(--text-muted);
 
     p {
         margin: 0;
@@ -194,13 +194,13 @@
         transition: all 250ms;
 
         &:hover {
-            color: var(--color-text);
+            color: var(--text);
             text-decoration: underline;
         }
     }
 
     strong {
-        color: var(--color-text);
+        color: var(--text);
     }
 
     .lucide {
