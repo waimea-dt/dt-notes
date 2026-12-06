@@ -13,12 +13,12 @@
 
 /* Error icons */
 .error-icon {
-    fill: var(--mermaid-tone-color--light);
+    fill: var(--mermaid-error-icon-color);
 }
 
 .error-text {
-    fill: var(--mermaid-tone-color--dark);
-    stroke: var(--mermaid-tone-color--dark);
+    fill: var(--mermaid-error-text-color);
+    stroke: var(--mermaid-error-text-color);
 }
 
 /* Markers */

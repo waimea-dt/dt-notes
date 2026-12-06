@@ -25,13 +25,14 @@
     --mermaid-in-out-color:             var(--mermaid-purple-color);
     --mermaid-data-color:               var(--mermaid-pink-color);
 
-    --mermaid-terminator-back-color:    color-mix(in srgb, var(--mermaid-terminator-color), var(--color-mono-min) 80%);
-    --mermaid-func-call-back-color:     color-mix(in srgb, var(--mermaid-func-call-color),  var(--color-mono-min) 80%);
-    --mermaid-join-back-color:          color-mix(in srgb, var(--mermaid-join-color),       var(--color-mono-min) 80%);
-    --mermaid-decision-back-color:      color-mix(in srgb, var(--mermaid-decision-color),   var(--color-mono-min) 80%);
-    --mermaid-node-back-color:          color-mix(in srgb, var(--mermaid-node-color),       var(--color-mono-min) 80%);
-    --mermaid-in-out-back-color:        color-mix(in srgb, var(--mermaid-in-out-color),     var(--color-mono-min) 80%);
-    --mermaid-data-back-color:          color-mix(in srgb, var(--mermaid-data-color),       var(--color-mono-min) 80%);
+    /* Backgrounds: the code hue mixed into the page in OKLab, as the palette's tints */
+    --mermaid-terminator-back-color:    color-mix(in oklab, var(--mermaid-terminator-color) 20%, var(--bg-page));
+    --mermaid-func-call-back-color:     color-mix(in oklab, var(--mermaid-func-call-color)  20%, var(--bg-page));
+    --mermaid-join-back-color:          color-mix(in oklab, var(--mermaid-join-color)       20%, var(--bg-page));
+    --mermaid-decision-back-color:      color-mix(in oklab, var(--mermaid-decision-color)   20%, var(--bg-page));
+    --mermaid-node-back-color:          color-mix(in oklab, var(--mermaid-node-color)       20%, var(--bg-page));
+    --mermaid-in-out-back-color:        color-mix(in oklab, var(--mermaid-in-out-color)     20%, var(--bg-page));
+    --mermaid-data-back-color:          color-mix(in oklab, var(--mermaid-data-color)       20%, var(--bg-page));
 
     --mermaid-node-text-color:          var(--text);
 
@@ -47,10 +48,10 @@
     --mermaid-seq-request-color:        var(--mermaid-yellow-color);
     --mermaid-seq-response-color:       var(--mermaid-green-color);
 
-    --mermaid-seq-man-back-color:       color-mix(in srgb, var(--mermaid-seq-man-color),    var(--color-mono-min) 80%);
+    --mermaid-seq-man-back-color:       color-mix(in oklab, var(--mermaid-seq-man-color)    20%, var(--bg-page));
 
-    --mermaid-tone-color--light:        var(--color-attention);
-    --mermaid-tone-color--dark:         #111;
+    --mermaid-error-icon-color:         var(--border-error);
+    --mermaid-error-text-color:         var(--text);
 
     --mermaid-line-width--normal:       2;
     --mermaid-line-width--thick:        3;
@@ -66,9 +67,9 @@
     .mermaid-error {
         margin-block: var(--margin-block);
         padding: var(--space-s) var(--space-m);
-        border-left: 4px solid var(--color-attention);
+        border-left: 4px solid var(--border-error);
         border-radius: var(--border-radius);
-        background: color-mix(in srgb, var(--color-attention), transparent 90%);
+        background: var(--bg-error);
         color: var(--mermaid-node-text-color);
         font-family: var(--font-family-mono);
         font-size: var(--font-size-s);
