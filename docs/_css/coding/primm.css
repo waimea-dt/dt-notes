@@ -19,6 +19,8 @@
     --primm-disabled-bg: var(--bg-panel);
     --primm-status-waiting: var(--text-muted);
     --primm-status-reflect: var(--text-theme);
+    --primm-status-saved: var(--text-good);
+    --primm-status-unavailable: var(--text-danger);
 
 
     display: block;
@@ -229,7 +231,7 @@
         }
 
         &[data-status="saved"] {
-            color: var(--color-good);
+            color: var(--primm-status-saved);
         }
 
         &[data-status="reflect"] {
@@ -237,7 +239,7 @@
         }
 
         &[data-status="unavailable"] {
-            color: var(--color-attention);
+            color: var(--primm-status-unavailable);
         }
 
         @container (min-width: 400px) {

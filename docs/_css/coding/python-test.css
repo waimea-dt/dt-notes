@@ -16,26 +16,27 @@
     /* Wrapper */
     /* Sections */
     /* Coverage color palette */
-    --python-test-coverage-hit-color: var(--color-good);
-    --python-test-coverage-miss-color: var(--color-attention);
+    --python-test-coverage-hit-color: var(--text-good);
+    --python-test-coverage-miss-color: var(--text-danger);
 
-    --python-test-coverage-hit-bg: color-mix(in srgb, var(--python-test-coverage-hit-color) 15%, transparent);
-    --python-test-coverage-miss-bg: color-mix(in srgb, var(--python-test-coverage-miss-color) 15%, transparent);
+    --python-test-coverage-hit-bg: var(--bg-good);
+    --python-test-coverage-miss-bg: var(--bg-danger);
 
     /* Results colors */
     --python-test-results-bg: var(--plugin-panel-bg);
     --python-test-results-border: var(--plugin-panel-border);
 
-    --python-test-results-pass-bg: color-mix(in srgb, var(--color-good) 10%, transparent);
-    --python-test-results-fail-bg: color-mix(in srgb, var(--color-attention) 20%, transparent);
+    --python-test-results-pass-bg: var(--bg-good);
+    --python-test-results-fail-bg: var(--bg-danger);
 
     /* Stats colors */
     --python-test-stats-bg: var(--plugin-panel-bg);
     --python-test-stats-border: var(--plugin-panel-border);
-    --python-test-stats-excellent: var(--color-good);
-    --python-test-stats-good: var(--palette-color-1);
-    --python-test-stats-fair: var(--color-important);
-    --python-test-stats-poor: var(--color-attention);
+    --python-test-stats-excellent: var(--text-good);
+    --python-test-stats-good: var(--text-palette-1);
+    --python-test-stats-fair: var(--text-warning);
+    --python-test-stats-poor: var(--text-danger);
+    --python-test-boundary-color: var(--text-highlight);
 
     /* Gutter marker colors */
     --python-test-gutter-hit-color: var(--python-test-coverage-hit-color);
@@ -202,7 +203,7 @@
                     }
 
                     .python-test-boundary-indicator {
-                        color: var(--color-important);
+                        color: var(--python-test-boundary-color);
                         font-size: var(--font-size-xs);
                         opacity: 0.8;
                     }

@@ -19,11 +19,11 @@
     /* Editor UI */
     --code-active-line-back:     color-mix(in srgb, var(--code-color-normal) 10%, transparent);
     --code-selection-back:       color-mix(in srgb, var(--theme-color) 40%, transparent);
-    --code-matching-color:       var(--color-important);
+    --code-matching-color:       var(--text-highlight);
     --code-matching-back:        color-mix(in srgb, var(--code-matching-color) 10%, transparent);
 
     --code-warning-color:        var(--code-color-yellow);   /* text as well as markers: --color-important fails as text in light */
-    --code-error-color:          var(--color-attention);
+    --code-error-color:          var(--text-error);
 
     --code-high-mark:            var(--border-highlight);
 
@@ -237,14 +237,14 @@
 /* ------------------------------------------------------------- */
 /* Indent visualization */
 .markdown-section pre.show-indent .whitespace {
-    --code-indent1-color:       color-mix(in srgb, var(--palette-color-1) 50%, transparent);
-    --code-indent2-color:       color-mix(in srgb, var(--palette-color-3) 50%, transparent);
-    --code-indent3-color:       color-mix(in srgb, var(--palette-color-5) 50%, transparent);
-    --code-indent4-color:       color-mix(in srgb, var(--palette-color-9) 50%, transparent);
-    --code-indent1-color-light: color-mix(in srgb, var(--palette-color-1) 20%, transparent);
-    --code-indent2-color-light: color-mix(in srgb, var(--palette-color-3) 20%, transparent);
-    --code-indent3-color-light: color-mix(in srgb, var(--palette-color-5) 20%, transparent);
-    --code-indent4-color-light: color-mix(in srgb, var(--palette-color-9) 20%, transparent);
+    --code-indent1-color:       color-mix(in srgb, var(--bg-palette-1-fill) 50%, transparent);
+    --code-indent2-color:       color-mix(in srgb, var(--bg-palette-3-fill) 50%, transparent);
+    --code-indent3-color:       color-mix(in srgb, var(--bg-palette-5-fill) 50%, transparent);
+    --code-indent4-color:       color-mix(in srgb, var(--bg-palette-9-fill) 50%, transparent);
+    --code-indent1-color-light: color-mix(in srgb, var(--bg-palette-1-fill) 20%, transparent);
+    --code-indent2-color-light: color-mix(in srgb, var(--bg-palette-3-fill) 20%, transparent);
+    --code-indent3-color-light: color-mix(in srgb, var(--bg-palette-5-fill) 20%, transparent);
+    --code-indent4-color-light: color-mix(in srgb, var(--bg-palette-9-fill) 20%, transparent);
 
     /* Gradient pattern for indent levels */
     background-image: linear-gradient(
