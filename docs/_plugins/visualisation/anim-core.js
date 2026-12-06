@@ -515,19 +515,19 @@
     return `no highlighting for "${lang}", so it shows as plain code (the site has: ${known.join(', ')})`
   }
 
-  // Named colours map to the site's theme variables, so light and dark themes both work.
+  // Named colours map to the site's line colours by hue (the nearest one), so light and dark themes both work.
   const COLOURS = {
-    red:     'var(--color-attention)',
-    orange:  'var(--palette-color-3)',
-    amber:   'var(--color-warning)',
-    yellow:  'var(--color-important)',
-    green:   'var(--palette-color-4)',
-    teal:    'var(--palette-color-1)',
-    cyan:    'var(--palette-color-8)',
-    blue:    'var(--palette-color-5)',
-    purple:  'var(--palette-color-2)',
-    pink:    'var(--palette-color-6)',
-    magenta: 'var(--palette-color-9)',
+    red:     'var(--border-danger)',
+    orange:  'var(--border-palette-3)',
+    amber:   'var(--border-warning)',
+    yellow:  'var(--border-highlight)',
+    green:   'var(--border-palette-4)',
+    teal:    'var(--border-palette-1)',
+    cyan:    'var(--border-palette-7)',
+    blue:    'var(--border-palette-10)',
+    purple:  'var(--border-palette-2)',
+    pink:    'var(--border-palette-8)',
+    magenta: 'var(--border-palette-5)',
     black:   '#000',
     white:   '#fff',
     none:    'none',
