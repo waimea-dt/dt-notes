@@ -10,7 +10,7 @@
 /* ---- Design tokens ---- */
 .markdown-section sub-cipher {
     --sub-cipher-accent: var(--text-theme);
-    --sub-cipher-secondary: var(--palette-color-1);
+    --sub-cipher-secondary: var(--bg-palette-1-fill);   /* the cipher's frequency bars */
 
     --sub-cipher-bg-textarea: var(--bg-well);
     --sub-cipher-border: var(--border-widget);
@@ -26,9 +26,9 @@
     --sub-cipher-highlight-text: var(--text-highlight);
     --sub-cipher-highlight-bg: var(--bg-highlight);
 
-    --sub-cipher-grid-a-color: var(--color-warning);
+    --sub-cipher-grid-a-color: var(--text-warning);
     --sub-cipher-grid-plain-color: var(--sub-cipher-accent);
-    --sub-cipher-grid-cipher-color: var(--sub-cipher-secondary);
+    --sub-cipher-grid-cipher-color: var(--text-palette-1);
     --sub-cipher-grid-bg: var(--bg-panel);
     --sub-cipher-grid-cell-bg: var(--bg-well);
     --sub-cipher-grid-cell-hover: var(--bg-theme-soft);

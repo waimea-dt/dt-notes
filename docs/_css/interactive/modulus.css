@@ -21,6 +21,9 @@
     /* ---- Design tokens ---- */
     --mod-accent:           var(--text-theme);
     --mod-accent-dark:      var(--text-theme);
+    --mod-error-bg:         var(--bg-error);
+    --mod-error-border:     var(--border-error);
+    --mod-error-text:       var(--text-error);
 
     --mod-bg:               var(--bg-well);
     --mod-card-bg:          var(--bg-panel);
@@ -313,10 +316,10 @@
 
     .mod-error {
         padding: var(--space-m);
-        background: color-mix(in srgb, var(--color-attention), transparent 85%);
-        border: 2px solid var(--color-attention);
+        background: var(--mod-error-bg);
+        border: 2px solid var(--mod-error-border);
         border-radius: var(--border-radius);
-        color: var(--color-attention);
+        color: var(--mod-error-text);
         text-align: center;
         font-weight: 600;
     }

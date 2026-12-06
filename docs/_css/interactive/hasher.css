@@ -10,11 +10,11 @@
 
     /* ---- Design tokens (mapped from theme vars) ---- */
     --hasher-accent:             var(--text-theme);
-    --hasher-output-accent:      var(--palette-color-1);
+    --hasher-output-accent:      var(--border-palette-1);
     --hasher-label-color:        var(--text-theme);
     --hasher-label-note-color:   var(--text-muted);
     --hasher-empty-color:        var(--text-muted);
-    --hasher-arrow-color:        var(--palette-color-1);
+    --hasher-arrow-color:        var(--text-palette-1);
 
     --hasher-input-bg:           var(--bg-well);
     --hasher-input-border:       var(--border);
@@ -22,10 +22,10 @@
     --hasher-text:              var(--text);
     --hasher-input-border-focus: var(--hasher-accent);
 
-    --hasher-hash-color:         var(--hasher-output-accent);
+    --hasher-hash-color:         var(--text-palette-1);
     --hasher-font-mono:          var(--font-family-mono);
 
-    --hasher-salt-color:         var(--palette-color-4);
+    --hasher-salt-color:         var(--text-palette-4);
 
     display: block;
     margin: var(--margin-block) 0;

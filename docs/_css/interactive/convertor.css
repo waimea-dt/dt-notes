@@ -12,9 +12,9 @@
     /* Component-specific colors */
     --convertor-source-color:             var(--text-theme);
     --convertor-source-color-light:       var(--text-theme);
-    --convertor-target-color:             var(--secondary-color);
-    --convertor-target-color-light:       var(--secondary-color-5);
-    --convertor-steps-color:              var(--palette-color-1);
+    --convertor-target-color:             var(--text-accent-2);
+    --convertor-target-color-light:       var(--text-accent-2);
+    --convertor-steps-color:              var(--text-palette-1);
 
     /* Background colors */
     --convertor-input-bg:                 var(--bg-well);
@@ -28,8 +28,10 @@
     /* Place values */
     --convertor-place-value-border:       var(--border-widget);
     --convertor-steps-border:             var(--border-widget);
-    --convertor-place-value-nibble-1:     var(--palette-color-1);
-    --convertor-place-value-nibble-2:     var(--palette-color-2);
+    --convertor-place-value-nibble-1:     var(--border-palette-1);   /* nibbles: a line and a tint each */
+    --convertor-place-value-nibble-1-bg:  var(--bg-palette-1);
+    --convertor-place-value-nibble-2:     var(--border-palette-2);
+    --convertor-place-value-nibble-2-bg:  var(--bg-palette-2);
 
     /* Text colors */
     --convertor-input-color:              var(--text);
@@ -133,13 +135,13 @@
             .convertor-place-value[data-nibble-index="0"],
             .convertor-nibble-value[data-nibble-index="0"] {
                 border-color: color-mix(in srgb, var(--convertor-place-value-nibble-1), var(--convertor-place-value-border) 50%);
-                background: color-mix(in srgb, var(--convertor-place-value-nibble-1), transparent 95%);
+                background: var(--convertor-place-value-nibble-1-bg);
             }
 
             .convertor-place-value[data-nibble-index="1"],
             .convertor-nibble-value[data-nibble-index="1"] {
                 border-color: color-mix(in srgb, var(--convertor-place-value-nibble-2), var(--convertor-place-value-border) 50%);
-                background: color-mix(in srgb, var(--convertor-place-value-nibble-2), transparent 95%);
+                background: var(--convertor-place-value-nibble-2-bg);
             }
         }
     }

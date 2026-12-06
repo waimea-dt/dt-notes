@@ -16,12 +16,16 @@
     --drag-drop-feedback: var(--text-muted);
     --drag-drop-move-bg: var(--bg-panel);
 
-    --drag-drop-feedback-correct: var(--color-good);
-    --drag-drop-feedback-almost: var(--color-warning);
-    --drag-drop-feedback-nope: var(--color-attention);
+    --drag-drop-feedback-correct: var(--text-good);
+    --drag-drop-feedback-almost: var(--text-warning);
+    --drag-drop-feedback-nope: var(--text-danger);
 
-    --drag-drop-item-correct-border: color-mix(in srgb, var(--color-good), transparent 0%);
-    --drag-drop-item-wrong-border: color-mix(in srgb, var(--color-attention), transparent 0%);
+    --drag-drop-item-correct-border: var(--border-good);
+    --drag-drop-item-wrong-border: var(--border-danger);
+
+    --drag-drop-error-border: var(--border-error);
+    --drag-drop-error-bg: var(--bg-error);
+    --drag-drop-error-text: var(--text-error);
 
 
     --drag-drop-list-gap: var(--space-xxs);
@@ -327,10 +331,10 @@
 
         .drag-drop-error {
             padding: var(--space-xs);
-            border: 1px solid color-mix(in srgb, var(--color-attention), transparent 70%);
+            border: 1px solid var(--drag-drop-error-border);
             border-radius: var(--border-radius);
-            background-color: color-mix(in srgb, var(--color-attention), transparent 90%);
-            color: var(--color-attention);
+            background-color: var(--drag-drop-error-bg);
+            color: var(--drag-drop-error-text);
         }
     }
 

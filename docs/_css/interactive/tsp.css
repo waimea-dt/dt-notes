@@ -24,9 +24,9 @@
     --tsp-canvas-route-best: var(--border-theme);
     --tsp-canvas-route-searching: var(--border-highlight);
     --tsp-canvas-route-building: var(--border-highlight);
-    --tsp-canvas-route-comparison-nn: var(--palette-color-4);
+    --tsp-canvas-route-comparison-nn: var(--border-palette-4);
     --tsp-canvas-2opt-testing: var(--border-highlight);
-    --tsp-canvas-2opt-swapping: var(--color-attention);
+    --tsp-canvas-2opt-swapping: var(--border-danger);
     --tsp-canvas-city: var(--text);
     --tsp-canvas-city-label: var(--bg-page);
     --tsp-canvas-city-visited: var(--text);
@@ -35,7 +35,7 @@
     --tsp-canvas-city-current-label: var(--bg-page);
 
 
-    --tsp-status-bg: rgba(0, 0, 0, 0.5);
+    --tsp-status-bg: color-mix(in srgb, var(--bg-widget) 85%, transparent);   /* over the canvas: --text reads on it in both themes */
 
     display: block;
     margin: var(--margin-block) 0;

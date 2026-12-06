@@ -15,15 +15,15 @@
     /* ---- Design tokens ---- */
     --bigo-chart-border:          var(--border-widget);
 
-    /* Big-O line colors */
-    --bigo-chart-line-color-1:    var(--palette-color-2);
-    --bigo-chart-line-color-2:    var(--palette-color-5);
-    --bigo-chart-line-color-3:    var(--palette-color-8);
-    --bigo-chart-line-color-4:    var(--palette-color-1);
-    --bigo-chart-line-color-5:    var(--palette-color-4);
-    --bigo-chart-line-color-6:    var(--palette-color-7);
-    --bigo-chart-line-color-7:    var(--palette-color-3);
-    --bigo-chart-line-color-8:    var(--palette-color-6);
+    /* Big-O line colours: by hue, cool (fast) to warm (slow), the slowest red */
+    --bigo-chart-line-color-1:    var(--border-palette-2);
+    --bigo-chart-line-color-2:    var(--border-palette-10);
+    --bigo-chart-line-color-3:    var(--border-palette-7);
+    --bigo-chart-line-color-4:    var(--border-palette-1);
+    --bigo-chart-line-color-5:    var(--border-palette-4);
+    --bigo-chart-line-color-6:    var(--border-palette-9);
+    --bigo-chart-line-color-7:    var(--border-palette-3);
+    --bigo-chart-line-color-8:    var(--border-danger);
 
     --bigo-chart-title-color:     var(--text-theme);
     --bigo-chart-label-color:     var(--text-theme);

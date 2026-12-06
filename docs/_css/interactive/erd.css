@@ -137,7 +137,7 @@
 
 .erd-diagram {
     --erd-pk-color: var(--text-theme);
-    --erd-fk-color: var(--secondary-color);
+    --erd-fk-color: var(--text-accent-2);
     --erd-field-color: var(--text);
     --erd-type-color: var(--text-muted);
 
@@ -157,16 +157,17 @@
     /* ---- SVG Table Styles ---- */
     .erd-table {
         /* Individual table colors */
-        &[data-color="1"]  { --erd-table-color: var(--palette-color-1); }
-        &[data-color="2"]  { --erd-table-color: var(--palette-color-2); }
-        &[data-color="3"]  { --erd-table-color: var(--palette-color-3); }
-        &[data-color="4"]  { --erd-table-color: var(--palette-color-4); }
-        &[data-color="5"]  { --erd-table-color: var(--palette-color-5); }
-        &[data-color="6"]  { --erd-table-color: var(--palette-color-6); }
-        &[data-color="7"]  { --erd-table-color: var(--palette-color-7); }
-        &[data-color="8"]  { --erd-table-color: var(--palette-color-8); }
-        &[data-color="9"]  { --erd-table-color: var(--palette-color-9); }
-        &[data-color="10"] { --erd-table-color: var(--palette-color-10); }
+        &[data-color="1"]  { --erd-table-color: var(--bg-palette-1-fill); }
+        &[data-color="2"]  { --erd-table-color: var(--bg-palette-2-fill); }
+        &[data-color="3"]  { --erd-table-color: var(--bg-palette-3-fill); }
+        &[data-color="4"]  { --erd-table-color: var(--bg-palette-4-fill); }
+        &[data-color="5"]  { --erd-table-color: var(--bg-palette-5-fill); }
+        &[data-color="6"]  { --erd-table-color: var(--bg-palette-6-fill); }
+        &[data-color="7"]  { --erd-table-color: var(--bg-palette-7-fill); }
+        &[data-color="8"]  { --erd-table-color: var(--bg-palette-8-fill); }
+        &[data-color="9"]  { --erd-table-color: var(--bg-palette-9-fill); }
+        &[data-color="10"] { --erd-table-color: var(--bg-palette-10-fill); }
+        &[data-color] { --erd-table-header-text: var(--text-on-fill); }   /* on a palette fill; the default is on the theme fill */
 
         transition: all 0.2s ease;
     }

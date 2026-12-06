@@ -142,7 +142,7 @@
 .markdown-section .frequency-chart {
     /* Use inherited --frequency-accent, set derived variables */
     --frequency-bar-fill: var(--frequency-accent);
-    --frequency-bar-count-color: var(--frequency-accent);
+    --frequency-bar-count-color: var(--frequency-bar-label-color);   /* counts are text: the accent is a fill */
     --frequency-chart-height: 240px;
 
     display: flex;

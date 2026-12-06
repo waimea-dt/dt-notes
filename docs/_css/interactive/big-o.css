@@ -14,7 +14,7 @@
     --bigo-card-bg:          var(--bg-panel);
     --bigo-card-hover:       var(--bg-theme);
 
-    --bigo-title-color:      var(--secondary-color-6);
+    --bigo-title-color:      var(--text-accent-2);
     --bigo-label-color:      var(--text-theme);
     --bigo-note-color:       var(--text-muted);
     --bigo-complexity-color: var(--text-theme);
@@ -24,9 +24,9 @@
 
     --bigo-font-mono:        var(--font-family-mono);
 
-    --bigo-color-tractable:         color-mix(in srgb, var(--color-good),      transparent 90%);
-    --bigo-color-near-intractable:  color-mix(in srgb, var(--border-highlight), transparent 80%);
-    --bigo-color-intractable:       color-mix(in srgb, var(--color-attention), transparent 70%);
+    --bigo-color-tractable:         var(--bg-good);
+    --bigo-color-near-intractable:  var(--bg-highlight);
+    --bigo-color-intractable:       var(--bg-danger-soft);
 
     /* Component micro-geometry */
 

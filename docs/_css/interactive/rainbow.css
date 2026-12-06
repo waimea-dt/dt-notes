@@ -13,8 +13,8 @@
 
     /* ---- Design tokens (mapped from theme vars) ---- */
     --rt-accent:              var(--border-theme);
-    --rt-crack-accent:        var(--palette-color-4);
-    --rt-found-color:         var(--color-good);
+    --rt-crack-accent:        var(--border-palette-4);
+    --rt-found-color:         var(--text-good);
     --rt-label-color:         var(--text-muted);
     --rt-note-color:          var(--text-muted);
     --rt-hint-color:          var(--text-muted);
@@ -24,10 +24,10 @@
     --rt-table-row-alt-bg:    var(--bg-widget);
     --rt-table-border:        var(--border-line);
 
-    --rt-checking-bg:         color-mix(in srgb, var(--rt-accent),      transparent 82%);
+    --rt-checking-bg:         var(--bg-theme);
     --rt-checking-border:     var(--rt-accent);
-    --rt-found-bg:            color-mix(in srgb, var(--rt-found-color),  transparent 82%);
-    --rt-found-border:        var(--rt-found-color);
+    --rt-found-bg:            var(--bg-good);
+    --rt-found-border:        var(--border-good);
 
     --rt-input-bg:            var(--bg-well);
     --rt-input-border:        var(--border);
@@ -35,12 +35,12 @@
     --rt-text:                var(--text);
     --rt-input-border-focus:  var(--rt-crack-accent);
 
-    --rt-result-found-bg:     color-mix(in srgb, var(--rt-found-color),  transparent 88%);
-    --rt-result-found-border: var(--rt-found-color);
-    --rt-result-fail-bg:      color-mix(in srgb, var(--color-warning),   transparent 88%);
-    --rt-result-fail-border:  var(--color-warning);
-    --rt-result-error-bg:     color-mix(in srgb, var(--color-warning),   transparent 88%);
-    --rt-result-error-border: var(--color-warning);
+    --rt-result-found-bg:     var(--bg-good);
+    --rt-result-found-border: var(--border-good);
+    --rt-result-fail-bg:      var(--bg-warning);
+    --rt-result-fail-border:  var(--border-warning);
+    --rt-result-error-bg:     var(--bg-warning);
+    --rt-result-error-border: var(--border-warning);
 
     --rt-font-mono:           var(--font-family-mono);
 

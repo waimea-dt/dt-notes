@@ -20,6 +20,10 @@
     --trace-line-active-bg: var(--bg-highlight);
     --trace-row-active-bg: var(--bg-highlight);   /* yellow, like the current code line */
     --trace-focus: var(--border-theme);
+    --trace-true: var(--text-good);
+    --trace-false: var(--text-danger);
+    --trace-error-bg: var(--bg-error-fill);
+    --trace-error-text: var(--text-on-fill);
 
 
     display: block;
@@ -108,12 +112,12 @@
 
         &.trace-table-condition-true::after {
             content: '✓';
-            color: var(--color-good);
+            color: var(--trace-true);
         }
 
         &.trace-table-condition-false::after {
             content: '✕';
-            color: var(--color-attention);
+            color: var(--trace-false);
         }
 
         code {
@@ -294,8 +298,8 @@
 
     .trace-table-error {
         padding: var(--space-m);
-        background: var(--color-attention);
-        color: var(--color-on-fill);
+        background: var(--trace-error-bg);
+        color: var(--trace-error-text);
         border-radius: var(--border-radius);
         margin: var(--space-m);
 

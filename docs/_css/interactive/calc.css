@@ -15,19 +15,19 @@
 .markdown-section calculator {
     /* Component-specific colors */
     --calc-operand1-color: var(--text-theme);
-    --calc-operand2-color: var(--palette-color-1);
-    --calc-plus-one-color: var(--palette-color-2);
-    --calc-result-color: var(--secondary-color);
-    --calc-operation-color: var(--secondary-color);
-    --calc-overflow-color: var(--error-color);
+    --calc-operand2-color: var(--text-palette-1);
+    --calc-plus-one-color: var(--text-palette-2);
+    --calc-result-color: var(--text-accent-2);
+    --calc-operation-color: var(--text-accent-2);
+    --calc-overflow-color: var(--text-error);
 
     /* Background colors */
     --calc-wrapper-bg: var(--bg-widget);
     --calc-operand1-bg: color-mix(in srgb, var(--calc-operand1-color), transparent 85%);
-    --calc-operand2-bg: color-mix(in srgb, var(--calc-operand2-color), transparent 85%);
-    --calc-plus-one-bg: color-mix(in srgb, var(--calc-plus-one-color), transparent 85%);
-    --calc-result-bg: color-mix(in srgb, var(--calc-result-color), transparent 85%);
-    --calc-overflow-bg: color-mix(in srgb, var(--calc-overflow-color), transparent 80%);
+    --calc-operand2-bg: var(--bg-palette-1);
+    --calc-plus-one-bg: var(--bg-palette-2);
+    --calc-result-bg: var(--bg-accent-2);
+    --calc-overflow-bg: var(--bg-error);
     --calc-input-bg: var(--bg-well);
 
     /* Border colors */
@@ -307,7 +307,7 @@
 
     /* Error state during animation */
     .calc-stack-error {
-        box-shadow: inset 0 0 1px 2px var(--error-color);
+        box-shadow: inset 0 0 1px 2px var(--calc-overflow-color);
         animation: calcPulseError 0.8s ease-in-out infinite;
         transform: scale(1.1);
         /* background-color: rgba(220, 38, 38, 0.08) !important; */
@@ -401,7 +401,7 @@
         text-align: center;
         font-weight: 500;
         font-size: var(--calc-font-size-carry-bit);
-        color: var(--palette-color-2);
+        color: var(--calc-plus-one-color);
         opacity: 0.8;
         font-style: italic;
         padding: var(--calc-padding-digit);
@@ -575,11 +575,11 @@
 @keyframes calcPulseError {
     0%,
     100% {
-        box-shadow: inset 0 0 1px 2px var(--error-color);
+        box-shadow: inset 0 0 1px 2px var(--calc-overflow-color);
     }
 
     50% {
-        box-shadow: inset 0 0 2px 3px var(--error-color);
+        box-shadow: inset 0 0 2px 3px var(--calc-overflow-color);
     }
 }
 
