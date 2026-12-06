@@ -33,6 +33,8 @@
  *     ```python trace title="My Trace" sub-title="Custom subtitle"
  *     ...
  *     ```
+ * - Hovering a code line lights its rows in the table (once they show), and hovering a row lights
+ *   that row and its code line, in the current step's yellow (hidden meanwhile). Not in blank worksheets.
  * - Simulated input directive on input assignments:
  *     name = input("Name: ")    # INPUT: Bob
  *
@@ -1609,6 +1611,33 @@
         })
     }
 
+    // Hovering a code line lights it and its rows in the table; hovering a row lights that row and its
+    // code line. A row only counts once it shows: revealed, or every row shows (no hiding, not stepping).
+    // While anything is lit, the wrapper's linking class hides the current step's highlight (CSS).
+    function linkLinesAndRows(wrapper, content, codeList, tbody) {
+        const rowShows = tr => tr.classList.contains('trace-table-row-revealed') ||
+            !wrapper.matches('.trace-table--hide-until-run, .trace-table--stepping')
+
+        function light(lineEl, rows) {
+            content.querySelectorAll('.trace-table-linked').forEach(el => el.classList.remove('trace-table-linked'))
+            lineEl?.classList.add('trace-table-linked')
+            rows.forEach(tr => tr.classList.add('trace-table-linked'))
+            wrapper.classList.toggle('trace-table--linking', !!lineEl || rows.length > 0)
+        }
+
+        content.addEventListener('mouseover', event => {
+            const lineEl = event.target.closest('.trace-table-code-line')
+            if (lineEl) {
+                const rows = tbody.querySelectorAll(`tr[data-line-index="${lineEl.dataset.lineIndex}"]`)
+                return light(lineEl, Array.from(rows).filter(rowShows))
+            }
+            const tr = event.target.closest('tbody tr')
+            if (!tr || !rowShows(tr) || !tr.dataset.lineIndex) return light(null, [])
+            light(codeList.querySelector(`[data-line-index="${tr.dataset.lineIndex}"]`), [tr])
+        })
+        content.addEventListener('mouseleave', () => light(null, []))
+    }
+
     function applyConditionClass(lineEl, row) {
         if (row.kind === 'control' && (row.conditionResult === true || row.branchKind === 'else')) {
             lineEl.classList.add('trace-table-condition-true')
@@ -1884,6 +1913,7 @@
             setStep(-1)
         }
 
+        linkLinesAndRows(wrapper, content, codeList, tbody)
         playBtn.addEventListener('click', play)
         nextBtn.addEventListener('click', nextStep)
         resetBtn.addEventListener('click', reset)

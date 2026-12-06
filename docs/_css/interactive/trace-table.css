@@ -2,10 +2,9 @@
  * Python variable trace visualiser for Docsify pages.
  *
  * Scope:    .markdown-section .trace-table-container
- * Features: Progressive row reveal when stepping
- * Vars:     --trace-bg-code, --trace-muted, --trace-bg-table, --trace-bg-table-line,
- *           --trace-value-color, … (9 in all)
- * Gotchas:  4× !important are on interactive states, not yet tested without them
+ * Features: Progressive row reveal when stepping, hover linking code lines and their rows
+ * Vars:     --trace-bg-code, --trace-muted, --trace-value-color, --trace-empty,
+ *           --trace-line-active, … (7 in all)
  */
 
 .markdown-section .trace-table-container {
@@ -14,14 +13,12 @@
     --trace-bg-code: var(--code-bg-color);
     --trace-muted: var(--text-muted);
 
-    --trace-bg-table: var(--plugin-panel-bg);   /* data, not code: follows the page theme */
-    --trace-bg-table-line: var(--bg-well);
     --trace-value-color: var(--text);
     --trace-empty: var(--text-muted);
 
     --trace-line-active: var(--border-highlight);
     --trace-line-active-bg: var(--bg-highlight);
-    --trace-row-active-bg: var(--bg-theme-soft);
+    --trace-row-active-bg: var(--bg-highlight);   /* yellow, like the current code line */
     --trace-focus: var(--border-theme);
 
 
@@ -68,15 +65,15 @@
         overflow: auto;
         font-family: var(--font-family-mono);
         font-size: var(--font-size-s);
-        padding: var(--space-xs) var(--space-m);
+        padding: var(--space-xs) 0;   /* the lines carry the side padding, so their fill reaches the edges */
     }
 
     .trace-table-code-line {
+        padding-inline: var(--space-m);
         display: grid;
         grid-template-columns: 1.2rem 1fr;
         align-items: center;
         column-gap: var(--space-s);
-        cursor: pointer;
         transition: all 0.2s ease;
         position: relative;
 
@@ -87,16 +84,15 @@
             padding-top: var(--space-xxs);
         }
 
-        &:hover {
+        /* Hovering a line or one of its rows links them (trace-table.js) */
+        &.trace-table-linked {
             background-color: var(--trace-line-active-bg);
         }
 
+        /* The current line: yellow, like its row in the table */
         &.active {
             font-weight: 500;
-
-            code {
-                outline: 2px solid var(--trace-line-active);
-            }
+            background-color: var(--trace-line-active-bg);
         }
 
         &.trace-table-condition-true::after,
@@ -143,11 +139,15 @@
         padding: 0;
     }
 
+    /* Yellow hover linking (trace-table.js) replaces the table's blue hover tints; worksheets keep them */
+    .trace-table-wrapper:not(.trace-table--blank) .trace-table {
+        --table-hover-row-color: transparent;
+        --table-hover-cell-color: transparent;
+    }
+
     .trace-table {
-        border-collapse: collapse;
         font-family: var(--font-family-mono);
         font-size: var(--font-size-s);
-        background-color: var(--trace-bg-table);
 
         /* data-input is set by trace-table.js on cells holding a worksheet input */
         :is(td, th)[data-input] {
@@ -179,8 +179,7 @@
             text-align: center;
             &:first-child,
             &:last-child {
-                color: var(--trace-muted);
-                font-weight: 500;
+                font-weight: 500;   /* lighter than the other headings; the header's ink, as muted text fails on its fill */
             }
         }
 
@@ -216,12 +215,11 @@
                     box-shadow: inset 0 0 0 2px var(--trace-line-active);
                 }
 
-                &.trace-table-line-number {
+            }
 
-                    :not(:hover) > & {
-                        background-color: var(--trace-bg-table-line);
-                    }
-                }
+            /* Hovering a row or its code line links them (trace-table.js) */
+            tr.trace-table-linked {
+                background: var(--trace-row-active-bg);
             }
 
             tr.active,
@@ -230,26 +228,26 @@
 
                 td {
                     font-weight: 500;
-
-                    &:not(.trace-table-line-number) {
-                        background-color: color-mix(in srgb, var(--trace-row-active-bg) 65%, var(--trace-bg-table));
-                    }
                 }
             }
         }
     }
 
+    /* While hovering links lines and rows, the current step's highlight steps aside (trace-table.js) */
+    .trace-table--linking {
+        .trace-table-code-line.active:not(.trace-table-linked),
+        .trace-table tbody tr.active:not(.trace-table-linked) {
+            background: none;
+        }
+
+        .trace-table tbody tr:not(.trace-table-linked) :is(.trace-table-cell-changed, .trace-table-output-active) {
+            box-shadow: none;
+        }
+    }
+
     .trace-table--blank {
-        .trace-table-code-line {
-            cursor: default;
-        }
-
-        .trace-table-code-line:hover {
+        .trace-table-code-line.active {
             background-color: transparent;
-        }
-
-        .trace-table-code-line.active code {
-            outline: none !important;   /* state override: not yet tested without it */
         }
     }
 
