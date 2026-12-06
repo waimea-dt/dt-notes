@@ -24,7 +24,7 @@
     --img-notes-hotspot-border:         color-mix(in srgb, var(--img-notes-accent), transparent 25%);
     --img-notes-hotspot-border-active:  color-mix(in srgb, var(--img-notes-accent), transparent 0%);
     --img-notes-hotspot-bg:             color-mix(in srgb, var(--img-notes-accent), transparent 100%);
-    --img-notes-hotspot-bg-active:      var(--bg-palette-4);
+    --img-notes-hotspot-bg-active:      color-mix(in srgb, var(--img-notes-accent), transparent 85%);   /* see-through: the image shows under it */
 
     --img-notes-tooltip-z:              3;
     --img-notes-tooltip-width:          24rem;
