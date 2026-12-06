@@ -234,7 +234,8 @@
 
                 .ar-grid {
                     display: grid;
-                    grid-template-columns: repeat(10, 1fr);
+                    grid-template-columns: repeat(10, minmax(0, 1fr));
+                    align-content: start;   /* stretched rows would make square cells wider than their column */
                     gap: var(--ar-cell-gap);
                     /* padding: var(--space-xs); */
                     background: var(--plugin-panel-bg);
@@ -242,11 +243,11 @@
                     min-height: 4rem;
 
                     @container (min-width: 500px) {
-                        grid-template-columns: repeat(20, 1fr);
+                        grid-template-columns: repeat(20, minmax(0, 1fr));
                     }
 
                     @container (min-width: 650px) {
-                        grid-template-columns: repeat(10, 1fr);
+                        grid-template-columns: repeat(10, minmax(0, 1fr));
                     }
 
                     .ar-cell {
