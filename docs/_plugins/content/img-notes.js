@@ -170,7 +170,7 @@
 
             const colour = parseColourIndex(el.getAttribute('colour'))
             if (colour !== null) {
-                el.style.setProperty('--img-notes-accent', `var(--palette-color-${colour})`)
+                el.style.setProperty('--img-notes-accent', `var(--border-palette-${colour})`)
             }
 
             this.notes = parseNotesFromDom(el)

@@ -15,15 +15,15 @@
     const REPLACEMENTS = [
         {
             symbol: '✅',
-            html: '<i class="unicode-lucide unicode-lucide-check" data-lucide="check" style="color: var(--color-good); stroke-width: 3;"></i>',
+            html: '<i class="unicode-lucide unicode-lucide-check" data-lucide="check" style="color: var(--text-good); stroke-width: 3;"></i>',
         },
         {
             symbol: '⚠️',
-            html: '<i class="unicode-lucide unicode-lucide-warning" data-lucide="triangle-alert" style="color: var(--color-warning); stroke-width: 3;"></i>',
+            html: '<i class="unicode-lucide unicode-lucide-warning" data-lucide="triangle-alert" style="color: var(--text-warning); stroke-width: 3;"></i>',
         },
         {
             symbol: '❌',
-            html: '<i class="unicode-lucide unicode-lucide-error" data-lucide="x" style="color: var(--color-attention); stroke-width: 3;"></i>',
+            html: '<i class="unicode-lucide unicode-lucide-error" data-lucide="x" style="color: var(--text-error); stroke-width: 3;"></i>',
         },
     ]
 

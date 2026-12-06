@@ -62,16 +62,16 @@ ABRACADABRA
 The frequency chart supports custom accent colors via the `--frequency-accent` CSS variable. Below are examples showing different palette colors applied:
 
 <style>
-.color-palette-1 { --frequency-accent: var(--palette-color-1); }
-.color-palette-2 { --frequency-accent: var(--palette-color-2); }
-.color-palette-3 { --frequency-accent: var(--palette-color-3); }
-.color-palette-4 { --frequency-accent: var(--palette-color-4); }
-.color-attention { --frequency-accent: var(--color-attention); }
+.color-palette-1 { --frequency-accent: var(--bg-palette-1-fill); }
+.color-palette-2 { --frequency-accent: var(--bg-palette-2-fill); }
+.color-palette-3 { --frequency-accent: var(--bg-palette-3-fill); }
+.color-palette-4 { --frequency-accent: var(--bg-palette-4-fill); }
+.color-error { --frequency-accent: var(--bg-error-fill); }
 </style>
 
 <div class="color-palette-1">
 
-### Palette Color 1 (Green)
+### Palette Color 1 (Aqua)
 
 <frequency>The quick brown fox jumps over the lazy dog</frequency>
 
@@ -79,7 +79,7 @@ The frequency chart supports custom accent colors via the `--frequency-accent` C
 
 <div class="color-palette-2">
 
-### Palette Color 2 (Purple)
+### Palette Color 2 (Violet)
 
 <frequency>Hello World! This is a test of the frequency analyzer.</frequency>
 
@@ -87,7 +87,7 @@ The frequency chart supports custom accent colors via the `--frequency-accent` C
 
 <div class="color-palette-3">
 
-### Palette Color 3 (Blue)
+### Palette Color 3 (Orange)
 
 <frequency>Programming in Python is fun and powerful!</frequency>
 
@@ -95,15 +95,15 @@ The frequency chart supports custom accent colors via the `--frequency-accent` C
 
 <div class="color-palette-4">
 
-### Palette Color 4 (Pink)
+### Palette Color 4 (Green)
 
 <frequency>JavaScript, TypeScript, CoffeeScript - so many scripts!</frequency>
 
 </div>
 
-<div class="color-attention">
+<div class="color-error">
 
-### Attention Color (Red)
+### Error Color (Red)
 
 <frequency>Error! Warning! Alert! Critical failure detected!</frequency>
 
@@ -185,31 +185,25 @@ The chart color can be customized using the `--frequency-accent` CSS variable:
 ```css
 /* Override the accent color for a specific chart */
 .my-custom-plugin .frequency-chart {
-    --frequency-accent: var(--palette-color-2);
+    --frequency-accent: var(--bg-palette-2-fill);
 }
 ```
 
 Or inline with HTML:
 
 ```html
-<div style="--frequency-accent: var(--palette-color-3)">
+<div style="--frequency-accent: var(--bg-palette-3-fill)">
     <div class="frequency-chart">
         <div class="frequency-bars"><!-- chart HTML here --></div>
     </div>
 </div>
 ```
 
-**Available palette colors:**
-- `--palette-color-1` - Orange/Amber
-- `--palette-color-2` - Green
-- `--palette-color-3` - Blue
-- `--palette-color-4` - Purple
-- `--color-attention` - Red/Pink (for warnings/errors)
-- `--highlight-color` - Yellow/Gold (for highlighting)
+**Colours to use** (the bars are fills, so take the `-fill` tokens):
+- `--bg-palette-1-fill` ... `--bg-palette-10-fill` - the palette slots, in order
+- `--bg-error-fill` - red, for warnings / errors
 
-By default:
-- Charts within `<frequency>` elements use `--theme-color`
-- Standalone charts also use `--theme-color` unless overridden by a parent element
+By default, charts use `--bg-theme-fill` unless a parent element overrides it.
 
 This allows other plugins to embed frequency charts or use the analysis logic without duplicating code.
 

@@ -672,8 +672,8 @@
       const filters = []
       const bright = Math.max(v.glow || 0, v.hlGlow || 0)
       if (bright) filters.push(`brightness(${1 + GLOW.bright * bright})`)
-      if (v.glow) filters.push(halo(v.glow, glowColour === 'none' ? 'var(--color-important)' : glowColour))
-      if (v.hlGlow) filters.push(halo(v.hlGlow, 'var(--color-important)'))
+      if (v.glow) filters.push(halo(v.glow, glowColour === 'none' ? 'var(--anim-mark)' : glowColour))
+      if (v.hlGlow) filters.push(halo(v.hlGlow, 'var(--anim-mark)'))
       paint(g, 'filter', filters.join(' '))
       paint(node.label, 'fontSize', `${FONT * s.font}px`)
       paint(node.label, 'fontWeight', lookOf(s, 'bold', v.label) ? '700' : '')
