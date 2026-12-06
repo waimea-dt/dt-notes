@@ -47,6 +47,18 @@
     --slides-code-color:            var(--text-theme);
 }
 
+/* reveal.js's overlays (help, previews) are dark in both themes: tables in them drop the theme's
+   table colours for lines and hover in the overlay's own text colour */
+.reveal .r-overlay table {
+    --table-back-color:        transparent;
+    --table-head-back-color:   transparent;
+    --table-head-color:        inherit;
+    --table-border-color:      color-mix(in srgb, currentColor 25%, transparent);
+    --table-vert-border-color: color-mix(in srgb, currentColor 25%, transparent);
+    --table-hover-row-color:   color-mix(in srgb, currentColor 8%, transparent);
+    --table-hover-cell-color:  color-mix(in srgb, currentColor 16%, transparent);
+}
+
 /* Speaker-view preview frames: show only the one initialised deck, full-window */
 html.slides-receiver {
     overflow: hidden;
