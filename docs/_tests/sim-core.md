@@ -321,11 +321,11 @@ val p = Person("Alice", 25)
 }
 
 .test-all-pass {
-    color: var(--color-success, #4caf50);
+    color: var(--text-good);
 }
 
 .test-has-fail {
-    color: var(--color-attention, #f44336);
+    color: var(--text-danger);
 }
 
 .test-results-table {
@@ -353,12 +353,12 @@ val p = Person("Alice", 25)
 }
 
 .test-pass {
-    color: var(--color-success, #4caf50);
+    color: var(--text-good);
     font-weight: bold;
 }
 
 .test-fail {
-    color: var(--color-attention, #f44336);
+    color: var(--text-danger);
     font-weight: bold;
 }
 </style>
