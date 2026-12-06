@@ -17,7 +17,8 @@
  *                highlight topic accent-2), --bg-ground / -page / -widget / -panel / -well / -sunken (a widget
  *                steps towards the text, a panel in it a step further; a well - input, output -
  *                steps away), --border-line, --border,
- *                --text, --text-muted, --text-on-fill / -on-theme / -on-topic, --text-title, --text-accent
+ *                --text, --text-muted, --text-on-fill / -on-theme / -on-topic / -on-accent, --text-title,
+ *                --text-accent, --bg-accent(-soft / -fill), --border-accent
  *           Topic    --topic-1…9 (palette slots, taken in root sidebar menu order), --topic-neutral,
  *                    --topic-tint / --topic-deep (the page's: its shade as a background tint, and
  *                    darker / lighter for text and icons; from --topic-tint-strength / --topic-deepen),
@@ -205,6 +206,7 @@
     --border:        var(--grey-5);
     --text-on-fill: var(--grey-0);
     --text-highlight: var(--amber-ink);   /* the yellow edge is too light for text on white */
+    --border-accent: var(--lime-edge);   /* the frame lime is far under 3:1 on white */
     --border-accent-2: oklch(from var(--orange) 0.54 c h);  --text-accent-2: oklch(from var(--orange) 0.54 c h);   /* the frame orange is 3:1 on white: darkened to pass as text on tints too */
 }
 
@@ -384,7 +386,9 @@
     --text-title:    var(--blue);          /* h1 */
     --text-on-theme: var(--white);         /* on --bg-theme-fill */
     --text-accent:   oklch(from var(--lime) 0.893 c h);   /* the hero's accent: the topic lime, lighter to stand out on the blue */
-    --bg-accent-2: var(--orange-tint);  --bg-accent-2-soft: var(--orange-soft);  --border-accent-2: var(--orange);  --text-accent-2: oklch(from var(--orange) 0.74 c h);   /* the second accent: the frame orange, bright; text a touch lighter to pass on its tint (no -fill: text on it fails) */
+    --bg-accent: var(--lime-tint);  --bg-accent-soft: var(--lime-soft);  --bg-accent-fill: var(--lime);  --border-accent: var(--lime);   /* no ink: --text-accent is for the blue */
+    --bg-accent-2: var(--orange-tint);  --bg-accent-2-soft: var(--orange-soft);  --bg-accent-2-fill: var(--orange);  --border-accent-2: var(--orange);  --text-accent-2: oklch(from var(--orange) 0.74 c h);   /* the second accent: the frame orange, bright; text a touch lighter to pass on its tint */
+    --text-on-accent: var(--black);   /* on the accent fills: frame colours, so dark text as on the topics (--text-on-fill would be white in light) */
 
     /* Highlight, and text on the topic colours */
     --bg-highlight:  var(--yellow-fill);  --border-highlight: var(--yellow-edge);  --text-highlight: var(--yellow-edge);

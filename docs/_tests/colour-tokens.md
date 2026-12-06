@@ -121,7 +121,7 @@ The surfaces are the one place the mapping differs per theme: in dark, the groun
 
 <div id="ct-meanings"></div>
 
-Frame uses that don't follow the five roles: `--text-title` (h1, the theme blue), `--text-on-theme` (white, on `--bg-theme-fill`), `--text-accent` (the hero's lime), accent-2 (the frame orange, a second accent; no -fill), `--text-on-topic` (black, on the topic colours). The **topic** row follows the page's topic (orange here) with today's formulas, renamed; topic.js / rail.js mark elements `.topic .topic-<slot>`, and theme.css turns those into the topic colours (`--topic-2: var(--orange)`) and these uses - as on this page's demos.
+Frame uses that don't follow the five roles: `--text-title` (h1, the theme blue), `--text-on-theme` (white, on `--bg-theme-fill`), accent (the hero's lime: tint, soft, fill and edge as the others, its text `--text-accent` only on the blue), accent-2 (the frame orange, a second accent), `--text-on-accent` (black, on both accent fills), `--text-on-topic` (black, on the topic colours). The **topic** row follows the page's topic (orange here) with today's formulas, renamed; topic.js / rail.js mark elements `.topic .topic-<slot>`, and theme.css turns those into the topic colours (`--topic-2: var(--orange)`) and these uses - as on this page's demos.
 
 ## Tier 3: Components
 
@@ -377,9 +377,11 @@ Inline: <span class="ct-mark">a highlighted phrase</span> in a sentence. The <sp
             cell(bg, 'bg') + cell(soft, 'bg') + cell(fill, 'fill', fill === '--bg-theme-fill' ? 'var(--text-on-theme)' : undefined) + cell(border, 'border') + cell(text, 'text')
         }</tr>`).join('')
         const topic = `<tr class="topic topic-2"><td><b>topic</b></td>${cell('--bg-topic', 'bg')}<td></td>${cell('--bg-topic-fill', 'fill', 'var(--text-on-topic)')}${cell('--border-topic', 'border')}${cell('--text-topic', 'text')}</tr>`
-        const accent2 = `<tr><td><b>accent-2</b></td>${cell('--bg-accent-2', 'bg')}${cell('--bg-accent-2-soft', 'bg')}<td></td>${cell('--border-accent-2', 'border')}${cell('--text-accent-2', 'text')}</tr>`
+        // The accent's text is for the theme blue (the hero), so its swatch sits on it
+        const accent = `<tr><td><b>accent</b></td>${cell('--bg-accent', 'bg')}${cell('--bg-accent-soft', 'bg')}${cell('--bg-accent-fill', 'fill', 'var(--text-on-accent)')}${cell('--border-accent', 'border')}<td title="--text-accent"><div class="ct-swatch" style="background: var(--bg-theme-fill); color: var(--text-accent)" data-cr="text">Aa</div><span class="ct-name">--text-accent (on the blue)</span></td></tr>`
+        const accent2 = `<tr><td><b>accent-2</b></td>${cell('--bg-accent-2', 'bg')}${cell('--bg-accent-2-soft', 'bg')}${cell('--bg-accent-2-fill', 'fill', 'var(--text-on-accent)')}${cell('--border-accent-2', 'border')}${cell('--text-accent-2', 'text')}</tr>`
         const highlight = `<tr><td><b>highlight</b></td>${cell('--bg-highlight', 'bg')}<td></td><td></td>${cell('--border-highlight', 'border')}${cell('--text-highlight', 'text')}</tr>`
-        document.getElementById('ct-meanings').innerHTML = `<table><thead><tr><th>Meaning</th><th>bg (tint)</th><th>bg …-soft</th><th>bg …-fill</th><th>border (edge)</th><th>text (ink)</th></tr></thead><tbody>${rows}${accent2}${topic}${highlight}</tbody></table>`
+        document.getElementById('ct-meanings').innerHTML = `<table><thead><tr><th>Meaning</th><th>bg (tint)</th><th>bg …-soft</th><th>bg …-fill</th><th>border (edge)</th><th>text (ink)</th></tr></thead><tbody>${rows}${accent}${accent2}${topic}${highlight}</tbody></table>`
     }
 
     document.querySelector('.ct-hl-target')?.closest('td').classList.add('ct-hl')
