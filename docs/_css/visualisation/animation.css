@@ -374,7 +374,7 @@
         z-index: 4; /* over the controls */
         overflow: auto;
         padding: var(--space-l) var(--space-m);
-        background: color-mix(in srgb, var(--color-min, #000) 92%, transparent);
+        background: color-mix(in srgb, var(--bg-page) 92%, transparent);
         color: var(--anim-fg);
 
         .anim-help-close {

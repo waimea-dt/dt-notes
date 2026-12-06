@@ -157,7 +157,7 @@ Docsify's own features wherever they fit; new code only for the rail.
         - `--color-important`, `--highlight-color` (the old yellow) → highlight, not the new important (violet).
         - `--secondary-color*` (the old tan / orange accent) → **accent-2**: `--bg-accent-2(-soft)`, `--border-accent-2`, `--text-accent-2` - the frame orange (bright) in dark, `oklch(from var(--orange) 0.54 c h)` in light (passes as text); no -fill. Site chrome uses (pagination, search, tooltips, file trees) may move to theme / neutral in step 4 instead.
         - Each use takes its role: text → ink (`--text-x`), solid background → `--bg-x-fill`, line → `--border-x`, a light mix → tint / soft.
-    2. ~~Step 4~~ (done, above). Still to check: github-repo's title and a flash card heading in dark (contrast), Mermaid notes (no test example).
+    2. ~~Step 4~~ (done, above). github-repo, flash cards and Mermaid notes checked. Accepted contrast failures: the lime `--text-accent` on the blue (4.24; only used for the home hero's large h1 line) and a glossary term on a palette tint in light (4.33).
     3. **Per-plugin adjustments** - every plugin got the same surfaces for now (step 3); tune each one after.
     4. **Phase 9 clean-up** (below).
 - Selects: the open option list is drawn by the browser (its highlight colour can't be styled); Chrome's customisable select (`appearance: base-select`) could, later.
@@ -165,7 +165,7 @@ Docsify's own features wherever they fit; new code only for the rail.
 - Touch: a tap fires the mouse events hover uses, so the trace table's linking works by tap (checked with touch emulation); plain table row hover relies on the browser keeping `:hover` after a tap - check on a real phone.
 - Tables in callouts get the well colour, untested (no example yet).
 - The rail needs a window 914px tall to fit without scrolling; shorter, it scrolls with fades - accepted.
-- **Phase 9, clean-up** (confirm each removal): the old `--palette-color-*`, `--secondary-color*`, `--color-good / warning / attention / important`, `--highlight-color` (`--error-color` already gone) once forms, mermaid and the chrome are off them; anything else the new layout replaced.
+- ~~Phase 9, clean-up~~ (done, Dec 2026): no old colour names left in docs, tools or CLAUDE.md.
 
 ## Checks
 
