@@ -4,7 +4,7 @@
  * Scope:    .markdown-section knapsack
  * Vars:     --knapsack-track-bg, --knapsack-track-border, --knapsack-slice-bg,
  *           --knapsack-label-color, --knapsack-value-color, --knapsack-muted,
- *           --knapsack-tile-text, --knapsack-ring
+ *           --knapsack-tile-text, --knapsack-ring, --knapsack-over-*, --knapsack-best / take / skip-border
  * Notes:    Layout and controls shared with bin-packing live in packing-core.css; the wrapper,
  *           header, panel titles and stats in core/plugin-parts.css. This file keeps the sacks,
  *           slices, item tiles and comparison.
@@ -15,12 +15,19 @@
     /* ---- Design tokens ---- */
     --knapsack-track-bg: var(--bg-well);
     --knapsack-track-border: var(--border);
-    --knapsack-slice-bg: var(--palette-color-2);
+    --knapsack-slice-bg: var(--bg-palette-2-fill);   /* mixed into the widget by value: 15-55%, so --text passes on it */
+    --knapsack-slice-base: var(--bg-widget);
     --knapsack-label-color: var(--text);
     --knapsack-value-color: var(--text-theme);
     --knapsack-muted: var(--text-muted);
     --knapsack-tile-text: var(--text);
     --knapsack-ring: var(--text);   /* the current / candidate tile's outline */
+    --knapsack-over-border: var(--border-error);   /* overweight sack */
+    --knapsack-over-bg: var(--bg-error-fill);      /* the overflow */
+    --knapsack-over-text: var(--text-on-fill);
+    --knapsack-best-border: var(--border-warning);
+    --knapsack-take-border: var(--border-good);
+    --knapsack-skip-border: var(--border-danger);
 
 
 
@@ -125,8 +132,8 @@
             position: relative;
 
             &.is-overweight {
-                border-color: var(--color-attention);
-                box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-attention), transparent 85%);
+                border-color: var(--knapsack-over-border);
+                box-shadow: 0 0 0 2px color-mix(in srgb, var(--knapsack-over-border), transparent 85%);
             }
         }
     }
@@ -162,8 +169,7 @@
             gap: var(--space-xxxs);
             font-size: var(--font-size-l);
             font-weight: 700;
-            color: var(--color-on-fill);
-            text-shadow: var(--text-shadow);
+            color: var(--knapsack-tile-text);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -174,7 +180,7 @@
     /* Shared color gradient for slices and tiles */
     .knapsack-slice,
     .knapsack-item-tile {
-        background-color: color-mix(in srgb, var(--color-min), var(--knapsack-slice-bg) calc(((var(--slice-value) / var(--slice-max-value)) * 60%) + 20%));
+        background-color: color-mix(in oklab, var(--knapsack-slice-base), var(--knapsack-slice-bg) calc(((var(--slice-value) / var(--slice-max-value)) * 40%) + 15%));
     }
 
     .knapsack-empty-space {
@@ -208,8 +214,8 @@
         justify-content: center;
         font-size: var(--font-size-s);
         font-weight: 600;
-        color: var(--color-on-fill);
-        background: var(--color-attention);
+        color: var(--knapsack-over-text);
+        background: var(--knapsack-over-bg);
         animation: pulse-overflow 1.5s ease-in-out infinite;
     }
 
@@ -239,8 +245,8 @@
         border: 2px solid var(--plugin-wrapper-border);
 
         &.is-best {
-            border-color: color-mix(in srgb, var(--color-warning), transparent 20%);
-            box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-warning), transparent 60%);
+            border-color: color-mix(in srgb, var(--knapsack-best-border), transparent 20%);
+            box-shadow: 0 0 0 1px color-mix(in srgb, var(--knapsack-best-border), transparent 60%);
         }
 
         &.is-candidate {
@@ -258,11 +264,11 @@
         }
 
         &.is-take {
-            border-color: color-mix(in srgb, var(--color-good), transparent 30%);
+            border-color: color-mix(in srgb, var(--knapsack-take-border), transparent 30%);
         }
 
         &.is-skip {
-            border-color: color-mix(in srgb, var(--color-attention), transparent 40%);
+            border-color: color-mix(in srgb, var(--knapsack-skip-border), transparent 40%);
         }
 
         .knapsack-item-tile-label {

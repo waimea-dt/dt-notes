@@ -14,8 +14,9 @@
     /* ---- Design tokens ---- */
     --bin-packing-bin-bg: var(--bg-well);
     --bin-packing-bin-border: var(--border);
-    --bin-packing-slice-bg: var(--palette-color-5);
-    --bin-packing-slice-bg2: var(--palette-color-8);
+    --bin-packing-slice-bg: var(--bg-palette-5-fill);    /* slices mix the two fills by size: same lightness, so --text-on-fill passes throughout */
+    --bin-packing-slice-bg2: var(--bg-palette-8-fill);
+    --bin-packing-slice-text: var(--text-on-fill);
     --bin-packing-label-color: var(--text);
     --bin-packing-value-color: var(--text-theme);
     --bin-packing-muted: var(--text-muted);
@@ -23,7 +24,9 @@
     --bin-packing-summary-bg: var(--bg-theme);
 
     --bin-packing-comparison-equal: var(--text-theme);
-    --bin-packing-comparison-different: var(--color-attention);
+    --bin-packing-comparison-different: var(--text-danger);
+    --bin-packing-error-text: var(--text-error);
+    --bin-packing-error-border: var(--border-error);
 
 
 
@@ -142,13 +145,13 @@
 
         &.is-overflow {
             .bin-packing-bin-summary {
-                color: var(--color-attention);
+                color: var(--bin-packing-error-text);
                 font-weight: 650;
             }
 
             .bin-packing-bin-track {
-                border-color: var(--color-attention);
-                box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-attention), transparent 75%);
+                border-color: var(--bin-packing-error-border);
+                box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bin-packing-error-border), transparent 75%);
             }
         }
     }
@@ -176,7 +179,7 @@
         .bin-packing-slice-text {
             font-size: var(--font-size-m);
             font-weight: 700;
-            color: var(--color-on-fill);
+            color: var(--bin-packing-slice-text);
             text-shadow: var(--text-shadow);
             user-select: none;
         }
@@ -184,7 +187,7 @@
         .bin-packing-slice-size {
             font-size: var(--font-size-xs);
             font-weight: 600;
-            color: color-mix(in srgb, var(--color-on-fill) 80%, transparent);
+            color: var(--bin-packing-slice-text);
             text-shadow: var(--text-shadow);
             user-select: none;
         }
@@ -193,7 +196,7 @@
     /* Shared color gradient for slices and tiles */
     .bin-packing-slice,
     .bin-packing-item-tile {
-        background-color: color-mix(in srgb, var(--bin-packing-slice-bg2), var(--bin-packing-slice-bg) calc(((var(--slice-size) / var(--slice-max-size)) * 100%) + 0%));
+        background-color: color-mix(in oklab, var(--bin-packing-slice-bg2), var(--bin-packing-slice-bg) calc(((var(--slice-size) / var(--slice-max-size)) * 100%) + 0%));
     }
 
     .bin-packing-remaining {
@@ -215,7 +218,7 @@
     /* ---- Stats ---- */
 
     .bin-packing-stat-status.is-error {
-        color: var(--color-attention);
+        color: var(--bin-packing-error-text);
         font-style: normal;
         font-weight: 600;
     }
@@ -239,7 +242,7 @@
         .bin-packing-item-tile-label {
             font-size: var(--font-size-m);
             font-weight: 700;
-            color: var(--color-on-fill);
+            color: var(--bin-packing-slice-text);
             text-shadow: var(--text-shadow);
             user-select: none;
             line-height: 1;
@@ -248,7 +251,7 @@
         .bin-packing-item-tile-size {
             font-size: var(--font-size-xs);
             font-weight: 600;
-            color: color-mix(in srgb, var(--color-on-fill) 85%, transparent);
+            color: var(--bin-packing-slice-text);
             text-shadow: var(--text-shadow);
             user-select: none;
             line-height: 1;
