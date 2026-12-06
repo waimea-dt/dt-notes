@@ -1,73 +1,90 @@
 /** Global Theme
  * Design tokens for the whole site: the one file a new theme edits (element defaults are in base.css)
  *
- * Scope:    :root (tokens, dark values), :root[data-theme="light"] (the default theme: index.html
- *           sets data-theme before first paint; the light novelty themes candy and 90s share it), body (the page's topic tint and deep shade)
- * Features: Colours and their shades, typography, spacing, radii and shadows, plugin
- *           building blocks (wrapper, panel, header, buttons), element settings (kbd, blockquote…)
- * Vars:     Colour   --shadow-color (shadows / overlays), --code-color-* (syntax highlighting palette);
- *                    Docsify's --color-bg / --color-text / --theme-color / --border-color / --mark-* are
- *                    outputs, set from tier 2 - our CSS reads tier 2, never them
- *           Colour system (dev/fresh-theme.md, demo: _tests/colour-tokens.md), in tiers:
- *             1. Colours - only this file reads them: frame colours --orange --amber --lime --green
- *                --aqua --sky --violet --pink --blue --black --white (both themes);
- *                palette roles --<hue>-fill / -tint / -soft / -edge / -ink (red too: errors and danger, its own values); --grey-0…7; --yellow-fill / -edge
- *             2. Uses - what plugins read: --<bg|text|border>-<meaning>[-soft|-fill] (meanings: note tip
- *                important warning attention danger question example good error palette-1…10 theme
- *                highlight topic accent-2), --bg-ground / -page / -widget / -panel / -well / -sunken (a widget
- *                steps towards the text, a panel in it a step further; a well - input, output -
- *                steps away), --border-line, --border,
- *                --text, --text-muted, --text-on-fill / -on-theme / -on-topic / -on-accent, --text-title,
- *                --text-accent, --bg-accent(-soft / -fill), --border-accent
- *           Topic    --topic-1…9 (palette slots, taken in root sidebar menu order), --topic-neutral,
- *                    --topic-tint-strength / --topic-deepen (how the topic uses --bg-topic / --text-topic
- *                    are mixed),
- *                    --topic-fill-ink / --topic-1-ink (text on the fills),
- *                    --topic-color / --topic-shade / --topic-ink / --topic-panel-color (an element's,
- *                    from its classes: core/topic.js and core/rail.js mark the page and topic links /
- *                    tiles .topic .topic-<slot> or .topic-neutral, a sub-topic past the first .topic-shaded
- *                    with its --topic-step, a page whose panel shows the sub-topic's own menu .own-menu),
- *                    --topic-name (the panel's menu name, a string set by core/topic.js)
- *           Size     --font-size-xxs/xs/s/m/l/xl/xxl (Docsify names + xxs),
- *                    --space-xxxs/xxs/xs/s/m/l/xl/xxl/xxxl
- *           Shape    --border-radius-xs/s, --border-radius (smaller inside a rounded box:
- *                    --border-radius-nested, plugin-parts.css), --border-radius-l, --box-shadow-s/m/l,
- *                    --text-shadow (all from --shadow: --shadow-color at 12%), --box-shadow-panel
- *                    (the shell panels' hairline, at 10%)
- *           Plugins  --plugin-wrapper-*, --plugin-panel-*, --plugin-header-*, --button-*
- * Gotchas:  Single source of truth: plugins use these tokens directly - no plugin-prefixed
- *           copies (e.g. --x-gap-small) and no local redefinitions.
- *           Docsify's own variables (--color-bg, --font-size-*, --sidebar-*...) are set here
- *           on :root; Docsify derives its --color-mono-N and --theme-color-N shades from them.
+ * Scope:    :root (dark is the default), :root[data-theme="light"] (index.html sets data-theme before
+ *           first paint; the light novelty themes candy and 90s share it), .topic and its slot classes
+ * Features: Type, space, shape and shadows; per-theme settings; the colour system (tier 1 colours,
+ *           tier 2 uses); Docsify's element settings; plugin parts; buttons; topic colours
+ * Vars:     Scales   --font-size-xxs…xxl, --space-xxxs…xxxl, --border-radius-xs/s/(m)/l, --box-shadow-s/m/l
+ *           Colour   tier 1 --<hue>-fill / -tint / -soft / -edge / -ink, --grey-0…7, frame colours
+ *                    (only this file reads them); tier 2 --bg-* / --border-* / --text-* (what plugins read)
+ *           Topic    --topic-1…9, --topic-neutral; per element --topic-color / -shade / -ink, --bg-topic…
+ *           Parts    --plugin-*, --button-*
+ * Gotchas:  Docsify's colour names (--color-bg, --color-text, --theme-color, --border-color, --mark-*)
+ *           are outputs, set from tier 2: Docsify derives its --color-mono-N and --theme-color-N shades
+ *           from them. Our CSS reads tier 2, never them.
+ * Notes:    The colour system: dev/fresh-theme.md; demo: _tests/colour-tokens.md
  */
 
-/* Base colors */
+
+/* ── Global ── */
+
 :root {
-    --color-bg:         var(--bg-page);     /* Docsify's names, set from tier 2: Docsify core derives */
-    --color-text:       var(--text);        /* its --color-mono-N and --theme-color-N shades from them */
-    --theme-color:      var(--text-theme);
+    /* Typography: Docsify's scale names, plus xxs; Docsify derives --font-size-xxxl (h1) from xxl */
+    --font-family:         Figtree, system-ui, sans-serif;
+    --font-family-mono:    "IBM Plex Mono", monospace;
+    --font-weight-heading: 700;
+    --font-size:           18px;
+    --font-size-mono:      1em;
+    --font-size-xxs:       0.6rem;
+    --font-size-xs:        0.75rem;
+    --font-size-s:         0.9rem;
+    --font-size-l:         1.25rem;
+    --font-size-xl:        1.5rem;
+    --font-size-xxl:       2rem;
+    --line-height:         1.5;
 
-    /* Topic palette slot 1 (the only one that changes with the theme) */
-    --topic-1:          #c4c8cf;
-    --topic-1-ink:      #151313;
-    --topic-deepen:     #fff;   /* --topic-deep mixes towards this */
-    --topic-tint-strength: 25%; /* how much of the topic shade --topic-tint takes */
+    /* Spacing: one scale for gap, padding and margin */
+    --space-xxxs:   0.1rem;
+    --space-xxs:    0.25rem;
+    --space-xs:     0.5rem;
+    --space-s:      0.75rem;
+    --space-m:      1rem;
+    --space-l:      1.5rem;
+    --space-xl:     2rem;
+    --space-xxl:    3rem;
+    --space-xxxl:   4rem;
+    --margin-block: 1.75rem;
 
-    /* Code syntax palette (code.css, codemirror.css, Mermaid) */
-    --code-color-back:   #0e0f11;
-    --code-color-border: var(--border);   /* the input border */
-    --code-color-normal: #cdd3df;
-    --code-color-bright: #ABB2BF;
-    --code-color-muted:  #7F848E;
-    --code-ink-l: 0.78;  --code-ink-c: 0.15;   /* the syntax hues' lightness and chroma: richer than --ink */
+    /* Layout */
+    --content-max-width:     60rem;
+    --content-margin-inline: 4%;
 
-    /* Colour system, dark: how the palette roles are made (one lightness and chroma per role, for every hue) */
-    --fill-l: 0.72;  --fill-c: 0.15;
-    --edge-l: 0.68;  --edge-c: 0.14;
-    --ink-l:  0.84;  --ink-c:  0.11;
-    --tint: 20%;     --soft: 34%;
-    --tint-base: var(--grey-2);   /* the page grey: tints and softs are mixed into it */
+    /* Shape: inside a rounded box, --border-radius steps down to --border-radius-nested (plugin-parts.css) */
+    --border-radius-xs:     0.27rem;
+    --border-radius-s:      0.4rem;
+    --border-radius:        1rem;
+    --border-radius-l:      1.25rem;
+    --border-radius-nested: var(--border-radius-s);
 
+    /* Shadows: one colour and strength, three elevations, the shell panels' hairline */
+    --shadow-color:     #000;
+    --shadow:           color-mix(in srgb, var(--shadow-color) 12%, transparent);
+    --box-shadow-s:     0 0.1rem 0.3rem var(--shadow);
+    --box-shadow-m:     0 0.3rem 0.8rem var(--shadow);
+    --box-shadow-l:     0 0.5rem 1.2rem var(--shadow);
+    --box-shadow-panel: 0 0 0 1px color-mix(in srgb, var(--shadow-color) 10%, transparent);
+    --text-shadow:      0 1px 2px var(--shadow);
+}
+
+
+/* ── Theme settings: dark (the default) ── */
+
+:root {
+    color-scheme: dark;
+
+    /* Colour recipe: one lightness and chroma per palette role, for every hue */
+    --fill-l:    0.72;
+    --fill-c:    0.15;
+    --edge-l:    0.68;
+    --edge-c:    0.14;
+    --ink-l:     0.84;
+    --ink-c:     0.11;
+    --tint:      20%;
+    --soft:      34%;
+    --tint-base: var(--grey-2);
+
+    /* Greys */
     --grey-0: oklch(0.15 0.006 260);
     --grey-1: oklch(0.18 0.008 260);
     --grey-2: oklch(0.21 0.008 260);
@@ -77,47 +94,60 @@
     --grey-6: oklch(0.72 0.012 260);
     --grey-7: oklch(0.95 0.005 260);
 
+    /* Off-recipe hues: yellow (highlight), red (errors and danger) */
     --yellow-fill: oklch(0.88 0.17 100 / 0.16);
     --yellow-edge: oklch(0.88 0.17 100);
-    --red-fill: oklch(0.66 0.22 25);  --red-edge: oklch(0.66 0.22 25);  --red-ink: oklch(0.72 0.174 25);
+    --red-fill:    oklch(0.66 0.22 25);
+    --red-edge:    oklch(0.66 0.22 25);
+    --red-ink:     oklch(0.72 0.174 25);
 
-    /* Uses that differ per theme: dark's ground and sunken sit below the page */
-    --bg-ground:    var(--grey-0);
-    --bg-sunken:    var(--grey-1);
-    --bg-page:      var(--grey-2);
-    --bg-widget:    var(--grey-3);
-    --bg-panel:     color-mix(in oklab, var(--grey-3), var(--grey-4));   /* a step lighter: grey-4 is the divider */
-    --bg-well:      var(--grey-1);
-    --border-widget: color-mix(in oklab, var(--grey-4), var(--grey-5) 15%);   /* a touch past the divider */
-    --border:        color-mix(in oklab, var(--grey-4) 40%, var(--grey-5));   /* softer than grey-5 against the dark wells */
-    --text-on-fill: var(--grey-2);
+    /* Surfaces */
+    --bg-ground:     var(--grey-0);
+    --bg-sunken:     var(--grey-1);
+    --bg-page:       var(--grey-2);
+    --bg-widget:     var(--grey-3);
+    --bg-panel:      color-mix(in oklab, var(--grey-3), var(--grey-4));
+    --bg-well:       var(--grey-1);
+    --border-widget: color-mix(in oklab, var(--grey-4), var(--grey-5) 15%);
+    --border:        color-mix(in oklab, var(--grey-4) 40%, var(--grey-5));
+    --text-on-fill:  var(--grey-2);
+
+    /* Code */
+    --code-color-back:   #0e0f11;
+    --code-color-border: var(--border);
+    --code-color-normal: #cdd3df;
+    --code-color-bright: #ABB2BF;
+    --code-color-muted:  #7F848E;
+    --code-ink-l:        0.78;
+    --code-ink-c:        0.15;
+
+    /* Topics: slot 1, and how the topic uses are mixed */
+    --topic-1:             #c4c8cf;
+    --topic-1-ink:         #151313;
+    --topic-deepen:        #fff;
+    --topic-tint-strength: 25%;
 }
 
-/* The light novelty themes (easter.css) start from light, then change its colours */
+
+/* ── Theme settings: light (the light novelty themes in easter.css start from it) ── */
+
 :root:is([data-theme="light"], [data-theme="candy"], [data-theme="90s"]) {
     color-scheme: light;
 
-    --topic-1:          #3a3d45;
-    --topic-1-ink:      #fff;
-    --topic-deepen:     #000;
-    --topic-tint-strength: 40%;
+    /* Colour recipe: cool hues look lighter, so their fills go a little darker */
+    --fill-l:      0.55;
+    --fill-c:      0.17;
+    --edge-l:      0.60;
+    --edge-c:      0.16;
+    --ink-l:       0.46;
+    --ink-c:       0.14;
+    --tint:        12%;
+    --soft:        24%;
+    --tint-base:   var(--grey-0);
+    --nudge-aqua:  0.04;
+    --nudge-green: 0.03;
 
-    /* Code syntax palette */
-    --code-color-back:   var(--bg-theme);
-    --code-color-border: color-mix(in oklab, var(--border-theme), var(--bg-theme));   /* halfway: the edge alone is too strong round code */
-    --code-color-normal: #232325;
-    --code-color-bright: #3f4146;
-    --code-color-muted:  #656a73;   /* 4.5 on the code back */
-    --code-ink-l: 0.48;  --code-ink-c: 0.17;   /* the syntax hues' lightness and chroma: aqua sets the limit (4.7 on the code back) */
-
-    /* Colour system, light */
-    --fill-l: 0.55;  --fill-c: 0.17;
-    --nudge-aqua: 0.04;  --nudge-green: 0.03;   /* cool hues look lighter: these fills go a little darker so white text passes 4.5 */
-    --edge-l: 0.60;  --edge-c: 0.16;
-    --ink-l:  0.46;  --ink-c:  0.14;
-    --tint: 12%;     --soft: 24%;
-    --tint-base: var(--grey-0);
-
+    /* Greys */
     --grey-0: oklch(1 0 0);
     --grey-1: oklch(0.975 0.006 260);
     --grey-2: oklch(0.965 0.005 260);
@@ -127,44 +157,51 @@
     --grey-6: oklch(0.50 0.015 260);
     --grey-7: oklch(0.20 0.010 260);
 
+    /* Off-recipe hues */
     --yellow-fill: oklch(0.95 0.11 98);
     --yellow-edge: oklch(0.74 0.16 80);
-    --red-fill: oklch(0.55 0.22 25);  --red-edge: oklch(0.58 0.22 25);  --red-ink: oklch(0.50 0.202 25);
+    --red-fill:    oklch(0.55 0.22 25);
+    --red-edge:    oklch(0.58 0.22 25);
+    --red-ink:     oklch(0.50 0.202 25);
 
-    --bg-ground:    var(--grey-2);
-    --bg-sunken:    var(--grey-3);
-    --bg-page:      var(--grey-0);
-    --bg-widget:    var(--grey-1);
-    --bg-panel:     var(--grey-3);
-    --bg-well:      var(--grey-0);
-    --border-widget: color-mix(in oklab, var(--grey-4), var(--grey-5) 40%);   /* a touch past the divider */
+    /* Surfaces */
+    --bg-ground:     var(--grey-2);
+    --bg-sunken:     var(--grey-3);
+    --bg-page:       var(--grey-0);
+    --bg-widget:     var(--grey-1);
+    --bg-panel:      var(--grey-3);
+    --bg-well:       var(--grey-0);
+    --border-widget: color-mix(in oklab, var(--grey-4), var(--grey-5) 40%);
     --border:        var(--grey-5);
-    --text-on-fill: var(--grey-0);
-    --text-highlight: var(--amber-ink);   /* the yellow edge is too light for text on white */
-    --border-accent: var(--lime-edge);   /* the frame lime is far under 3:1 on white */
-    --border-accent-2: oklch(from var(--orange) 0.54 c h);  --text-accent-2: oklch(from var(--orange) 0.54 c h);   /* the frame orange is 3:1 on white: darkened to pass as text on tints too */
+    --text-on-fill:  var(--grey-0);
+
+    /* Uses that need a darker shade on white */
+    --text-highlight:  var(--amber-ink);
+    --border-accent:   var(--lime-edge);
+    --border-accent-2: oklch(from var(--orange) 0.54 c h);
+    --text-accent-2:   oklch(from var(--orange) 0.54 c h);
+
+    /* Code */
+    --code-color-back:   var(--bg-theme);
+    --code-color-border: color-mix(in oklab, var(--border-theme), var(--bg-theme));
+    --code-color-normal: #232325;
+    --code-color-bright: #3f4146;
+    --code-color-muted:  #656a73;
+    --code-ink-l:        0.48;
+    --code-ink-c:        0.17;
+
+    /* Topics */
+    --topic-1:             #3a3d45;
+    --topic-1-ink:         #fff;
+    --topic-deepen:        #000;
+    --topic-tint-strength: 40%;
 }
 
+
+/* ── Colour system, tier 1: colours. Only this file reads them ── */
+
 :root {
-    /* Topic palette: topics take the slots in root _sidebar.md menu order (core/topic.js).
-       The frame colours: bright fills that all take dark text, the same in both themes. */
-    --topic-2:                    var(--orange);
-    --topic-3:                    var(--lime);
-    --topic-4:                    var(--aqua);
-    --topic-5:                    var(--violet);
-    --topic-6:                    var(--amber);
-    --topic-7:                    var(--sky);
-    --topic-8:                    var(--pink);
-    --topic-9:                    var(--green);
-    --topic-fill-ink:             #151313;                 /* text on the fills; a slot can override with --topic-N-ink */
-    --topic-neutral:              var(--grey-5);
-    --topic-name:                 "Menu";                  /* topic.js: a string, for content */
-
-    --shadow-color:               #000;   /* shadows and overlays; alpha via color-mix */
-
-    /* ── Colour system, tier 1: colours. Only this file reads them. ── */
-
-    /* Frame colours: the topic hues at full strength, the theme blue and its accent - both themes */
+    /* Frame colours: the topic hues at full strength, the theme blue, and the text on them - both themes */
     --orange: oklch(0.695 0.196  34);
     --amber:  oklch(0.81  0.165  78);
     --lime:   oklch(0.84  0.20  120);
@@ -174,12 +211,11 @@
     --blue:   oklch(0.525 0.201 264);
     --violet: oklch(0.71  0.174 298);
     --pink:   oklch(0.71  0.21  350);
-    --black: #151313;                  /* text on the frame colours */
-    --white: #fff;                     /* text on the theme blue */
+    --black:  #151313;
+    --white:  #fff;
 
-    /* Palette roles, from the per-theme settings above and each hue's angle: -fill (chips, tiles),
-       -tint / -soft (backgrounds), -edge (lines, 3:1), -ink (text, 4.5:1). Tints mix in OKLab:
-       OKLCh would drag the hue towards the grey's angle */
+    /* Palette roles, from the recipe and each hue's angle: -fill (chips, tiles), -tint / -soft
+       (backgrounds), -edge (lines, 3:1), -ink (text, 4.5:1). Tints mix in OKLab: OKLCh drags the hue */
     --orange-fill: oklch(var(--fill-l) var(--fill-c) 34);
     --orange-tint: color-mix(in oklab, var(--orange-fill) var(--tint), var(--tint-base));
     --orange-soft: color-mix(in oklab, var(--orange-fill) var(--soft), var(--tint-base));
@@ -240,13 +276,11 @@
     --pink-edge: oklch(var(--edge-l) var(--edge-c) 350);
     --pink-ink:  oklch(var(--ink-l) var(--ink-c) 350);
 
-    /* Red, for errors and danger: not a topic hue, and off the recipe - at the shared lightness and chroma it's salmon,
-       so its fill / edge / ink are set per theme above (darker and stronger); tint and soft mix as the others */
+    /* Red: fill, edge and ink are set per theme (off the recipe), tint and soft mix as the others */
     --red-tint: color-mix(in oklab, var(--red-fill) var(--tint), var(--tint-base));
     --red-soft: color-mix(in oklab, var(--red-fill) var(--soft), var(--tint-base));
 
-    /* Code syntax hues: one lightness and chroma (--code-ink-l / -c, per theme above); the palette's angles where they
-       match (aqua, blue, violet, pink), their own for red, orange, yellow and green (the palette has no red or yellow) */
+    /* Code syntax hues: one lightness and chroma per theme (--code-ink-l / -c) */
     --code-color-red:    oklch(var(--code-ink-l) var(--code-ink-c)  25);
     --code-color-orange: oklch(var(--code-ink-l) var(--code-ink-c)  60);
     --code-color-yellow: oklch(var(--code-ink-l) var(--code-ink-c) 105);
@@ -255,15 +289,49 @@
     --code-color-blue:   oklch(var(--code-ink-l) var(--code-ink-c) 264);
     --code-color-purple: oklch(var(--code-ink-l) var(--code-ink-c) 298);
     --code-color-pink:   oklch(var(--code-ink-l) var(--code-ink-c) 350);
+}
 
-    /* ── Colour system, tier 2: uses. Plugins read only these. ──
-       --<bg|text|border>-<meaning>[-soft|-fill]: --bg-x = tint, --bg-x-soft = soft, --bg-x-fill = fill,
-       --border-x = edge, --text-x = ink. The surfaces and --text-on-fill are set per theme above. */
 
-    /* Neutral jobs */
-    --border-line: var(--grey-4);   /* dividers (--border-widget: a widget's and a panel's hairline; --border: inputs, wells, code editors - both per theme above) */
+/* ── Colour system, tier 2: uses. Plugins read only these ──
+   --<bg|text|border>-<meaning>[-soft|-fill]: --bg-x = tint, --bg-x-soft = soft, --bg-x-fill = fill,
+   --border-x = edge, --text-x = ink. Surfaces and --text-on-fill are in the theme settings */
+
+:root {
+    /* Neutral */
+    --border-line: var(--grey-4);
     --text:        var(--grey-7);
     --text-muted:  var(--grey-6);
+
+    /* Theme */
+    --text-theme:    var(--blue-ink);
+    --bg-theme:      var(--blue-tint);
+    --bg-theme-soft: var(--blue-soft);
+    --bg-theme-fill: var(--blue);
+    --border-theme:  var(--blue-edge);
+    --text-title:    var(--blue);
+
+    /* Accents */
+    --text-accent:      oklch(from var(--lime) 0.893 c h);
+    --bg-accent:        var(--lime-tint);
+    --bg-accent-soft:   var(--lime-soft);
+    --bg-accent-fill:   var(--lime);
+    --border-accent:    var(--lime);
+
+    --text-accent-2:    oklch(from var(--orange) 0.74 c h);
+    --bg-accent-2:      var(--orange-tint);
+    --bg-accent-2-soft: var(--orange-soft);
+    --bg-accent-2-fill: var(--orange);
+    --border-accent-2:  var(--orange);
+
+    /* Text on fills */
+    --text-on-theme:  var(--white);
+    --text-on-accent: var(--black);
+    --text-on-topic:  var(--black);
+
+    /* Highlight */
+    --text-highlight:   var(--yellow-edge);
+    --bg-highlight:     var(--yellow-fill);
+    --border-highlight: var(--yellow-edge);
 
     /* Status */
     --bg-note:      var(--blue-tint);    --bg-note-soft:      var(--blue-soft);    --bg-note-fill:      var(--blue-fill);    --border-note:      var(--blue-edge);    --text-note:      var(--blue-ink);
@@ -288,198 +356,163 @@
     --bg-palette-8:  var(--pink-tint);     --bg-palette-8-soft:  var(--pink-soft);     --bg-palette-8-fill:  var(--pink-fill);     --border-palette-8:  var(--pink-edge);     --text-palette-8:  var(--pink-ink);
     --bg-palette-9:  var(--lime-tint);     --bg-palette-9-soft:  var(--lime-soft);     --bg-palette-9-fill:  var(--lime-fill);     --border-palette-9:  var(--lime-edge);     --text-palette-9:  var(--lime-ink);
     --bg-palette-10: var(--blue-tint);     --bg-palette-10-soft: var(--blue-soft);     --bg-palette-10-fill: var(--blue-fill);     --border-palette-10: var(--blue-edge);     --text-palette-10: var(--blue-ink);
+}
 
-    /* Theme: the frame's blue as now (hero, h1), and its palette roles for links and the like */
-    --bg-theme:   var(--blue-tint);  --bg-theme-soft: var(--blue-soft);  --bg-theme-fill: var(--blue);  --border-theme: var(--blue-edge);  --text-theme: var(--blue-ink);
-    --text-title:    var(--blue);          /* h1 */
-    --text-on-theme: var(--white);         /* on --bg-theme-fill */
-    --text-accent:   oklch(from var(--lime) 0.893 c h);   /* the hero's accent: the topic lime, lighter to stand out on the blue */
-    --bg-accent: var(--lime-tint);  --bg-accent-soft: var(--lime-soft);  --bg-accent-fill: var(--lime);  --border-accent: var(--lime);   /* no ink: --text-accent is for the blue */
-    --bg-accent-2: var(--orange-tint);  --bg-accent-2-soft: var(--orange-soft);  --bg-accent-2-fill: var(--orange);  --border-accent-2: var(--orange);  --text-accent-2: oklch(from var(--orange) 0.74 c h);   /* the second accent: the frame orange, bright; text a touch lighter to pass on its tint */
-    --text-on-accent: var(--black);   /* on the accent fills: frame colours, so dark text as on the topics (--text-on-fill would be white in light) */
 
-    /* Highlight, and text on the topic colours */
-    --bg-highlight:  var(--yellow-fill);  --border-highlight: var(--yellow-edge);  --text-highlight: var(--yellow-edge);
-    --text-on-topic: var(--black);
+/* ── Elements: Docsify's settings, set from tier 2 ── */
 
-    /* Links: hover a step towards the text, as buttons */
+:root {
+    /* Page colours: Docsify derives its --color-mono-N and --theme-color-N shades from these */
+    --color-bg:     var(--bg-page);
+    --color-text:   var(--text);
+    --theme-color:  var(--text-theme);
+    --border-color: var(--border-line);
+
+    /* Links: hover a step towards the text */
     --link-color:                 var(--text-theme);
     --link-color-hover:           color-mix(in oklab, var(--text-theme), var(--text) 15%);
     --link-underline-color:       var(--border-theme);
     --link-underline-color-hover: var(--text-theme);
 
-    /* Typography
-       Font sizes use Docsify's own scale names (xs - xxxl); we set the values.
-       --font-size-m is Docsify's var(--font-size), i.e. 1rem. Docsify derives
-       --font-size-xxxl (h1) from --font-size-xxl. */
-    --font-family:                Figtree, system-ui, sans-serif;
-    --font-family-mono:           "IBM Plex Mono", monospace;
-    --font-weight-heading:        700;
-    --font-size:                  18px;
-    --font-size-mono:             1em;
-    --font-size-xxs:              0.6rem;   /* ours: below Docsify's xs */
-    --font-size-xs:               0.75rem;
-    --font-size-s:                0.9rem;
-    --font-size-l:                1.25rem;
-    --font-size-xl:               1.5rem;
-    --font-size-xxl:              2rem;
-    --line-height:                1.5;
+    /* Text */
+    --em-color:           var(--text-accent-2);
+    --strong-color:       var(--text-theme);
+    --strong-font-weight: 600;
+    --mark-bg:            var(--bg-highlight);
+    --mark-color:         var(--text);
 
-    /* Spacing: one scale for gap, padding and margin */
-    --space-xxxs:                 0.1rem;   /* hairline gaps */
-    --space-xxs:                  0.25rem;
-    --space-xs:                   0.5rem;
-    --space-s:                    0.75rem;
-    --space-m:                    1rem;
-    --space-l:                    1.5rem;
-    --space-xl:                   2rem;
-    --space-xxl:                  3rem;     /* large: section breaks, gutters */
-    --space-xxxl:                 4rem;
+    --kbd-bg:            var(--bg-widget);
+    --kbd-color:         var(--text);
+    --kbd-border-radius: 0.3em;
 
-    /* Layout */
-    --border-color:               var(--border-line);   /* Docsify's name, set from tier 2 */
-    --border-radius-xs:           0.27rem;
-    --border-radius-s:            0.4rem;
-    --border-radius:              1rem;
-    --border-radius-l:            1.25rem;   /* panels: sidebar, page */
-    --border-radius-nested:       var(--border-radius-s);   /* --border-radius inside a rounded box (plugin-parts.css: nested radii) */
-    --margin-block:               1.75rem;
+    /* Blocks */
+    --table-row-alt-bg:   var(--bg-widget);
+    --blockquote-color:   var(--text);
+    --blockquote-bg:      var(--bg-widget);
+    --blockquote-padding: var(--space-m);
+    --rule-color:         var(--border-line);
 
-    /* Plugin primitives (core/plugin-parts.css): the widget levels from tier 2 - a widget box, a
-       panel in it a step towards the text, a panel in a panel back to the widget (plugins set that) */
-    --plugin-wrapper-bg:          var(--bg-widget);
-    --plugin-wrapper-border:      var(--border-widget);
-
-    --plugin-panel-bg:            var(--bg-panel);
-    --plugin-panel-border:        var(--border-widget);
-
-    --plugin-header-bg:           transparent;
-    --plugin-header-border:       var(--border-widget);
-    --plugin-header-title:        var(--text-theme);   /* not the h1 blue: on the widget grey it fails 4.5 in dark */
-    --plugin-header-subtitle:     var(--text-muted);
-
-    /* Shared plugin parts (core/plugin-parts.css) */
-    --plugin-muted:               var(--text);         /* panel titles, stat labels: their size and caps set them apart */
-    --plugin-label-color:         var(--text-muted);   /* a stat's status line: secondary */
-    --plugin-value-color:         var(--text-theme);
-    --plugin-stat-bg:             var(--bg-panel);     /* a stat is a panel; in a panel, a plugin sets it back to --bg-widget */
-
-    /* Buttons (core/buttons.css): colours from tier 2; hover is a step towards the text (buttons.css) */
-    --button-bg:                     var(--bg-theme-fill);
-
-    --button-color:                   var(--text-on-theme);
-    --button-font-size:              var(--font-size-s);
-    --button-font-weight:            500;
-
-    --button-border:                 var(--border-line);
-    --button-segments-bg:            var(--bg-sunken);   /* toggle track on the page; a widget sets it to --bg-well (plugin-parts.css) */
-    --button-border-radius:                 var(--border-radius-xs);
-    --button-height:                 2rem;      /* buttons and toggle groups: one height, about an input's */
-    --button-padding-block:          calc((var(--button-height) - var(--line-height) * 1em) / 2 - 1px);   /* centres a line of text, inside a 1px border, in --button-height (1em: em on purpose, the button's own font size) */
-    --button-padding-inline:         var(--space-xs);
-    --button-padding:                var(--button-padding-block) var(--button-padding-inline);
-    --button-transition:             all 0.16s ease;
-    --button-shadow-hover:           var(--box-shadow-s);
-
-    --button-go-bg:                  var(--bg-good-fill);
-    --button-stop-bg:                var(--bg-error-fill);
-    --button-reset-bg:               var(--bg-warning-fill);
-
-    --button-icon-size:              1.2em;
-
-    --button-icon-go:                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z'/%3E%3C/svg%3E");
-    --button-icon-pause:             url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='14' y='3' width='5' height='18' rx='1'/%3E%3Crect x='5' y='3' width='5' height='18' rx='1'/%3E%3C/svg%3E");
-    --button-icon-reset:             url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3C/svg%3E");
-    --button-icon-stop:              url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3C/svg%3E");
-    --button-icon-step:              url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.029 4.285A2 2 0 0 0 7 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z'/%3E%3Cpath d='M3 4v16'/%3E%3C/svg%3E");
-    --button-icon-next:              url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.207 19.793a.707.707 0 0 1-1.207-.5V16a1 1 0 0 0-1-1H5a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h6a1 1 0 0 0 1-1V4.707a.707.707 0 0 1 1.207-.5l6.94 6.94a1.207 1.207 0 0 1 0 1.707z'/%3E%3C/svg%3E");
-    --button-icon-shuffle:           url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m18 14 4 4-4 4'/%3E%3Cpath d='m18 2 4 4-4 4'/%3E%3Cpath d='M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22'/%3E%3Cpath d='M2 6h1.972a4 4 0 0 1 3.6 2.2'/%3E%3Cpath d='M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45'/%3E%3C/svg%3E");
-    --button-icon-swap:              url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 3 4 7l4 4'/%3E%3Cpath d='M4 7h16'/%3E%3Cpath d='m16 21 4-4-4-4'/%3E%3Cpath d='M20 17H4'/%3E%3C/svg%3E");
-    --button-icon-sort:              url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 16 4 4 4-4'/%3E%3Cpath d='M7 20V4'/%3E%3Cpath d='M11 4h4'/%3E%3Cpath d='M11 8h7'/%3E%3Cpath d='M11 12h10'/%3E%3C/svg%3E");
-    --button-icon-info:              url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E");
-    --button-icon-help:              url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
-    --button-icon-speak:             url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z'/%3E%3Cpath d='M16 9a5 5 0 0 1 0 6'/%3E%3Cpath d='M19.364 18.364a9 9 0 0 0 0-12.728'/%3E%3C/svg%3E");
-    --button-icon-save:              url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z'/%3E%3Cpath d='M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7'/%3E%3Cpath d='M7 3v4a1 1 0 0 0 1 1h7'/%3E%3C/svg%3E");
-    --button-icon-copy:              url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='14' height='14' x='8' y='8' rx='2' ry='2'/%3E%3Cpath d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/%3E%3C/svg%3E");
-    --button-icon-link:              url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/%3E%3C/svg%3E");
-    --button-icon-unlink:            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m18.84 12.25 1.72-1.71h-.02a5.004 5.004 0 0 0-.12-7.07 5.006 5.006 0 0 0-6.95 0l-1.72 1.71'/%3E%3Cpath d='m5.17 11.75-1.71 1.71a5.004 5.004 0 0 0 .12 7.07 5.006 5.006 0 0 0 6.95 0l1.71-1.71'/%3E%3Cline x1='8' x2='8' y1='2' y2='5'/%3E%3Cline x1='2' x2='5' y1='8' y2='8'/%3E%3Cline x1='16' x2='16' y1='19' y2='22'/%3E%3Cline x1='19' x2='22' y1='16' y2='16'/%3E%3C/svg%3E");
-    --button-icon-check:             url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
-    --button-icon-github:            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2C6.475 2 2 6.475 2 12C2 16.425 4.8625 20.1625 8.8375 21.4875C9.3375 21.575 9.525 21.275 9.525 21.0125C9.525 20.775 9.5125 19.9875 9.5125 19.15C7 19.6125 6.35 18.5375 6.15 17.975C6.0375 17.6875 5.55 16.8 5.125 16.5625C4.775 16.375 4.275 15.9125 5.1125 15.9C5.9 15.8875 6.4625 16.625 6.65 16.925C7.55 18.4375 8.9875 18.0125 9.5625 17.75C9.65 17.1 9.9125 16.6625 10.2 16.4125C7.975 16.1625 5.65 15.3 5.65 11.475C5.65 10.3875 6.0375 9.4875 6.675 8.7875C6.575 8.5375 6.225 7.5125 6.775 6.1375C6.775 6.1375 7.6125 5.875 9.525 7.1625C10.325 6.9375 11.175 6.825 12.025 6.825C12.875 6.825 13.725 6.9375 14.525 7.1625C16.4375 5.8625 17.275 6.1375 17.275 6.1375C17.825 7.5125 17.475 8.5375 17.375 8.7875C18.0125 9.4875 18.4 10.375 18.4 11.475C18.4 15.3125 16.0625 16.1625 13.8375 16.4125C14.2 16.725 14.5125 17.325 14.5125 18.2625C14.5125 19.6 14.5 20.675 14.5 21.0125C14.5 21.275 14.6875 21.5875 15.1875 21.4875C17.1727 20.8173 18.8977 19.5415 20.1198 17.8395C21.3419 16.1376 21.9995 14.0953 22 12C22 6.475 17.525 2 12 2Z' fill-rule='evenodd' clip-rule='evenodd' /%3E%3C/svg%3E");
-
-    --content-max-width:          60rem;
-    --content-margin-inline:      4%;
-
-
-    /* Effects: one shadow colour and strength, three elevations */
-    --shadow:                     color-mix(in srgb, var(--shadow-color) 12%, transparent);
-    --box-shadow-s:               0 0.1rem 0.3rem var(--shadow);
-    --box-shadow-m:               0 0.3rem 0.8rem var(--shadow);
-    --box-shadow-l:               0 0.5rem 1.2rem var(--shadow);
-    --text-shadow:                0 1px 2px var(--shadow);   /* legibility of text on coloured fills */
-    /* A hairline round the shell's panels (rail, sidebar, page, headings), drawn as a spread shadow so the layout
-       doesn't move. In --shadow-color, so it disappears on the dark theme's ground. */
-    --box-shadow-panel:           0 0 0 1px color-mix(in srgb, var(--shadow-color) 10%, transparent);
-
-    /* Elements */
-
-    --kbd-bg:                     var(--bg-widget);
-    --kbd-color:                  var(--text);
-    --kbd-border-radius:          0.3em;
-
-    --mark-bg:                    var(--bg-highlight);
-    --mark-color:                 var(--text);
-
-    --em-color:                   var(--text-accent-2);
-    --strong-color:               var(--text-theme);   /* bold text: the theme blue's ink */
-    --strong-font-weight:         600;
-
-    --table-row-alt-bg:           var(--bg-widget);
-
-    --blockquote-color:           var(--text);
-    --blockquote-bg:              var(--bg-widget);
-    --blockquote-padding:         var(--space-m);
-
-    --form-element-bg:            var(--bg-well);   /* inputs are wells */
-    --form-element-border-color:  var(--border);
-    --form-element-color:         var(--text);
-
-    --rule-color:                 var(--border-line);
-
-    color-scheme: dark;
+    /* Forms */
+    --form-element-bg:           var(--bg-well);
+    --form-element-border-color: var(--border);
+    --form-element-color:        var(--text);
 }
 
 
-/* Topics: core/topic.js marks <body> and topic links, core/rail.js its tiles, with .topic and the
-   topic's slot class; this turns those into colours. Declared on each marked element, so a tile or
-   link works out its own shade and uses, not the page's. */
+/* ── Plugin parts (core/plugin-parts.css): a widget box, a panel in it a step towards the text,
+   a panel in a panel back to the widget (plugins set that) ── */
+
+:root {
+    --plugin-wrapper-bg:      var(--bg-widget);
+    --plugin-wrapper-border:  var(--border-widget);
+
+    --plugin-panel-bg:        var(--bg-panel);
+    --plugin-panel-border:    var(--border-widget);
+
+    --plugin-header-bg:       transparent;
+    --plugin-header-border:   var(--border-widget);
+    --plugin-header-title:    var(--text-theme);
+    --plugin-header-subtitle: var(--text-muted);
+
+    --plugin-muted:           var(--text);
+    --plugin-label-color:     var(--text-muted);
+    --plugin-value-color:     var(--text-theme);
+    --plugin-stat-bg:         var(--bg-panel);
+}
+
+
+/* ── Buttons (core/buttons.css): Docsify's --button-* names, which also style its button[type] ── */
+
+:root {
+    --button-bg:             var(--bg-theme-fill);
+    --button-color:          var(--text-on-theme);
+    --button-border:         var(--border-line);
+    --button-border-radius:  var(--border-radius-xs);
+    --button-font-size:      var(--font-size-s);
+    --button-font-weight:    500;
+    --button-transition:     all 0.16s ease;
+    --button-shadow-hover:   var(--box-shadow-s);
+
+    /* Size: buttons and toggle groups share one height; the padding centres a line of text in it,
+       inside a 1px border (1em, em on purpose: the button's own font size) */
+    --button-height:         2rem;
+    --button-padding-block:  calc((var(--button-height) - var(--line-height) * 1em) / 2 - 1px);
+    --button-padding-inline: var(--space-xs);
+    --button-padding:        var(--button-padding-block) var(--button-padding-inline);
+
+    /* Actions and toggles (a widget sets --button-segments-bg to --bg-well: plugin-parts.css) */
+    --button-go-bg:          var(--bg-good-fill);
+    --button-stop-bg:        var(--bg-error-fill);
+    --button-reset-bg:       var(--bg-warning-fill);
+    --button-segments-bg:    var(--bg-sunken);
+
+    /* Icons: masks, drawn in the text colour */
+    --button-icon-size:    1.2em;
+    --button-icon-go:      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z'/%3E%3C/svg%3E");
+    --button-icon-pause:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='14' y='3' width='5' height='18' rx='1'/%3E%3Crect x='5' y='3' width='5' height='18' rx='1'/%3E%3C/svg%3E");
+    --button-icon-reset:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3C/svg%3E");
+    --button-icon-stop:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3C/svg%3E");
+    --button-icon-step:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.029 4.285A2 2 0 0 0 7 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z'/%3E%3Cpath d='M3 4v16'/%3E%3C/svg%3E");
+    --button-icon-next:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.207 19.793a.707.707 0 0 1-1.207-.5V16a1 1 0 0 0-1-1H5a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h6a1 1 0 0 0 1-1V4.707a.707.707 0 0 1 1.207-.5l6.94 6.94a1.207 1.207 0 0 1 0 1.707z'/%3E%3C/svg%3E");
+    --button-icon-shuffle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m18 14 4 4-4 4'/%3E%3Cpath d='m18 2 4 4-4 4'/%3E%3Cpath d='M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22'/%3E%3Cpath d='M2 6h1.972a4 4 0 0 1 3.6 2.2'/%3E%3Cpath d='M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45'/%3E%3C/svg%3E");
+    --button-icon-swap:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 3 4 7l4 4'/%3E%3Cpath d='M4 7h16'/%3E%3Cpath d='m16 21 4-4-4-4'/%3E%3Cpath d='M20 17H4'/%3E%3C/svg%3E");
+    --button-icon-sort:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 16 4 4 4-4'/%3E%3Cpath d='M7 20V4'/%3E%3Cpath d='M11 4h4'/%3E%3Cpath d='M11 8h7'/%3E%3Cpath d='M11 12h10'/%3E%3C/svg%3E");
+    --button-icon-info:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E");
+    --button-icon-help:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+    --button-icon-speak:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z'/%3E%3Cpath d='M16 9a5 5 0 0 1 0 6'/%3E%3Cpath d='M19.364 18.364a9 9 0 0 0 0-12.728'/%3E%3C/svg%3E");
+    --button-icon-save:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z'/%3E%3Cpath d='M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7'/%3E%3Cpath d='M7 3v4a1 1 0 0 0 1 1h7'/%3E%3C/svg%3E");
+    --button-icon-copy:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='14' height='14' x='8' y='8' rx='2' ry='2'/%3E%3Cpath d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/%3E%3C/svg%3E");
+    --button-icon-link:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/%3E%3C/svg%3E");
+    --button-icon-unlink:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m18.84 12.25 1.72-1.71h-.02a5.004 5.004 0 0 0-.12-7.07 5.006 5.006 0 0 0-6.95 0l-1.72 1.71'/%3E%3Cpath d='m5.17 11.75-1.71 1.71a5.004 5.004 0 0 0 .12 7.07 5.006 5.006 0 0 0 6.95 0l1.71-1.71'/%3E%3Cline x1='8' x2='8' y1='2' y2='5'/%3E%3Cline x1='2' x2='5' y1='8' y2='8'/%3E%3Cline x1='16' x2='16' y1='19' y2='22'/%3E%3Cline x1='19' x2='22' y1='16' y2='16'/%3E%3C/svg%3E");
+    --button-icon-check:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+    --button-icon-github:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2C6.475 2 2 6.475 2 12C2 16.425 4.8625 20.1625 8.8375 21.4875C9.3375 21.575 9.525 21.275 9.525 21.0125C9.525 20.775 9.5125 19.9875 9.5125 19.15C7 19.6125 6.35 18.5375 6.15 17.975C6.0375 17.6875 5.55 16.8 5.125 16.5625C4.775 16.375 4.275 15.9125 5.1125 15.9C5.9 15.8875 6.4625 16.625 6.65 16.925C7.55 18.4375 8.9875 18.0125 9.5625 17.75C9.65 17.1 9.9125 16.6625 10.2 16.4125C7.975 16.1625 5.65 15.3 5.65 11.475C5.65 10.3875 6.0375 9.4875 6.675 8.7875C6.575 8.5375 6.225 7.5125 6.775 6.1375C6.775 6.1375 7.6125 5.875 9.525 7.1625C10.325 6.9375 11.175 6.825 12.025 6.825C12.875 6.825 13.725 6.9375 14.525 7.1625C16.4375 5.8625 17.275 6.1375 17.275 6.1375C17.825 7.5125 17.475 8.5375 17.375 8.7875C18.0125 9.4875 18.4 10.375 18.4 11.475C18.4 15.3125 16.0625 16.1625 13.8375 16.4125C14.2 16.725 14.5125 17.325 14.5125 18.2625C14.5125 19.6 14.5 20.675 14.5 21.0125C14.5 21.275 14.6875 21.5875 15.1875 21.4875C17.1727 20.8173 18.8977 19.5415 20.1198 17.8395C21.3419 16.1376 21.9995 14.0953 22 12C22 6.475 17.525 2 12 2Z' fill-rule='evenodd' clip-rule='evenodd' /%3E%3C/svg%3E");
+}
+
+
+/* ── Topics: topics take the palette slots in root _sidebar.md menu order (core/topic.js) ── */
+
+:root {
+    --topic-2:        var(--orange);
+    --topic-3:        var(--lime);
+    --topic-4:        var(--aqua);
+    --topic-5:        var(--violet);
+    --topic-6:        var(--amber);
+    --topic-7:        var(--sky);
+    --topic-8:        var(--pink);
+    --topic-9:        var(--green);
+    --topic-neutral:  var(--grey-5);
+    --topic-fill-ink: #151313;
+    --topic-name:     "Menu";
+}
+
+/* core/topic.js marks <body> and topic links, core/rail.js its tiles, with .topic and a slot class.
+   Declared on each marked element, so a tile or link works out its own shade and uses, not the page's */
 .topic {
-    --topic-color: var(--topic-base);
-    --topic-shade: var(--topic-color);
-    --topic-ink:   var(--topic-fill-ink);
-    --topic-panel-color: var(--topic-color);   /* the colour of the menu the panel shows */
+    --topic-color:       var(--topic-base);
+    --topic-shade:       var(--topic-color);
+    --topic-ink:         var(--topic-fill-ink);
+    --topic-panel-color: var(--topic-color);
 
     /* Colour system, tier 2: the topic uses */
-    --bg-topic:      color-mix(in srgb, var(--topic-shade) var(--topic-tint-strength), var(--bg-page));   /* heroes */
-    --bg-topic-fill: var(--topic-shade);                                                                   /* tiles, cards */
-    --border-topic:  color-mix(in srgb, var(--topic-shade) 60%, var(--bg-page));                          /* the h2 rule */
-    --text-topic:    color-mix(in oklab, var(--topic-shade), var(--topic-deepen) 45%);                    /* hero titles, group icons */
+    --bg-topic:      color-mix(in srgb, var(--topic-shade) var(--topic-tint-strength), var(--bg-page));
+    --bg-topic-fill: var(--topic-shade);
+    --border-topic:  color-mix(in srgb, var(--topic-shade) 60%, var(--bg-page));
+    --text-topic:    color-mix(in oklab, var(--topic-shade), var(--topic-deepen) 45%);
 }
 
-.topic-1 { --topic-base: var(--topic-1); --topic-ink: var(--topic-1-ink); }
-.topic-2 { --topic-base: var(--topic-2); }
-.topic-3 { --topic-base: var(--topic-3); }
-.topic-4 { --topic-base: var(--topic-4); }
-.topic-5 { --topic-base: var(--topic-5); }
-.topic-6 { --topic-base: var(--topic-6); }
-.topic-7 { --topic-base: var(--topic-7); }
-.topic-8 { --topic-base: var(--topic-8); }
-.topic-9 { --topic-base: var(--topic-9); }
+.topic-1       { --topic-base: var(--topic-1); --topic-ink: var(--topic-1-ink); }
+.topic-2       { --topic-base: var(--topic-2); }
+.topic-3       { --topic-base: var(--topic-3); }
+.topic-4       { --topic-base: var(--topic-4); }
+.topic-5       { --topic-base: var(--topic-5); }
+.topic-6       { --topic-base: var(--topic-6); }
+.topic-7       { --topic-base: var(--topic-7); }
+.topic-8       { --topic-base: var(--topic-8); }
+.topic-9       { --topic-base: var(--topic-9); }
 .topic-neutral { --topic-base: var(--topic-neutral); --topic-ink: var(--text); }
 
-/* A sub-topic's shade (.topic-shaded: every sub-topic but the first): --topic-step (0 to 1, set by
-   topic.js in menu order) turns the hue up to 24°,
-   or lightens a grey (slot 1 and neutral: OKLab, as OKLCH reads a grey's missing hue as red).
-   A sub-topic link shows its shade as its colour; the page keeps the topic colour beside it. */
+/* Sub-topics past the first (.topic-shaded): --topic-step (0 to 1, from topic.js) turns the hue up to
+   24°, or lightens a grey (OKLab: OKLCh reads a grey's missing hue as red) */
 .topic-shaded { --topic-shade: oklch(from var(--topic-base) l c calc(h + 24 * var(--topic-step))); }
 .topic-shaded:is(.topic-1, .topic-neutral) { --topic-shade: oklab(from var(--topic-base) calc(l + 0.2 * var(--topic-step)) a b); }
 .topic-link.topic-shaded { --topic-color: var(--topic-shade); }
