@@ -5,7 +5,7 @@
  * Features: Panel accent colours - override per sim, Grid + Panels, Code Display, Value
  *           types, Variable rows, Object fields
  * Vars:     --sim-header-color, --sim-highlight-color, --sim-flash-duration,
- *           --sim-variable-color, --sim-variable-back, … (20 in all)
+ *           --sim-variable / heap / classes-text / -border / -back / -fill, …
  * Gotchas:  em on purpose: spacing scales with the widget's responsive font size
  * Notes:    Individual sims extend this with their own scoped styles.
  *
@@ -49,17 +49,22 @@
     /* Update animations */
     --sim-flash-duration:   1000ms;
 
-    /* Panel accent colours - override per sim */
-    --sim-variable-color:  var(--palette-color-3);
-    --sim-variable-back:   color-mix(in srgb, var(--sim-variable-color) 10%, var(--code-bg-color));
-    --sim-heap-color:      var(--palette-color-1);
-    --sim-heap-back:       color-mix(in srgb, var(--sim-heap-color) 10%, var(--code-bg-color));
-    --sim-classes-color:   var(--palette-color-4);
-    --sim-classes-back:    color-mix(in srgb, var(--sim-classes-color) 10%, var(--code-bg-color));
+    /* Panel accent colours - override per sim: text (headings, names), border, back (tint), fill (header bars) */
+    --sim-variable-text:   var(--text-palette-3);
+    --sim-variable-border: var(--border-palette-3);
+    --sim-variable-back:   var(--bg-palette-3);
+    --sim-heap-text:       var(--text-palette-1);
+    --sim-heap-border:     var(--border-palette-1);
+    --sim-heap-back:       var(--bg-palette-1);
+    --sim-heap-fill:       var(--bg-palette-1-fill);
+    --sim-classes-text:    var(--text-palette-4);
+    --sim-classes-border:  var(--border-palette-4);
+    --sim-classes-back:    var(--bg-palette-4);
+    --sim-classes-fill:    var(--bg-palette-4-fill);
 
     /* Value type colors */
-    --sim-primitive-color:  var(--palette-color-2);
-    --sim-reference-color:  var(--sim-heap-color);
+    --sim-primitive-color:  var(--text-palette-2);
+    --sim-reference-color:  var(--sim-heap-text);
     --sim-null-color:       var(--text-muted);
     --sim-fieldname-color:  var(--text-muted);
 
@@ -219,7 +224,7 @@
         gap: var(--sim-gap);
         padding: var(--sim-padding-cell);
         background: var(--sim-variable-back);
-        border: 1px solid var(--sim-variable-color);
+        border: 1px solid var(--sim-variable-border);
         border-left-width: 4px;
         border-radius: var(--border-radius-s);
         transition: all 0.3s ease;
@@ -287,9 +292,9 @@
         letter-spacing: 0.05em;
     }
 
-    .sim-variables-section h5 { color: var(--sim-variable-color); border-bottom: 2px solid var(--sim-variable-color); }
-    .sim-heap-section h5      { color: var(--sim-heap-color);     border-bottom: 2px solid var(--sim-heap-color); }
-    .sim-classes-section h5   { color: var(--sim-classes-color);  border-bottom: 2px solid var(--sim-classes-color); }
+    .sim-variables-section h5 { color: var(--sim-variable-text); border-bottom: 2px solid var(--sim-variable-border); }
+    .sim-heap-section h5      { color: var(--sim-heap-text);     border-bottom: 2px solid var(--sim-heap-border); }
+    .sim-classes-section h5   { color: var(--sim-classes-text);  border-bottom: 2px solid var(--sim-classes-border); }
 
     .sim-variables-list,
     .sim-heap-list,
@@ -305,7 +310,7 @@
 
     .heap-object {
         background: var(--sim-heap-back);
-        border: 2px solid var(--sim-heap-color);
+        border: 2px solid var(--sim-heap-border);
         border-radius: var(--border-radius-s);
         overflow: visible;
         transition: all 0.3s ease;
@@ -319,7 +324,7 @@
             grid-template-columns: auto 1fr auto;
             gap: var(--sim-gap);
             padding: var(--sim-padding-cell);
-            background: var(--sim-heap-color);
+            background: var(--sim-heap-fill);
             color: var(--sim-header-text);
             font-weight: 600;
             font-size: var(--sim-font-sm);
@@ -339,7 +344,7 @@
 
             .object-header {
                 background: var(--sim-null-color);
-                .object-refs { color: var(--color-attention); font-weight: bold; }
+                .object-refs { font-weight: bold; }   /* no references: the grey header says it, the count stays legible */
             }
 
             &:hover { opacity: 0.8; box-shadow: none; }
@@ -352,7 +357,7 @@
 
     .class-def {
         background: var(--sim-classes-back);
-        border: 2px solid var(--sim-classes-color);
+        border: 2px solid var(--sim-classes-border);
         border-radius: var(--border-radius-s);
         overflow: visible;
         transition: all 0.3s ease;
@@ -363,7 +368,7 @@
 
         .class-header {
             padding: var(--sim-padding-cell);
-            background: var(--sim-classes-color);
+            background: var(--sim-classes-fill);
             color: var(--sim-header-text);
             font-weight: 700;
             font-size: var(--sim-font-sm);
@@ -374,7 +379,7 @@
 
         .class-divider {
             height: 1px;
-            background: color-mix(in srgb, var(--sim-classes-color), transparent 60%);
+            background: color-mix(in srgb, var(--sim-classes-border), transparent 60%);
             margin: 0.1em 0;
         }
 
@@ -389,7 +394,7 @@
             .member-params { font-size: var(--sim-font-xs); color: var(--sim-fieldname-color); }
         }
 
-        .class-constructor .constructor-name { color: var(--sim-classes-color); filter: brightness(1.15); }
+        .class-constructor .constructor-name { color: var(--sim-classes-text); }
 
         .class-field-member {
             padding-left: calc(var(--space-s) * 0.75);
@@ -405,7 +410,7 @@
 
         .class-method-member {
             cursor: default;
-            .method-name { color: var(--sim-classes-color); filter: brightness(1.15); }
+            .method-name { color: var(--sim-classes-text); }
         }
 
         .class-constructor.flash,
@@ -476,7 +481,7 @@
 }
 
 @keyframes sim-object-flash {
-    0%   { border-color: var(--sim-heap-color); box-shadow: none; }
+    0%   { border-color: var(--sim-heap-border); box-shadow: none; }
     30%  { border-color: var(--border-highlight); box-shadow: 0 0 0 2px var(--border-highlight); }
-    100% { border-color: var(--sim-heap-color); box-shadow: none; }
+    100% { border-color: var(--sim-heap-border); box-shadow: none; }
 }

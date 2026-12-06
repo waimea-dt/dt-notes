@@ -4,16 +4,25 @@
  * Scope:    .markdown-section .cpu-simulator, .markdown-section .cpu-simulator-error
  * Features: Gap (rem units - consistent spacing), Margin (rare cases where gap cannot be
  *           used), Assembly Error Display, Panels, Control Unit, Registers
- * Vars:     --cpu-sim-fetch-color, --cpu-sim-decode-color, --cpu-sim-execute-color,
- *           --cpu-sim-memory-addr-color, --cpu-sim-memory-value-color, … (26 in all)
+ * Vars:     --cpu-sim-fetch / decode / execute-color (text), -border, -bg, -bg-soft,
+ *           --cpu-sim-memory-addr-color, --cpu-sim-memory-value-color, --cpu-sim-error-*, …
  * Gotchas:  em on purpose: spacing scales with the widget's responsive font size
  */
 
 .markdown-section .cpu-simulator {
     /* Component-specific colors */
-    --cpu-sim-fetch-color:          var(--palette-color-3);
-    --cpu-sim-decode-color:         var(--color-warning);
-    --cpu-sim-execute-color:        var(--palette-color-1);
+    --cpu-sim-fetch-color:          var(--text-palette-3);   /* phases: text; -border lines; -bg / -bg-soft fills */
+    --cpu-sim-fetch-border:         var(--border-palette-3);
+    --cpu-sim-fetch-bg:             var(--bg-palette-3);
+    --cpu-sim-fetch-bg-soft:        var(--bg-palette-3-soft);
+    --cpu-sim-decode-color:         var(--text-palette-6);
+    --cpu-sim-decode-border:        var(--border-palette-6);
+    --cpu-sim-decode-bg:            var(--bg-palette-6);
+    --cpu-sim-decode-bg-soft:       var(--bg-palette-6-soft);
+    --cpu-sim-execute-color:        var(--text-palette-1);
+    --cpu-sim-execute-border:       var(--border-palette-1);
+    --cpu-sim-execute-bg:           var(--bg-palette-1);
+    --cpu-sim-execute-bg-soft:      var(--bg-palette-1-soft);
 
     /* Code display colors */
     --cpu-sim-code-linenum-color:       var(--text-muted);
@@ -27,7 +36,7 @@
     --cpu-sim-code-number-color:        var(--code-color-orange);
     --cpu-sim-code-punctuation-color:   var(--code-fg-color);
 
-    --cpu-sim-code-marker-color:        var(--cpu-sim-execute-color);
+    --cpu-sim-code-marker-color:        var(--cpu-sim-execute-border);
     --cpu-sim-code-executed-opacity:    0.5;
 
     /* Memory display colors */
@@ -40,7 +49,8 @@
 
     /* Flag colors */
     --cpu-sim-flag-inactive-bg:         var(--bg-widget);
-    --cpu-sim-flag-active-color:        var(--color-important);
+    --cpu-sim-flag-active-color:        var(--border-highlight);
+    --cpu-sim-flag-active-bg:           var(--bg-highlight);
 
     /* Status colors */
     --cpu-sim-status-text-color:        var(--text);
@@ -53,8 +63,7 @@
     --cpu-sim-cell-bg:                  var(--bg-well);   /* registers, memory, steps: outputs */
     --cpu-sim-line-bg:                  var(--bg-panel);  /* the current code line */
     --cpu-sim-accent:                   var(--border-theme);
-    --cpu-sim-error-bg:                 var(--bg-error);
-    --cpu-sim-directive-header-color:   var(--secondary-color-6);
+    --cpu-sim-directive-header-color:   var(--text-accent-2);
 
     /* em on purpose: this widget's font size is responsive, so its spacing scales with it */
     /* Font sizes */
@@ -81,15 +90,19 @@
 
 /* Assembly Error Display */
 .markdown-section .cpu-simulator-error {
+    --cpu-sim-error-bg:     var(--bg-error);   /* its own root: .cpu-simulator's vars don't reach it */
+    --cpu-sim-error-border: var(--border-error);
+    --cpu-sim-error-text:   var(--text-error);
+
     background: var(--cpu-sim-error-bg);
-    border: 2px solid var(--error-color);
+    border: 2px solid var(--cpu-sim-error-border);
     border-radius: var(--border-radius);
     padding: var(--space-m);
     margin: var(--margin-block) 0;
     font-family: var(--font-family-mono);
 
     .error-title {
-        color: var(--error-color);
+        color: var(--cpu-sim-error-text);
         display: block;
         margin-bottom: var(--space-xs);
         font-size: 1.1em;
@@ -262,9 +275,9 @@
         align-items: center;
 
         &.highlight {
-            background: color-mix(in srgb, var(--cpu-sim-execute-color) 15%, var(--cpu-sim-cell-bg));
-            border-color: var(--cpu-sim-execute-color);
-            box-shadow: 0 0 0 2px color-mix(in srgb, var(--cpu-sim-execute-color) 20%, transparent);
+            background: var(--cpu-sim-execute-bg);
+            border-color: var(--cpu-sim-execute-border);
+            box-shadow: 0 0 0 2px color-mix(in srgb, var(--cpu-sim-execute-border) 20%, transparent);
             transform: scale(1.02);
         }
 
@@ -309,7 +322,7 @@
         transition: all 0.3s ease;
 
         &.active {
-            background: color-mix(in srgb, var(--cpu-sim-flag-active-color) 20%, var(--cpu-sim-cell-bg));
+            background: var(--cpu-sim-flag-active-bg);
             border-color: var(--cpu-sim-flag-active-color);
             font-weight: 600;
         }
@@ -345,9 +358,9 @@
         transition: all 0.3s ease;
 
         &.highlight {
-            background: color-mix(in srgb, var(--cpu-sim-execute-color) 15%, var(--cpu-sim-cell-bg));
-            border-color: var(--cpu-sim-execute-color);
-            box-shadow: 0 0 0 2px color-mix(in srgb, var(--cpu-sim-execute-color) 20%, transparent);
+            background: var(--cpu-sim-execute-bg);
+            border-color: var(--cpu-sim-execute-border);
+            box-shadow: 0 0 0 2px color-mix(in srgb, var(--cpu-sim-execute-border) 20%, transparent);
         }
 
         .mem-addr {
@@ -412,8 +425,8 @@
             font-weight: 600;
 
             &.fetching {
-                border-left-color: var(--cpu-sim-fetch-color);
-                background: color-mix(in srgb, var(--cpu-sim-fetch-color) 8%, var(--cpu-sim-line-bg));
+                border-left-color: var(--cpu-sim-fetch-border);
+                background: var(--cpu-sim-fetch-bg);
 
                 .line-marker {
                     color: var(--cpu-sim-fetch-color);
@@ -421,8 +434,8 @@
             }
 
             &.decoding {
-                border-left-color: var(--cpu-sim-decode-color);
-                background: color-mix(in srgb, var(--cpu-sim-decode-color) 8%, var(--cpu-sim-line-bg));
+                border-left-color: var(--cpu-sim-decode-border);
+                background: var(--cpu-sim-decode-bg);
 
                 .line-marker {
                     color: var(--cpu-sim-decode-color);
@@ -430,8 +443,8 @@
             }
 
             &.executing {
-                border-left-color: var(--cpu-sim-execute-color);
-                background: color-mix(in srgb, var(--cpu-sim-execute-color) 8%, var(--cpu-sim-line-bg));
+                border-left-color: var(--cpu-sim-execute-border);
+                background: var(--cpu-sim-execute-bg);
 
                 .line-marker {
                     color: var(--cpu-sim-execute-color);
@@ -606,20 +619,20 @@
             transform: scale(1.05);
 
             &.fetch {
-                background: color-mix(in srgb, var(--cpu-sim-fetch-color) 20%, var(--cpu-sim-cell-bg));
-                border-color: var(--cpu-sim-fetch-color);
+                background: var(--cpu-sim-fetch-bg-soft);
+                border-color: var(--cpu-sim-fetch-border);
                 color: var(--cpu-sim-fetch-color);
             }
 
             &.decode {
-                background: color-mix(in srgb, var(--cpu-sim-decode-color) 20%, var(--cpu-sim-cell-bg));
-                border-color: var(--cpu-sim-decode-color);
+                background: var(--cpu-sim-decode-bg-soft);
+                border-color: var(--cpu-sim-decode-border);
                 color: var(--cpu-sim-decode-color);
             }
 
             &.execute {
-                background: color-mix(in srgb, var(--cpu-sim-execute-color) 20%, var(--cpu-sim-cell-bg));
-                border-color: var(--cpu-sim-execute-color);
+                background: var(--cpu-sim-execute-bg-soft);
+                border-color: var(--cpu-sim-execute-border);
                 color: var(--cpu-sim-execute-color);
             }
         }
