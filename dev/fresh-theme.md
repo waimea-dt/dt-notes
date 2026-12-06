@@ -158,7 +158,7 @@ Docsify's own features wherever they fit; new code only for the rail.
         - `--secondary-color*` (the old tan / orange accent) → **accent-2**: `--bg-accent-2(-soft)`, `--border-accent-2`, `--text-accent-2` - the frame orange (bright) in dark, `oklch(from var(--orange) 0.54 c h)` in light (passes as text); no -fill. Site chrome uses (pagination, search, tooltips, file trees) may move to theme / neutral in step 4 instead.
         - Each use takes its role: text → ink (`--text-x`), solid background → `--bg-x-fill`, line → `--border-x`, a light mix → tint / soft.
     2. ~~Step 4~~ (done, above). github-repo, flash cards and Mermaid notes checked. Accepted contrast failures: the lime `--text-accent` on the blue (4.24; only used for the home hero's large h1 line) and a glossary term on a palette tint in light (4.33).
-    3. **Per-plugin adjustments** - every plugin got the same surfaces for now (step 3); tune each one after.
+    3. ~~Per-plugin adjustments~~ (done, Dec 2026): Steve checked every plugin's surfaces on the smoke page; only p-np's NP colour moved (palette slot 1 aqua to slot 7 sky).
     4. **Phase 9 clean-up** (below).
 - Selects: the open option list is drawn by the browser (its highlight colour can't be styled); Chrome's customisable select (`appearance: base-select`) could, later.
 - Kotlin blocks: the playground's fold button (shows the hidden `fun main` wrapper) sits on the top border at 10% opacity, a small pill in dark - kept.
