@@ -144,7 +144,6 @@ Docsify's own features wherever they fit; new code only for the rail.
         - Asides now follow the callout meanings' colours.
         - Animation named colours map to the nearest new hue's line colour, so `blue` is now the theme's blue; cheat-sheet swatches redone.
         - Database schema tables: header palette-N soft, second header row / hover its tint.
-        - algo-race grids spill out of their panels at 1200px (looks older than the pass).
        Then remove the old names in theme.css and `_tests/_components.md` (Phase 9). The agreed mapping, for reference:
         - `--palette-color-N` → `palette-N` by number (slots are taken in order; blue, the theme's hue, comes last). Exceptions: big-o-chart's curves run cool to warm, so map them by hue (the slowest can be red); the forms demo's blue accent → theme.
         - `--color-good` → good, `--color-warning` → warning, `--color-attention` → danger (or error where it marks an error), `--error-color` → error. Error and danger are **red**: an extra hue, not a topic one, off the recipe (at the shared lightness and chroma it's salmon) - `--red-fill / -edge / -ink` set per theme, tint / soft mixed as the others.
@@ -159,7 +158,7 @@ Docsify's own features wherever they fit; new code only for the rail.
 - Touch: a tap fires the mouse events hover uses, so the trace table's linking works by tap (checked with touch emulation); plain table row hover relies on the browser keeping `:hover` after a tap - check on a real phone.
 - Tables in callouts get the well colour, untested (no example yet).
 - The rail needs a window 914px tall to fit without scrolling; shorter, it scrolls with fades - accepted.
-- **Phase 9, clean-up** (confirm each removal): the old `--palette-color-*`, `--secondary-color*`, `--color-good / warning / attention / important`, `--error-color`, `--highlight-color` once forms, mermaid and the chrome are off them; anything else the new layout replaced.
+- **Phase 9, clean-up** (confirm each removal): the old `--palette-color-*`, `--secondary-color*`, `--color-good / warning / attention / important`, `--highlight-color` (`--error-color` already gone) once forms, mermaid and the chrome are off them; anything else the new layout replaced.
 
 ## Checks
 

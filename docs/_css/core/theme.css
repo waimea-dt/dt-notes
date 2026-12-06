@@ -249,7 +249,6 @@
     --topic-name:                 "Menu";                  /* topic.js: a string, for content */
 
     --highlight-color:            var(--color-important);
-    --error-color:                var(--color-attention);
     --color-on-fill:              #fff;   /* text and icons on coloured fills */
     --shadow-color:               #000;   /* shadows and overlays; alpha via color-mix */
 
