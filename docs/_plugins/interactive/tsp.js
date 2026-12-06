@@ -628,6 +628,7 @@
     // -------------------------------------------------------------------------
 
     function drawCanvas(canvas, cities, options = {}) {
+        canvas.tspLastDraw = [cities, options]   // for the redraw on theme change
         const {
             currentRoute = null,
             bestRoute = null,
@@ -663,6 +664,7 @@
         const cityLabelColor = styles.getPropertyValue('--tsp-canvas-city-label').trim()
         const cityVisitedColor = styles.getPropertyValue('--tsp-canvas-city-visited').trim()
         const cityUnvisitedColor = styles.getPropertyValue('--tsp-canvas-city-unvisited').trim()
+        const cityUnvisitedLabelColor = styles.getPropertyValue('--tsp-canvas-city-unvisited-label').trim()
         const cityCurrentColor = styles.getPropertyValue('--tsp-canvas-city-current').trim()
         const cityCurrentLabelColor = styles.getPropertyValue('--tsp-canvas-city-current-label').trim()
 
@@ -811,7 +813,7 @@
                     fillColor = cityVisitedColor
                 } else {
                     fillColor = cityUnvisitedColor
-                    labelColor = cityLabelColor
+                    labelColor = cityUnvisitedLabelColor
                 }
             }
 
@@ -1596,6 +1598,13 @@
     // -------------------------------------------------------------------------
     // Docsify hook
     // -------------------------------------------------------------------------
+
+    // Canvas colours are baked in at draw time, so redraw with the last drawing's state on theme change
+    window.addEventListener('docsify-theme-change', () => {
+        document.querySelectorAll('.markdown-section tsp canvas').forEach(canvas => {
+            if (canvas.tspLastDraw) drawCanvas(canvas, ...canvas.tspLastDraw)
+        })
+    })
 
     var docsifyTSP = function (hook) {
         hook.afterEach(html => window.DocsifyUtils.closeSingleTags(html, 'tsp'))
