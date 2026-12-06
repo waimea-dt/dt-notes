@@ -161,6 +161,16 @@ text.actor tspan {
     fill: var(--mermaid-seq-response-color);
 }
 
+/* Arrowheads: one marker shared by every message, so it takes the stroke of the line using it */
+/* (ids, not [id$=]: Mermaid's own #arrowhead path rule outranks an attribute selector) */
+#arrowhead path,
+#crosshead path,
+#filled-head path {
+    fill: var(--mermaid-line-color);
+    fill: context-stroke;
+    stroke: context-stroke;
+}
+
 /* Connection lines */
 .edgePath .path {
     stroke: var(--mermaid-line-color);

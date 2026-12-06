@@ -66,6 +66,8 @@ sequenceDiagram
     Alice->>+John: John, can you hear me?
     John-->>-Alice: Hi Alice, I can hear you!
     John-->>-Alice: I feel great!
+    Note right of John: Still lagging
+    Note over Alice,John: 200 ms ping
 ```
 
 ## Broken Diagram
