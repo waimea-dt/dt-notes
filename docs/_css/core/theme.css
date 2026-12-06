@@ -10,7 +10,7 @@
  *                    --code-color-* (syntax highlighting palette)
  *           Colour system (dev/fresh-theme.md, demo: _tests/colour-tokens.md), in tiers:
  *             1. Colours - only this file reads them: frame colours --orange --amber --lime --green
- *                --aqua --sky --violet --pink --blue --lime-bright --black --white (both themes);
+ *                --aqua --sky --violet --pink --blue --black --white (both themes);
  *                palette roles --<hue>-fill / -tint / -soft / -edge / -ink; --grey-0…7; --yellow-fill / -edge
  *             2. Uses - what plugins read: --<bg|text|border>-<meaning>[-soft|-fill] (meanings: note tip
  *                important warning attention danger question example good error palette-1…10 theme
@@ -259,10 +259,9 @@
     --green:  oklch(0.79  0.17  160);
     --aqua:   oklch(0.80  0.135 200);
     --sky:    oklch(0.74  0.145 242);
-    --blue:   #2d5ddc;                 /* the theme blue: hero, h1 */
+    --blue:   oklch(0.525 0.201 264);
     --violet: oklch(0.71  0.174 298);
     --pink:   oklch(0.71  0.21  350);
-    --lime-bright: #c4f03b;            /* the hero's accent */
     --black: #151313;                  /* text on the frame colours */
     --white: #fff;                     /* text on the theme blue */
 
@@ -377,7 +376,7 @@
     --bg-theme:   var(--blue-tint);  --bg-theme-soft: var(--blue-soft);  --bg-theme-fill: var(--blue);  --border-theme: var(--blue-edge);  --text-theme: var(--blue-ink);
     --text-title:    var(--blue);          /* h1 */
     --text-on-theme: var(--white);         /* on --bg-theme-fill */
-    --text-accent:   var(--lime-bright);   /* the hero's accent */
+    --text-accent:   oklch(from var(--lime) 0.893 c h);   /* the hero's accent: the topic lime, lighter to stand out on the blue */
 
     /* Highlight, and text on the topic colours */
     --bg-highlight:  var(--yellow-fill);  --border-highlight: var(--yellow-edge);  --text-highlight: var(--yellow-edge);

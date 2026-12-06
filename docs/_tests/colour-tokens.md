@@ -335,7 +335,7 @@ Inline: <span class="ct-mark">a highlighted phrase</span> in a sentence. The <sp
 
     function renderTier1() {
         const frame = [['--orange'], ['--amber'], ['--lime'], ['--green'], ['--aqua'], ['--sky'], ['--violet'], ['--pink'], ['--blue', 'var(--white)']]
-        document.getElementById('ct-frame').innerHTML = `<table><tbody><tr>${frame.map(([t, on]) => cell(t, 'fill', on || 'var(--black)')).join('')}${cell('--lime-bright', 'plain')}</tr></tbody></table>`
+        document.getElementById('ct-frame').innerHTML = `<table><tbody><tr>${frame.map(([t, on]) => cell(t, 'fill', on || 'var(--black)')).join('')}</tr></tbody></table>`
 
         const rows = hues.map(h => `<tr><td>${h}</td>${cell(`--${h}-fill`, 'fill') + cell(`--${h}-tint`, 'bg') + cell(`--${h}-soft`, 'bg') + cell(`--${h}-edge`, 'border') + cell(`--${h}-ink`, 'text')}</tr>`).join('')
         document.getElementById('ct-hues').innerHTML = `<table><thead><tr><th>Hue</th><th>-fill</th><th>-tint</th><th>-soft</th><th>-edge</th><th>-ink</th></tr></thead><tbody>${rows}</tbody></table>`
