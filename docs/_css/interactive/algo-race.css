@@ -4,7 +4,7 @@
  * Scope:    .markdown-section algo-race
  * Features: Button & controls, Grid spacing, Animations
  * Vars:     --ar-border-hover, --ar-label-color, --ar-muted, --ar-linear-color,
- *           --ar-binary-color, … (14 in all)
+ *           --ar-binary-color, cell states --ar-<state>-color / -border / -bg, …
  */
 
 .markdown-section algo-race {
@@ -19,15 +19,29 @@
     --ar-muted:             var(--text-muted);
 
     /* Algorithm colors */
-    --ar-linear-color:      var(--secondary-color);
-    --ar-binary-color:      var(--secondary-color);
+    --ar-linear-color:      var(--text-accent-2);
+    --ar-binary-color:      var(--text-accent-2);
 
     /* Cell state colors */
     --ar-value-color:       var(--text-muted);
-    --ar-target-color:      var(--palette-color-9);
+    --ar-target-color:      var(--text-palette-9);   /* states: -color text, -border, -bg */
+    --ar-target-border:     var(--border-palette-9);
+    --ar-target-bg:         var(--bg-palette-9);
     --ar-inspecting-color:  var(--border-highlight);
-    --ar-found-color:       var(--palette-color-1);
-    --ar-checked-color:     var(--palette-color-4);
+    --ar-inspecting-bg:     var(--bg-highlight);
+    --ar-access-border:     var(--border-palette-5);
+    --ar-access-bg:         var(--bg-palette-5-soft);
+    --ar-found-color:       var(--text-palette-1);
+    --ar-found-border:      var(--border-palette-1);
+    --ar-found-bg:          var(--bg-palette-1-soft);
+    --ar-checked-border:    var(--border-palette-4);
+    --ar-checked-bg:        var(--bg-palette-4-soft);
+    --ar-swap-border:       var(--border-palette-3);
+    --ar-swap-bg:           var(--bg-palette-3-soft);
+    --ar-merge-border:      var(--border-palette-8);
+    --ar-merge-bg:          var(--bg-palette-8-soft);
+    --ar-merged-bg:         var(--bg-palette-8);
+    --ar-warning-color:     var(--text-danger);
     --ar-rejected-color:    var(--border);
 
     /* Button & controls */
@@ -176,7 +190,7 @@
                             }
 
                             &.warning {
-                                color: var(--color-attention);
+                                color: var(--ar-warning-color);
                                 font-weight: 600;
                                 font-style: normal;
                             }
@@ -251,21 +265,21 @@
                         color: var(--ar-muted);
 
                         &.is-target {
-                            border-color: var(--ar-target-color);
-                            background: color-mix(in srgb, var(--ar-target-color), var(--plugin-panel-bg) 85%);
-                            box-shadow: 0 0 8px color-mix(in srgb, var(--ar-target-color), transparent 70%);   /* state glow in its own colour, not a shadow */
+                            border-color: var(--ar-target-border);
+                            background: var(--ar-target-bg);
+                            box-shadow: 0 0 8px color-mix(in srgb, var(--ar-target-border), transparent 70%);   /* state glow in its own colour, not a shadow */
                         }
 
                         &.is-inspecting {
                             border-color: var(--ar-inspecting-color);
-                            background: color-mix(in srgb, var(--ar-inspecting-color), var(--plugin-panel-bg) 70%);
+                            background: var(--ar-inspecting-bg);
                             transform: scale(1.15);
                             box-shadow: 0 0 12px color-mix(in srgb, var(--ar-inspecting-color), transparent 50%);   /* state glow in its own colour, not a shadow */
                             z-index: 1;
 
                             &.is-access {
-                                border-color: var(--palette-color-5);
-                                background: color-mix(in srgb, var(--palette-color-5), var(--plugin-panel-bg) 70%);
+                                border-color: var(--ar-access-border);
+                                background: var(--ar-access-bg);
                             }
 
                             &.is-compare {
@@ -274,8 +288,8 @@
                         }
 
                         &.is-checked {
-                            border-color: var(--ar-checked-color);
-                            background: color-mix(in srgb, var(--ar-checked-color), var(--plugin-panel-bg) 75%);
+                            border-color: var(--ar-checked-border);
+                            background: var(--ar-checked-bg);
                         }
 
                         &.is-rejected {
@@ -284,10 +298,10 @@
                         }
 
                         &.is-found {
-                            border-color: var(--ar-found-color);
-                            background: color-mix(in srgb, var(--ar-found-color), var(--plugin-panel-bg) 70%);
+                            border-color: var(--ar-found-border);
+                            background: var(--ar-found-bg);
                             transform: scale(1.2);
-                            box-shadow: 0 0 16px color-mix(in srgb, var(--ar-found-color), transparent 30%);   /* state glow in its own colour, not a shadow */
+                            box-shadow: 0 0 16px color-mix(in srgb, var(--ar-found-border), transparent 30%);   /* state glow in its own colour, not a shadow */
                             z-index: 2;
                             animation: ar-found-pulse 600ms ease-out;
                         }
@@ -295,34 +309,34 @@
                         /* Sort mode states */
                         &.is-comparing {
                             border-color: var(--ar-inspecting-color);
-                            background: color-mix(in srgb, var(--ar-inspecting-color), var(--plugin-panel-bg) 70%);
+                            background: var(--ar-inspecting-bg);
                             transform: scale(1.1);
                             box-shadow: 0 0 10px color-mix(in srgb, var(--ar-inspecting-color), transparent 50%);   /* state glow in its own colour, not a shadow */
                             z-index: 1;
                         }
 
                         &.is-swapping {
-                            border-color: var(--palette-color-3);
-                            background: color-mix(in srgb, var(--palette-color-3), var(--plugin-panel-bg) 65%);
+                            border-color: var(--ar-swap-border);
+                            background: var(--ar-swap-bg);
                             transform: scale(1.15);
-                            box-shadow: 0 0 12px color-mix(in srgb, var(--palette-color-3), transparent 40%);   /* state glow in its own colour, not a shadow */
+                            box-shadow: 0 0 12px color-mix(in srgb, var(--ar-swap-border), transparent 40%);   /* state glow in its own colour, not a shadow */
                             z-index: 2;
                             animation: ar-swap-pulse 400ms ease-out;
                         }
 
                         &.is-merging {
-                            border-color: var(--palette-color-8);
-                            background: color-mix(in srgb, var(--palette-color-8), var(--plugin-panel-bg) 80%);
+                            border-color: var(--ar-merge-border);
+                            background: var(--ar-merge-bg);
                         }
 
                         &.is-merged {
-                            border-color: color-mix(in srgb, var(--palette-color-8), var(--plugin-wrapper-border) 55%);
-                            background: color-mix(in srgb, var(--palette-color-8), var(--plugin-panel-bg) 92%);
+                            border-color: color-mix(in srgb, var(--ar-merge-border), var(--plugin-wrapper-border) 55%);
+                            background: var(--ar-merged-bg);
                         }
 
                         &.is-sorted {
-                            border-color: var(--ar-found-color);
-                            background: color-mix(in srgb, var(--ar-found-color), var(--plugin-panel-bg) 75%);
+                            border-color: var(--ar-found-border);
+                            background: var(--ar-found-bg);
                         }
                     }
                 }
@@ -365,18 +379,18 @@
                     }
 
                     &.is-target .ar-legend-swatch {
-                        background: color-mix(in srgb, var(--ar-target-color), var(--plugin-panel-bg) 85%);
-                        border-color: var(--ar-target-color);
+                        background: var(--ar-target-bg);
+                        border-color: var(--ar-target-border);
                     }
 
                     &.is-inspecting .ar-legend-swatch {
-                        background: color-mix(in srgb, var(--ar-inspecting-color), var(--plugin-panel-bg) 70%);
+                        background: var(--ar-inspecting-bg);
                         border-color: var(--ar-inspecting-color);
                     }
 
                     &.is-checked .ar-legend-swatch {
-                        background: color-mix(in srgb, var(--ar-checked-color), var(--plugin-panel-bg) 75%);
-                        border-color: var(--ar-checked-color);
+                        background: var(--ar-checked-bg);
+                        border-color: var(--ar-checked-border);
                     }
 
                     &.is-rejected .ar-legend-swatch {
@@ -385,34 +399,34 @@
                     }
 
                     &.is-found .ar-legend-swatch {
-                        background: color-mix(in srgb, var(--ar-found-color), var(--plugin-panel-bg) 70%);
-                        border-color: var(--ar-found-color);
+                        background: var(--ar-found-bg);
+                        border-color: var(--ar-found-border);
                     }
 
                     /* Sort mode legend */
                     &.is-comparing .ar-legend-swatch {
-                        background: color-mix(in srgb, var(--ar-inspecting-color), var(--plugin-panel-bg) 70%);
+                        background: var(--ar-inspecting-bg);
                         border-color: var(--ar-inspecting-color);
                     }
 
                     &.is-swapping .ar-legend-swatch {
-                        background: color-mix(in srgb, var(--palette-color-3), var(--plugin-panel-bg) 65%);
-                        border-color: var(--palette-color-3);
+                        background: var(--ar-swap-bg);
+                        border-color: var(--ar-swap-border);
                     }
 
                     &.is-merging .ar-legend-swatch {
-                        background: color-mix(in srgb, var(--palette-color-8), var(--plugin-panel-bg) 80%);
-                        border-color: var(--palette-color-8);
+                        background: var(--ar-merge-bg);
+                        border-color: var(--ar-merge-border);
                     }
 
                     &.is-merged .ar-legend-swatch {
-                        background: color-mix(in srgb, var(--palette-color-8), var(--plugin-panel-bg) 92%);
-                        border-color: color-mix(in srgb, var(--palette-color-8), var(--plugin-wrapper-border) 55%);
+                        background: var(--ar-merged-bg);
+                        border-color: color-mix(in srgb, var(--ar-merge-border), var(--plugin-wrapper-border) 55%);
                     }
 
                     &.is-sorted .ar-legend-swatch {
-                        background: color-mix(in srgb, var(--ar-found-color), var(--plugin-panel-bg) 75%);
-                        border-color: var(--ar-found-color);
+                        background: var(--ar-found-bg);
+                        border-color: var(--ar-found-border);
                     }
                 }
             }
@@ -519,14 +533,14 @@
                                 font-weight: 600;
                                 color: var(--ar-target-color);
                                 background: var(--plugin-panel-bg);
-                                border: 2px solid var(--ar-target-color);
+                                border: 2px solid var(--ar-target-border);
                                 border-radius: var(--border-radius-xs);
                                 text-align: center;
                                 transition: border-color 150ms;
 
                                 &:focus {
                                     outline: none;
-                                    border-color: var(--ar-target-color);
+                                    border-color: var(--ar-target-border);
                                 }
 
                                 &::-webkit-inner-spin-button,
