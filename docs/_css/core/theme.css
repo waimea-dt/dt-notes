@@ -5,7 +5,7 @@
  *           sets data-theme before first paint; the light novelty themes candy and 90s share it), body (the page's topic tint and deep shade)
  * Features: Colours and their shades, typography, spacing, radii and shadows, plugin
  *           building blocks (wrapper, panel, header, buttons), element settings (kbd, blockquote…)
- * Vars:     Colour   --color-*, --theme-color(-N), --secondary-color(-N), --palette-color-N,
+ * Vars:     Colour   --color-*, --theme-color(-N), --secondary-color(-N),
  *                    --color-on-fill (text on fills), --shadow-color (shadows / overlays),
  *                    --code-color-* (syntax highlighting palette)
  *           Colour system (dev/fresh-theme.md, demo: _tests/colour-tokens.md), in tiers:
@@ -50,35 +50,6 @@
 
     --theme-color:      #4f75df;
     --secondary-color:  #ff8368;
-
-    /* Palette: HEX fallback */
-    --palette-color-1:  #24b6a1;
-    --palette-color-2:  #9b92e5;
-    --palette-color-3:  #de8269;
-    --palette-color-4:  #6eb26d;
-    --palette-color-5:  #64a2e7;
-    --palette-color-6:  #da7d9b;
-    --palette-color-7:  #a6a442;
-    --palette-color-8:  #1bb0ce;
-    --palette-color-9:  #c384c9;
-    --palette-color-10: #cc9140;
-
-    --palette-color-1:  oklch(0.7 0.12 180);
-    --palette-color-2:  oklch(0.7 0.12 288);
-    --palette-color-3:  oklch(0.7 0.12  36);
-    --palette-color-4:  oklch(0.7 0.12 144);
-    --palette-color-5:  oklch(0.7 0.12 252);
-    --palette-color-6:  oklch(0.7 0.12   0);
-    --palette-color-7:  oklch(0.7 0.12 108);
-    --palette-color-8:  oklch(0.7 0.12 216);
-    --palette-color-9:  oklch(0.7 0.12 324);
-    --palette-color-10: oklch(0.7 0.12  72);
-
-    /* Semantic colors */
-    --color-good:       #47dd97;
-    --color-important:  #d8dd47;
-    --color-warning:    #e2ae47;
-    --color-attention:  #e64848;
 
     /* Topic palette slot 1 (the only one that changes with the theme) */
     --topic-1:          #c4c8cf;
@@ -135,34 +106,6 @@
     --theme-color:      #2d5ddc;
     --secondary-color:  #fe6341;
 
-    --palette-color-1:  #009583;
-    --palette-color-2:  #7e6ed3;
-    --palette-color-3:  #c9593b;
-    --palette-color-4:  #3d9640;
-    --palette-color-5:  #2f82d6;
-    --palette-color-6:  #c5547c;
-    --palette-color-7:  #888500;
-    --palette-color-8:  #008fa9;
-    --palette-color-9:  #ab5db2;
-    --palette-color-10: #af7100;
-
-    --palette-color-1:  oklch(0.6 0.15 180);
-    --palette-color-2:  oklch(0.6 0.15 288);
-    --palette-color-3:  oklch(0.6 0.15  36);
-    --palette-color-4:  oklch(0.6 0.15 144);
-    --palette-color-5:  oklch(0.6 0.15 252);
-    --palette-color-6:  oklch(0.6 0.15   0);
-    --palette-color-7:  oklch(0.6 0.15 108);
-    --palette-color-8:  oklch(0.6 0.15 216);
-    --palette-color-9:  oklch(0.6 0.15 324);
-    --palette-color-10: oklch(0.6 0.15  72);
-
-    /* Semantic colors */
-    --color-good:       #00b460;
-    --color-important:  #ceb300;
-    --color-warning:    #d07200;
-    --color-attention:  #d80000;
-
     --topic-1:          #3a3d45;
     --topic-1-ink:      #fff;
     --topic-deepen:     #000;
@@ -214,28 +157,11 @@
 :root {
     /* Theme color variants */
     --color-mono-0:               color-mix(in srgb, var(--color-mono-min),  var(--color-min)      40%);
-    --theme-color-0:              color-mix(in srgb, var(--theme-color),     var(--color-mono-min) 97%);
-    --secondary-color-0:          color-mix(in srgb, var(--secondary-color), var(--color-mono-min) 97%);
 
-    --secondary-color-1:          color-mix(in srgb, var(--secondary-color), var(--color-mono-min) 90%);
     --secondary-color-2:          color-mix(in srgb, var(--secondary-color), var(--color-mono-min) 75%);
     --secondary-color-3:          color-mix(in srgb, var(--secondary-color), var(--color-mono-min) 55%);
-    --secondary-color-4:          color-mix(in srgb, var(--secondary-color), var(--color-mono-min) 30%);
     --secondary-color-5:          color-mix(in srgb, var(--secondary-color), var(--color-mono-max) 30%);
     --secondary-color-6:          color-mix(in srgb, var(--secondary-color), var(--color-mono-max) 55%);
-    --secondary-color-7:          color-mix(in srgb, var(--secondary-color), var(--color-mono-max) 75%);
-    --secondary-color-8:          color-mix(in srgb, var(--secondary-color), var(--color-mono-max) 90%);
-
-    --palette-color-1-dark:       color-mix(in srgb, var(--palette-color-1), var(--color-mono-min) 50%);
-    --palette-color-2-dark:       color-mix(in srgb, var(--palette-color-2), var(--color-mono-min) 50%);
-    --palette-color-3-dark:       color-mix(in srgb, var(--palette-color-3), var(--color-mono-min) 50%);
-    --palette-color-4-dark:       color-mix(in srgb, var(--palette-color-4), var(--color-mono-min) 50%);
-    --palette-color-5-dark:       color-mix(in srgb, var(--palette-color-5), var(--color-mono-min) 50%);
-    --palette-color-6-dark:       color-mix(in srgb, var(--palette-color-6), var(--color-mono-min) 50%);
-    --palette-color-7-dark:       color-mix(in srgb, var(--palette-color-7), var(--color-mono-min) 50%);
-    --palette-color-8-dark:       color-mix(in srgb, var(--palette-color-8), var(--color-mono-min) 50%);
-    --palette-color-9-dark:       color-mix(in srgb, var(--palette-color-9), var(--color-mono-min) 50%);
-    --palette-color-10-dark:      color-mix(in srgb, var(--palette-color-10), var(--color-mono-min) 50%);
 
     /* Topic palette: topics take the slots in root _sidebar.md menu order (core/topic.js).
        The frame colours: bright fills that all take dark text, the same in both themes. */
@@ -251,7 +177,6 @@
     --topic-neutral:              var(--color-mono-3);
     --topic-name:                 "Menu";                  /* topic.js: a string, for content */
 
-    --highlight-color:            var(--color-important);
     --color-on-fill:              #fff;   /* text and icons on coloured fills */
     --shadow-color:               #000;   /* shadows and overlays; alpha via color-mix */
 
@@ -445,7 +370,6 @@
 
     --plugin-panel-bg:            var(--bg-panel);
     --plugin-panel-border:        var(--border-widget);
-    --plugin-panel-radius:        var(--border-radius-xs);
 
     --plugin-header-bg:           transparent;
     --plugin-header-border:       var(--border-widget);
@@ -523,8 +447,8 @@
     --kbd-color:                  var(--color-mono-9);
     --kbd-border-radius:          0.3em;
 
-    --mark-bg:                    var(--color-important);
-    --mark-color:                 var(--color-bg);
+    --mark-bg:                    var(--bg-highlight);
+    --mark-color:                 var(--text);
 
     --em-color:                   var(--secondary-color-6);
     --strong-color:               var(--theme-color-5);   /* bold text: theme blue, 30% towards the text colour */
