@@ -5,7 +5,7 @@
  * Features: Gap (rem units - consistent spacing), Margin (rare cases where gap cannot be
  *           used), Assembly Error Display, Panels, Control Unit, Registers
  * Vars:     --cpu-sim-fetch-color, --cpu-sim-decode-color, --cpu-sim-execute-color,
- *           --cpu-sim-memory-addr-color, --cpu-sim-memory-value-color, … (25 in all)
+ *           --cpu-sim-memory-addr-color, --cpu-sim-memory-value-color, … (26 in all)
  * Gotchas:  em on purpose: spacing scales with the widget's responsive font size
  */
 
@@ -49,6 +49,7 @@
     /* Section header colors */
     --cpu-sim-section-header-color:     var(--text-theme);
     --cpu-sim-border:                   var(--border-widget);
+    --cpu-sim-code-border:              var(--code-border-color);
     --cpu-sim-cell-bg:                  var(--bg-well);   /* registers, memory, steps: outputs */
     --cpu-sim-line-bg:                  var(--bg-panel);  /* the current code line */
     --cpu-sim-accent:                   var(--border-theme);
@@ -379,6 +380,7 @@
 
     .code-display {
         background-color: var(--code-bg-color);
+        border: 1px solid var(--cpu-sim-code-border);
         border-radius: var(--border-radius-s);
         padding-block: 0.4em;
         font-family: var(--font-family-mono);
