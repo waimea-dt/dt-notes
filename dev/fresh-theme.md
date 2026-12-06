@@ -145,7 +145,7 @@ Docsify's own features wherever they fit; new code only for the rail.
         - Animation named colours map to the nearest new hue's line colour, so `blue` is now the theme's blue; cheat-sheet swatches redone.
         - Database schema tables: header palette-N soft, second header row / hover its tint.
         - algo-race grids spill out of their panels at 1200px (looks older than the pass).
-       Then remove `_tests/hue-map.md`, and the old names in theme.css and `_tests/_components.md` (Phase 9). The agreed mapping, for reference:
+       Then remove the old names in theme.css and `_tests/_components.md` (Phase 9). The agreed mapping, for reference:
         - `--palette-color-N` → `palette-N` by number (slots are taken in order; blue, the theme's hue, comes last). Exceptions: big-o-chart's curves run cool to warm, so map them by hue (the slowest can be red); the forms demo's blue accent → theme.
         - `--color-good` → good, `--color-warning` → warning, `--color-attention` → danger (or error where it marks an error), `--error-color` → error. Error and danger are **red**: an extra hue, not a topic one, off the recipe (at the shared lightness and chroma it's salmon) - `--red-fill / -edge / -ink` set per theme, tint / soft mixed as the others.
         - `--color-important`, `--highlight-color` (the old yellow) → highlight, not the new important (violet).
