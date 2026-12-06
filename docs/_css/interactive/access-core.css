@@ -18,9 +18,17 @@
     --access-text-muted: var(--text-muted);
     --access-value-text: var(--text-theme);
 
-    --access-pass: var(--color-good);
-    --access-warn: var(--color-warning);
-    --access-fail: var(--color-attention);
+    --access-pass: var(--text-good);   /* status: text; -border lines; -bg badges */
+    --access-pass-border: var(--border-good);
+    --access-pass-bg: var(--bg-good);
+    --access-warn: var(--text-warning);
+    --access-warn-border: var(--border-warning);
+    --access-fail: var(--text-danger);
+    --access-fail-border: var(--border-danger);
+    --access-fail-bg: var(--bg-danger);
+    --access-error-bg: var(--bg-error);
+    --access-error-border: var(--border-error);
+    --access-error-text: var(--text-error);
 
     --access-accent: var(--bg-theme-fill);
 
@@ -78,10 +86,10 @@
     }
 
     .access-error {
-        border: 1px solid color-mix(in srgb, var(--access-fail), transparent 35%);
+        border: 1px solid var(--access-error-border);
         border-radius: var(--border-radius);
-        background-color: color-mix(in srgb, var(--access-fail), transparent 90%);
-        color: var(--access-fail);
+        background-color: var(--access-error-bg);
+        color: var(--access-error-text);
         padding: var(--space-m);
     }
 }

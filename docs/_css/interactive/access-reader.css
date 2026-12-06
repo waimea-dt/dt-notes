@@ -132,17 +132,17 @@
             }
 
             &[data-status="pass"] {
-                border-color: var(--access-pass);
+                border-color: var(--access-pass-border);
                 color: var(--access-pass);
             }
 
             &[data-status="warn"] {
-                border-color: var(--access-warn);
+                border-color: var(--access-warn-border);
                 color: var(--access-warn);
             }
 
             &[data-status="fail"] {
-                border-color: var(--access-fail);
+                border-color: var(--access-fail-border);
                 color: var(--access-fail);
             }
 
@@ -164,7 +164,7 @@
 
         .access-order-item {
             font-size: var(--font-size-m);
-            color: var(--secondary-color);
+            color: var(--text-accent-2);
             border-radius: var(--border-radius-xs);
             padding: var(--space-xxs);
             transition: background-color 0.2s ease, color 0.2s ease;

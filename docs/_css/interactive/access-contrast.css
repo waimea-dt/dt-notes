@@ -60,15 +60,15 @@
             line-height: 1.25;
 
             &[data-status="pass"] {
-                border-color: var(--access-pass);
+                border-color: var(--access-pass-border);
             }
 
             &[data-status="warn"] {
-                border-color: var(--access-warn);
+                border-color: var(--access-warn-border);
             }
 
             &[data-status="fail"] {
-                border-color: var(--access-fail);
+                border-color: var(--access-fail-border);
             }
         }
 
@@ -147,13 +147,13 @@
             font-weight: 600;
 
             &.access-contrast-badge--pass {
-                background-color: color-mix(in srgb, var(--access-pass), transparent 50%);
-                color: color-mix(in srgb, var(--access-pass), var(--access-text) 30%);
+                background-color: var(--access-pass-bg);
+                color: var(--access-pass);
             }
 
             &.access-contrast-badge--fail {
-                background-color: color-mix(in srgb, var(--access-fail), transparent 50%);
-                color: color-mix(in srgb, var(--access-fail), var(--access-text) 30%);
+                background-color: var(--access-fail-bg);
+                color: var(--access-fail);
             }
         }
     }
