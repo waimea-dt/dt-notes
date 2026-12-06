@@ -11,8 +11,8 @@
     --file-tree-back-color:         var(--bg-widget);
     --file-tree-border-color:       var(--border-widget);
 
-    --file-tree-folder-color:       var(--secondary-color-5);
-    --file-tree-folder-color-low:   var(--secondary-color-3);
+    --file-tree-folder-color:       var(--text-accent-2);
+    --file-tree-folder-color-low:   var(--border-accent-2);
     --file-tree-file-color:         var(--text-theme);
     --file-tree-file-color-low:     var(--border-theme);
     --file-tree-line-color:         var(--border);

@@ -22,8 +22,8 @@
     }
 
     .excalidraw-error {
-        border-color: color-mix(in srgb, var(--color-attention) 45%, var(--excalidraw-border));
-        color: var(--color-attention);
+        border-color: color-mix(in srgb, var(--border-error) 45%, var(--excalidraw-border));
+        color: var(--text-error);
     }
 
     .excalidraw-image {

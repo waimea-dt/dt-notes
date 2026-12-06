@@ -20,7 +20,7 @@
     --timeline-marker-bg-color: var(--bg-theme-soft);
     --timeline-marker-hi-color: var(--border-theme);
 
-    --timeline-date-fg-color: var(--secondary-color-5);
+    --timeline-date-fg-color: var(--text-accent-2);
     --timeline-title-fg-color: var(--text-theme);
 
     max-width: var(--timeline-max-width);

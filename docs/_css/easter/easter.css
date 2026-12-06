@@ -406,7 +406,7 @@
 
         .mouse-trail-item {
             background-image: none;
-            background-color: var(--palette-color-2);
+            background-color: var(--bg-palette-2-fill);
             --trail-angle-start: 0 !important;
             --trail-angle-end: 0 !important;
         }

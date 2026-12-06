@@ -20,7 +20,7 @@
 
     --num-zero-color:           var(--text-muted);
     --num-zero-color-padding:   var(--border);
-    --num-digit-color-bin:      var(--palette-color-1);
+    --num-digit-color-bin:      var(--text-palette-1);
     --num-digit-color-dec:      var(--text);
     --num-digit-color-hex:      var(--text-theme);
     --num-ascii-ctrl-color:     var(--text-muted);
