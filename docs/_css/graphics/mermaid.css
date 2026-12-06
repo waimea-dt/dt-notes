@@ -4,7 +4,7 @@
  * Scope:    .mermaid
  * Features: SVG container
  * Vars:     --mermaid-red-color, --mermaid-orange-color, --mermaid-yellow-color,
- *           --mermaid-green-color, --mermaid-blue-color, … (36 in all)
+ *           --mermaid-green-color, --mermaid-blue-color, … (38 in all)
  * Notes:    Styles for the inside of the SVGs live in mermaid-diagram.css (passed to Mermaid as themeCSS).
  */
 
@@ -49,6 +49,9 @@
     --mermaid-seq-response-color:       var(--mermaid-green-color);
 
     --mermaid-seq-man-back-color:       color-mix(in oklab, var(--mermaid-seq-man-color)    20%, var(--bg-page));
+
+    --mermaid-note-color:               var(--mermaid-yellow-color);
+    --mermaid-note-back-color:          color-mix(in oklab, var(--mermaid-note-color)       20%, var(--bg-page));
 
     --mermaid-error-icon-color:         var(--border-error);
     --mermaid-error-text-color:         var(--text);

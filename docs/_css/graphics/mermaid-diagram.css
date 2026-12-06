@@ -117,9 +117,27 @@ span {
 }
 
 /* Sequence diagrams */
-.actor-man :is(line, circle) {
+.actor-man :is(line, circle),
+rect.actor,
+[class^="activation"] {
     fill: var(--mermaid-seq-man-back-color);
     stroke: var(--mermaid-seq-man-color);
+}
+
+text.actor,
+text.actor tspan {
+    fill: var(--mermaid-node-text-color);
+    stroke: none;
+}
+
+.note {
+    fill: var(--mermaid-note-back-color);
+    stroke: var(--mermaid-note-color);
+}
+
+.noteText,
+.noteText tspan {
+    fill: var(--mermaid-node-text-color);
 }
 
 .actor-line {
@@ -166,7 +184,19 @@ span {
     fill: none;
 }
 
-#flowchart-pointEnd {
+#flowchart-pointEnd,
+.marker.cross path,
+.transition {
+    stroke: var(--mermaid-line-color);
+}
+
+/* State diagrams: the start dot, the end ring (.node: to beat the join points' circle rule) */
+.node circle.state-start {
+    fill: var(--mermaid-line-color);
+    stroke: var(--mermaid-line-color);
+}
+
+.node circle.state-end {
     stroke: var(--mermaid-line-color);
 }
 
@@ -196,6 +226,7 @@ span {
     stroke-width: var(--mermaid-line-width--normal);
 }
 
-.cluster-label text {
+.cluster-label :is(text, span, p) {
     fill: var(--mermaid-group-text-color);
+    color: var(--mermaid-group-text-color);
 }
