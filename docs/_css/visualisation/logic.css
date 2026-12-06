@@ -7,7 +7,7 @@
  *           input gate layout, Gate body - robust grid placement, Label positioning
  *           adjustments per gate type
  * Vars:     --logic-gate-body-size, --logic-gate-line-width, --logic-gate-text-color,
- *           --logic-gate-line-color, --logic-gate-back-color, … (17 in all)
+ *           --logic-gate-line-color, --logic-gate-back-color, … (20 in all)
  * Gotchas:  em on purpose: the gates scale with their responsive font size
  */
 
@@ -20,16 +20,16 @@
     --logic-gate-line-color:    var(--border-theme);
     --logic-gate-back-color:    var(--bg-widget);
 
-    --logic-table-back-color:   var(--bg-widget);
-    --logic-table-border-color: var(--border-theme);
+    --logic-table-rule-color:   var(--border);   /* under the header and left of the output: firmer than the table's hairlines */
 
-    --logic-in-lo-color:        var(--text-muted);
+    --logic-in-lo-color:        var(--border);   /* off: wires and the input's fill */
+    --logic-in-lo-label:        var(--text);     /* off: the input's text */
     --logic-in-hi-color:        var(--text-theme);
-    --logic-out-lo-color:       var(--text-muted);
+    --logic-out-lo-color:       var(--border);
     --logic-out-hi-color:       var(--border-highlight);
     --logic-out-hi-text:        var(--text-highlight);
-    --logic-in-hi-back-color:   color-mix(in srgb, var(--logic-in-hi-color)  10%, transparent);
     --logic-out-hi-back-color:  var(--bg-highlight);
+    --logic-off-text:           var(--text-muted);   /* off values (Off, No, 0): text, so muted rather than the wires' grey */
 }
 
 .logic-scroll {
@@ -177,6 +177,7 @@
 
     .gate-input {
         --logic-input-color: var(--logic-in-lo-color);
+        --logic-input-label: var(--logic-in-lo-label);
         color: var(--logic-input-color);
 
         label {
@@ -185,7 +186,7 @@
             padding: 0 0.4em;
             transition: all 100ms;
             background-color: var(--logic-input-color);
-            color: var(--logic-gate-back-color);
+            color: var(--logic-input-label);
             border-radius: 0.2em;
             min-width: 1.5em;
             white-space: nowrap;
@@ -203,6 +204,7 @@
 
         &:has(input:checked) {
             --logic-input-color: var(--logic-in-hi-color);
+            --logic-input-label: var(--logic-gate-back-color);
         }
     }
 
@@ -216,6 +218,7 @@
 
     .gate-output {
         --logic-output-color: var(--logic-out-lo-color);
+        --logic-output-text: var(--logic-off-text);
         --logic-output-hi: none;
         --logic-output-lo: inline-block;
         color: var(--logic-output-color);
@@ -223,6 +226,7 @@
         label {
             white-space: nowrap;
             font-weight: 500;
+            color: var(--logic-output-text);   /* text: ink, not the wire's colour */
         }
     }
 
@@ -241,6 +245,7 @@
     /* NOR */
     &.gate-nor:has(.toggle-one:not(:checked)):has(.toggle-two:not(:checked)) .gate-output {
         --logic-output-color: var(--logic-out-hi-color);
+        --logic-output-text: var(--logic-out-hi-text);
         --logic-output-lo: none;
         --logic-output-hi: inline-block;
     }
@@ -253,6 +258,10 @@
     .value-off {
         min-width: 2.5em;
         font-size: 0.8em;
+    }
+
+    .value-off {
+        color: var(--logic-off-text);
     }
 
     .gate-input {
@@ -278,42 +287,25 @@
    ======================================================================== */
 
 .display-logic .logic-table {
-    border-collapse: collapse;
-    border-style: solid;
-    border-color: var(--logic-table-border-color);
     font-size: min(5vw, 1.2em);
-    background-color: var(--logic-table-back-color);
-    overflow: visible;
     position: relative;
     margin-block: var(--margin-block);
 
-    tbody {
-        overflow: visible;
-    }
-
-    tbody tr {
-        overflow: visible;
-    }
-
+    /* Header, background and hairlines from the standard table (content/tables.css) */
     th,
     td {
         padding: 0.2em 0.75em;
         text-align: center;
         vertical-align: middle;
         min-width: 3em;
-        border: 1px solid var(--logic-table-border-color);
     }
 
     th {
-        border-bottom: 2px solid var(--logic-table-border-color);
-
-        &.out {
-            border-left: 2px solid var(--logic-table-border-color);
-        }
+        border-bottom: 2px solid var(--logic-table-rule-color);
     }
 
-    td.out {
-        border-left: 2px solid var(--logic-table-border-color);
+    .out {
+        border-left: 2px solid var(--logic-table-rule-color);
     }
 
     .logic-op {
@@ -324,18 +316,18 @@
     /* Cell states */
     td.in {
         &.false {
-            color: var(--logic-in-lo-color);
+            color: var(--logic-off-text);
         }
 
         &.true {
             color: var(--logic-in-hi-color);
-            background-color: var(--logic-in-hi-back-color);
+            font-weight: 600;   /* weight, not a fill, marks the 1s: fills are for the output */
         }
     }
 
     td.out {
         &.false {
-            color: var(--logic-out-lo-color);
+            color: var(--logic-off-text);
         }
 
         &.true {
@@ -343,11 +335,6 @@
             background-color: var(--logic-out-hi-back-color);
             font-weight: bold;
         }
-    }
-
-    /* Highlight input cells when output is true */
-    tr:has(td.out.true) td.in.true {
-        font-weight: bold;
     }
 }
 
@@ -367,13 +354,15 @@
     &::after {
         content: "";
         position: absolute;
-        top: -1px;
-        right: -1px;
-        bottom: -1px;
-        left: -1px;
+        inset: -1px 0 0;   /* inside the table's sides: its rounded box clips anything past them */
         border: 3px solid transparent;
         pointer-events: none;
         z-index: 10;
+    }
+
+    /* The last row follows the table's rounded bottom corners */
+    &:last-child::after {
+        border-radius: 0 0 calc(var(--border-radius-s) - 1px) calc(var(--border-radius-s) - 1px);   /* the table's corners, inside its 1px border */
     }
 }
 
