@@ -137,7 +137,7 @@
                     }
 
                     .hasher-salt-refresh-btn {
-                        --butt-action-color: var(--hasher-salt-color);
+                        --button-action-color: var(--hasher-salt-color);
                         font-size: var(--font-size-xxs);
                     }
                 }

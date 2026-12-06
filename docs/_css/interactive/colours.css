@@ -197,7 +197,7 @@
 
         &:hover {
             border-color: var(--cp-border-hover);
-            box-shadow: var(--butt-shadow-hover);
+            box-shadow: var(--button-shadow-hover);
         }
 
         &:active {
@@ -217,7 +217,7 @@
             flex-shrink: 0;
 
             &:hover {
-                background: var(--butt-bg);
+                background: var(--button-bg);
             }
 
             &.active {
@@ -232,7 +232,7 @@
 
         &:hover {
             border-color: var(--cp-border-hover);
-            box-shadow: var(--butt-shadow-hover);
+            box-shadow: var(--button-shadow-hover);
         }
 
         &.active {
@@ -377,9 +377,9 @@
                     opacity: 0;
                     transition: opacity 0.2s ease;
                     cursor: pointer;
-                    --butt-icon-size: 16px;
-                    --butt-padding-block: 0;
-                    --butt-padding-inline: 0;
+                    --button-icon-size: 16px;
+                    --button-padding-block: 0;
+                    --button-padding-inline: 0;
 
                     svg {
                         width: 16px;

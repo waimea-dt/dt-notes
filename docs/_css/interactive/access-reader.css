@@ -176,7 +176,7 @@
         }
 
         .access-order-speak-btn {
-            --butt-action-color: var(--access-accent);
+            --button-action-color: var(--access-accent);
             position: absolute;
             bottom: 1rem;
             right: 1rem;

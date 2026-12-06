@@ -27,7 +27,7 @@
     border-radius: 50%;
     color: var(--theme-toggle-color);
     cursor: pointer;
-    transition: var(--butt-transition);
+    transition: var(--button-transition);
 
     &:hover {
         background: var(--theme-toggle-color-bg-hover);

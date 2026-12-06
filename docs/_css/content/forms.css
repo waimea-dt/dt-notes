@@ -51,7 +51,7 @@
     }
 
     button {
-        --butt-bg: var(--demo-form-accent-color);
+        --button-bg: var(--demo-form-accent-color);
         color: var(--demo-form-back-color);
         align-self: flex-end;
         border-radius: var(--border-radius-xs);

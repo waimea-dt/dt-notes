@@ -18,7 +18,7 @@
     input {
         flex: 1;
         min-width: 0;
-        padding: var(--butt-padding-block) var(--space-s);
+        padding: var(--button-padding-block) var(--space-s);
         border: 1px solid var(--border);
         border-radius: var(--border-radius);
         background: var(--form-element-bg);

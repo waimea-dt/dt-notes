@@ -65,7 +65,7 @@
   const setDisabled = (button, on) => button.setAttribute('aria-disabled', String(on))
 
   // Transparent icon buttons styled like reveal.js's controls (animation.css): chevrons are drawn in
-  // CSS, other icons use the shared --butt-icon-* masks. No type attribute: Docsify's core CSS
+  // CSS, other icons use the shared --button-icon-* masks. No type attribute: Docsify's core CSS
   // styles button[type].
   function createButton(className, label, key) {
     const button = document.createElement('button')

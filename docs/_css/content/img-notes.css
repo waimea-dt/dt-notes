@@ -101,7 +101,7 @@
                     justify-content: center;
                     width: var(--font-size-xl);
                     height: var(--font-size-xl);
-                    border-radius: var(--button-border-radius);
+                    border-radius: 50%;
                     background: var(--img-notes-label-bg);
                     color: var(--img-notes-label-fg);
                     font-size: calc(0.7 * var(--font-size-xl));

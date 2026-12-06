@@ -40,7 +40,7 @@
 
 .markdown-section {
     .plugin-wrapper {
-        --butt-segments-bg: var(--bg-well);   /* toggles in a widget: a well, not the page's darker track */
+        --button-segments-bg: var(--bg-well);   /* toggles in a widget: a well, not the page's darker track */
 
         background: var(--plugin-wrapper-bg);
         border: 1px solid var(--plugin-wrapper-border);

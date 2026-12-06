@@ -49,7 +49,7 @@
         left: var(--space-xs);
         height: 1.2rem;
         width: 1.2rem;
-        mask-image: var(--butt-icon-info);
+        mask-image: var(--button-icon-info);
         background-color: currentColor;
         mask-repeat: no-repeat;
         mask-position: center;

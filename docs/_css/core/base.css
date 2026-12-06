@@ -176,12 +176,6 @@ em {
     color: var(--em-color);
 }
 
-/* Cover page */
-.cover-main a.button.secondary {
-    color: var(--text);
-    border-color: var(--border);
-}
-
 /* Force light mode for iframes */
 iframe,
 iframe *,

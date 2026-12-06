@@ -6,7 +6,7 @@
  *           [role="button"]:not(:disabled)), …
  * Features: Button enabled state, Button disabled state, Icon-only button sizing, Segmented
  *           toggle (.btn-segments)
- * Vars:     --butt-segment-color (a segment's fill when selected; set per button to vary it)
+ * Vars:     --button-segment-color (a segment's fill when selected; set per button to vary it)
  * Gotchas:  6× !important let the modifier class beat plugins' own button styles
  */
 
@@ -14,37 +14,37 @@
 
 /* Button base state - low specificity using :where() for better cascade control */
 :where(.markdown-section button, .markdown-section [role="button"]) {
-    --butt-action-color: var(--butt-bg);
-    --butt-action-color-hover: color-mix(in oklab, var(--butt-action-color), var(--text) 15%);   /* darker in light, lighter in dark */
+    --button-action-color: var(--button-bg);
+    --button-action-color-hover: color-mix(in oklab, var(--button-action-color), var(--text) 15%);   /* darker in light, lighter in dark */
 
     display: inline-flex;
     align-items: center;
     gap: var(--space-xs);
 
-    padding: var(--butt-padding-block) var(--butt-padding-inline);
-    border: 1px solid var(--butt-border);
-    border-radius: var(--butt-radius);
+    padding: var(--button-padding-block) var(--button-padding-inline);
+    border: 1px solid var(--button-border);
+    border-radius: var(--button-border-radius);
 
-    font-size: var(--butt-font-size);
-    font-weight: var(--butt-font-weight);
+    font-size: var(--button-font-size);
+    font-weight: var(--button-font-weight);
     white-space: nowrap;
 
     cursor: pointer;
-    transition: var(--butt-transition);
+    transition: var(--button-transition);
     user-select: none;
     -webkit-user-select: none;
 }
 
 /* Button enabled state */
 :where(.markdown-section button:not(:disabled), .markdown-section [role="button"]:not(:disabled)) {
-    background: var(--butt-action-color);
-    border-color: var(--butt-action-color);
-    color: var(--butt-text);
+    background: var(--button-action-color);
+    border-color: var(--button-action-color);
+    color: var(--button-color);
 
     &:hover {
-        background: var(--butt-action-color-hover);
-        border-color: var(--butt-action-color-hover);
-        color: var(--butt-text);
+        background: var(--button-action-color-hover);
+        border-color: var(--button-action-color-hover);
+        color: var(--button-color);
     }
 
     &:active {
@@ -52,37 +52,37 @@
     }
 }
 
-/* Semantic button colors - establish --butt-action-color for theme consistency */
+/* Semantic button colors - establish --button-action-color for theme consistency */
 :where(.markdown-section .btn-go) {
-    --butt-action-color: var(--butt-go-bg);
-    --butt-text: var(--text-on-fill);
+    --button-action-color: var(--button-go-bg);
+    --button-color: var(--text-on-fill);
 }
 
 :where(.markdown-section .btn-stop) {
-    --butt-action-color: var(--butt-stop-bg);
-    --butt-text: var(--text-on-fill);
+    --button-action-color: var(--button-stop-bg);
+    --button-color: var(--text-on-fill);
 }
 
 :where(.markdown-section .btn-reset) {
-    --butt-action-color: var(--butt-reset-bg);
-    --butt-text: var(--text-on-fill);
+    --button-action-color: var(--button-reset-bg);
+    --button-color: var(--text-on-fill);
 }
 
 /* Button disabled state: its own colour faded into the page (a disabled Go still reads as Go),
-   with muted text. After the semantic rules, so its --butt-text wins */
+   with muted text. After the semantic rules, so its --button-color wins */
 :where(.markdown-section button:disabled, .markdown-section [role="button"]:disabled) {
-    --butt-text: var(--text-muted);
+    --button-color: var(--text-muted);
 
-    background: color-mix(in oklab, var(--butt-action-color) 35%, var(--bg-page));
+    background: color-mix(in oklab, var(--button-action-color) 35%, var(--bg-page));
     border-color: transparent;
-    color: var(--butt-text);
+    color: var(--button-color);
     cursor: not-allowed;
 }
 
 /* Docsify core's button:not([type]) { color: inherit } (0,1,1) beats the :where() colours above;
    this matches it, later in the cascade, so plugins' own rules still win */
 button:where(.markdown-section *):not([type]) {
-    color: var(--butt-text);
+    color: var(--button-color);
 }
 
 /* Icon button layout - flex alignment for text + icon combinations */
@@ -91,21 +91,21 @@ button:where(.markdown-section *):not([type]) {
     align-items: center;
     justify-content: center;
     gap: var(--space-xs);
-    min-block-size: var(--butt-height);
+    min-block-size: var(--button-height);
 }
 
 /* Icon-only button sizing */
 :where(.markdown-section :is(.btn-go, .btn-stop, .btn-reset, .btn-step, .btn-next, .btn-shuffle, .btn-swap, .btn-sort, .btn-info, .btn-help, .btn-speak, .btn-save, .btn-copy, .btn-link, .btn-unlink, .btn-check):empty) {
-    --butt-icon-size: 1.5em;
-    min-inline-size: calc((var(--line-height) * 1em) + (2 * var(--butt-padding-inline)));
+    --button-icon-size: 1.5em;
+    min-inline-size: calc((var(--line-height) * 1em) + (2 * var(--button-padding-inline)));
 }
 
 /* Icon button base styling - uses CSS mask-image for all icon types */
 .markdown-section :is(.btn-go, .btn-stop, .btn-reset, .btn-step, .btn-next, .btn-shuffle, .btn-swap, .btn-sort, .btn-info, .btn-help, .btn-speak, .btn-save, .btn-copy, .btn-link, .btn-unlink, .btn-check)::before {
     content: "";
-    inline-size: var(--butt-icon-size);
-    block-size: var(--butt-icon-size);
-    flex: 0 0 var(--butt-icon-size);
+    inline-size: var(--button-icon-size);
+    block-size: var(--button-icon-size);
+    flex: 0 0 var(--button-icon-size);
     background-color: currentColor;
     mask-repeat: no-repeat;
     mask-position: center;
@@ -113,34 +113,34 @@ button:where(.markdown-section *):not([type]) {
 }
 
 /* Icon assignments for button variants - modern CSS with single mask-image property */
-.markdown-section .btn-go::before { mask-image: var(--butt-icon-go); }
-.markdown-section .btn-go:is(.running, .playing, .is-playing)::before { mask-image: var(--butt-icon-pause); }
-.markdown-section .btn-stop::before { mask-image: var(--butt-icon-stop); }
-.markdown-section .btn-reset::before { mask-image: var(--butt-icon-reset); }
-.markdown-section .btn-step::before { mask-image: var(--butt-icon-step); }
-.markdown-section .btn-next::before { mask-image: var(--butt-icon-next); }
-.markdown-section .btn-shuffle::before { mask-image: var(--butt-icon-shuffle); }
-.markdown-section .btn-swap::before { mask-image: var(--butt-icon-swap); }
-.markdown-section .btn-sort::before { mask-image: var(--butt-icon-sort); }
-.markdown-section .btn-info::before { mask-image: var(--butt-icon-info); }
-.markdown-section .btn-help::before { mask-image: var(--butt-icon-help); }
-.markdown-section .btn-speak::before { mask-image: var(--butt-icon-speak); }
-.markdown-section .btn-save::before { mask-image: var(--butt-icon-save); }
-.markdown-section .btn-copy::before { mask-image: var(--butt-icon-copy); }
-.markdown-section .btn-link::before { mask-image: var(--butt-icon-link); }
-.markdown-section .btn-unlink::before { mask-image: var(--butt-icon-unlink); }
-.markdown-section .btn-check::before { mask-image: var(--butt-icon-check); }
+.markdown-section .btn-go::before { mask-image: var(--button-icon-go); }
+.markdown-section .btn-go:is(.running, .playing, .is-playing)::before { mask-image: var(--button-icon-pause); }
+.markdown-section .btn-stop::before { mask-image: var(--button-icon-stop); }
+.markdown-section .btn-reset::before { mask-image: var(--button-icon-reset); }
+.markdown-section .btn-step::before { mask-image: var(--button-icon-step); }
+.markdown-section .btn-next::before { mask-image: var(--button-icon-next); }
+.markdown-section .btn-shuffle::before { mask-image: var(--button-icon-shuffle); }
+.markdown-section .btn-swap::before { mask-image: var(--button-icon-swap); }
+.markdown-section .btn-sort::before { mask-image: var(--button-icon-sort); }
+.markdown-section .btn-info::before { mask-image: var(--button-icon-info); }
+.markdown-section .btn-help::before { mask-image: var(--button-icon-help); }
+.markdown-section .btn-speak::before { mask-image: var(--button-icon-speak); }
+.markdown-section .btn-save::before { mask-image: var(--button-icon-save); }
+.markdown-section .btn-copy::before { mask-image: var(--button-icon-copy); }
+.markdown-section .btn-link::before { mask-image: var(--button-icon-link); }
+.markdown-section .btn-unlink::before { mask-image: var(--button-icon-unlink); }
+.markdown-section .btn-check::before { mask-image: var(--button-icon-check); }
 
-/* Bordered button variant - uses --butt-action-color set by semantic button class
+/* Bordered button variant - uses --button-action-color set by semantic button class
    Border = action color; background = translucent 10% opaque; hover increases to 33% */
 :where(.markdown-section .btn-bordered:not(:disabled)) {
-    background: color-mix(in srgb, var(--butt-action-color) 10%, transparent) !important;   /* modifier class: must beat plugins' own button styles */
-    border-color: var(--butt-action-color) !important;   /* modifier class: must beat plugins' own button styles */
+    background: color-mix(in srgb, var(--button-action-color) 10%, transparent) !important;   /* modifier class: must beat plugins' own button styles */
+    border-color: var(--button-action-color) !important;   /* modifier class: must beat plugins' own button styles */
     color: var(--text) !important;   /* modifier class: must beat plugins' own button styles */
 
     &:hover {
-        background: color-mix(in srgb, var(--butt-action-color) 33%, transparent) !important;   /* modifier class: must beat plugins' own button styles */
-        border-color: var(--butt-action-color-hover) !important;   /* modifier class: must beat plugins' own button styles */
+        background: color-mix(in srgb, var(--button-action-color) 33%, transparent) !important;   /* modifier class: must beat plugins' own button styles */
+        border-color: var(--button-action-color-hover) !important;   /* modifier class: must beat plugins' own button styles */
         color: var(--text) !important;   /* modifier class: must beat plugins' own button styles */
     }
 }
@@ -149,7 +149,7 @@ button:where(.markdown-section *):not([type]) {
    aria-label="..."> with a button per option; the selected one has aria-pressed="true"
    (DocsifyUtils.selectSegment sets it) */
 .markdown-section .btn-segments {
-    --butt-segment-color: var(--butt-bg);
+    --button-segment-color: var(--button-bg);
 
     display: inline-flex;
     flex-wrap: wrap;
@@ -157,11 +157,11 @@ button:where(.markdown-section *):not([type]) {
     gap: 1px;       /* a hairline of track between and around the thumbs: thinner than --space-xxxs */
     padding: 1px;   /* as gap */
     border: 1px solid var(--border-widget);
-    border-radius: calc(var(--butt-radius) + 1px);   /* the thumbs' corners, plus the padding */
-    background: var(--butt-segments-bg);
+    border-radius: calc(var(--button-border-radius) + 1px);   /* the thumbs' corners, plus the padding */
+    background: var(--button-segments-bg);
 
     > button {
-        min-block-size: var(--butt-height);   /* the thumb matches a button (the track is a little taller); icon-only options stretch to it */
+        min-block-size: var(--button-height);   /* the thumb matches a button (the track is a little taller); icon-only options stretch to it */
         box-sizing: border-box;
         padding: 0 var(--space-s);   /* the height comes from min-block-size; content is centred */
         background: transparent;
@@ -176,15 +176,15 @@ button:where(.markdown-section *):not([type]) {
         }
 
         &:hover {
-            background: color-mix(in srgb, var(--butt-segment-color) 15%, transparent);
+            background: color-mix(in srgb, var(--button-segment-color) 15%, transparent);
             border-color: transparent;
             color: var(--text);
         }
 
         &[aria-pressed="true"] {
-            background: var(--butt-segment-color);
-            border-color: var(--butt-segment-color);
-            color: var(--butt-text);
+            background: var(--button-segment-color);
+            border-color: var(--button-segment-color);
+            color: var(--button-color);
         }
     }
 }

@@ -12,7 +12,7 @@
  *   important    !important without a comment saying why
  *   alias        a plugin var that only copies a size token (--x-gap: var(--space-s))
  *   redefine     a theme.css scale or core colour token redefined elsewhere without a comment saying
- *                why (component settings like --butt-* are meant to be overridden)
+ *                why (component settings like --button-* are meant to be overridden)
  *   em           a spacing var in em, in a file without the "em on purpose" note
  *   literal      a px / rem (or em, see above) padding, margin, gap, font-size or border-radius in a
  *                rule: use the --space-* / --font-size-* / --border-radius* tokens, or comment why not
@@ -161,7 +161,7 @@ for (const f of files) {
     const at = m.index
     if (f.rel !== THEME && /^var\((--[\w-]+)\)$/.test(value.trim()) && SIZE_TOKEN.test(value.trim().slice(4, -1)) && !SIZE_TOKEN.test(v) && defCount[v] === 1 && !vendorDefs.has(v) && !v.startsWith('--r-'))
       report(f, at, 'alias', `${v}: ${value.trim()} - use the token directly`)
-    // Scales and core colours are fixed; component settings (--butt-*, --plugin-*, Docsify's vars) are meant to be overridden
+    // Scales and core colours are fixed; component settings (--button-*, --plugin-*, Docsify's vars) are meant to be overridden
     if (f.rel !== THEME && themeTokens.has(v) && CORE_TOKEN.test(v) && !commentOn(at)) report(f, at, 'redefine', `${v} is a theme.css token`)
     if (/(gap|padding|margin|space)/.test(v) && /\d(\.\d+)?em\b/.test(value) && !/em on purpose/.test(f.text)) report(f, at, 'em', `${v}: ${value.trim()}`)
     if (!settingOf(v, f.rel) && !themeTokens.has(v) && !vendorDefs.has(v) && !vendorFamily(v) && !v.startsWith('--r-')) ownVars.push({ v, at })

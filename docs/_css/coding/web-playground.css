@@ -178,7 +178,7 @@
             opacity: 0.15;
             transition: opacity 0.2s;
             background-color: var(--wp-reload-color);
-            mask: var(--butt-icon-reset) center / contain no-repeat;
+            mask: var(--button-icon-reset) center / contain no-repeat;
 
             &:hover,
             &:focus-visible {

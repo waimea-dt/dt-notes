@@ -48,7 +48,7 @@
         width: var(--github-icon-size);
         height: var(--github-icon-size);
         background: var(--github-icon-color);
-        mask: var(--butt-icon-github) center / contain no-repeat;
+        mask: var(--button-icon-github) center / contain no-repeat;
         pointer-events: none;
     }
 
