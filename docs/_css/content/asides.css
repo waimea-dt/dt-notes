@@ -15,43 +15,34 @@
 
 .markdown-section > aside,
 .markdown-section :not(.reveal) aside {
-    /* Color palette for aside variants */
-    --aside-note-color:           var(--secondary-color);
-    --aside-tip-color:            var(--border-theme);
-    --aside-question-color:       var(--palette-color-2);
-    --aside-example-color:        var(--palette-color-1);
-    --aside-important-color:      var(--color-important);
-    --aside-warning-color:        var(--color-warning);
-    --aside-attention-color:      var(--color-attention);
-    --aside-danger-color:         var(--color-attention);
-
-    /* Default colors */
-    --aside-color:                var(--text-theme);
+    /* Default colours: the theme's; a type takes its meaning's, as callouts do */
+    --aside-text:                 var(--text-theme);
+    --aside-bg:                   var(--bg-theme);
+    --aside-border:               var(--bg-theme-soft);   /* a faint line, as before */
     --aside-border-width:         1px;
 
     /* Type variants - attribute selectors */
-    &[note]       { --aside-border-width: 3px; --aside-color: var(--aside-note-color); }
-    &[tip]        { --aside-border-width: 3px; --aside-color: var(--aside-tip-color); }
-    &[question]   { --aside-border-width: 3px; --aside-color: var(--aside-question-color); }
-    &[example]    { --aside-border-width: 3px; --aside-color: var(--aside-example-color); }
-    &[important]  { --aside-border-width: 3px; --aside-color: var(--aside-important-color); }
-    &[warning]    { --aside-border-width: 3px; --aside-color: var(--aside-warning-color); }
-    &[attention]  { --aside-border-width: 3px; --aside-color: var(--aside-attention-color); }
-    &[danger]     { --aside-border-width: 3px; --aside-color: var(--aside-danger-color); }
+    &[note]       { --aside-border-width: 3px; --aside-text: var(--text-note); --aside-bg: var(--bg-note); --aside-border: var(--bg-note-soft); }
+    &[tip]        { --aside-border-width: 3px; --aside-text: var(--text-tip); --aside-bg: var(--bg-tip); --aside-border: var(--bg-tip-soft); }
+    &[question]   { --aside-border-width: 3px; --aside-text: var(--text-question); --aside-bg: var(--bg-question); --aside-border: var(--bg-question-soft); }
+    &[example]    { --aside-border-width: 3px; --aside-text: var(--text-example); --aside-bg: var(--bg-example); --aside-border: var(--bg-example-soft); }
+    &[important]  { --aside-border-width: 3px; --aside-text: var(--text-important); --aside-bg: var(--bg-important); --aside-border: var(--bg-important-soft); }
+    &[warning]    { --aside-border-width: 3px; --aside-text: var(--text-warning); --aside-bg: var(--bg-warning); --aside-border: var(--bg-warning-soft); }
+    &[attention]  { --aside-border-width: 3px; --aside-text: var(--text-attention); --aside-bg: var(--bg-attention); --aside-border: var(--bg-attention-soft); }
+    &[danger]     { --aside-border-width: 3px; --aside-text: var(--text-danger); --aside-bg: var(--bg-danger); --aside-border: var(--bg-danger-soft); }
 
     width: 100%;
     margin-block: var(--margin-block);
     padding: var(--space-m);
     font-size: var(--font-size-s);
 
-    background-color: color-mix(in srgb, var(--aside-color) 8%, transparent);
-    border: var(--aside-border-width) solid color-mix(in srgb, var(--aside-color) 30%, transparent);
-    /* border-left: 4px solid var(--aside-color); */
+    background-color: var(--aside-bg);
+    border: var(--aside-border-width) solid var(--aside-border);
     border-radius: var(--border-radius);
 
     > :first-child {
         margin-top: 0;
-        color: var(--aside-color);
+        color: var(--aside-text);
     }
 
     > :last-child {

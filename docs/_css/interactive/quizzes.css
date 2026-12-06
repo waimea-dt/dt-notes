@@ -9,7 +9,7 @@
 
 .markdown-section .quiz {
     /* Colors */
-    --quiz-title-color:                 var(--secondary-color);
+    --quiz-title-color:                 var(--text-accent-2);
     --quiz-title-back-color:            var(--bg-theme);
 
     --quiz-heading-color:               var(--text-theme);
@@ -23,7 +23,7 @@
 
     --quiz-question-back-color:         var(--bg-panel);
 
-    --quiz-answer-num-color:            var(--secondary-color-5);
+    --quiz-answer-num-color:            var(--text-accent-2);
     --quiz-answer-back-color:           var(--bg-well);
     --quiz-answer-back-color--bright:   var(--bg-theme-soft);
     --quiz-answer-border-color:         var(--border);
@@ -33,14 +33,16 @@
 
     --quiz-border-width:                2px;
 
-    --quiz-correct-color:               var(--color-good);
-    --quiz-correct-back-color:          color-mix(in srgb, var(--quiz-correct-color), var(--color-mono-min) 75%);
-    --quiz-correct-back-color--dark:    color-mix(in srgb, var(--quiz-correct-color), var(--color-mono-min) 90%);
-    --quiz-wrong-color:                 var(--color-attention);
-    --quiz-wrong-back-color:            color-mix(in srgb, var(--quiz-wrong-color),   var(--color-mono-min) 75%);
-    --quiz-wrong-back-color--dark:      color-mix(in srgb, var(--quiz-wrong-color),   var(--color-mono-min) 90%);
+    --quiz-correct-color:               var(--text-good);   /* the tick; -border the answer's outline */
+    --quiz-correct-border:              var(--border-good);
+    --quiz-correct-back-color:          var(--bg-good-soft);
+    --quiz-correct-back-color--dark:    var(--bg-good);
+    --quiz-wrong-color:                 var(--text-danger);
+    --quiz-wrong-border:                var(--border-danger);
+    --quiz-wrong-back-color:            var(--bg-danger-soft);
+    --quiz-wrong-back-color--dark:      var(--bg-danger);
 
-    --quiz-star-color:                  var(--color-important);
+    --quiz-star-color:                  var(--text-highlight);   /* the stars are text glyphs */
 
     --quiz-padding:                     var(--space-s);
 
@@ -234,7 +236,7 @@
                 }
 
                 &.correct.revealed {
-                    border-color: var(--quiz-correct-color);
+                    border-color: var(--quiz-correct-border);
                     background-color: var(--quiz-correct-back-color);
 
                     &::before {
@@ -244,7 +246,7 @@
                 }
 
                 &.wrong.revealed {
-                    border-color: var(--quiz-wrong-color);
+                    border-color: var(--quiz-wrong-border);
                     background-color: var(--quiz-wrong-back-color);
 
                     &::before {
@@ -334,12 +336,12 @@
                 }
 
                 &.correct {
-                    border-color: var(--quiz-correct-color);
+                    border-color: var(--quiz-correct-border);
                     background-color: var(--quiz-correct-back-color--dark);
                 }
 
                 &.wrong {
-                    border-color: var(--quiz-wrong-color);
+                    border-color: var(--quiz-wrong-border);
                     background-color: var(--quiz-wrong-back-color--dark);
                 }
             }

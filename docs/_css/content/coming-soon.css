@@ -2,11 +2,13 @@
  * Placeholder box for pages that haven't been written yet (<coming-soon>)
  *
  * Scope:    .markdown-section .coming-soon
- * Vars:     --coming-soon-color, --coming-soon-gap
+ * Vars:     --coming-soon-color, --coming-soon-border, --coming-soon-bg, --coming-soon-gap
  */
 
 .markdown-section .coming-soon {
-    --coming-soon-color: var(--color-warning);
+    --coming-soon-color: var(--text-warning);
+    --coming-soon-border: var(--border-warning);
+    --coming-soon-bg: var(--bg-warning);
     --coming-soon-gap: 5rem;
 
     display: flex;
@@ -16,9 +18,9 @@
 
     margin: var(--coming-soon-gap) 0;
     padding: var(--space-l);
-    border: 2px dashed color-mix(in srgb, var(--coming-soon-color), transparent 40%);
+    border: 2px dashed var(--coming-soon-border);
     border-radius: var(--border-radius);
-    background: color-mix(in srgb, var(--coming-soon-color), transparent 92%);
+    background: var(--coming-soon-bg);
     text-align: center;
     font-size: var(--font-size-l);
 

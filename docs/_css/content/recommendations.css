@@ -19,8 +19,8 @@
     --recommendations-link-underline: var(--border-line);
 
     --recommendations-icon-size: 1em;
-    --recommendations-icon-col: var(--secondary-color-4);
-    --recommendations-icon-col-hover: var(--secondary-color-6);
+    --recommendations-icon-col: var(--border-accent-2);
+    --recommendations-icon-col-hover: var(--text-accent-2);
     --recommendations-icon-direction: column;
     --recommendations-icon-gap: var(--space-xxs);
     --recommendations-icon-margin: calc(var(--recommendations-img-width) + var(--space-m));
@@ -243,7 +243,7 @@
 
 .markdown-section .recommendations-filter {
     --recommendations-filter-width: 8rem;
-    --recommendations-filter-icon:  var(--secondary-color);
+    --recommendations-filter-icon:  var(--text-accent-2);
     --recommendations-filter-count: var(--text-muted);
     --recommendations-filter-off:   var(--text-muted);
     --recommendations-filter-hover: var(--text-theme);
