@@ -302,7 +302,7 @@
             top: -0.35rem;
             right: -0.35rem;
             background: color-mix(in srgb, var(--shadow-color) 70%, transparent);
-            color: var(--color-on-fill);
+            color: var(--text-on-fill);
             font-size: var(--font-size-xxs);
             font-weight: 600;
             padding: var(--space-xxxs) var(--space-xxs);
@@ -350,7 +350,7 @@
             }
 
             &.knapsack-comparison-summary {
-                background: color-mix(in srgb, var(--theme-color), transparent 95%);
+                background: color-mix(in srgb, var(--text-theme), transparent 95%);
                 font-weight: 600;
 
                 &:hover {

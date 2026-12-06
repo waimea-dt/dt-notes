@@ -64,7 +64,7 @@
         border: 1px solid var(--plugin-wrapper-border);
         border-radius: var(--border-radius-xs);
         background: var(--form-element-bg);
-        color: var(--theme-color);
+        color: var(--text-theme);
         font: inherit;
         font-weight: 600;
         font-size: var(--font-size-m);

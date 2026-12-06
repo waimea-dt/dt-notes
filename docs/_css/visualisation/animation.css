@@ -20,7 +20,7 @@
     --anim-line:        var(--border-line);
     --anim-border:      var(--border-widget);
     --anim-title:       var(--text-theme);
-    --anim-shape:       color-mix(in srgb, var(--anim-bg), var(--color-min) 25%);
+    --anim-shape:       color-mix(in srgb, var(--anim-bg), var(--bg-page) 25%);
 
     --anim-highlight:   color-mix(in srgb, var(--anim-accent) 55%, transparent);
     --anim-mark:        var(--border-highlight); /* the highlight effects: band, outline, signal, arrow, number, callout */

@@ -129,7 +129,7 @@
         overlay.style.cssText = [
             'position: fixed',
             'inset: 0',
-            'background: var(--color-bg)',
+            'background: var(--bg-page)',
             'display: flex',
             'align-items: center',
             'justify-content: center',

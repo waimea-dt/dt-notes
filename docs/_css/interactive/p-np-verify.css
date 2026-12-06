@@ -196,7 +196,7 @@
                 }
 
                 .pnp-note {
-                    color: var(--color-text);
+                    color: var(--text);
                     font-size: var(--font-size-s);
                     margin: 0;
 

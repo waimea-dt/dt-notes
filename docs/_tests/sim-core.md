@@ -338,12 +338,12 @@ val p = Person("Alice", 25)
 .test-results-table th,
 .test-results-table td {
     padding: 0.3em 0.6em;
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--border-line);
     text-align: left;
 }
 
 .test-results-table th {
-    background: var(--color-mono-1);
+    background: var(--bg-widget);
     font-weight: 600;
 }
 

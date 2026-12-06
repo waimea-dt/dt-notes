@@ -6,7 +6,7 @@
  */
 
 .matrix-root {
-    --matrix-back:        var(--color-mono-0);
+    --matrix-back:        var(--bg-widget);
     --matrix-colour:      #0f0;
     --matrix-head-colour: #cfc;
     --matrix-head-glow:   #6f6;

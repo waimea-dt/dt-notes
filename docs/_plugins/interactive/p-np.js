@@ -174,7 +174,7 @@
             const colorNPC = resolveCssVarColor(this.element, styles, '--pnp-color-npc', '#f436f4')
             const colorNPH = resolveCssVarColor(this.element, styles, '--pnp-color-nph', '#F44336')
             const colorBg = resolveCssVarColor(this.element, styles, '--pnp-bg-canvas', '#000000')
-            const colorText = resolveCssVarColor(this.element, styles, '--color-text', '#eeeeee')
+            const colorText = resolveCssVarColor(this.element, styles, '--text', '#eeeeee')
 
             ctx.fillStyle = colorBg
             ctx.fillRect(0, 0, w, h)
@@ -327,7 +327,7 @@
                 npc: resolveCssVarColor(this.element, styles, '--pnp-color-npc', '#F44336'),
                 nph: resolveCssVarColor(this.element, styles, '--pnp-color-nph', '#607D8B')
             }
-            const markerIconColor = resolveCssVarColor(this.element, styles, '--color-bg', '#ffffff')
+            const markerIconColor = resolveCssVarColor(this.element, styles, '--bg-page', '#ffffff')
 
             markers.forEach(marker => {
                 const color = markerColors[marker.className] || markerColors.np

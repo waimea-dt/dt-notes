@@ -29,7 +29,7 @@
  *
  * Customization:
  *   Override --frequency-accent CSS variable to change bar/count colors
- *   Default: var(--theme-color)
+ *   Default: var(--bg-theme-fill)
  */
 
 ;(function () {

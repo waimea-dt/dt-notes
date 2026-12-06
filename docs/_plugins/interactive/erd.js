@@ -619,7 +619,7 @@
             }
 
             // Resolve variable references in collected properties
-            // Some variables reference other variables (e.g., --erd-table-bg: var(--color-mono-0))
+            // Some variables reference other variables (e.g., --erd-table-bg: var(--bg-widget))
             // We need to resolve these to actual color values
             const resolveVar = (value, depth = 0) => {
                 if (depth > 10) return value // Prevent infinite recursion
