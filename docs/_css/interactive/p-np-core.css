@@ -14,11 +14,11 @@
 
     --pnp-bg-canvas:        var(--bg-well);
     --pnp-color-p:          var(--bg-palette-4-fill);
-    --pnp-color-np:         var(--bg-palette-1-fill);
+    --pnp-color-np:         var(--bg-palette-7-fill);
     --pnp-color-npc:        var(--bg-palette-2-fill);
     --pnp-color-nph:        var(--bg-error-fill);
     --pnp-text-p:           var(--text-palette-4);   /* class colours as text: the fills fail */
-    --pnp-text-np:          var(--text-palette-1);
+    --pnp-text-np:          var(--text-palette-7);
     --pnp-text-npc:         var(--text-palette-2);
     --pnp-text-nph:         var(--text-error);
 
