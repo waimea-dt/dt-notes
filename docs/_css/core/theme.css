@@ -385,7 +385,7 @@
     --text-title:    var(--blue);          /* h1 */
     --text-on-theme: var(--white);         /* on --bg-theme-fill */
     --text-accent:   oklch(from var(--lime) 0.893 c h);   /* the hero's accent: the topic lime, lighter to stand out on the blue */
-    --bg-accent-2: var(--orange-tint);  --bg-accent-2-soft: var(--orange-soft);  --border-accent-2: var(--orange);  --text-accent-2: var(--orange);   /* the second accent: the frame orange, bright (no -fill: text on it fails) */
+    --bg-accent-2: var(--orange-tint);  --bg-accent-2-soft: var(--orange-soft);  --border-accent-2: var(--orange);  --text-accent-2: oklch(from var(--orange) 0.74 c h);   /* the second accent: the frame orange, bright; text a touch lighter to pass on its tint (no -fill: text on it fails) */
 
     /* Highlight, and text on the topic colours */
     --bg-highlight:  var(--yellow-fill);  --border-highlight: var(--yellow-edge);  --text-highlight: var(--yellow-edge);
