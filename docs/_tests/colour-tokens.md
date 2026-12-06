@@ -1,6 +1,6 @@
 # Colour Tokens
 
-The approved palette ([Palette](/_tests/palette.md)) as implemented: the naming, and the cascade from colours to what's on screen, in three tiers. **Colours** are defined first, **uses** are set from them, and **components** read the uses. Tiers 1 and 2 are the real tokens in `_css/core/theme.css`; tier 3 and the demos are on this page only (scoped to `.ct`). Toggle the theme to compare. Contrast ratios are worked out live: **AA** text needs 4.5, borders 3.
+The approved palette as implemented: the naming, and the cascade from colours to what's on screen, in three tiers. **Colours** are defined first, **uses** are set from them, and **components** read the uses. Tiers 1 and 2 are the real tokens in `_css/core/theme.css`; tier 3 and the demos are on this page only (scoped to `.ct`). Toggle the theme to compare. Contrast ratios are worked out live: **AA** text needs 4.5, borders 3.
 
 <style>
     /* Tiers 1 and 2 live in _css/core/theme.css: this page reads them from there. */

@@ -1,19 +1,15 @@
 #### Menu
 
 - <i data-lucide="smile"></i> General
-    - [Components](/_tests/_components.md)
-    - [Utils Library](/_tests/_utils.md)
-    - [Palette](/_tests/palette.md)
     - [Colour Tokens](/_tests/colour-tokens.md)
     - [Widget Surfaces](/_tests/surfaces.md)
+    - [Panel Shadow](/_tests/panel-shadow.md)
+    - [Panel Border](/_tests/panel-border.md)
+    - [Form Fields](/_tests/form-fields.md)
+    - [Utils Library](/_tests/_utils.md)
     - [Breadcrumb](/_tests/breadcrumb.md)
     - [Topic Rail](/_tests/rail.md)
-    - [Panel Shadow](/_tests/panel-shadow.md)
-    - [Nav on the Ground](/_tests/panel-ground.md)
-    - [Panel Border](/_tests/panel-border.md)
     - [Plugin Smoke](/_tests/_smoke.md)
-    - [Form Fields](/_tests/form-fields.md)
-    - [Mouse Trail](/_tests/mouse-trail.md)
 
 - <i data-lucide="binary"></i> Coding
     - [Code](/_tests/code.md)

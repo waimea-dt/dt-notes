@@ -64,12 +64,12 @@ Inline formatting: **bold**, *italic*, ~~strike~~, and `inline code`.
 Smoke testing (hover)
 
 
-### lucide-icons.js ([tests](/_tests/_components.md))
+### lucide-icons.js
 
 <i data-lucide="alarm-smoke"></i> <i data-lucide="flask-conical"></i> <i data-lucide="circle-check-big"></i>
 
 
-### tooltips.js ([tests](/_tests/_components.md))
+### tooltips.js
 
 <span data-tooltip="Smoke tip">hover me</span>
 
@@ -470,7 +470,7 @@ ADD R0, 2
 
 ## Web Development Plugins
 
-### web-playground.js ([tests](/_tests/_components.md))
+### web-playground.js ([tests](/_tests/web-playground.md))
 
 <web-playground data-height="20em">
 

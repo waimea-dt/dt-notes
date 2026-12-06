@@ -37,7 +37,7 @@ function serve(root) {
   return new Promise((resolve) => server.listen(0, () => resolve(server)))
 }
 
-// Every docs/_tests page name (README and the _smoke / _components pages included)
+// Every docs/_tests page name (README and the _smoke page included)
 const testPages = () => fs.readdirSync(path.join(REPO, 'docs/_tests'))
   .filter((f) => f.endsWith('.md') && f !== '_sidebar.md').map((f) => f.replace(/\.md$/, ''))
 
