@@ -7,5 +7,5 @@
 
 ---
 
-- [<i data-lucide="list-checks"></i> The 2026 Exams](/cs/exam.md)
+- [The 2026 Exams](/cs/exam.md)
 

@@ -504,11 +504,6 @@ body.sticky :is(.sidebar) {
         color: var(--text-muted);
     }
 
-    /* Pages (links not to a folder) in a list: no icon - the current one gets a dot instead */
-    li li > a.page-link:not([href$="/"]) :is(svg, i.ti) {
-        display: none;
-    }
-
     /* Current page: the ink pill (text colour fill, page colour text). a.page-link[href] matches the
        specificity of Docsify's ".active > a.page-link:only-child" rule, which clears backgrounds. */
     li[aria-current] > a.page-link[href] {

@@ -42,10 +42,10 @@
     - [App Testing](/courses/200dtd/sqlite/project-testing.md)
 
 - <i data-lucide="square-play"></i> Teaching Slides
-    - [<i data-lucide="square-play"></i> Intro](/courses/200dtd/sqlite/teach.md)
-    - [<i data-lucide="square-play"></i> Week 1](/courses/200dtd/sqlite/week1-teach.md)
-    - [<i data-lucide="square-play"></i> Week 2](/courses/200dtd/sqlite/week2-teach.md)
-    - [<i data-lucide="square-play"></i> Week 3](/courses/200dtd/sqlite/week3-teach.md)
-    - [<i data-lucide="square-play"></i> Week 4](/courses/200dtd/sqlite/week4-teach.md)
-    - [<i data-lucide="square-play"></i> Week 5](/courses/200dtd/sqlite/week5-teach.md)
-    - [<i data-lucide="square-play"></i> Project](/courses/200dtd/sqlite/project-teach.md)
+    - [Intro](/courses/200dtd/sqlite/teach.md)
+    - [Week 1](/courses/200dtd/sqlite/week1-teach.md)
+    - [Week 2](/courses/200dtd/sqlite/week2-teach.md)
+    - [Week 3](/courses/200dtd/sqlite/week3-teach.md)
+    - [Week 4](/courses/200dtd/sqlite/week4-teach.md)
+    - [Week 5](/courses/200dtd/sqlite/week5-teach.md)
+    - [Project](/courses/200dtd/sqlite/project-teach.md)

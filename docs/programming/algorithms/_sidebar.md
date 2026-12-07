@@ -1,8 +1,8 @@
 #### Menu
 
-- [<i data-lucide="repeat-2"></i> Game Loops](/programming/algorithms/games.md)
-- [<i data-lucide="search"></i> Searching Algorithms](/programming/algorithms/searching.md)
-- [<i data-lucide="arrow-up-narrow-wide"></i> Sorting Algorithms](/programming/algorithms/sorting.md)
-- [<i data-lucide="refresh-cw"></i> Recursion](/programming/algorithms/recursion.md)
-- [<i data-lucide="network"></i> Tree Traversal](/programming/algorithms/trees.md)
-- [<i data-lucide="share-2"></i> Graph Algorithms](/programming/algorithms/graphs.md)
+- [Game Loops](/programming/algorithms/games.md)
+- [Searching Algorithms](/programming/algorithms/searching.md)
+- [Sorting Algorithms](/programming/algorithms/sorting.md)
+- [Recursion](/programming/algorithms/recursion.md)
+- [Tree Traversal](/programming/algorithms/trees.md)
+- [Graph Algorithms](/programming/algorithms/graphs.md)
