@@ -12,9 +12,14 @@
 .markdown-section .up-next {
     --topic-color: var(--topic-shade);   /* redefined on purpose: the page's own shade, as a sub-topic's card (theme.css) */
 
+    /* The title: a step smaller than a menu card's, in the narrow column beside the page */
+    .menu-item > a > :first-child {
+        font-size: var(--font-size-m);
+    }
+
     .up-next-label {
         display: block;
-        margin-bottom: var(--space-xxs);
+        margin-bottom: var(--space-xs);
         font-size: var(--font-size-s);
         font-weight: 600;
     }
