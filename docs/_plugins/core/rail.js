@@ -9,7 +9,8 @@
  * The topic panel is Docsify's sidebar: a topic's menu lists its sub-topics, a sub-topic's its
  * own pages. The panel's header names the menu beside its icon on a tile (as on the menu's row in
  * its topic's menu) - a link to the menu's landing page - with a link back to the topic for a
- * sub-topic's menu. Every tile goes to its topic's
+ * sub-topic's menu. The group holding the current page gets data-current-group (its tint, sidebar.css).
+ * Every tile goes to its topic's
  * home page and opens the panel; the header's hide button (or Docsify's \ shortcut) hides it, through
  * Docsify's own toggle; while it's hidden, a show button under search brings it back. Search, and Docsify's search shortcuts (/, Ctrl+K), open the panel and
  * focus its search box. On phones the rail and panel are Docsify's drawer: picking a page closes
@@ -174,6 +175,14 @@
         }
     }
 
+    // The group holding the current page, for its tint (sidebar.css). Docsify keeps the menu
+    // from page to page within a folder, so unmark the others.
+    function markCurrentGroup() {
+        for (const group of document.querySelectorAll('.sidebar-nav li.group')) {
+            group.toggleAttribute('data-current-group', Boolean(group.querySelector('li[aria-current]')))
+        }
+    }
+
     // Phones: choosing a page (or a heading) closes the drawer; moving to another menu - a tile, a
     // sub-topic, the back link, all links to a folder - keeps it open on the new menu
     let keepDrawerOpen = false
@@ -219,6 +228,7 @@
             hadNoMenu = noMenu
             document.querySelector('.rail')?.toggleAttribute('data-no-menu', noMenu)   // no menu to show: no show button (rail.css)
             wrapMenuLabels()
+            markCurrentGroup()
             markCurrent(vm.route.path)
             updateBackLink()
             updatePanelIcon()

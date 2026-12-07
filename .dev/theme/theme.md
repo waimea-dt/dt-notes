@@ -57,7 +57,7 @@ Docsify's colour names (`--color-bg`, `--theme-color`, `--border-color`, `--mark
 ## Navigation
 
 - **Rail** on every page: mascot (home), search, topic tiles, plain icons for the items after the root menu's `---`, the easter eggs' trophy and the theme toggle. Built from the root `_sidebar.md`.
-- **Panel** = Docsify's sidebar, drilling down by folder (each sub-topic has its own `_sidebar.md`; deeper folders fall back to it). Header: the menu's icon and name, a back link for sub-topics, the hide button. Group headings never fold; the current page is an ink pill. The menu fades at a scrollable end instead of showing a scrollbar.
+- **Panel** = Docsify's sidebar, drilling down by folder (each sub-topic has its own `_sidebar.md`; deeper folders fall back to it). Header: the menu's icon and name, a back link for sub-topics, the hide button. Group headings never fold, with no rules between them; the current page's group is tinted, and the page is a pill in the menu's colour (as the Up next card). The menu fades at a scrollable end instead of showing a scrollbar.
 - **Breadcrumb** built from the route and the parent sidebars; hidden on landing pages with a hero.
 - **Landing pages:** a hero tinted in the page's shade (title, intro, Mac), then "Explore ..." and `<menu>` cards.
 - **Phones:** Docsify's drawer holds the rail and panel as one sheet; a page link closes it, a folder link keeps it open on the new menu.

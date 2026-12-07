@@ -7,11 +7,12 @@
  * Features: Docsify's toggle (phones only: the rail and the panel header toggle it on wider
  *           screens), Panel beside the rail (core/rail.css), Header (the menu's name, a back link
  *           to the topic and the hide button, from core/rail.js), Search box with icon, Links (no
- *           icons on pages), Current page (the ink pill), Topic icon tiles and chevrons (drill
- *           down), Group headings, Headings list (under the current page; its own panel on the
+ *           icons on pages), Current page (a pill in the menu's colour), Topic icon tiles and chevrons (drill
+ *           down), Group headings (the current page's group tinted, no rules between), Headings list (under the current page; its own panel on the
  *           right on very wide screens), Scroll fades instead of a scrollbar (core/sidebar-scroll.js)
  * Vars:     --sidebar-toc-width (the headings panel), --sidebar-scrollbar, --sidebar-fade-top /
- *           --sidebar-fade-bottom (the menu's scroll fades), --sidebar-chevron / --sidebar-search-icon
+ *           --sidebar-fade-bottom (the menu's scroll fades), --sidebar-group-bg /
+ *           --sidebar-group-hover-bg (the current group's tint, a link hovered in it), --sidebar-chevron / --sidebar-search-icon
  *           (masks); Docsify's --sidebar-* and --plugin-search-*
  * Gotchas:  Docsify shows and hides the sidebar with translate, which makes it the containing block
  *           for fixed children: on wide screens the shown sidebar gets translate: none so the
@@ -114,10 +115,11 @@
     --sidebar-link-color:                  var(--text);
     --sidebar-link-spacing:                0;
 
-    /* The menu's colour (theme.css, from core/topic.js's classes on <body>) for the rule above each
-       group. Declared here, under <body>, where --topic-panel-color is set. */
-    --sidebar-group-rule:                  color-mix(in oklch, var(--topic-panel-color) 100%, var(--bg-page));
-    --sidebar-group-border:                1px solid var(--sidebar-group-rule);   /* Docsify's: the rule above each group */
+    /* The menu's colour (theme.css, from core/topic.js's classes on <body>) for the current group's
+       tint. Declared here, under <body>, where --topic-panel-color is set. */
+    --sidebar-group-border:                none;   /* Docsify's rule above each group: the current group's tint marks it instead */
+    --sidebar-group-bg:                    color-mix(in srgb, var(--topic-panel-color) calc(var(--topic-tint-strength) / 3), var(--bg-page));   /* the current group: a third of a topic tint, so its pill stands out */
+    --sidebar-group-hover-bg:              color-mix(in srgb, var(--topic-panel-color) var(--topic-tint-strength), var(--bg-page));   /* a link hovered in it: a full one */
     --sidebar-group-spacing:               var(--space-xs);
 
     /* fixed look: mask shapes only (lucide chevron-right, search), the colour comes from the background */
@@ -504,11 +506,12 @@ body.sticky :is(.sidebar) {
         color: var(--text-muted);
     }
 
-    /* Current page: the ink pill (text colour fill, page colour text). a.page-link[href] matches the
-       specificity of Docsify's ".active > a.page-link:only-child" rule, which clears backgrounds. */
+    /* Current page: a pill in the menu's colour with the topic's ink, as the Up next card (up-next.css).
+       a.page-link[href] matches the specificity of Docsify's ".active > a.page-link:only-child" rule,
+       which clears backgrounds. */
     li[aria-current] > a.page-link[href] {
-        background: var(--text);
-        color: var(--bg-page);
+        background: var(--topic-panel-color);
+        color: var(--topic-ink);
         font-weight: 700;
 
         strong {
@@ -529,6 +532,13 @@ body.sticky :is(.sidebar) {
             --icon-size: 1.2em;   /* as .lucide.icon (icons.css) */
         }
 
+        /* The name as a group heading: on the label, so the icon tile keeps its size */
+        > .menu-label {
+            font-size: 1.1em;   /* a little above the pages: between the scale's -m and -l */
+            font-weight: 700;
+            line-height: 1.1;   /* a name that wraps keeps its lines together */
+        }
+
         &::after {
             content: "";
             flex-shrink: 0;
@@ -543,7 +553,25 @@ body.sticky :is(.sidebar) {
     /* Groups: a bold heading (unlinked list item) over its pages, always open. Not a link, so no
        row padding: its icon lines up with the search box's edge. */
     li.group {
-        margin-top: var(--space-xs);   /* the rule above it and its spacing: Docsify's --sidebar-group-* (above) */
+        margin-top: var(--space-xs);   /* and Docsify's --sidebar-group-spacing (above) */
+
+        /* The group holding the current page (core/rail.js marks it): a tint behind it */
+        &[data-current-group] {
+            --border-radius-nested: var(--border-radius-m);   /* redefined on purpose: its pills a step rounder than nested (plugin-parts.css), still inside its curve */
+
+            /* Not padding-top: Docsify's --sidebar-group-spacing. The pills sit as far in from the
+               right and bottom as from the left, where the list's own indent adds to the padding. */
+            margin-top: var(--space-m);   /* as far from the text above as the next group's heading is below */
+            padding-right: var(--space-m);
+            padding-bottom: var(--space-m);
+            padding-left: var(--space-xs);
+            border-radius: var(--border-radius);
+            background: var(--sidebar-group-bg);
+
+            li:not([aria-current]) > a[href]:hover {
+                background: var(--sidebar-group-hover-bg);   /* the grey hover is lost on the tint */
+            }
+        }
 
         > p {
             display: flex;
@@ -551,7 +579,9 @@ body.sticky :is(.sidebar) {
             gap: var(--space-xs);
             margin: 0;
             padding: var(--space-xs);
+            font-size: 1.1em;   /* a little above its pages: between the scale's -m and -l */
             font-weight: 700;
+            line-height: 1.1;   /* a heading that wraps keeps its lines together */
 
             strong {
                 font-weight: 800;   /* bold's own 600 would be lighter than the heading */

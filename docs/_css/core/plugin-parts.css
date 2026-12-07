@@ -28,7 +28,8 @@
     .sim-block,
     .cpu-simulator,
     .python-test-container,
-    .structure-item
+    .structure-item,
+    .sidebar-nav li.group[data-current-group]
 ) {
     --border-radius-inside: var(--border-radius-nested);   /* taken here: the size this box's contents get */
 
