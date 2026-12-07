@@ -20,7 +20,13 @@ Documentation and Notes for **Digital Technologies** at [Waimea College](https:/
 
 ### Tech Stack
 
-Hand-crafted with love using:
-- [Docsify](https://docsify.js.org/) with various [plugins](https://docsify.js.org/#/awesome?id=plugins)
-- Icons from [Lucide](https://lucide.dev/icons/info)
-
+Crafted with love using:
+[Docsify](https://docsify.js.org),
+[Lucide Icons](https://lucide.dev),
+[Tabler Icons](https://tabler.io/icons),
+[Figtree font](https://github.com/erikdkennedy/figtree),
+[IBM Plex Mono font](https://github.com/IBM/plex),
+[Prism](https://prismjs.com),
+[CodeMirror](https://codemirror.net),
+[Codapi](https://codapi.org) and
+[reveal.js Slides](https://revealjs.com)
