@@ -1,0 +1,45 @@
+/** Up Next (core/up-next.js)
+ * A topic menu card (topic-menu.css) naming the next page in the sidebar group: the whole card is the link
+ *
+ * Scope:    .markdown-section .up-next, .app-sub-sidebar (its height beside the card)
+ * Features: A card below the content; on very wide screens pinned under the headings panel; a
+ *           Continue pill in place of Explore
+ * Vars:     --up-next-panel-height (on <body>, set by up-next.js)
+ * Gotchas:  Pinned with position: fixed from inside .content, so nothing above it may transform at
+ *           that width (sidebar.css only translates the sidebar, which isn't an ancestor)
+ */
+
+.markdown-section .up-next {
+    --topic-color: var(--topic-shade);   /* redefined on purpose: the page's own shade, as a sub-topic's card (theme.css) */
+
+    .up-next-label {
+        display: block;
+        margin-bottom: var(--space-xxs);
+        font-size: var(--font-size-s);
+        font-weight: 600;
+    }
+
+    .menu-item > a.topic-link::after {
+        content: "Continue →";
+    }
+}
+
+/* Very wide screens, with the headings panel showing: the card sits under it (sidebar.css places
+   the panel, up-next.js measures it) */
+@media screen and (min-width: 1600px) {
+    body[data-up-next]:not([data-root-page]):has(.sidebar.show .app-sub-sidebar) {
+        .markdown-section .up-next {
+            position: fixed;
+            top: calc(var(--space-m) + var(--up-next-panel-height, 0px) + var(--space-m));
+            right: calc(var(--space-m) + var(--sidebar-scrollbar));
+            width: var(--sidebar-toc-width);
+            margin: 0;
+        }
+
+        /* shortcut: a fixed share of the window leaves room for the card, as long as it's short;
+           measure the card too if titles start wrapping onto many lines */
+        .sidebar .app-sub-sidebar {
+            max-height: 60vh;
+        }
+    }
+}
