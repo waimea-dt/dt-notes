@@ -2,7 +2,7 @@
  * lint.js - Checks the site CSS (docs/_css) against the conventions in .claude/CLAUDE.md and lists
  * each problem as file:line.
  *
- *   node tools/css/lint.js
+ *   node .dev/tools/css/lint.js
  *
  * Checks:
  *   undefined    var(--x) with no fallback, defined nowhere (site CSS, Docsify core + search plugin,
@@ -31,7 +31,7 @@ const path = require('path')
 const crypto = require('crypto')
 const { execSync } = require('child_process')
 
-const REPO = path.resolve(__dirname, '../..')
+const REPO = path.resolve(__dirname, '../../..')
 const DOCS = path.join(REPO, 'docs')
 const CSS_DIR = path.join(DOCS, '_css')
 const THEME = 'core/theme.css'

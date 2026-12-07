@@ -1,5 +1,5 @@
 /**
- * shared.js - Helpers for the check tools (tools/css, tools/anim): the repo path, puppeteer, a static
+ * shared.js - Helpers for the check tools (.dev/tools/css, .dev/tools/anim): the repo path, puppeteer, a static
  * server for a docs/ folder, the _tests page list and a committed copy of docs/ to compare against.
  *
  *   const { REPO, loadPuppeteer, serve, testPages, changedPages, exportDocs } = require('../shared')
@@ -11,7 +11,7 @@ const path = require('path')
 const http = require('http')
 const { execSync } = require('child_process')
 
-const REPO = path.resolve(__dirname, '..')
+const REPO = path.resolve(__dirname, '../..')
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.md': 'text/markdown', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp', '.json': 'application/json' }

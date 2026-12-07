@@ -4,7 +4,7 @@ Docsify site in `docs/`. Work directly on `main`.
 
 ## Theme
 
-`dev/theme.md`: the design decisions and colour system behind `docs/_css/core/theme.css`. Read it before changing the theme's look or colours.
+`.dev/theme/theme.md`: the design decisions and colour system behind `docs/_css/core/theme.css`. Read it before changing the theme's look or colours.
 
 ## Plugin conventions
 
@@ -47,21 +47,21 @@ Serve `docs/` from inside the puppeteer script (Node's `http` module, closed in 
 
 CSS checks, after any change in `docs/_css`:
 
-- `node tools/css/lint.js` - the conventions above (undefined / unused vars, hard-coded colours, literal sizes and shadows instead of tokens, uncommented `!important`, token aliases, prefixes, headers...). A literal that has to stay gets a comment on its line saying why.. Must be clean.
-- `node tools/css/compare.js [pages]` - computed styles before / after against HEAD (default: the `_tests` pages named like the changed CSS files). A refactor should change nothing; widgets with random or animated content differ run to run.
-- `node tools/css/contrast.js [pages]` - text contrast (WCAG 4.5 / 3) and page errors, both themes, against HEAD: lists the failures the change adds. After colour changes. `--all` for every page, `--ref <commit>`, `--list` for every failure, `--shots <dir>` for screenshots.
+- `node .dev/tools/css/lint.js` - the conventions above (undefined / unused vars, hard-coded colours, literal sizes and shadows instead of tokens, uncommented `!important`, token aliases, prefixes, headers...). A literal that has to stay gets a comment on its line saying why.. Must be clean.
+- `node .dev/tools/css/compare.js [pages]` - computed styles before / after against HEAD (default: the `_tests` pages named like the changed CSS files). A refactor should change nothing; widgets with random or animated content differ run to run.
+- `node .dev/tools/css/contrast.js [pages]` - text contrast (WCAG 4.5 / 3) and page errors, both themes, against HEAD: lists the failures the change adds. After colour changes. `--all` for every page, `--ref <commit>`, `--list` for every failure, `--shots <dir>` for screenshots.
 
 ## Animation plugin
 
 `<animation>` blocks with scene language in ```` ```anim ```` fences.
 
-- `dev/animation/language.md` - syntax cheat-sheet. Keep it terse: one example per line with `#` comments, no design history.
-- `dev/animation/engine.md` - engine guide: how it's built, language rules, where to add things. Read before changing the plugin.
+- `.dev/animation/language.md` - syntax cheat-sheet. Keep it terse: one example per line with `#` comments, no design history.
+- `.dev/animation/engine.md` - engine guide: how it's built, language rules, where to add things. Read before changing the plugin.
 - Code: `docs/_plugins/visualisation/` (`anim-core.js`, `anim-parse.js`, `anim-compile.js`, `anim-render.js`, `animation.js`). CSS: `docs/_css/visualisation/animation.css`.
 - Tests: `docs/_tests/animation*.md` (menu page `animation.md`). Step every animation on the changed test pages.
-- Checks: `node tools/anim/compare.js` (before / after against HEAD), `node tools/anim/finder.js` (changes to shapes past beats share) and `node tools/anim/lint.js`. Run all three after an engine change.
+- Checks: `node .dev/tools/anim/compare.js` (before / after against HEAD), `node .dev/tools/anim/finder.js` (changes to shapes past beats share) and `node .dev/tools/anim/lint.js`. Run all three after an engine change.
 - Syntax design: one way to do each thing, natural reading (e.g. `ink` for text colour, no aliases; side-first placement words; `speed <word|seconds>`).
 
 ## VS Code extension
 
-`vscode/dt-notes-syntax/` provides highlighting for the anim language. After changing it: bump the version in `package.json`, rebuild and reinstall per its README, then tell Steve to reload the window.
+`.dev/vscode/dt-notes/` provides highlighting for the anim language. After changing it: bump the version in `package.json`, rebuild and reinstall per its README, then tell Steve to reload the window.

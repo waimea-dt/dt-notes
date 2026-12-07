@@ -21,7 +21,7 @@ Flash cards show in written order (`shuffle` is ignored) so they match the file.
 
 In ```` ```anim ```` fences and `.anim` files:
 
-- **Highlighting** of scene lines, also in VS Code's Markdown preview (see `dev/animation/language.md` for the language).
+- **Highlighting** of scene lines, also in VS Code's Markdown preview (see `.dev/animation/language.md` for the language).
 - **Error marks:** each animation is compiled by the site's engine as you type, so the squiggles (and the Problems panel) show exactly the errors the page would list, plus its warnings.
 - **Colour swatches** beside named colours (`fill red`). Picking a colour in the swatch writes a hex code.
 - `#` comments with **Ctrl+/**.
@@ -45,7 +45,7 @@ To give relative numbers (`+2`, `-1`) a colour of their own:
 
 ## Install or update
 
-From `vscode/dt-notes-syntax/`:
+From `.dev/vscode/dt-notes/`:
 
 ```bash
 npx --yes @vscode/vsce@3 package --allow-missing-repository --out "$TEMP/dt-notes-syntax.vsix"

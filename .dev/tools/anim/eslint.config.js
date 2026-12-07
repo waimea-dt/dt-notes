@@ -16,5 +16,5 @@ const NODE = Object.fromEntries(['require', 'module', 'process', '__dirname', 'c
 
 module.exports = [
   { files: ['docs/_plugins/visualisation/anim-*.js', 'docs/_plugins/visualisation/animation.js'], languageOptions: { ecmaVersion: 'latest', sourceType: 'script', globals: BROWSER }, rules: RULES },
-  { files: ['tools/anim/*.js'], languageOptions: { ecmaVersion: 'latest', sourceType: 'commonjs', globals: NODE }, rules: RULES },
+  { files: ['.dev/tools/anim/*.js'], languageOptions: { ecmaVersion: 'latest', sourceType: 'commonjs', globals: NODE }, rules: RULES },
 ]

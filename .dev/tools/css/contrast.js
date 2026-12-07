@@ -4,10 +4,10 @@
  * visible piece of text in the page content against the background it really sits on (WCAG: 4.5,
  * 3 for large text). Lists the failures and page errors the working tree adds.
  *
- *   node tools/css/contrast.js                      # pages whose CSS changed since HEAD
- *   node tools/css/contrast.js quiz calc            # these _tests pages
- *   node tools/css/contrast.js --all                # every _tests page (slow: ~15 min)
- *   node tools/css/contrast.js --ref c5bf9d5b --all --list --shots /tmp/shots
+ *   node .dev/tools/css/contrast.js                      # pages whose CSS changed since HEAD
+ *   node .dev/tools/css/contrast.js quiz calc            # these _tests pages
+ *   node .dev/tools/css/contrast.js --all                # every _tests page (slow: ~15 min)
+ *   node .dev/tools/css/contrast.js --ref c5bf9d5b --all --list --shots /tmp/shots
  *
  *   --list    every failure in the working tree, not only new ones
  *   --shots   also save a screenshot of each page's content per theme (working tree) to this folder

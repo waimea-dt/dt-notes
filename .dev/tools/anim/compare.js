@@ -3,8 +3,8 @@
  * on the test pages (docs/_tests/animation*.md) with a committed engine and the working one, and
  * lists those whose compiled beats, errors and warnings, or drawn SVG differ.
  *
- *   node tools/anim/compare.js          # working tree against HEAD
- *   node tools/anim/compare.js 7515b98  # against another commit
+ *   node .dev/tools/anim/compare.js          # working tree against HEAD
+ *   node .dev/tools/anim/compare.js 7515b98  # against another commit
  *
  * Each animation is drawn intro, forwards and backwards, every part of every beat at 0, 1/4, 1/2,
  * 3/4 and 1, then each beat as it is, with one renderer (so a pass's skipped shapes are covered).

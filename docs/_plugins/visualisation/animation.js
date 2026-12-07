@@ -2,8 +2,8 @@
  * animation.js - Renders <animation>...</animation> blocks as step-by-step animated SVG
  * explanations: a drawing that changes between steps, with a Markdown caption for each step.
  *
- * Syntax cheat-sheet: dev/animation/language.md
- * Engine notes (the tables, the language rules, how to extend it): dev/animation/engine.md
+ * Syntax cheat-sheet: .dev/animation/language.md
+ * Engine notes (the tables, the language rules, how to extend it): .dev/animation/engine.md
  *
  * Usage in markdown (markers must be alone on their line; ignored inside code fences):
  *   <animation grid="16x9" debug>
@@ -38,7 +38,7 @@
  *   animation.js     the widget: controls, captions, playback and the camera (this file)
  * Each part starts by taking what it needs from window.Anim and ends by adding what later parts use.
  *
- * The VS Code extension (vscode/dt-notes-syntax, preview-pane.js) loads these same files into a
+ * The VS Code extension (.dev/vscode/dt-notes, preview-pane.js) loads these same files into a
  * preview pane, runs this plugin's hooks itself, sends the widget `preview-show` events and listens
  * for its `preview-position` events (positions are beats).
  */

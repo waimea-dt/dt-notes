@@ -5,7 +5,7 @@ const fs = require('fs')
 const path = require('path')
 const { loadEngine } = require('./engine')
 
-const ENGINE = path.join(__dirname, '..', '..', 'docs', '_plugins', 'visualisation')
+const ENGINE = path.join(__dirname, '..', '..', '..', 'docs', '_plugins', 'visualisation')
 const SOURCE = path.join(__dirname, 'syntaxes', 'anim.tmLanguage.src.json')
 const OUT = path.join(__dirname, 'syntaxes', 'anim.tmLanguage.json')
 

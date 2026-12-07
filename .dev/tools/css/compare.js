@@ -3,11 +3,11 @@
  * docs/ and the working one (headless Chrome via puppeteer), records the computed styles of every
  * element in the page content, and lists what changed, per page and property.
  *
- *   node tools/css/compare.js                       # pages whose CSS changed since HEAD, light + dark
- *   node tools/css/compare.js code tables quiz      # these _tests pages
- *   node tools/css/compare.js @mac @                # site routes too (@mac = #/mac, @ = home)
- *   node tools/css/compare.js --all                 # every _tests page (slow)
- *   node tools/css/compare.js --ref 1044238 --themes light code
+ *   node .dev/tools/css/compare.js                       # pages whose CSS changed since HEAD, light + dark
+ *   node .dev/tools/css/compare.js code tables quiz      # these _tests pages
+ *   node .dev/tools/css/compare.js @mac @                # site routes too (@mac = #/mac, @ = home)
+ *   node .dev/tools/css/compare.js --all                 # every _tests page (slow)
+ *   node .dev/tools/css/compare.js --ref 1044238 --themes light code
  *
  * A refactor should change nothing. Widgets with random or animated content (algo-race, bin-packing,
  * calc, drag-drop, knapsack...) differ run to run, so judge those by which properties moved.

@@ -34,7 +34,7 @@
  * (DocsifyUtils.preventDoubleClickSelect), except in editors and inputs. While the deck is focused,
  * scrolling steps through it (addDeckWheelStepping); reveal.js's own `mouseWheel` stays off.
  *
- * The VS Code extension (vscode/dt-notes-syntax, preview-pane.js) previews a deck with this file,
+ * The VS Code extension (.dev/vscode/dt-notes, preview-pane.js) previews a deck with this file,
  * moving it with `preview-show` events and following its `preview-position` ones (followPreview).
  */
 
@@ -335,7 +335,7 @@
     })
   }
 
-  // The VS Code preview pane (vscode/dt-notes-syntax, preview-pane.js): a `preview-show` event
+  // The VS Code preview pane (.dev/vscode/dt-notes, preview-pane.js): a `preview-show` event
   // ({ position: a slide's index }) stops playing and goes to that slide with all its steps shown
   // (staying put when it's already there and was playing), and moving to another slide (stepping
   // or playing) sends a `preview-position` event. A show that comes before reveal.js has started

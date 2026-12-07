@@ -13,7 +13,7 @@
  * Gotchas:  Docsify's colour names (--color-bg, --color-text, --theme-color, --border-color, --mark-*)
  *           are outputs, set from tier 2: Docsify derives its --color-mono-N and --theme-color-N shades
  *           from them. Our CSS reads tier 2, never them.
- * Notes:    The colour system: dev/theme.md; demo: _tests/colour-tokens.md
+ * Notes:    The colour system: .dev/theme/theme.md; demo: _tests/colour-tokens.md
  */
 
 

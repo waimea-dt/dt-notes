@@ -1,10 +1,10 @@
 /**
  * finder.js - Shared-shape check for the animation engine: compiles and draws every animation on
  * the test pages with the engine in strict mode and each beat's snapshot deep-frozen, so any change
- * to a shape a past beat shares (one that skips own(): dev/animation/engine.md, "Snapshots share
+ * to a shape a past beat shares (one that skips own(): .dev/animation/engine.md, "Snapshots share
  * shapes") throws. Lists each place found, with its stack and an animation that reaches it.
  *
- *   node tools/anim/finder.js
+ *   node .dev/tools/anim/finder.js
  *
  * It only finds what the test pages reach: a new feature needs a test that uses it.
  */
@@ -12,7 +12,7 @@
 const path = require('path')
 const { El, loadEngine, testAnimations, compileSteps } = require('./engine')
 
-const DOCS = path.resolve(__dirname, '../../docs')
+const DOCS = path.resolve(__dirname, '../../../docs')
 const MOMENTS = [0, 0.5, 1]
 
 const Anim = loadEngine(DOCS, { strict: true })

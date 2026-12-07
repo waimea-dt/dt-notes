@@ -27,7 +27,7 @@
  * (DocsifyUtils.addSwipeSupport). Playing shows each card's front, flips it, then moves on; the
  * viewer's own moves stop it, and playing from the last card's back starts at the first card.
  *
- * The VS Code extension (vscode/dt-notes-syntax, preview-pane.js) previews cards with this file,
+ * The VS Code extension (.dev/vscode/dt-notes, preview-pane.js) previews cards with this file,
  * moving them with `preview-show` events and following their `preview-position` ones.
  */
 (function () {
