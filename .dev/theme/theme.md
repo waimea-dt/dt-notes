@@ -2,6 +2,9 @@
 
 Why the theme looks and is built the way it is. Tokens: `docs/_css/core/theme.css`; demo with contrast checks: `docs/_tests/colour-tokens.md`. CSS rules for plugins: `.claude/CLAUDE.md`.
 
+- **Inspiration:** [Online Course Student Dashboard](https://dribbble.com/shots/26411864-Online-Course-Student-Dashboard) (Dribbble); screenshots in `inspiration/`.
+- **Redesign:** [Claude design](https://claude.ai/artifact/4sG8aShiMVTzEgM2DPuc3Q#page-b5a377c0c1bb); mock-ups in `redesign/`.
+
 ## Look
 
 - Light theme by default, dark via the rail's toggle. Fonts: Figtree, IBM Plex Mono.
