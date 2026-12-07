@@ -66,7 +66,7 @@
         flex-direction: column;
         gap: 0.75em;
 
-        font-size: max(0.8em, 2.5cqw);
+        font-size: max(0.8em, 2.4cqw);
         font-family: var(--code-font-family);
 
         & > * {
@@ -276,6 +276,9 @@
             left: 13.3%;
             width: 73.4%;
             height: 37.4%;
+            border-radius: 1em;   /* the screen's own corners: clips the scrollbar to them */
+            scrollbar-width: thin;
+            scrollbar-color: color-mix(in srgb, currentColor 35%, transparent) transparent;   /* thumb only, no track */
 
             &:has(img[src*="macintosh"]),
             &:has(iframe) {
@@ -290,7 +293,7 @@
             left: 13.3%;
             width: 73.4%;
             height: 37.4%;
-            border-radius: 0.25em;
+            border-radius: 1em;
             pointer-events: none;
             animation: mac-screen-warmup 2000ms forwards;
         }
