@@ -15,7 +15,9 @@ const parts = fs.readFileSync(path.join(REPO, 'docs/index.html'), 'utf8').match(
 const tools = fs.readdirSync(__dirname).filter((file) => file.endsWith('.js')).map((file) => `.dev/tools/anim/${file}`)
 const files = [...parts, 'docs/_plugins/visualisation/animation.js', ...tools]
 
-const result = spawnSync('eslint', ['--no-config-lookup', '--config', path.join(__dirname, 'eslint.config.js'), '--max-warnings', '0', ...files], { cwd: REPO, stdio: 'inherit' })
-if (result.error) console.error(`eslint couldn't run (${result.error.message}): it's installed globally, through nvm`)
+// One command line through a shell: Windows' global eslint is a .cmd shim. The paths are repo-relative, so no spaces to quote
+const command = ['eslint', '--no-config-lookup', '--config', '.dev/tools/anim/eslint.config.js', '--max-warnings', '0', ...files].join(' ')
+const result = spawnSync(command, { cwd: REPO, stdio: 'inherit', shell: true })
+if (result.error) console.error(`eslint couldn't run (${result.error.message}): it's installed globally (npm, or nvm on Linux)`)
 else if (!result.status) console.log(`${files.length} files lint clean`)
 process.exitCode = result.error ? 1 : result.status

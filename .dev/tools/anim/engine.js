@@ -153,7 +153,7 @@ function loadEngine(docs, { strict = false } = {}) {
 function testAnimations(docs, Anim) {
   const dir = path.join(docs, '_tests')
   return fs.readdirSync(dir).filter((file) => /^animation.*\.md$/.test(file)).flatMap((page) => {
-    const lines = fs.readFileSync(path.join(dir, page), 'utf8').split('\n')
+    const lines = fs.readFileSync(path.join(dir, page), 'utf8').split(/\r?\n/)
     return Anim.findBlocks(lines).map((block) => ({
       key: `${page}:${block.start + 1}`,
       steps: Anim.splitBlock(block.lines).map(({ beats }) => ({ beats: beats.map((beat) => ({ scene: beat.scene })) })),
