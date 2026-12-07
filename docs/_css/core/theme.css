@@ -498,6 +498,7 @@
     --bg-topic-fill: var(--topic-shade);
     --border-topic:  color-mix(in srgb, var(--topic-shade) 60%, var(--bg-page));
     --text-topic:    color-mix(in oklab, var(--topic-shade), var(--topic-deepen) 45%);
+    --text-on-topic-ink: oklch(from var(--topic-ink) round(1 - l, 1) 0 h);   /* white on a dark ink, black on a light one (DT Courses in dark): the Explore / Continue pills */
 }
 
 .topic-1       { --topic-base: var(--topic-1); --topic-ink: var(--topic-1-ink); }
