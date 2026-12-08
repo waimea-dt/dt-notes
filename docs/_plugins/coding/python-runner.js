@@ -60,6 +60,7 @@
         })
 
         pre.style.display = 'none'
+        window.CodeCopy?.addButton(cm.getWrapperElement(), () => cm.getValue(), 'python')
         cm.on('change', () => {
             code.textContent = hiddenCode ? hiddenCode + '\n' + cm.getValue() : cm.getValue()
         })

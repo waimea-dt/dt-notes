@@ -256,6 +256,7 @@
 
             // Hide the original <pre> block
             pre.style.display = 'none'
+            window.CodeCopy?.addButton(cm.getWrapperElement(), () => cm.getValue(), 'sql')
 
             window.DocsifyPersist?.bindEditor(cm, { el: snippet, type: 'sql', original: visibleCode })
         }

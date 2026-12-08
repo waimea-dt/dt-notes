@@ -90,6 +90,7 @@
             }
 
             .primm-code {
+                position: relative;   /* anchors the copy icon (code-copy.css) */
                 margin: 0;
                 padding: var(--space-m);
 

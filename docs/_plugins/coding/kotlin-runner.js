@@ -64,11 +64,13 @@
     }
 
     // The editor only holds the editable part of the code (Kotlin Playground keeps the
-    // hidden prefix/suffix separately), so the whole editor value can be saved and restored.
-    function persistKotlinEditors(containers) {
+    // hidden prefix/suffix separately), so the whole editor value can be saved, restored and copied.
+    function bindKotlinEditors(containers) {
         containers.forEach(function (container) {
             const cm = container?.querySelector('.CodeMirror')?.CodeMirror
-            if (cm) window.DocsifyPersist?.bindEditor(cm, { el: container, type: 'kotlin' })
+            if (!cm) return
+            window.DocsifyPersist?.bindEditor(cm, { el: container, type: 'kotlin' })
+            window.CodeCopy?.addButton(cm.getWrapperElement(), () => cm.getValue(), 'kotlin')
         })
     }
 
@@ -104,7 +106,7 @@
                     codeBlock.classList.remove('kotlin-runner-target')
                 })
                 stripInjectedSemicolons(root)
-                persistKotlinEditors(kotlinContainers)
+                bindKotlinEditors(kotlinContainers)
             })
         }).catch(function (err) {
             kotlinCodeBlocks.forEach(function (codeBlock) {

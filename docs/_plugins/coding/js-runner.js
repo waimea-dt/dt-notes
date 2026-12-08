@@ -92,6 +92,7 @@
             value: original,
         })
         pre.style.display = 'none'
+        window.CodeCopy?.addButton(editor.getWrapperElement(), () => editor.getValue(), 'js')
 
         window.DocsifyPersist?.bindEditor(editor, { el: container, type: 'js', original })
         return () => editor.getValue()

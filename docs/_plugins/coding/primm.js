@@ -199,6 +199,7 @@
             this.observationsInputEl = this.el.querySelector('.primm-observations-input')
             this.savePredictionButtonEl = this.el.querySelector('.primm-save-btn')
             this.statusEl = this.el.querySelector('.primm-status')
+            window.CodeCopy?.addButton(this.codeBlockEl, () => this.code, language)
 
             // Apply syntax highlighting if Prism is available
             if (window.Prism) {

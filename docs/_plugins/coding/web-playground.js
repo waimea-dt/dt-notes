@@ -279,6 +279,7 @@
         })
 
         window.DocsifyPersist?.bindEditor(editor, { el: container, type: 'playground', sub: type, original: content })
+        window.CodeCopy?.addButton(editor.getWrapperElement(), () => editor.getValue(), type)
         return editor
     }
 

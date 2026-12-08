@@ -507,6 +507,7 @@
             this.editor = window.DocsifyUtils.createEditor(textarea, 'text/x-sqlite')
 
             this.editor.setValue(this.sql)
+            window.CodeCopy?.addButton(this.editor.getWrapperElement(), () => this.editor.getValue(), 'sql')
 
             // Listen for changes with debouncing
             this.editor.on('change', () => {

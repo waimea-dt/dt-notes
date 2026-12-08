@@ -1,0 +1,38 @@
+/** Code Copy (coding/code-copy.js)
+ * Bare copy icon at the bottom right of code blocks
+ *
+ * Scope:    .markdown-section .code-copy (in a code block's <pre> or a runner's .CodeMirror)
+ * Features: Hidden until the block is hovered or the icon focused; always shown on touch screens
+ * Gotchas:  Absolute inside the scrolling <pre>, so it scrolls sideways with wide code (as Docsify's lang label does)
+ *           z-index lifts it above CodeMirror's own layers (its gutters are z-index 3)
+ */
+
+.markdown-section .code-copy {
+    position: absolute;
+    inset-block-end: var(--space-s);
+    inset-inline-end: var(--space-s);
+    z-index: 4;
+    inline-size: var(--space-m);
+    block-size: var(--space-m);
+    padding: 0;
+    border: 0;
+    background-color: var(--code-control-color);
+    mask: var(--button-icon-copy) center / contain no-repeat;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s, background-color 0.2s;
+
+    :is(pre, .CodeMirror):hover > &,
+    &:focus-visible {
+        opacity: 1;
+    }
+
+    &:hover,
+    &:focus-visible {
+        background-color: var(--code-control-color--high);
+    }
+
+    @media (hover: none) {
+        opacity: 1;
+    }
+}
