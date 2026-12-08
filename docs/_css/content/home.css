@@ -4,7 +4,9 @@
  *
  * Scope:    .markdown-section:has(> :is(.home-hero, .topic-hero)), .markdown-section > .topic-hero
  * Features: No page panel on either (its parts are the panels), Hero (title, intro, the Mac's speech
- *           bubble), Course chips, Section headings, Topic hero
+ *           bubble), Course chips, Section headings, Topic hero, Footer
+ * Vars:     --home-classes-bg / -text / -chip-edge / -chip-hover / -mine-bg / -mine-text (the course
+ *           chips' bar; swapped onto the DT Courses grey on phones)
  * Gotchas:  The home hero is the theme blue in both themes (--bg-theme-fill in theme.css).
  *           The heroes share one layout rule; each one's colours come after it.
  *           The course chips come after the hero in README.md (their place on phones); on wider
@@ -98,6 +100,13 @@
     /* Course chips: after the hero in the markdown, for phones, where they sit on the DT Courses
        grey; on wider screens, a white panel at the top of the page */
     .home-classes {
+        --home-classes-bg:         var(--bg-page);
+        --home-classes-text:       var(--text);
+        --home-classes-chip-edge:  var(--border);
+        --home-classes-chip-hover: var(--text);
+        --home-classes-mine-bg:    var(--topic-1);   /* My Class: in the DT Courses grey */
+        --home-classes-mine-text:  var(--topic-1-ink);
+
         display: flex;
         order: -1;
         flex-wrap: wrap;
@@ -106,7 +115,8 @@
         margin-bottom: var(--space-m);   /* and the page's gap: a step apart from the hero */
         padding: var(--space-m);
         border-radius: var(--border-radius-l);
-        background: var(--bg-page);
+        color: var(--home-classes-text);
+        background: var(--home-classes-bg);
 
         p {
             margin: 0;
@@ -132,14 +142,14 @@
         ul a {
             display: inline-block;
             padding: var(--space-xxs) var(--space-m);
-            border: 2px solid var(--border);
+            border: 2px solid var(--home-classes-chip-edge);
             border-radius: 100vh;
             font-weight: 600;
-            color: var(--text);
+            color: inherit;
             text-decoration: none;
 
             &:hover {
-                border-color: var(--text);
+                border-color: var(--home-classes-chip-hover);
             }
         }
 
@@ -150,31 +160,21 @@
         }
 
         li.my-class a {
-            border-color: var(--topic-1);
-            background: var(--topic-1);
-            color: var(--topic-1-ink);
+            border-color: var(--home-classes-mine-bg);
+            background: var(--home-classes-mine-bg);
+            color: var(--home-classes-mine-text);
         }
 
+        /* On the DT Courses grey: My Class the other way round */
         @media screen and (max-width: 640px) {
+            --home-classes-bg:         var(--topic-1);
+            --home-classes-text:       var(--topic-1-ink);
+            --home-classes-chip-edge:  color-mix(in srgb, var(--topic-1-ink) 40%, transparent);
+            --home-classes-chip-hover: var(--topic-1-ink);
+            --home-classes-mine-bg:    var(--topic-1-ink);
+            --home-classes-mine-text:  var(--topic-1);
+
             order: 0;
-            color: var(--topic-1-ink);
-            background: var(--topic-1);
-
-            ul a {
-                border-color: color-mix(in srgb, var(--topic-1-ink) 40%, transparent);
-                color: inherit;
-
-                &:hover {
-                    border-color: var(--topic-1-ink);
-                }
-            }
-
-            /* On the grey bar: the other way round */
-            li.my-class a {
-                border-color: var(--topic-1-ink);
-                background: var(--topic-1-ink);
-                color: var(--topic-1);
-            }
         }
     }
 
@@ -212,7 +212,7 @@
     a {
         color: inherit;
         text-decoration: none;
-        transition: all 250ms;
+        transition: color 250ms;
 
         &:hover {
             color: var(--text);
@@ -228,11 +228,10 @@
         height: 0.8em;
         width: 0.8em;
         fill: transparent;
-
-        transition: all 250ms;
+        transition: fill 250ms;
 
         &:hover {
-            fill: var(--orange);   /* fixed look: the frame's orange, both themes */
+            fill: var(--bg-accent-2-fill);
         }
     }
 
