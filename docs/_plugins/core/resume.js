@@ -4,6 +4,7 @@
  * My Class: any page in a course's folder (/courses/200dtd/...) saves that course in localStorage.
  * On the home page, if the bar has a chip for it, only that chip shows (content/home.css fills it),
  * followed by an Other Classes… chip linking to all the courses (/courses/). Nothing saved: all the chips.
+ * A toast says so when the saved class changes.
  *
  * Each page with a place in its sidebar menu is saved in localStorage (a folder's README isn't):
  * its route, its sidebar group and name, its topic's icon and classes (core/topic.js), so the link
@@ -31,8 +32,12 @@
 
     // Any page in a course's folder makes it My Class: /courses/200dtd/
     function saveClass(path) {
-        const course = path.match(/^\/courses\/[\w-]+\//)?.[0]
-        if (course) save(CLASS_KEY, course)
+        const course = path.match(/^\/courses\/([\w-]+)\//)
+        if (!course || course[0] === load(CLASS_KEY)) return
+        save(CLASS_KEY, course[0])
+        if (load(CLASS_KEY) !== course[0]) return   // storage blocked: nothing changed
+        // The home page changes because of this, so say so (only when the class changes)
+        window.DocsifyUtils.toast({ title: `Class: ${course[1].toUpperCase()}`, message: '\'My Class\' home page shortcut set', icon: 'graduation-cap' })
     }
 
     function savePage(path) {
