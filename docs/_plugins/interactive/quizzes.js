@@ -61,6 +61,8 @@
  *   - Separator: `---` between question, answers, and feedback sections
  *   - Answers: `- [x]` marks correct answer, `- [ ]` for incorrect
  *   - Feedback: `- [x]` shows when correct, `- [ ]` shows when incorrect
+ *
+ * Answering the last question shows a toast with the quiz's stars.
  */
 
 (function () {
@@ -124,7 +126,19 @@
                     }
                 }
                 const progressValueElement = scoreDisplay.querySelector('.progress-value')
+                const wasFinished = parseInt(progressValueElement.textContent) === totalQuestions
                 progressValueElement.textContent = answeredQuestions
+
+                // Once, when the last question is answered (the score bar can be off-screen)
+                if (answeredQuestions === totalQuestions && !wasFinished) {
+                    const fullMarks = totalStars === maxScore
+                    window.DocsifyUtils.toast({
+                        title: quizTitle ? `${quizTitle} done` : 'Quiz done',
+                        message: `★ ${totalStars} / ${maxScore}${fullMarks ? ' - full marks' : ''}`,
+                        icon: fullMarks ? 'trophy' : 'circle-check',
+                        type: 'good',
+                    })
+                }
 
                 const scoreValueElement = scoreDisplay.querySelector('.score-value')
                 const currentScore = parseInt(scoreValueElement.textContent)
