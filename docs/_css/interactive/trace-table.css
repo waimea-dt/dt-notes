@@ -85,6 +85,13 @@
         column-gap: var(--space-s);
         transition: all 0.2s ease;
         position: relative;
+        /* the panel's gutter border again, so it shows over a highlighted line's fill */
+        background-image: linear-gradient(
+            to right,
+            transparent 2.8rem,
+            var(--code-border-color) 2.8rem,
+            transparent calc(2.8rem + 1px)
+        );
 
         .trace-table-code-number {
             color: var(--trace-muted);
