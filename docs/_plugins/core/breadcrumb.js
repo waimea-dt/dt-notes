@@ -14,7 +14,7 @@
  *   No markdown syntax.
  */
 ;(function () {
-    const { fetchSidebarLinks, escapeHtml } = window.DocsifyUtils
+    const { fetchSidebarLinks, currentSidebarItem, sidebarGroupName, escapeHtml } = window.DocsifyUtils
 
     // A folder's menu links, after its --- too: the root lists Computing History, Useful Tools... there
     const menuLinks = async folder => (await fetchSidebarLinks(folder)).flat()
@@ -28,14 +28,9 @@
             .filter(Boolean)
     }
 
-    function currentGroupName() {
-        return document.querySelector('.sidebar-nav li.group:has(li[aria-current]) > p')?.textContent.trim()
-    }
-
     // "4 of 7" and a dot per page in the current page's list, each a link to it. None for a list of
     // one, or a folder's README.
-    function pagePosition() {
-        const current = document.querySelector('.sidebar-nav li[aria-current]')
+    function pagePosition(current) {
         const links = current ? [...current.parentElement.children].map(li => li.querySelector(':scope > a.page-link:not([href$="/"])')).filter(Boolean) : []
         const here = links.findIndex(link => link.parentElement === current)
         if (links.length < 2 || here < 0) return null   // not on a landing page its menu lists
@@ -80,12 +75,12 @@
                 if (!section) return
                 section.querySelector(':scope > .page-trail')?.remove()
                 lastTrail = ''
-                const groupName = currentGroupName()
-                const nav = breadcrumbNav(crumbs, groupName)
+                const { item, group } = currentSidebarItem()
+                const nav = breadcrumbNav(crumbs, sidebarGroupName(group))
                 if (!nav) return
                 const trail = document.createElement('div')
                 trail.className = 'page-trail'
-                trail.append(nav, pagePosition() ?? '')
+                trail.append(nav, pagePosition(item) ?? '')
                 section.prepend(trail)
                 lastTrail = trail.outerHTML
             })

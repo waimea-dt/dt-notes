@@ -22,7 +22,7 @@
  *   No markdown syntax. The rail is built from the root _sidebar.md.
  */
 ;(function () {
-    const { fetchSidebarLinks, createLucideIcons, escapeHtml } = window.DocsifyUtils
+    const { fetchSidebarLinks, currentSidebarItem, createLucideIcons, escapeHtml } = window.DocsifyUtils
 
     const wideScreen = window.matchMedia('(min-width: 641px)')
     const topicFolder = path => path.split('/').filter(Boolean)[0] ?? ''
@@ -178,8 +178,9 @@
     // The group holding the current page, for its tint (sidebar.css). Docsify keeps the menu
     // from page to page within a folder, so unmark the others.
     function markCurrentGroup() {
+        const { group: current } = currentSidebarItem()
         for (const group of document.querySelectorAll('.sidebar-nav li.group')) {
-            group.toggleAttribute('data-current-group', Boolean(group.querySelector('li[aria-current]')))
+            group.toggleAttribute('data-current-group', group === current)
         }
     }
 
@@ -199,7 +200,7 @@
     // doesn't list (mac.md, the 404 page) - Docsify gives it no current item, so no headings either
     function hasNoMenu(path) {
         if (path === '/') return true
-        return document.body.hasAttribute('data-root-page') && !document.querySelector('.sidebar-nav li[aria-current]')
+        return document.body.hasAttribute('data-root-page') && !currentSidebarItem().item
     }
 
     window.DocsifyUtils.registerPlugin(function (hook, vm) {

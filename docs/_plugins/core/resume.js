@@ -14,7 +14,7 @@
  *   No markdown syntax. The home page's .home-classes bar places the link.
  */
 ;(function () {
-    const { escapeHtml } = window.DocsifyUtils
+    const { currentSidebarItem, sidebarGroupName, escapeHtml } = window.DocsifyUtils
     const PAGE_KEY = 'resume-page'
     const CLASS_KEY = 'my-class'
 
@@ -36,11 +36,11 @@
     }
 
     function savePage(path) {
-        const link = document.querySelector('.sidebar-nav li[aria-current] > a')
+        const { link, group } = currentSidebarItem()
         if (!link || path.endsWith('/') || path.startsWith('/_tests')) return
         save(PAGE_KEY, {
             path,
-            group: document.querySelector('.sidebar-nav li.group:has(li[aria-current]) > p')?.textContent.trim(),
+            group: sidebarGroupName(group),
             title: link.textContent.trim(),
             icon: document.body.dataset.topicIcon,
             topic: [...document.body.classList].filter(c => /^topic-(\d+|neutral)$/.test(c)),

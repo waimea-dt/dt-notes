@@ -20,8 +20,8 @@
     // A third of the way down, so the pages around it show too
     function scrollToCurrent() {
         const nav = document.querySelector('.sidebar-nav')
-        const link = nav?.querySelector('li[aria-current] > a')
-        if (!link) return
+        const { link } = window.DocsifyUtils.currentSidebarItem()
+        if (!nav || !link) return
         const navBox = nav.getBoundingClientRect()
         const linkBox = link.getBoundingClientRect()
         if (linkBox.top < navBox.top || linkBox.bottom > navBox.bottom) {

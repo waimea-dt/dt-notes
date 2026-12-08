@@ -46,6 +46,8 @@
  *   fetchSidebarLinks(folder)           - A folder's _sidebar.md Menu links (incl. those under group
  *                                         headings), in their --- groups (cached)
  *   fetchSidebarMenu(folder)            - Those links before the first --- (the topics, in the root)
+ *   currentSidebarItem()                - The current page's { item, link, group } in the drawn sidebar
+ *   sidebarGroupName(group)             - A sidebar group's heading text
  *   loadLibrary(name)                   - Load a CDN library from LIBRARIES on demand (cached promise)
  *   loadLibraries(...names)             - Load several libraries at once
  *   withLibraries(names, els, init)     - Load libraries, then init each element still on the page
@@ -788,6 +790,24 @@
             })))
     }
 
+    /**
+     * The current page in the sidebar menu Docsify has drawn: its <li>, its link, and the group
+     * (li.group: an unlinked heading over a list) holding it. All null if the menu doesn't list it.
+     */
+    function currentSidebarItem() {
+        const item = document.querySelector('.sidebar-nav li[aria-current]')
+        return {
+            item,
+            link: item?.querySelector(':scope > a') ?? null,
+            group: item?.parentElement.closest('.sidebar-nav li.group') ?? null,
+        }
+    }
+
+    /** A sidebar group's heading text, or undefined. */
+    function sidebarGroupName(group) {
+        return group?.querySelector(':scope > p')?.textContent.trim()
+    }
+
     // -------------------------------------------------------------------------
     // Code editors (CodeMirror 5)
     // -------------------------------------------------------------------------
@@ -1085,6 +1105,8 @@
         registerPlugin,
         fetchSidebarLinks,
         fetchSidebarMenu,
+        currentSidebarItem,
+        sidebarGroupName,
         loadLibrary,
         loadLibraries,
         withLibraries,

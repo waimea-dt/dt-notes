@@ -16,22 +16,20 @@
  *   No markdown syntax. The pages are whatever is either side in the sidebar.
  */
 ;(function () {
-    const { escapeHtml } = window.DocsifyUtils
-
-    const groupName = group => group.querySelector(':scope > p')?.textContent.trim()
+    const { currentSidebarItem, sidebarGroupName, escapeHtml } = window.DocsifyUtils
 
     // The page beside the current one, forward or back: the next / previous in its list, or the
     // nearest page of a group beside it (named with the group). Past the end of a group, carry on
     // beside the group; never past the end of a list, which is the menu's end or a ---.
     function pageBeside(forward) {
         const step = forward ? 'nextElementSibling' : 'previousElementSibling'
-        let item = document.querySelector('.sidebar-nav li[aria-current]')
+        let { item } = currentSidebarItem()
         while (item) {
             for (let other = item[step]; other; other = other[step]) {
                 const link = other.querySelector(':scope > a[href]')
                 if (link) return { link }
                 const links = other.matches('.group') ? other.querySelectorAll(':scope > ul > li > a[href]') : []
-                if (links.length) return { link: links[forward ? 0 : links.length - 1], group: groupName(other) }
+                if (links.length) return { link: links[forward ? 0 : links.length - 1], group: sidebarGroupName(other) }
             }
             item = item.parentElement.closest('.sidebar-nav li.group')
         }
