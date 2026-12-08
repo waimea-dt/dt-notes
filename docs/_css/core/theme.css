@@ -124,7 +124,7 @@
 
     /* Topics: slot 1, and how the topic uses are mixed */
     --topic-1:             #c4c8cf;
-    --topic-1-ink:         #151313;
+    --topic-1-ink:         var(--black);
     --topic-tint-strength: 25%;
     --topic-wash-strength: 12%;    /* fainter than a tint: the sidebar's current group */
     --topic-ink-l:         0.84;   /* --text-topic's lightness: as the palette's ink */
@@ -194,7 +194,7 @@
 
     /* Topics */
     --topic-1:             #3a3d45;
-    --topic-1-ink:         #fff;
+    --topic-1-ink:         var(--white);
     --topic-tint-strength: 40%;
     --topic-wash-strength: 13%;    /* fainter than a tint: the sidebar's current group */
     --topic-ink-l:         0.52;   /* --text-topic's lightness: brighter than the palette's ink (0.46), still past 4.5:1 for every topic (aqua the closest) */
@@ -484,7 +484,6 @@
     --topic-8:        var(--pink);
     --topic-9:        var(--green);
     --topic-neutral:  var(--grey-5);
-    --topic-fill-ink: #151313;
     --topic-name:     "Menu";
 }
 
@@ -494,7 +493,7 @@
 .topic {
     --topic-color:       var(--topic-base);
     --topic-shade:       var(--topic-color);
-    --topic-ink:         var(--topic-fill-ink);
+    --topic-ink:         var(--text-on-topic);
 
     /* Colour system, tier 2: the topic uses */
     --bg-topic:      color-mix(in srgb, var(--topic-shade) var(--topic-tint-strength), var(--bg-page));
