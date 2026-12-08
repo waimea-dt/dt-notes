@@ -8,7 +8,8 @@
  * Gotchas:  The home hero is the theme blue in both themes (--bg-theme-fill in theme.css).
  *           The heroes share one layout rule; each one's colours come after it.
  *           The course chips come after the hero in README.md (their place on phones); on wider
- *           screens order: -1 lifts them to the top.
+ *           screens order: -1 lifts them to the top. Only the chips (ul a) are styled as chips: the
+ *           bar also holds the Continue link (core/resume.css).
  */
 
 /* Hero: the title over the intro, the Mac low down beside them with its bubble above;
@@ -102,7 +103,8 @@
         flex-wrap: wrap;
         align-items: center;
         gap: var(--space-s) var(--space-m);
-        padding: var(--space-m) var(--space-l);
+        margin-bottom: var(--space-m);   /* and the page's gap: a step apart from the hero */
+        padding: var(--space-m);
         border-radius: var(--border-radius-l);
         background: var(--bg-page);
 
@@ -127,7 +129,7 @@
             margin: 0;
         }
 
-        a {
+        ul a {
             display: inline-block;
             padding: var(--space-xxs) var(--space-m);
             border: 2px solid var(--border);
@@ -141,18 +143,37 @@
             }
         }
 
+        /* My Class (core/resume.js): only the class last visited, filled in the DT Courses grey,
+           and Other Classes… for the rest */
+        &[data-my-class] li:not(.my-class, .my-class-more) {
+            display: none;
+        }
+
+        li.my-class a {
+            border-color: var(--topic-1);
+            background: var(--topic-1);
+            color: var(--topic-1-ink);
+        }
+
         @media screen and (max-width: 640px) {
             order: 0;
             color: var(--topic-1-ink);
             background: var(--topic-1);
 
-            a {
+            ul a {
                 border-color: color-mix(in srgb, var(--topic-1-ink) 40%, transparent);
                 color: inherit;
 
                 &:hover {
                     border-color: var(--topic-1-ink);
                 }
+            }
+
+            /* On the grey bar: the other way round */
+            li.my-class a {
+                border-color: var(--topic-1-ink);
+                background: var(--topic-1-ink);
+                color: var(--topic-1);
             }
         }
     }

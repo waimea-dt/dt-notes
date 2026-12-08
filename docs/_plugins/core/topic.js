@@ -14,6 +14,7 @@
  *                  --topic-name: the
  *                  name of the menu the panel shows (a sub-topic with its own _sidebar.md, else its topic's root menu
  *                  label: Computer Science, Useful Tools...) as a CSS string for content,
+ *                  data-topic-icon (the topic's icon from the root menu, as rail.js shows it),
  *                  data-menu-icon / data-menu-home (the icon from that menu's label and its
  *                  landing page: core/rail.js's header),
  *                  data-menu-parent / data-menu-parent-name (the topic, when the panel shows a
@@ -130,6 +131,8 @@
             Promise.all([topicsByFolder(), findSubtopic(topic, subtopic)]).then(async ([topicMap, sub]) => {
                 topics = topicMap
                 mark(document.body, topics.get(topic)?.slot)   // not the sub-topic's shade: only its links show that
+                if (topics.get(topic)?.icon) document.body.dataset.topicIcon = topics.get(topic).icon
+                else delete document.body.dataset.topicIcon
                 await nameMenu(topic, topics.get(topic), subtopic, sub)
                 document.body.toggleAttribute('data-root-page', isRootPage(vm.route.path))
                 document.body.toggleAttribute('data-landing-page', vm.route.path.endsWith('/'))

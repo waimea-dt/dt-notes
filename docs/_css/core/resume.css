@@ -1,0 +1,57 @@
+/** Resume (core/resume.js)
+ * "Continue where you left off": the last page read, at the right end of the home page's My Class bar
+ *
+ * Scope:    .markdown-section .resume
+ * Features: Solid in the page's topic colour (resume.js puts the topic's classes on the link), as
+ *           up-next.css's Up next: the topic's icon, the group over the page, a chevron. Slim, so
+ *           it sits in the bar; wraps under the class chips when the bar is narrow.
+ * Vars:     --resume-bg, --resume-text
+ */
+
+.markdown-section .resume {
+    --resume-bg:   var(--topic-color);
+    --resume-text: var(--topic-ink);
+
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    margin-left: auto;   /* the bar's right end, also when it wraps */
+    padding: var(--space-xs) var(--space-s);
+    border-radius: var(--border-radius);
+    background: var(--resume-bg);
+    color: var(--resume-text);
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: box-shadow 250ms ease;
+
+    /* Its colour again: the page's a:hover rule (base.css) is more specific than .resume alone */
+    &:hover {
+        box-shadow: var(--box-shadow-m);
+        color: var(--resume-text);
+        text-decoration: none;
+    }
+
+    /* The chevron */
+    > svg {
+        flex-shrink: 0;
+        width: 1.25em;   /* scales with the title */
+        height: 1.25em;
+    }
+
+    /* The topic's icon, large as on the topic menu cards (the "med" size, icons.css) */
+    .resume-icon {
+        display: inline-flex;
+
+        svg,
+        i.ti::before {
+            --icon-size: 1.8em;
+        }
+    }
+
+    .resume-label {
+        display: block;
+        font-size: var(--font-size-xs);
+        font-weight: 600;
+    }
+}
