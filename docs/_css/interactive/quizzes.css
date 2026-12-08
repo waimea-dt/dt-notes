@@ -130,6 +130,7 @@
             padding: var(--space-xxs) var(--quiz-bleed) var(--space-xs);
             margin-inline: calc(-1 * var(--quiz-bleed));
             border-radius: 0;
+            box-shadow: var(--box-shadow-m);
 
             @container (min-width: 800px) {
                 width: fit-content;
