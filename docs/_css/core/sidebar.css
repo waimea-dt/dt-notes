@@ -12,7 +12,7 @@
  *           between), Headings list (under the current page; its own panel on the right on very
  *           wide screens), Scroll fades instead of a scrollbar (core/sidebar-scroll.js)
  * Vars:     --sidebar-toc-width (the headings panel), --sidebar-scrollbar, --sidebar-fade-top /
- *           --sidebar-fade-bottom (the menu's scroll fades), --sidebar-group-bg /
+ *           --sidebar-fade-bottom (the menu's scroll fades), --sidebar-fade-color (their colour), --sidebar-group-bg /
  *           --sidebar-group-hover-bg (the current group's tint, a link hovered in it),
  *           --sidebar-chevron / --sidebar-search-icon (masks); Docsify's --sidebar-* and
  *           --plugin-search-*
@@ -343,6 +343,8 @@
    an end there's more to scroll to (core/sidebar-scroll.js marks them), under sticky overlays in
    the panel colour. Not a mask: that would clip the fixed headings panel inside the menu. */
 :is(.sidebar .sidebar-nav, .rail) {
+    --sidebar-fade-color: var(--sidebar-bg, var(--bg-page));   /* the menu's own background (novelty themes set one); the rail's is the page */
+
     scrollbar-width: none;
     transition: --sidebar-fade-top 200ms, --sidebar-fade-bottom 200ms;
 
@@ -370,14 +372,14 @@
         top: 0;
         height: calc(var(--space-xxl) * var(--sidebar-fade-top));
         margin-bottom: calc(0px - var(--space-xxl) * var(--sidebar-fade-top));
-        background: linear-gradient(var(--bg-page), transparent);
+        background: linear-gradient(var(--sidebar-fade-color), transparent);
     }
 
     &::after {
         bottom: 0;
         height: calc(var(--space-xxl) * var(--sidebar-fade-bottom));
         margin-top: calc(0px - var(--space-xxl) * var(--sidebar-fade-bottom));
-        background: linear-gradient(transparent, var(--bg-page));
+        background: linear-gradient(transparent, var(--sidebar-fade-color));
     }
 
     /* Sticky overlays stop at the scroller's padding: the rail has some (core/rail.css), so reach
