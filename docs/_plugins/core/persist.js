@@ -28,6 +28,8 @@
  *   - Editors get a top-right "Reset code" button (with tooltip) when edited.
  *   - A "Clear My Edits" icon button (top right of the page, beside the breadcrumb) shows while
  *     anything on the page is edited.
+ *   - Toasts: Restored (once per page visit, when saved edits come back), Cleared (after Clear
+ *     My Edits) and Not saved (once per session, when storage is blocked or full).
  */
 
 (function () {
@@ -48,6 +50,11 @@
         try { return window.localStorage } catch { return null }
     })()
 
+    // Toasts shown once: restored edits once per page visit, a failed save once per session
+    let restoredShown = false
+    let saveFailedShown = false
+    window.addEventListener('hashchange', () => { restoredShown = false })
+
     // -------------------------------------------------------------------------
     // Storage
     // -------------------------------------------------------------------------
@@ -57,7 +64,14 @@
     }
 
     function writeRecord(storageKey, record) {
-        try { storage?.setItem(storageKey, JSON.stringify(record)) } catch { /* quota or privacy mode */ }
+        try {
+            storage.setItem(storageKey, JSON.stringify(record))
+        } catch {
+            // Storage blocked or full: say so once, not on every keystroke
+            if (saveFailedShown) return
+            saveFailedShown = true
+            window.DocsifyUtils?.toast({ title: 'Not saved', message: 'Your browser won\'t store edits, so they\'ll be lost on refresh', type: 'error' })
+        }
     }
 
     function removeRecord(storageKey) {
@@ -140,6 +154,7 @@
         if (saved?.base === base && !isOriginal(saved.value)) {
             write(saved.value)
             markEdited(true)
+            showRestored()
         } else if (saved) {
             removeRecord(storageKey)
         }
@@ -166,6 +181,12 @@
         updateClearButton()
 
         return { save, reset }
+    }
+
+    function showRestored() {
+        if (restoredShown) return
+        restoredShown = true
+        window.DocsifyUtils?.toast({ title: 'Restored', message: 'This page has your edits loaded. Clear them with the button at top-right', icon: 'history' })
     }
 
     function bindField(el, type) {
@@ -231,6 +252,7 @@
             if (entry.indicator.isConnected) entry.reset()
             else registry.delete(entry)
         })
+        window.DocsifyUtils?.toast({ title: 'Edits Cleared', message: 'Your edits are gone and this page is back to the original', icon: 'list-restart', type: 'good' })
     }
 
     // The button is only shown while something on the page is edited
