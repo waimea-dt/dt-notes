@@ -9,7 +9,7 @@ Why the theme looks and is built the way it is. Tokens: `docs/_css/core/theme.cs
 
 - Light theme by default, dark via the rail's toggle. Fonts: Figtree, IBM Plex Mono.
 - **Shell:** rail, sidebar and page are rounded panels on a grey ground, `--space-m` apart and from the window's edges; a hairline edge (`--box-shadow-panel`, invisible on the dark ground). The page's headings get their own panel at 1600px and wider.
-- **Theme colour** ("theme", not "brand": not a business site): blue (`--blue`), with a lime accent on the home hero (`--text-accent`). Headings in the text colour, h1 theme blue, a page's h2 has a 3px rule in the topic colour. Bold in the theme ink.
+- **Theme colour** ("theme", not "brand": not a business site): blue (`--blue`), with a lime accent on the home hero (`--text-accent`). Headings in the text colour, the h1 extra bold; a page's h2 has a 3px rule in the topic colour. Bold and italic in the topic's ink (the theme's bold colour in a grey topic).
 - **Widgets:** flat. Box `--bg-widget` + `--border-widget`; a panel in it a step towards the text (`--bg-panel`); a panel in a panel back to the widget; wells (`--bg-well`: inputs, output) with `--border`. Shadows only for hover, tooltips and pop-ups.
 - **Nested radii:** inside a rounded box `--border-radius` steps down a size (the list of boxes is in `plugin-parts.css`).
 - **Tables:** small rounded box, theme-soft header, hairlines; inside another box (widget, callout) a well. Highlights are yellow outlines, not fills.
@@ -50,8 +50,8 @@ Docsify's colour names (`--color-bg`, `--theme-color`, `--border-color`, `--mark
 ## Topics
 
 - The root `_sidebar.md` menu items take `--topic-1…9` in order (DT Courses is slot 1, the grey); items after its `---` are neutral. Reorder a sidebar and the colours follow (`core/topic.js`).
-- `topic.js` / `rail.js` only mark classes (`.topic .topic-<slot>`, `.topic-shaded` + `--topic-step`, `.own-menu`); theme.css turns them into colours on each marked element, so a tile or link works out its own.
-- Sub-topics turn the hue up to 24° in menu order; grey topics lighten instead (OKLab: OKLCh reads a grey's missing hue as red).
+- `topic.js` / `rail.js` only mark classes (`.topic .topic-<slot>`, `.topic-shaded` + `--topic-step` on sub-topic links only: inside a sub-topic the page keeps its topic's colour); theme.css turns them into colours on each marked element, so a tile or link works out its own.
+- Sub-topics turn the hue up to 24° in menu order; grey topics lighten instead (up to +0.2) (OKLab: OKLCh reads a grey's missing hue as red).
 - `--text-topic` mixes 45% towards black / white in OKLab (OKLCh towards the text colour shifted green to olive).
 
 ## Navigation

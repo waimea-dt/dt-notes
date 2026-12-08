@@ -4,15 +4,14 @@
  * The topic is the route's first folder (/cs/...), the sub-topic its second (/cs/complexity/...).
  *   - Topics take the palette slots --topic-1, --topic-2... (theme.css) in the order of the root
  *     _sidebar.md Menu list. Anything else (after the menu's ---, _tests, home) is neutral.
- *   - Sub-topics shift the topic hue from 0° (the first: the topic colour itself) up to +24°, in the
- *     order of the topic's own _sidebar.md Menu list; a grey topic's (DT Courses) get lighter
- *     instead (theme.css: slot 1 is the grey). Reordering a sidebar reassigns the colours: there
- *     is no list to keep up to date.
+ *   - Links to sub-topics shift the topic hue from 0° (the first: the topic colour itself) up to +24°,
+ *     in the order of the topic's own _sidebar.md Menu list; a grey topic's (DT Courses) get lighter
+ *     instead (theme.css: slot 1 is the grey). Pages inside a sub-topic keep their topic's colour.
+ *     Reordering a sidebar reassigns the colours: there is no list to keep up to date.
  *
- * Marks <body>:    .topic and the topic's slot class (.topic-2...) or .topic-neutral, and
- *                  .topic-shaded with --topic-step (0 to 1) for a sub-topic past the first: theme.css
- *                  turns those into --topic-color / --topic-shade / --topic-ink and the topic uses.
- *                  .own-menu when the panel shows a sub-topic's own menu. --topic-name: the
+ * Marks <body>:    .topic and the topic's slot class (.topic-2...) or .topic-neutral: theme.css
+ *                  turns those into --topic-color / --topic-ink and the topic uses.
+ *                  --topic-name: the
  *                  name of the menu the panel shows (a sub-topic with its own _sidebar.md, else its topic's root menu
  *                  label: Computer Science, Useful Tools...) as a CSS string for content,
  *                  data-menu-icon / data-menu-home (the icon from that menu's label and its
@@ -85,7 +84,6 @@
         const hasOwnMenu = Boolean(subtopic.name) && (await fetchSidebarLinks(`${topicFolder}/${subtopicFolder}`)).length > 0
         const menu = hasOwnMenu ? subtopic : topic
         setText('--topic-name', menu?.name)
-        document.body.classList.toggle('own-menu', hasOwnMenu)
         if (menu?.icon) document.body.dataset.menuIcon = menu.icon
         else delete document.body.dataset.menuIcon
         if (menu?.path) document.body.dataset.menuHome = menu.path
@@ -129,7 +127,7 @@
             const [topic, subtopic] = folders(vm.route.path)
             Promise.all([topicsByFolder(), findSubtopic(topic, subtopic)]).then(async ([topicMap, sub]) => {
                 topics = topicMap
-                mark(document.body, topics.get(topic)?.slot, sub.step)
+                mark(document.body, topics.get(topic)?.slot)   // not the sub-topic's shade: only its links show that
                 await nameMenu(topic, topics.get(topic), subtopic, sub)
                 document.body.toggleAttribute('data-root-page', isRootPage(vm.route.path))
                 next(content)

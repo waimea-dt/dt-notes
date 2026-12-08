@@ -115,11 +115,11 @@
     --sidebar-link-color:                  var(--text);
     --sidebar-link-spacing:                0;
 
-    /* The menu's colour (theme.css, from core/topic.js's classes on <body>) for the current group's
-       tint. Declared here, under <body>, where --topic-panel-color is set. */
+    /* The page's topic colour (theme.css, from core/topic.js's classes on <body>) for the current
+       group's tint. Declared here, under <body>, where --topic-color is set. */
     --sidebar-group-border:                none;   /* Docsify's rule above each group: the current group's tint marks it instead */
-    --sidebar-group-bg:                    color-mix(in srgb, var(--topic-panel-color) calc(var(--topic-tint-strength) / 3), var(--bg-page));   /* the current group: a third of a topic tint, so its pill stands out */
-    --sidebar-group-hover-bg:              color-mix(in srgb, var(--topic-panel-color) var(--topic-tint-strength), var(--bg-page));   /* a link hovered in it: a full one */
+    --sidebar-group-bg:                    color-mix(in srgb, var(--topic-color) var(--topic-wash-strength), var(--bg-page));   /* the current group: fainter than a tint, so its pill stands out */
+    --sidebar-group-hover-bg:              color-mix(in srgb, var(--topic-color) var(--topic-tint-strength), var(--bg-page));   /* a link hovered in it: a full one */
     --sidebar-group-spacing:               var(--space-xs);
 
     /* fixed look: mask shapes only (lucide chevron-right, search), the colour comes from the background */
@@ -237,7 +237,7 @@
         border-radius: var(--border-radius-s);
         font-size: var(--font-size-l);   /* the icon's size: 1em */
         color: var(--topic-ink);
-        background: var(--topic-panel-color);
+        background: var(--topic-color);
 
         &[hidden] {
             display: none;
@@ -424,11 +424,7 @@ body.sticky :is(.sidebar) {
        theme's bold colour in a grey or neutral topic (theme.css: slot 1), where the shade is near-black. Italic:
        the text colour, not the page's --em-color. */
     strong {
-        color: var(--text-topic);
-
-        body:is(.topic-1, .topic-neutral) & {
-            color: var(--strong-color);
-        }
+        color: var(--text-emphasis);
     }
 
     em {
@@ -510,7 +506,7 @@ body.sticky :is(.sidebar) {
        a.page-link[href] matches the specificity of Docsify's ".active > a.page-link:only-child" rule,
        which clears backgrounds. */
     li[aria-current] > a.page-link[href] {
-        background: var(--topic-panel-color);
+        background: var(--topic-color);
         color: var(--topic-ink);
         font-weight: 700;
 

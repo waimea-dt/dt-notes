@@ -157,15 +157,10 @@ html {
             }
 
             &:is(h1) {
-                font-weight: 600;
+                font-weight: 800;   /* the page title: heavier than the other headings */
             }
 
-            /* The page title in the theme blue, every other heading in the text colour */
             color: var(--text);
-
-            &:is(h1) {
-                color: var(--text-title);
-            }
         }
 
     }
@@ -174,6 +169,12 @@ html {
 /* Text formatting */
 em {
     color: var(--em-color);
+}
+
+/* Bold and italic on a page: the topic's ink (theme.css: the theme's bold colour in a grey topic).
+   Callouts and plugins that colour their own keep theirs. */
+.markdown-section :is(strong, em) {
+    color: var(--text-emphasis);
 }
 
 /* Force light mode for iframes */

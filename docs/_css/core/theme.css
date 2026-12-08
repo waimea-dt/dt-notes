@@ -125,8 +125,9 @@
     /* Topics: slot 1, and how the topic uses are mixed */
     --topic-1:             #c4c8cf;
     --topic-1-ink:         #151313;
-    --topic-deepen:        #fff;
     --topic-tint-strength: 25%;
+    --topic-wash-strength: 12%;    /* fainter than a tint: the sidebar's current group */
+    --topic-ink-l:         0.84;   /* --text-topic's lightness: as the palette's ink */
 }
 
 
@@ -194,8 +195,9 @@
     /* Topics */
     --topic-1:             #3a3d45;
     --topic-1-ink:         #fff;
-    --topic-deepen:        #000;
     --topic-tint-strength: 40%;
+    --topic-wash-strength: 13%;    /* fainter than a tint: the sidebar's current group */
+    --topic-ink-l:         0.52;   /* --text-topic's lightness: brighter than the palette's ink (0.46), still past 4.5:1 for every topic (aqua the closest) */
 }
 
 
@@ -487,22 +489,23 @@
 }
 
 /* core/topic.js marks <body> and topic links, core/rail.js its tiles, with .topic and a slot class.
-   Declared on each marked element, so a tile or link works out its own shade and uses, not the page's */
+   Declared on each marked element, so a tile or link works out its own shade and uses, not the page's.
+   <body> is never shaded: inside a sub-topic the page keeps its topic's colour. */
 .topic {
     --topic-color:       var(--topic-base);
     --topic-shade:       var(--topic-color);
     --topic-ink:         var(--topic-fill-ink);
-    --topic-panel-color: var(--topic-color);
 
     /* Colour system, tier 2: the topic uses */
     --bg-topic:      color-mix(in srgb, var(--topic-shade) var(--topic-tint-strength), var(--bg-page));
     --bg-topic-fill: var(--topic-shade);
     --border-topic:  color-mix(in srgb, var(--topic-shade) 60%, var(--bg-page));
-    --text-topic:    color-mix(in oklab, var(--topic-shade), var(--topic-deepen) 45%);
+    --text-topic:    oklch(from var(--topic-shade) var(--topic-ink-l) min(c, var(--ink-c)) h);   /* an ink at the topic's hue (as the palette's); a grey stays grey */
+    --text-emphasis: var(--text-topic);   /* bold and italic on a page, bold in its menu: the theme's bold colour in a grey topic (below) */
     --text-on-topic-ink: oklch(from var(--topic-ink) round(1 - l, 1) 0 h);   /* white on a dark ink, black on a light one (DT Courses in dark): the Explore / Continue pills */
 }
 
-.topic-1       { --topic-base: var(--topic-1); --topic-ink: var(--topic-1-ink); }
+.topic-1       { --topic-base: var(--topic-1); --topic-ink: var(--topic-1-ink); --text-emphasis: var(--strong-color); }
 .topic-2       { --topic-base: var(--topic-2); }
 .topic-3       { --topic-base: var(--topic-3); }
 .topic-4       { --topic-base: var(--topic-4); }
@@ -511,12 +514,10 @@
 .topic-7       { --topic-base: var(--topic-7); }
 .topic-8       { --topic-base: var(--topic-8); }
 .topic-9       { --topic-base: var(--topic-9); }
-.topic-neutral { --topic-base: var(--topic-neutral); --topic-ink: var(--text); }
+.topic-neutral { --topic-base: var(--topic-neutral); --topic-ink: var(--text); --text-emphasis: var(--strong-color); }
 
-/* Sub-topics past the first (.topic-shaded): --topic-step (0 to 1, from topic.js) turns the hue up to
-   24°, or lightens a grey (OKLab: OKLCh reads a grey's missing hue as red) */
+/* Links to sub-topics past the first (.topic-shaded): --topic-step (0 to 1, from topic.js) turns the hue up to
+   24°, or lightens a grey (up to +0.2) (OKLab: OKLCh reads a grey's missing hue as red) */
 .topic-shaded { --topic-shade: oklch(from var(--topic-base) l c calc(h + 24 * var(--topic-step))); }
 .topic-shaded:is(.topic-1, .topic-neutral) { --topic-shade: oklab(from var(--topic-base) calc(l + 0.2 * var(--topic-step)) a b); }
 .topic-link.topic-shaded { --topic-color: var(--topic-shade); }
-
-.own-menu { --topic-panel-color: var(--topic-shade); }
