@@ -1,56 +1,81 @@
 /**
- * up-next.js - An Up next tile: the next page in the current page's sidebar group, with a Continue link.
+ * up-next.js - Previous and Up next links: the pages either side of this one in the sidebar.
  *
- * Taken from the sidebar Docsify has drawn: the next item in the current page's list that links to
- * a page. The last page in a group (or before a ---), a folder's README and pages in no menu get no
- * tile. The tile goes at the end of the page; on very wide screens up-next.css pins it under the
- * headings panel, at the panel's height (--up-next-panel-height on <body>, kept up to date here).
+ * Taken from the sidebar Docsify has drawn: the next / previous page in the current page's list;
+ * past either end of a group, the nearest page of the group beside it ("Python Advanced: Error
+ * Handling"). The ends of the menu (or a ---) get no link; a folder's README (listed or not) and
+ * pages in no menu get none at all.
+ * Both go side by side at the end of every page, with a chevron. On very wide screens the same Up
+ * next link is also pinned under the headings panel, at the panel's height (--up-next-panel-height
+ * on <body>, kept up to date here); up-next.css hides it below that width.
  *
- * Marks <body>:    data-up-next while the page has a tile.
+ * Marks <body>:    data-up-next while the page has a next page.
+ * Marks .markdown-section: data-page-turn while it has the links.
  *
  * Usage in markdown:
- *   No markdown syntax. The next page is whatever follows in the sidebar.
+ *   No markdown syntax. The pages are whatever is either side in the sidebar.
  */
 ;(function () {
     const { escapeHtml } = window.DocsifyUtils
 
-    // The next item in the current page's list that links to a page (not a group heading)
-    function nextPageLink() {
-        let item = document.querySelector('.sidebar-nav li[aria-current]')?.nextElementSibling
-        while (item && !item.querySelector(':scope > a[href]')) item = item.nextElementSibling
-        return item?.querySelector(':scope > a[href]')
+    const groupName = group => group.querySelector(':scope > p')?.textContent.trim()
+
+    // The page beside the current one, forward or back: the next / previous in its list, or the
+    // nearest page of a group beside it (named with the group). Past the end of a group, carry on
+    // beside the group; never past the end of a list, which is the menu's end or a ---.
+    function pageBeside(forward) {
+        const step = forward ? 'nextElementSibling' : 'previousElementSibling'
+        let item = document.querySelector('.sidebar-nav li[aria-current]')
+        while (item) {
+            for (let other = item[step]; other; other = other[step]) {
+                const link = other.querySelector(':scope > a[href]')
+                if (link) return { link }
+                const links = other.matches('.group') ? other.querySelectorAll(':scope > ul > li > a[href]') : []
+                if (links.length) return { link: links[forward ? 0 : links.length - 1], group: groupName(other) }
+            }
+            item = item.parentElement.closest('.sidebar-nav li.group')
+        }
+        return null
     }
 
-    // A topic menu card (core/topic-menu.js's markup, topic-menu.css's look), all one link
-    function upNextTile(link) {
-        const tile = document.createElement('nav')
-        tile.className = 'menu-container up-next'
-        tile.setAttribute('aria-label', 'Up next')
-        tile.innerHTML = `
-            <div class="menu-item">
-                <a class="topic-link" href="${link.getAttribute('href')}">
-                    <div><span class="up-next-label">Up next</span> ${escapeHtml(link.textContent.trim())}</div>
-                </a>
-            </div>`
-        return tile
+    const pageTitle = ({ link, group }) => escapeHtml(group ? `${group}: ${link.textContent.trim()}` : link.textContent.trim())
+
+    function navOf(className, label, html) {
+        const nav = document.createElement('nav')
+        nav.className = className
+        nav.setAttribute('aria-label', label)
+        nav.innerHTML = html
+        return nav
     }
+
+    // A link to the page, its chevron on the outside
+    const text = (page, label) => `<span><span class="page-turn-label">${label}</span> ${pageTitle(page)}</span>`
+    const backLink = back => `<a class="page-back" href="${back.link.getAttribute('href')}"><i data-lucide="chevron-left"></i>${text(back, 'Previous')}</a>`
+    const nextLink = next => `<a class="page-next" href="${next.link.getAttribute('href')}">${text(next, 'Up next')}<i data-lucide="chevron-right"></i></a>`
 
     // The headings panel is drawn afresh for each page, so watch the new one
     const panelHeight = new ResizeObserver(([entry]) => {
         document.body.style.setProperty('--up-next-panel-height', `${entry.target.offsetHeight}px`)
     })
 
-    window.DocsifyUtils.registerPlugin(function (hook) {
+    window.DocsifyUtils.registerPlugin(function (hook, vm) {
         hook.doneEach(function () {
             const section = document.querySelector('.markdown-section')
-            section?.querySelector(':scope > .up-next')?.remove()
+            section?.querySelectorAll(':scope > :is(.page-turn, .up-next)').forEach(nav => nav.remove())
             panelHeight.disconnect()
 
-            const link = nextPageLink()
-            document.body.toggleAttribute('data-up-next', Boolean(link && section))
-            if (!link || !section) return
+            const isLanding = vm.route.path.endsWith('/')   // a folder's README, even when its menu lists it (Overview)
+            const back = isLanding ? null : pageBeside(false)
+            const next = isLanding ? null : pageBeside(true)
+            document.body.toggleAttribute('data-up-next', Boolean(next && section))
+            section?.toggleAttribute('data-page-turn', Boolean(back || next))   // up-next.css: the page's end spacing
+            if (!section || !(back || next)) return
 
-            section.append(upNextTile(link))
+            section.append(navOf('page-turn', 'Previous and next pages', (back ? backLink(back) : '') + (next ? nextLink(next) : '')))
+            if (next) section.append(navOf('up-next', 'Up next', nextLink(next)))
+            window.DocsifyUtils.createLucideIcons()
+            if (!next) return
+
             const panel = document.querySelector('.sidebar li[aria-current] > .app-sub-sidebar')
             if (panel) panelHeight.observe(panel)
         })

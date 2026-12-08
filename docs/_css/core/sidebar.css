@@ -598,6 +598,11 @@ body.sticky :is(.sidebar) {
         font-size: var(--font-size-s);
         line-height: 1.25;
 
+        /* A landing page's headings are its menu cards' titles: the panel already lists them */
+        body[data-landing-page] & {
+            display: none;
+        }
+
         li > a[href] {
             display: block;
             padding: var(--space-xxs) var(--space-xs);
@@ -632,7 +637,7 @@ body.sticky :is(.sidebar) {
     /* Padding, not a narrower box: .content scrolls, so its scrollbar stays at the window's edge
        (and already takes its own width, so the padding leaves no room for it). The page panel's
        margins then match on both sides. */
-    body:not([data-root-page]):has(.sidebar.show .app-sub-sidebar) main > .content {
+    body:not([data-root-page], [data-landing-page]):has(.sidebar.show .app-sub-sidebar) main > .content {
         padding-right: calc(var(--sidebar-toc-width) + var(--space-m));
     }
 

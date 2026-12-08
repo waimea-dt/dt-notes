@@ -1,48 +1,108 @@
 /** Up Next (core/up-next.js)
- * A topic menu card (topic-menu.css) naming the next page in the sidebar group: the whole card is the link
+ * Links to the pages either side of this one; on very wide screens Up next also beside the page
  *
- * Scope:    .markdown-section .up-next, .app-sub-sidebar (its height beside the card)
- * Features: A card below the content; on very wide screens pinned under the headings panel; a
- *           Continue pill in place of Explore
- * Vars:     --up-next-panel-height (on <body>, set by up-next.js)
+ * Scope:    .markdown-section :is(.page-turn, .up-next), .app-sub-sidebar (its height beside the
+ *           Up next link), .markdown-section (its bottom padding without the links)
+ * Features: Previous and Up next side by side at the end of the page (stacked on phones), each
+ *           keeping its side when the other is missing: Previous on a light tint, Up next solid,
+ *           the chevron on the outside. On very wide screens the same Up next link pinned under
+ *           the headings panel, hidden otherwise.
+ * Vars:     --page-turn-bg, --page-turn-text, --page-turn-label (on .page-turn / .up-next),
+ *           --up-next-panel-height (on <body>, set by up-next.js)
  * Gotchas:  Pinned with position: fixed from inside .content, so nothing above it may transform at
  *           that width (sidebar.css only translates the sidebar, which isn't an ancestor)
  */
 
-.markdown-section .up-next {
-    --topic-color: var(--topic-shade);   /* redefined on purpose: the page's own shade, as a sub-topic's card (theme.css) */
+/* Without the links, room under the last of the content instead */
+.markdown-section:not([data-page-turn]) {
+    padding-bottom: var(--space-xxxl);
+}
 
-    /* The title: a step smaller than a menu card's, in the narrow column beside the page */
-    .menu-item > a > :first-child {
-        font-size: var(--font-size-m);
+.markdown-section :is(.page-turn, .up-next) {
+    --page-turn-bg:    var(--bg-topic);
+    --page-turn-text:  var(--text);
+    --page-turn-label: var(--text-topic);
+
+    a {
+        display: flex;
+        align-items: center;
+        gap: var(--space-s);
+        padding: var(--space-s) var(--space-m);
+        border-radius: var(--border-radius);
+        background: var(--page-turn-bg);
+        color: var(--page-turn-text);
+        font-weight: 700;
+        line-height: 1.25;
+        text-decoration: none;
+        transition: box-shadow 250ms ease;
+
+        &:hover {
+            box-shadow: var(--box-shadow-m);
+        }
+
+        svg {
+            flex-shrink: 0;
+            width: 1.5em;   /* scales with the title */
+            height: 1.5em;
+            color: var(--page-turn-label);
+        }
     }
 
-    .up-next-label {
+    .page-turn-label {
         display: block;
-        margin-bottom: var(--space-xs);
         font-size: var(--font-size-s);
         font-weight: 600;
+        color: var(--page-turn-label);
     }
 
-    .menu-item > a.topic-link::after {
-        content: "Continue →";
+    /* The way on: solid in the topic colour */
+    .page-next {
+        --page-turn-bg:    var(--topic-color);
+        --page-turn-text:  var(--topic-ink);
+        --page-turn-label: var(--topic-ink);
+
+        justify-content: flex-end;
+        text-align: right;
     }
 }
 
-/* Very wide screens, with the headings panel showing: the card sits under it (sidebar.css places
+.markdown-section .page-turn {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-m);
+    margin: var(--space-xxl) 0 0;   /* well clear of the content; the page's padding below */
+
+    .page-next {
+        grid-column: 2;
+    }
+
+    @media screen and (max-width: 640px) {
+        grid-template-columns: 1fr;
+
+        .page-next {
+            grid-column: auto;
+        }
+    }
+}
+
+.markdown-section .up-next {
+    display: none;
+}
+
+/* Very wide screens, with the headings panel showing: the link sits under it (sidebar.css places
    the panel, up-next.js measures it) */
 @media screen and (min-width: 1600px) {
     body[data-up-next]:not([data-root-page]):has(.sidebar.show .app-sub-sidebar) {
         .markdown-section .up-next {
+            display: block;
             position: fixed;
             top: calc(var(--space-m) + var(--up-next-panel-height, 0px) + var(--space-m));
             right: calc(var(--space-m) + var(--sidebar-scrollbar));
             width: var(--sidebar-toc-width);
-            margin: 0;
         }
 
-        /* shortcut: a fixed share of the window leaves room for the card, as long as it's short;
-           measure the card too if titles start wrapping onto many lines */
+        /* shortcut: a fixed share of the window leaves room for the link, as long as it's short;
+           measure the link too if titles start wrapping onto many lines */
         .sidebar .app-sub-sidebar {
             max-height: 60vh;
         }

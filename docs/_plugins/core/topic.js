@@ -18,7 +18,7 @@
  *                  landing page: core/rail.js's header),
  *                  data-menu-parent / data-menu-parent-name (the topic, when the panel shows a
  *                  sub-topic's menu: core/rail.js's back link), data-root-page on a page in
- *                  the docs root (/_glossary).
+ *                  the docs root (/_glossary), data-landing-page on a folder's README (and home).
  * Marks links:     the same classes on each sidebar / content link to a topic's folder (#/cs/) or a
  *                  sub-topic's (#/cs/complexity/, in its shade), so lists of topics show each one in
  *                  its own colour; these links also get .topic-link. Other links to a top-level
@@ -130,6 +130,7 @@
                 mark(document.body, topics.get(topic)?.slot)   // not the sub-topic's shade: only its links show that
                 await nameMenu(topic, topics.get(topic), subtopic, sub)
                 document.body.toggleAttribute('data-root-page', isRootPage(vm.route.path))
+                document.body.toggleAttribute('data-landing-page', vm.route.path.endsWith('/'))
                 next(content)
             })
         })
