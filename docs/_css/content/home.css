@@ -143,7 +143,8 @@
 
         ul a {
             display: inline-block;
-            padding: var(--space-xxs) var(--space-m);
+            padding: var(--space-xs) var(--space-m);
+            text-box: trim-both cap alphabetic;   /* centres the capitals: the font has more room above them than below */
             border: 2px solid var(--home-classes-chip-edge);
             border-radius: 100vh;
             font-weight: 600;
