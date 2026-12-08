@@ -222,6 +222,8 @@
         parts.push(`<base href="${getPageBaseUrl()}">`)
         parts.push('<meta name="viewport" content="width=device-width, initial-scale=1.0">')
         parts.push(NO_SCROLL_FOCUS_SHIM)
+        // Thin, muted scrollbar before the student's CSS, which can override it. Translucent grey: the page's colours are theirs
+        parts.push('<style>html { scrollbar-width: thin; scrollbar-color: rgb(128 128 128 / 40%) transparent; }</style>')
 
         // Combine hidden + visible CSS
         const fullCss = joinCode(cssObj.hidden, cssObj.visible)
