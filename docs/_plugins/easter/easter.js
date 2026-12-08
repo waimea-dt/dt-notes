@@ -227,7 +227,12 @@
     const soundCache = new Map() // filename -> Promise<AudioBuffer>
     const bodyClassTimers = new Map() // className -> timer id
 
-    const { randInt, shuffleArray, sleep, applyTheme, getTheme, getThemeMode } = window.DocsifyUtils
+    const { randInt, shuffleArray, sleep, applyTheme, getTheme, getThemeMode, setThemeIcon } = window.DocsifyUtils
+
+    // The theme toggle shows each novelty theme's icon, as on the achievements panel
+    for (const secret of Object.values(SECRETS)) {
+        if (secret.theme) setThemeIcon(secret.theme, secret.icon)
+    }
 
     // Re-triggering restarts the timer, so an earlier run can't remove the class early
     function timedBodyClass(className, duration) {

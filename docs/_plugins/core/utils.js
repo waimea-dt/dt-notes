@@ -587,9 +587,7 @@
     const themeIcons = {
         light: 'sun',
         'light-dark-code': 'sun-moon',
-        dark: 'moon',
-        candy: 'party-popper',
-        retro: 'square-terminal',
+        dark: 'moon',   // novelty themes add theirs (easter.js)
     }
 
     const themeModeCycle = { light: 'light-dark-code', 'light-dark-code': 'dark', dark: 'light' }
