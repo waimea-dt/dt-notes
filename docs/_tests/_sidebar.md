@@ -3,8 +3,6 @@
 - <i data-lucide="smile"></i> General
     - [Colour Tokens](/_tests/colour-tokens.md)
     - [Widget Surfaces](/_tests/surfaces.md)
-    - [Panel Shadow](/_tests/panel-shadow.md)
-    - [Panel Border](/_tests/panel-border.md)
     - [Form Fields](/_tests/form-fields.md)
     - [Utils Library](/_tests/_utils.md)
     - [Breadcrumb](/_tests/breadcrumb.md)

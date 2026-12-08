@@ -66,7 +66,6 @@
     --code-color-orange: #ff8c00;
     --code-color-yellow: #aba000;
     --code-color-green:  #00cb18;
-    --code-color-sage:   #00ac9d;
     --code-color-cyan:   #009ac9;
     --code-color-blue:   #0073ff;
     --code-color-purple: #ff00ee;
@@ -155,7 +154,6 @@
     --code-color-orange: #f70;
     --code-color-yellow: #cc0;
     --code-color-green:  #0c0;
-    --code-color-sage:   #0c7;
     --code-color-cyan:   #0cc;
     --code-color-blue:   #00f;
     --code-color-purple: #f0f;
@@ -437,20 +435,10 @@
     --code-color-orange: #5c0;
     --code-color-yellow: #490;
     --code-color-green:  #5c0;
-    --code-color-sage:   #490;
     --code-color-cyan:   #5c0;
     --code-color-blue:   #490;
     --code-color-purple: #5c0;
     --code-color-pink:   #490;
-
-    /* Sidebar */
-    :is(.sidebar) {
-        a.app-name-link {
-            img {
-                display: none;
-            }
-        }
-    }
 
     /* The rail's mascot: the original Mac's happy icon (core/rail.js draws an img: swapped for a background) */
     .rail-home {

@@ -416,7 +416,6 @@ body.sticky :is(.sidebar) {
     }
 
     li > ul {
-        /* padding-left: var(--space-m); */
         padding-left: var(--space-xs);
     }
 

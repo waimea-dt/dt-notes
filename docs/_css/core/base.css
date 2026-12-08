@@ -1,9 +1,8 @@
 /** Base Element Styles
  * Site-wide element defaults: the shell (panels on the ground colour), page content layout,
- * headings, paragraphs, lists, images, block quotes, rules, keyboard keys, text formatting and
- * the cover page
+ * headings, paragraphs, lists, images, block quotes, rules, keyboard keys and text formatting
  *
- * Scope:    html, .content, main > .content, .markdown-section, em, .cover-main, iframe, select
+ * Scope:    html, .content, main > .content, .markdown-section, em, iframe, select
  * Gotchas:  Values come from the tokens in theme.css; this file holds no theme values of its own.
  *           Headings use @scope (.markdown-section) to (.reveal) so they stop at slide decks.
  */
