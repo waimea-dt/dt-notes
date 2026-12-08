@@ -1,17 +1,23 @@
 /** Theme Toggle (core/theme-toggle.js)
- * Light/dark mode toggle button, at the foot of the rail (core/rail.js)
+ * Theme toggle button (light → dark code → dark), at the foot of the rail (core/rail.js)
  *
  * Scope:    .rail .theme-toggle-button
+ * Features: The icon shows the current mode; hover swaps in the next mode's icon on its own colours:
+ *           the moon on dark, the sun on light, or dark | light halves for dark code on the light page
  * Vars:     --theme-toggle-color, --theme-toggle-color-bg, --theme-toggle-color-bg-hover,
- *           --theme-toggle-color-sun, --theme-toggle-color-moon, … (6 in all)
+ *           --theme-toggle-next-bg, --theme-toggle-next-ink, --theme-toggle-sun-color
+ * Gotchas:  --text and --text-on-fill swap ends between the themes, so the next theme's page and ink
+ *           are the current theme's text and on-fill colours.
+ *           Each hover look is keyed to the next icon (.theme-toggle-next), not the current one.
  */
 
 .rail .theme-toggle-button {
     --theme-toggle-color:           var(--text-muted);
-    --theme-toggle-color-bg:        var(--border-line);
+    --theme-toggle-color-bg:        var(--bg-widget);   /* a step up from the rail's page */
     --theme-toggle-color-bg-hover:  var(--text-muted);
-    --theme-toggle-color-sun:       #ff0;
-    --theme-toggle-color-moon:      #eee;
+    --theme-toggle-next-bg:         var(--text);           /* the next theme's page */
+    --theme-toggle-next-ink:        var(--text-on-fill);   /* and its ink */
+    --theme-toggle-sun-color:       color-mix(in oklab, var(--bg-warning-fill), var(--bg-page) 25%);   /* amber, darkened to show on the light page */
 
     display: inline-flex;
     align-items: center;
@@ -29,16 +35,36 @@
     cursor: pointer;
     transition: var(--button-transition);
 
+    &:not(:hover) .theme-toggle-next,
+    &:hover .theme-toggle-current {
+        display: none;
+    }
+
     &:hover {
+        outline: none;   /* not Docsify's hover outline on buttons */
         background: var(--theme-toggle-color-bg-hover);
         color: var(--text-theme);
 
-        &:has([data-lucide=moon]) {
-            color: var(--theme-toggle-color-moon);
+        /* Next: dark */
+        &:has(.theme-toggle-next[data-lucide=moon]) {
+            background: var(--theme-toggle-next-bg);
+            color: var(--theme-toggle-next-ink);
         }
 
-        &:has([data-lucide=sun]) {
-            color: var(--theme-toggle-color-sun);
+        /* Next: light */
+        &:has(.theme-toggle-next[data-lucide=sun]) {
+            background: var(--theme-toggle-next-bg);
+            color: var(--theme-toggle-sun-color);
+        }
+
+        /* Next: dark code on the light page. The icon's moon (left) on the dark half, its sun on the light */
+        &:has(.theme-toggle-next[data-lucide=sun-moon]) {
+            background: linear-gradient(to right, var(--theme-toggle-next-bg) 50%, var(--theme-toggle-next-ink) 50%);
+            color: var(--theme-toggle-next-ink);
+
+            svg {
+                mix-blend-mode: difference;   /* the icon goes dark on the light half, light on the dark half */
+            }
         }
     }
 

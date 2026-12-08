@@ -12,9 +12,12 @@
     <!-- Apply the stored theme before first paint to avoid a flash of the wrong theme. -->
     <script>
         (function () {
-            var stored = null
-            try { stored = localStorage.getItem('theme') } catch (e) {}
-            document.documentElement.setAttribute('data-theme', stored && stored.trim() ? stored.trim() : 'light')
+            var stored = null, codeTheme = null
+            try { stored = localStorage.getItem('theme'); codeTheme = localStorage.getItem('code-theme') } catch (e) {}
+            var theme = stored && stored.trim() ? stored.trim() : 'light'
+            document.documentElement.setAttribute('data-theme', theme)
+            // Dark code blocks on the light theme (core/theme-toggle.js)
+            if (theme === 'light' && codeTheme === 'dark') document.documentElement.setAttribute('data-code-theme', 'dark')
         })()
     </script>
 

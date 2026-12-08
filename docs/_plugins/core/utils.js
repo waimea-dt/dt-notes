@@ -34,9 +34,12 @@
  *   setTheme(theme, defaultTheme)       - Set the document theme attribute
  *   persistTheme(theme, key)             - Store the selected theme (and light / dark as the mode)
  *   getThemeMode()                       - The saved light / dark mode (light if none)
+ *   getCodeTheme()                       - The saved code theme: 'dark' (light page, dark code) or null
+ *   persistCodeTheme(codeTheme)          - Store the code theme ('dark', or null to match the site)
  *   themeIcons                          - Lucide icons used by theme toggle
  *   setThemeIcon(theme, icon)            - Register an icon for a theme
- *   updateThemeToggleIcon(theme)         - Update and render the theme icon
+ *   getToggleMode() / nextToggleMode()   - The toggle's current / next mode (theme, or light-dark-code)
+ *   updateThemeToggleIcon()              - Update and render the theme icons (current, next), tooltip and label
  *   dispatchThemeChange(theme)           - Notify plugins of a theme change
  *   applyTheme(theme, options)           - Set, persist, and broadcast a theme
  *   parseBoolean(value, fallback)       - Parse 'true'/'false' attribute string
@@ -579,12 +582,19 @@
     // Theme
     // -------------------------------------------------------------------------
 
+    // The toggle's modes: the theme, or light-dark-code for dark code blocks on the light theme.
+    // Its icon shows the current mode (the next on hover); its tooltip and label name both.
     const themeIcons = {
-        dark: 'sun',
-        light: 'moon',
+        light: 'sun',
+        'light-dark-code': 'sun-moon',
+        dark: 'moon',
         candy: 'party-popper',
         retro: 'square-terminal',
     }
+
+    const themeModeCycle = { light: 'light-dark-code', 'light-dark-code': 'dark', dark: 'light' }
+    const themeModeTitles = { light: 'Light', 'light-dark-code': 'Light, dark code', dark: 'Dark' }
+    const themeModeSpoken = { light: 'light', 'light-dark-code': 'light with dark code', dark: 'dark' }
 
     /**
      * Read the current site theme, defaulting to light.
@@ -600,6 +610,10 @@
     function setTheme(theme, defaultTheme = 'light') {
         const nextTheme = typeof theme === 'string' && theme.trim() ? theme.trim() : defaultTheme
         document.documentElement.setAttribute('data-theme', nextTheme)
+        // Dark code blocks only on the light theme: novelty themes keep their own code colours
+        const darkCode = nextTheme === 'light' && getCodeTheme() === 'dark'
+        if (darkCode) document.documentElement.setAttribute('data-code-theme', 'dark')
+        else document.documentElement.removeAttribute('data-code-theme')
         return nextTheme
     }
 
@@ -623,6 +637,46 @@
         return mode === 'dark' ? 'dark' : 'light'
     }
 
+    // The code theme: 'dark' for dark code blocks on the light theme, null to match the site.
+    // Kept here as well as in storage, so the toggle still cycles when storage is blocked.
+    let codeTheme = null
+    try { codeTheme = localStorage.getItem('code-theme') === 'dark' ? 'dark' : null } catch { /* storage blocked */ }
+
+    /**
+     * The saved code theme: 'dark' or null.
+     */
+    function getCodeTheme() {
+        return codeTheme
+    }
+
+    /**
+     * Save the code theme: 'dark', or null to match the site. The next setTheme applies it.
+     */
+    function persistCodeTheme(nextCodeTheme) {
+        codeTheme = nextCodeTheme === 'dark' ? 'dark' : null
+        try {
+            if (codeTheme) localStorage.setItem('code-theme', codeTheme)
+            else localStorage.removeItem('code-theme')
+        } catch { /* storage blocked - code theme just won't persist */ }
+    }
+
+    /**
+     * The toggle's current mode: the theme, or light-dark-code for dark code on the light theme.
+     */
+    function getToggleMode() {
+        const theme = getTheme()
+        return theme === 'light' && codeTheme ? 'light-dark-code' : theme
+    }
+
+    /**
+     * The toggle's next mode: round the cycle, or from a novelty theme back to the saved mode.
+     */
+    function nextToggleMode() {
+        const next = themeModeCycle[getToggleMode()]
+        if (next) return next
+        return getThemeMode() === 'light' && codeTheme ? 'light-dark-code' : getThemeMode()
+    }
+
     /**
      * Register the Lucide icon used by the theme toggle for a theme.
      */
@@ -633,13 +687,22 @@
     }
 
     /**
-     * Update and render the theme toggle icon, when the toggle exists.
+     * Update and render the theme toggle: its icons show the current and next mode (CSS shows the
+     * next on hover), the tooltip and label name both. When the toggle exists.
      */
-    function updateThemeToggleIcon(theme) {
+    function updateThemeToggleIcon() {
         const icon = document.getElementById('theme-toggle-icon')
         if (!icon) return
 
-        icon.setAttribute('data-lucide', themeIcons[theme] || themeIcons.dark)
+        const mode = getToggleMode()
+        const next = nextToggleMode()
+        const button = icon.closest('button')
+        const title = themeModeTitles[mode] || mode.charAt(0).toUpperCase() + mode.slice(1)   // novelty: its name
+        button?.setAttribute('title', `${title} · click for ${themeModeTitles[next]}`)
+        button?.setAttribute('aria-label',
+            `Appearance: ${themeModeSpoken[mode] || mode}. Activate to switch to ${themeModeSpoken[next]}.`)
+        icon.setAttribute('data-lucide', themeIcons[mode] || themeIcons.dark)
+        document.getElementById('theme-toggle-next-icon')?.setAttribute('data-lucide', themeIcons[next])
         createLucideIcons()
     }
 
@@ -657,7 +720,7 @@
         if (theme == null) return
         const nextTheme = setTheme(theme)
         persistTheme(nextTheme, options.storageKey)
-        updateThemeToggleIcon(nextTheme)
+        updateThemeToggleIcon()
         dispatchThemeChange(nextTheme, options.eventName)
         return nextTheme
     }
@@ -1093,6 +1156,10 @@
         setTheme,
         persistTheme,
         getThemeMode,
+        getCodeTheme,
+        persistCodeTheme,
+        getToggleMode,
+        nextToggleMode,
         themeIcons,
         setThemeIcon,
         updateThemeToggleIcon,
