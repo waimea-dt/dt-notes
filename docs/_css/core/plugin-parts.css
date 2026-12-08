@@ -6,9 +6,10 @@
  *           -status), .toast
  * Features: Nested radii (a smaller --border-radius inside a rounded box), Wrapper box (a tinted panel with a hairline border), header with title and subtitle (and optional controls on the right),
  *           small uppercase panel titles, stat panels (label, value, optional status line),
- *           toast (DocsifyUtils.toast: icon, title and message on an ink, bottom centre, fades in;
- *           .toast-good / -error / -warning take that state's ink)
- * Vars:     --toast-bg, --toast-text (flipped from --toast-bg)
+ *           toast (DocsifyUtils.toast: icon, title and message in the text colour's inverse, bottom
+ *           centre, fades in; .toast-good / -error / -warning colour the icon in that state's ink)
+ * Vars:     --toast-bg, --toast-text (flipped from --toast-bg), --toast-ink (the type's ink),
+ *           --toast-accent (the icon: that ink, lightness swapped for the other theme)
  * Gotchas:  Use the shared class next to the plugin's own, e.g. class="plugin-header knapsack-header":
  *           the plugin's rule keeps only what differs. Shared rules are .markdown-section .plugin-x
  *           (0,2,0), enough to beat Docsify's heading styles (titles are often <h3>); plugin rules
@@ -140,12 +141,19 @@
 /* Toast (DocsifyUtils.toast): a popover in the top layer, bottom centre on every screen size */
 .toast {
     --toast-bg: var(--text);   /* near-black on the light theme, near-white on the dark */
-    /* white on a dark ink, black on a light one (as --text-on-topic-ink): follows the type's ink */
+    /* white on a dark background, black on a light one (as --text-on-topic-ink) */
     --toast-text: oklch(from var(--toast-bg) round(1 - l, 1) 0 h);
+    --toast-accent: var(--toast-text);
 
-    &.toast-good { --toast-bg: var(--text-good); }
-    &.toast-error { --toast-bg: var(--text-error); }
-    &.toast-warning { --toast-bg: var(--text-warning); }
+    /* The type's ink for the other theme: the toast's background is the page's opposite, and the
+       inks' lightness is 0.46 on light, 0.84 on dark - so 1.3 - l swaps one for the other */
+    &:is(.toast-good, .toast-error, .toast-warning) {
+        --toast-accent: oklch(from var(--toast-ink) calc(1.3 - l) c h);
+    }
+
+    &.toast-good { --toast-ink: var(--text-good); }
+    &.toast-error { --toast-ink: var(--text-error); }
+    &.toast-warning { --toast-ink: var(--text-warning); }
 
     /* Only while open: a display on .toast would beat the popover's own display: none when closed */
     &:popover-open {
@@ -181,6 +189,7 @@
         --icon-size: 2.4em;   /* twice icons.css's 1.2em: as its .large */
 
         flex-shrink: 0;
+        color: var(--toast-accent);
     }
 
     .toast-text {
@@ -189,7 +198,8 @@
     }
 
     .toast-title {
+        font-size: var(--font-size-m);
         font-weight: 700;
-        color: inherit;   /* the site's <strong> colour is the theme ink: the toast's background */
+        color: inherit;   /* not the accent: the swapped red ink is 4:1 on the dark theme's toast, short of 4.5 for text */
     }
 }
