@@ -9,7 +9,9 @@
  * Gotchas:  em on purpose: spacing scales with the widget's responsive font size
  */
 
-.markdown-section .cpu-simulator {
+/* The colour vars, also on the .code-display part: a dark-code container, where they resolve in the dark theme (theme.css) */
+.markdown-section .cpu-simulator,
+.markdown-section .cpu-simulator .code-display {
     /* Component-specific colors */
     --cpu-sim-fetch-color:          var(--text-palette-3);   /* phases: text; -border lines; -bg / -bg-soft fills */
     --cpu-sim-fetch-border:         var(--border-palette-3);
@@ -65,26 +67,6 @@
     --cpu-sim-accent:                   var(--border-theme);
     --cpu-sim-directive-header-color:   var(--text-accent-2);
 
-    /* em on purpose: this widget's font size is responsive, so its spacing scales with it */
-    /* Font sizes */
-    --cpu-sim-font-size-xs: 0.88em;   /* Extra small - labels, line numbers */
-    --cpu-sim-font-size-sm: 0.94em;   /* Small - flags, stats, phase labels */
-    --cpu-sim-font-size-base: 1em;    /* Base - buttons, controls, headers */
-    --cpu-sim-font-size-lg: 1.18em;   /* Large - icons */
-
-    /* Padding (em units - scale with font size) */
-    --cpu-sim-padding-cell: 0.25em 0.5em;        /* Cells: memory, registers, flags, control registers */
-    --cpu-sim-padding-button: 0.3em 0.6em 0.5em; /* Buttons, controls, dropdowns */
-    --cpu-sim-padding-code-line: 0.1em 0.5em;    /* Code display lines */
-    --cpu-sim-padding-panel: 0.8em;              /* Panel containers */
-
-    /* Gap (rem units - consistent spacing) */
-    --cpu-sim-gap-tight: 0.3em;      /* Between cells in lists */
-    --cpu-sim-gap-normal: 0.5em;     /* Standard inline spacing */
-    --cpu-sim-gap-large: 0.5em;      /* Between major sections */
-
-    /* Margin (rare cases where gap cannot be used) */
-    --cpu-sim-margin-header: 0.75em; /* Panel headers */
 }
 
 
@@ -119,6 +101,27 @@
 }
 
 .markdown-section .cpu-simulator {
+
+    /* em on purpose: this widget's font size is responsive, so its spacing scales with it */
+    /* Font sizes */
+    --cpu-sim-font-size-xs: 0.88em;   /* Extra small - labels, line numbers */
+    --cpu-sim-font-size-sm: 0.94em;   /* Small - flags, stats, phase labels */
+    --cpu-sim-font-size-base: 1em;    /* Base - buttons, controls, headers */
+    --cpu-sim-font-size-lg: 1.18em;   /* Large - icons */
+
+    /* Padding (em units - scale with font size) */
+    --cpu-sim-padding-cell: 0.25em 0.5em;        /* Cells: memory, registers, flags, control registers */
+    --cpu-sim-padding-button: 0.3em 0.6em 0.5em; /* Buttons, controls, dropdowns */
+    --cpu-sim-padding-code-line: 0.1em 0.5em;    /* Code display lines */
+    --cpu-sim-padding-panel: 0.8em;              /* Panel containers */
+
+    /* Gap (rem units - consistent spacing) */
+    --cpu-sim-gap-tight: 0.3em;      /* Between cells in lists */
+    --cpu-sim-gap-normal: 0.5em;     /* Standard inline spacing */
+    --cpu-sim-gap-large: 0.5em;      /* Between major sections */
+
+    /* Margin (rare cases where gap cannot be used) */
+    --cpu-sim-margin-header: 0.75em; /* Panel headers */
     container-type: inline-size;
     margin: var(--margin-block) 0;
     padding: var(--cpu-sim-gap-large);

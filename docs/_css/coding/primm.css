@@ -7,7 +7,9 @@
  *           --primm-prediction-border
  */
 
-.markdown-section primm {
+/* The colour vars, also on the .primm-prediction-output part: a dark-code container, where they resolve in the dark theme (theme.css) */
+.markdown-section primm,
+.markdown-section primm .primm-prediction-output {
     --primm-text: var(--text);
 
     --primm-code-bg: var(--code-bg-color);
@@ -21,8 +23,9 @@
     --primm-status-reflect: var(--text-theme);
     --primm-status-saved: var(--text-good);
     --primm-status-unavailable: var(--text-danger);
+}
 
-
+.markdown-section primm {
     display: block;
     margin: var(--margin-block) 0;
 

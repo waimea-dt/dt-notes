@@ -7,10 +7,13 @@
  *           --trace-line-active, … (7 in all)
  */
 
-.markdown-section .trace-table-container {
+/* The colour vars, also on the .trace-table-code-panel part: a dark-code container, where they resolve in the dark theme (theme.css) */
+.markdown-section .trace-table-container,
+.markdown-section .trace-table-container .trace-table-code-panel {
 
     /* ---- Design tokens ---- */
     --trace-bg-code: var(--code-bg-color);
+    --trace-code-color: var(--text);   /* set on the panel, not inherited: dark code has its own */
     --trace-muted: var(--text-muted);
 
     --trace-value-color: var(--text);
@@ -24,8 +27,9 @@
     --trace-false: var(--text-danger);
     --trace-error-bg: var(--bg-error-fill);
     --trace-error-text: var(--text-on-fill);
+}
 
-
+.markdown-section .trace-table-container {
     display: block;
     margin: var(--margin-block) 0;
     container-type: inline-size;
@@ -57,6 +61,7 @@
     /* ---- Code Panel ---- */
 
     .trace-table-code-panel {
+        color: var(--trace-code-color);
         background: var(--trace-bg-code);
         background-image: linear-gradient(
             to right,

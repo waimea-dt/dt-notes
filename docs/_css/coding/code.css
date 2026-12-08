@@ -7,9 +7,16 @@
  *           highlighting, General, Code line highlighting
  * Gotchas:  3× !important beat Docsify core's own !important code-block rules
  *            1× !important is needed: the page changes without it
+ *           The uses are declared on the dark-code containers too, so they pick up the dark theme
+ *           there (theme.css): keep the container list in step with theme.css's
  */
 
-:root {
+:root,
+:root[data-code-theme="dark"] :is(
+    pre[class*="language-"], :not(pre) > code:not(.plugin-wrapper *), .code-output, .CodeMirror,
+    .codapi-runner, codapi-snippet, .js-run, .kotlin-run, .primm-prediction-output, .python-test-source-code,
+    .wp-editor-code, .trace-table-code-panel, .sim-block .code-listing, .cpu-simulator .code-display
+) {
     /* Typography */
     --code-font-family:          var(--font-family-mono);
     --code-font-size:            1em;

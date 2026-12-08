@@ -9,7 +9,9 @@
  *           --python-test-coverage-miss-bg, --python-test-results-bg, … (20 in all)
  */
 
-.markdown-section .python-test-container {
+/* The colour vars, also on the .python-test-source-code part: a dark-code container, where they resolve in the dark theme (theme.css) */
+.markdown-section .python-test-container,
+.markdown-section .python-test-container .python-test-source-code {
     --python-test-text: var(--text);
     --python-test-label: var(--text-theme);
     --python-test-muted: var(--text-muted);
@@ -48,9 +50,10 @@
 
     /* Spacing */
     --python-test-padding-message: var(--space-xxs) var(--space-xs);
+}
 
+.markdown-section .python-test-container {
     /* Effects */
-
     /* Container layout */
     container-type: inline-size;
     position: relative;

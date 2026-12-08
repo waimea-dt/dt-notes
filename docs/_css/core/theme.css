@@ -2,7 +2,8 @@
  * Design tokens for the whole site: the one file a new theme edits (element defaults are in base.css)
  *
  * Scope:    :root (dark is the default), :root[data-theme="light"] (index.html sets data-theme before
- *           first paint; the light novelty themes candy and 90s share it), .topic and its slot classes
+ *           first paint; the light novelty themes candy and 90s share it), the dark-code containers
+ *           (the theme toggle's light page with dark code), .topic and its slot classes
  * Features: Type, space, shape and shadows; per-theme settings; the colour system (tier 1 colours,
  *           tier 2 uses); Docsify's element settings; plugin parts; buttons; topic colours
  * Vars:     Scales   --font-size-xxs…xxl, --space-xxxs…xxxl, --border-radius-xs/s/(m)/l, --box-shadow-s/m/l
@@ -69,9 +70,17 @@
 }
 
 
-/* ── Theme settings: dark (the default) ── */
+/* ── Theme settings: dark (the default) ──
+   Dark, tier 1 and tier 2 are also declared on the dark-code containers: there the whole dark
+   theme applies, so code and the widget parts in it are as in dark mode (a var resolves where
+   it's declared). Keep the three container lists, and code.css's, in step */
 
-:root {
+:root,
+:root[data-code-theme="dark"] :is(
+    pre[class*="language-"], :not(pre) > code:not(.plugin-wrapper *), .code-output, .CodeMirror,
+    .codapi-runner, codapi-snippet, .js-run, .kotlin-run, .primm-prediction-output, .python-test-source-code,
+    .wp-editor-code, .trace-table-code-panel, .sim-block .code-listing, .cpu-simulator .code-display
+) {
     color-scheme: dark;
 
     /* Colour recipe: one lightness and chroma per palette role, for every hue */
@@ -203,7 +212,12 @@
 
 /* ── Colour system, tier 1: colours. Only this file reads them ── */
 
-:root {
+:root,
+:root[data-code-theme="dark"] :is(
+    pre[class*="language-"], :not(pre) > code:not(.plugin-wrapper *), .code-output, .CodeMirror,
+    .codapi-runner, codapi-snippet, .js-run, .kotlin-run, .primm-prediction-output, .python-test-source-code,
+    .wp-editor-code, .trace-table-code-panel, .sim-block .code-listing, .cpu-simulator .code-display
+) {
     /* Frame colours: the topic hues at full strength, the theme blue, and the text on them - both themes */
     --orange: oklch(0.695 0.196  34);
     --amber:  oklch(0.81  0.165  78);
@@ -299,7 +313,12 @@
    --<bg|text|border>-<meaning>[-soft|-fill]: --bg-x = tint, --bg-x-soft = soft, --bg-x-fill = fill,
    --border-x = edge, --text-x = ink. Surfaces and --text-on-fill are in the theme settings */
 
-:root {
+:root,
+:root[data-code-theme="dark"] :is(
+    pre[class*="language-"], :not(pre) > code:not(.plugin-wrapper *), .code-output, .CodeMirror,
+    .codapi-runner, codapi-snippet, .js-run, .kotlin-run, .primm-prediction-output, .python-test-source-code,
+    .wp-editor-code, .trace-table-code-panel, .sim-block .code-listing, .cpu-simulator .code-display
+) {
     /* Neutral */
     --border-line: var(--grey-4);
     --text:        var(--grey-7);

@@ -35,7 +35,9 @@
    Base wrapper
    ============================================================ */
 
-.markdown-section .sim-block {
+/* The colour vars, also on the .code-listing part: a dark-code container, where they resolve in the dark theme (theme.css) */
+.markdown-section .sim-block,
+.markdown-section .sim-block .code-listing {
     /* Design tokens - all sims share these; override per-sim */
     --sim-header-color:     var(--text-theme);
     --sim-header-text:      var(--text-on-fill);   /* on the heap and class colour bars */
@@ -68,6 +70,10 @@
     --sim-null-color:       var(--text-muted);
     --sim-fieldname-color:  var(--text-muted);
 
+}
+
+.markdown-section .sim-block {
+
     /* em on purpose: this widget's font size is responsive, so its spacing scales with it */
     /* Spacing */
     --sim-gap:              0.75em;
@@ -78,7 +84,6 @@
     --sim-font-sm:   0.94em;
     --sim-font-base: 1em;
     --sim-font-lg:   1.18em;
-
     container-type: inline-size;
     margin-block: var(--margin-block);
     padding: var(--space-s);
