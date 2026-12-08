@@ -9,7 +9,7 @@
  */
 
 /* Asides are the only floats on the site, so this has no effect on pages without them */
-.markdown-section :is(h1, h2, h3) {
+.markdown-section :is(h1, h2) {
     clear: both;
 }
 

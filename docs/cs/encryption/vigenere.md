@@ -14,13 +14,13 @@ The **Vigenère cipher** is a **polyalphabetic substitution cipher** that uses a
 
 For 300 years it was considered unbreakable, earning it the nickname *"Le Chiffre Indechiffrable"* (the indecipherable cipher).
 
-#### What is a Polyalphabetic Cipher?
+### What is a Polyalphabetic Cipher?
 
 A **polyalphabetic cipher** uses **more than one substitution alphabet** across a single message ('poly' means 'many'). So the same plaintext letter can map to different ciphertext letters depending on its position.
 
 So, depending upon which substitution alphabet is being used, the letter `E` could be substituted for `G` at one point in the message, but `U` at another point,
 
-#### Why This Defeats Frequency Analysis
+### Why This Defeats Frequency Analysis
 
 In the Caesar cipher, `E` always becomes the same letter - so counting letter frequencies reveals the key. In a polyalphabetic cipher, `E` might become `X` in one place and `M` in another, flattening out the frequency pattern.
 

@@ -609,6 +609,12 @@ body.sticky :is(.sidebar) {
             font-weight: 600;
         }
 
+        /* h3s: a little in under their h2 */
+        ul {
+            margin: 0;
+            padding-left: var(--space-s);
+        }
+
         ul a[href] {
             font-size: var(--font-size-xs);
         }
