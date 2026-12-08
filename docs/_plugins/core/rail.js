@@ -79,6 +79,7 @@
         const [topics = [], ...others] = await fetchSidebarLinks()
         rail.querySelector('.rail-topics').innerHTML = topics.map(topicTile).join('')
         rail.querySelector('.rail-links').innerHTML = others.flat().map(link => railLink(link, 'rail-link')).join('')
+        for (const group of rail.querySelectorAll('.rail-topics, .rail-links')) group.style.setProperty('--rail-rows', group.children.length)   // rail.css: how far it can shrink
         createLucideIcons()
         markCurrent(routePath)
     }
