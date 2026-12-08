@@ -20,6 +20,9 @@
  *                  data-menu-parent / data-menu-parent-name (the topic, when the panel shows a
  *                  sub-topic's menu: core/rail.js's back link), data-root-page on a page in
  *                  the docs root (/_glossary), data-landing-page on a folder's README (and home).
+ * Marks .markdown-section: data-hero while the page starts with a home or topic hero
+ *                  (content/home.css, core/breadcrumb.css: set here, not :has(), which restyles
+ *                  the whole page on any change).
  * Marks links:     the same classes on each sidebar / content link to a topic's folder (#/cs/) or a
  *                  sub-topic's (#/cs/complexity/, in its shade), so lists of topics show each one in
  *                  its own colour; these links also get .topic-link. Other links to a top-level
@@ -138,6 +141,8 @@
         })
 
         hook.doneEach(function () {
+            const section = document.querySelector('.markdown-section')
+            section?.toggleAttribute('data-hero', Boolean(section.querySelector(':scope > :is(.home-hero, .topic-hero)')))
             colourTopicLinks(topics)
         })
     }

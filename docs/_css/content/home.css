@@ -2,7 +2,8 @@
  * The home page: a brand hero, course chips and topic cards, as panels on the ground colour;
  * plus the topic hero (topic and sub-topic home pages), the same layout tinted in the page's shade
  *
- * Scope:    .markdown-section:has(> :is(.home-hero, .topic-hero)), .markdown-section > .topic-hero
+ * Scope:    .markdown-section[data-hero] (core/topic.js), .markdown-section > :is(.home-hero, .topic-hero),
+ *           .markdown-section > .home-footer
  * Features: No page panel on either (its parts are the panels), Hero (title, intro, the Mac's speech
  *           bubble), Course chips, Section headings, Topic hero, Footer
  * Vars:     --home-classes-bg / -text / -chip-edge / -chip-hover / -mine-bg / -mine-text (the course
@@ -73,8 +74,9 @@
     }
 }
 
-/* Home and topic home pages: no page panel, the hero, headings and cards sit on the ground */
-.markdown-section:has(> :is(.home-hero, .topic-hero)) {
+/* Home and topic home pages: no page panel, the hero, headings and cards sit on the ground
+   (core/topic.js marks them data-hero) */
+.markdown-section[data-hero] {
     display: flex;
     flex-direction: column;
     gap: var(--space-m);

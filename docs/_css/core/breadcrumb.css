@@ -9,7 +9,7 @@
  * Vars:     --page-position-done, --page-position-todo, --page-position-ring
  */
 
-.markdown-section:has(> .topic-hero) > .page-trail {
+.markdown-section[data-hero] > .page-trail {   /* core/topic.js marks pages with a hero */
     display: none;
 }
 
