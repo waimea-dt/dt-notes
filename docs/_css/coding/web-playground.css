@@ -3,7 +3,7 @@
  *
  * Scope:    .markdown-section web-playground
  * Features: Editors column, Preview column
- * Vars:     --wp-panel-label, --wp-panel-label-bg, --wp-panel-gutter-bg, --wp-border-color, --wp-preview-bg,
+ * Vars:     --wp-panel-label, --wp-panel-label-bg, --wp-panel-gutter-bg, --wp-border-color, --wp-focus-color, --wp-preview-bg,
  *           --wp-reload-color, --wp-scrollbar-thumb (on .wp-editor-code)
  */
 
@@ -13,7 +13,8 @@
     --wp-panel-label-bg:    var(--bg-theme-soft);
     --wp-panel-gutter-bg:   var(--code-border-color);   /* the resize bars: dark enough to spot */
 
-    --wp-border-color:      var(--border-widget);
+    --wp-border-color:      var(--code-border-color);   /* one frame for editors, headers and preview, matching code blocks */
+    --wp-focus-color:       var(--border-theme);        /* a focused editor, as CodeMirror's border shows elsewhere */
     --wp-preview-bg:        white;   /* fixed look: a web page renders on white, as in a browser, in either theme */
     --wp-reload-color:      black;   /* fixed look: sits on the white preview */
 
@@ -91,6 +92,7 @@
                 font-weight: 700;
                 letter-spacing: 0.08em;
                 padding: var(--space-xxs) var(--space-s);
+                border-bottom: 1px solid var(--wp-border-color);
                 user-select: none;
             }
 
@@ -127,11 +129,18 @@
                 overflow: hidden;
                 background-color: var(--code-bg-color);
 
+                /* No visible border of its own: the playground's frame, headers and gutters draw the lines.
+                   A transparent one shows focus - an inset outline would be painted over by CodeMirror's positioned scroller */
                 .CodeMirror {
                     height: 100%;
+                    border: 1px solid transparent;
                     border-radius: 0;
                     margin: 0;
                     padding-left: var(--space-xs);
+
+                    &.CodeMirror-focused {
+                        border-color: var(--wp-focus-color);
+                    }
                 }
 
                 /* CodeMirror's native scrollbars: thin thumb, no track */
@@ -146,7 +155,8 @@
                 }
             }
 
-            /* Side by side, the last editor takes the box's bottom-left corner (stacked, the preview is below it) */
+            /* Side by side, the last editor takes the box's bottom-left corner (stacked, the preview is below it):
+               rounded so its focus border follows the corner */
             @container (min-width: 900px) {
                 &:last-of-type .wp-editor-code .CodeMirror {
                     border-bottom-left-radius: var(--border-radius);
