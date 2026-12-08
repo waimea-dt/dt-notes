@@ -9,7 +9,7 @@
     position: relative;
 
     /* Page-level "Clear My Edits" icon button: top right, on the breadcrumb's row (breadcrumb.css
-       keeps its text clear of it) */
+       keeps the row clear of it while it shows: data-persist-edited) */
     .persist-clear-all {
         all: unset;
         position: absolute;

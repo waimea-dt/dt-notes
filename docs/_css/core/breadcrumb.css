@@ -1,18 +1,33 @@
 /** Breadcrumb (core/breadcrumb.js)
- * The trail above each page: topic / sub-topic / sidebar group
+ * The trail above each page: topic / sub-topic / sidebar group, and the page's place in its group
  *
- * Scope:    .markdown-section .breadcrumb
+ * Scope:    .markdown-section .page-trail
  * Features: Crumbs separated by slashes, linked folders, the group as plain text; none on a
- *           landing page with a hero (its one crumb repeats the panel's back link)
+ *           landing page with a hero (its one crumb repeats the panel's back link). On the same
+ *           row, spaced apart (wrapping under when narrow), the page's place in its group on a
+ *           pill in the topic tint.
+ * Vars:     --page-position-bg, --page-position-text
  */
 
-.markdown-section:has(> .topic-hero) > .breadcrumb {
+.markdown-section:has(> .topic-hero) > .page-trail {
     display: none;
 }
 
+.markdown-section .page-trail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-m);
+    margin-bottom: var(--space-xl);   /* well clear of the title: labels for the page, not part of its heading */
+}
+
+/* Clear of the "Clear My Edits" button, while it shows (persist.js / persist.css) */
+.markdown-section[data-persist-edited] > .page-trail {
+    padding-right: var(--space-xl);
+}
+
 .markdown-section .breadcrumb {
-    margin-bottom: var(--space-l);
-    padding-right: var(--space-l);   /* clear of the "Clear My Edits" button (persist.css) */
     font-size: var(--font-size-s);
     line-height: 1.3;
     color: var(--text-muted);
@@ -45,4 +60,18 @@
             text-decoration: underline;
         }
     }
+}
+
+/* "Python Basics · Page 5 of 10" (core/breadcrumb.js): a tint of the topic colour */
+.markdown-section .page-position {
+    --page-position-bg:   var(--bg-topic);
+    --page-position-text: var(--text-topic);
+
+    margin: 0;
+    padding: var(--space-xxs) var(--space-s);
+    border-radius: 100vh;   /* a pill, as the menu cards' Explore */
+    background: var(--page-position-bg);
+    color: var(--page-position-text);
+    font-size: var(--font-size-s);
+    font-weight: 600;
 }

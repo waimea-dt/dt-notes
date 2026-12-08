@@ -239,6 +239,7 @@
         if (!button) return
         button.hidden = ![...registry].some(entry =>
             entry.indicator.isConnected && entry.indicator.classList.contains(EDITED_CLASS))
+        button.parentElement.toggleAttribute('data-persist-edited', !button.hidden)   // breadcrumb.css makes room for it
     }
 
     function ensureClearButton(el) {
