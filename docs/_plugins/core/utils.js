@@ -39,6 +39,7 @@
  *   getCodeTheme()                       - The saved code theme: 'dark' (light page, dark code) or null
  *   persistCodeTheme(codeTheme)          - Store the code theme ('dark', or null to match the site)
  *   themeIcons                          - Lucide icons used by theme toggle
+ *   themeModeTitles                     - The toggle modes' display names (Light, Light, dark code, Dark)
  *   setThemeIcon(theme, icon)            - Register an icon for a theme
  *   getToggleMode() / nextToggleMode()   - The toggle's current / next mode (theme, or light-dark-code)
  *   updateThemeToggleIcon()              - Update and render the theme icons (current, next), tooltip and label
@@ -1204,6 +1205,7 @@
         getToggleMode,
         nextToggleMode,
         themeIcons,
+        themeModeTitles,
         setThemeIcon,
         updateThemeToggleIcon,
         dispatchThemeChange,
