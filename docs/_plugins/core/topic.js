@@ -22,7 +22,8 @@
  * Marks links:     the same classes on each sidebar / content link to a topic's folder (#/cs/) or a
  *                  sub-topic's (#/cs/complexity/, in its shade), so lists of topics show each one in
  *                  its own colour; these links also get .topic-link. Other links to a top-level
- *                  folder (#/history/) are marked neutral.
+ *                  folder (#/history/) are marked neutral. A link to the landing page of the menu
+ *                  the panel shows (an Overview item) also gets .menu-home.
  *
  * Usage in markdown:
  *   No markdown syntax. Style with var(--topic-color) / var(--topic-shade) or the tier 2 topic uses.
@@ -104,6 +105,7 @@
             const path = link.getAttribute('href').slice(1).split('?')[0]
             const [topic, subtopic, ...deeper] = folders(path)
             const slot = topics.get(topic)?.slot
+            link.classList.toggle('menu-home', path === document.body.dataset.menuHome)   // the panel's own landing page (Overview)
 
             if (!subtopic) {
                 mark(link, slot)

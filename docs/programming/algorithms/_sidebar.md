@@ -1,5 +1,6 @@
 #### Menu
 
+- [<i data-lucide="route"></i> Overview](/programming/algorithms/)
 - [Game Loops](/programming/algorithms/games.md)
 - [Searching Algorithms](/programming/algorithms/searching.md)
 - [Sorting Algorithms](/programming/algorithms/sorting.md)

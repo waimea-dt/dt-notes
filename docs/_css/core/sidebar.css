@@ -535,7 +535,8 @@ body.sticky :is(.sidebar) {
             line-height: 1.1;   /* a name that wraps keeps its lines together */
         }
 
-        &::after {
+        /* Not on a link to this menu's own landing page (.menu-home, core/topic.js): it opens no other menu */
+        &:not(.menu-home)::after {
             content: "";
             flex-shrink: 0;
             width: 1em;   /* the chevron scales with the link text */
