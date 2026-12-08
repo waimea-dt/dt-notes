@@ -7,8 +7,8 @@
  * the sidebar group holding the current page, when it has one. A folder's README doesn't link
  * to itself.
  *
- * Beside the trail (both in .page-trail), a chip with the page's place in its sidebar list: "Python Basics · Page 5 of 10",
- * named by the trail's last crumb. None for a list of one.
+ * After the trail (both in .page-trail), the page's place in its sidebar list: "4 of 7" and a dot
+ * per page, each a link to it (its name on hover), the current one ringed. None for a list of one.
  *
  * Usage in markdown:
  *   No markdown syntax.
@@ -32,17 +32,23 @@
         return document.querySelector('.sidebar-nav li.group:has(li[aria-current]) > p')?.textContent.trim()
     }
 
-    // "Python Basics · Page 5 of 10": the trail's last name, and the current page's place among the
-    // pages in its list. None for a list of one, a folder's README, or with no name to give it.
-    function pagePosition(name) {
+    // "4 of 7" and a dot per page in the current page's list, each a link to it. None for a list of
+    // one, or a folder's README.
+    function pagePosition() {
         const current = document.querySelector('.sidebar-nav li[aria-current]')
-        const pages = current ? [...current.parentElement.children].filter(li => li.querySelector(':scope > a.page-link:not([href$="/"])')) : []
-        if (!name || pages.length < 2 || !pages.includes(current)) return null   // not on a landing page its menu lists
+        const links = current ? [...current.parentElement.children].map(li => li.querySelector(':scope > a.page-link:not([href$="/"])')).filter(Boolean) : []
+        const here = links.findIndex(link => link.parentElement === current)
+        if (links.length < 2 || here < 0) return null   // not on a landing page its menu lists
 
-        const chip = document.createElement('p')
-        chip.className = 'page-position'
-        chip.textContent = `${name} · Page ${pages.indexOf(current) + 1} of ${pages.length}`
-        return chip
+        const dot = (link, i) => {
+            const name = escapeHtml(link.textContent.trim())
+            const state = i < here ? 'done' : i === here ? 'current' : 'todo'
+            return `<a class="page-dot ${state}" href="${link.getAttribute('href')}" data-tooltip="${name}" aria-label="Page ${i + 1}: ${name}"${i === here ? ' aria-current="page"' : ''}></a>`
+        }
+        const position = document.createElement('div')
+        position.className = 'page-position'
+        position.innerHTML = `<span class="page-position-count">${here + 1} of ${links.length}</span><span class="page-position-dots">${links.map(dot).join('')}</span>`
+        return position
     }
 
     function breadcrumbNav(crumbs, groupName) {
@@ -79,7 +85,7 @@
                 if (!nav) return
                 const trail = document.createElement('div')
                 trail.className = 'page-trail'
-                trail.append(nav, pagePosition(groupName ?? crumbs.at(-1)?.text) ?? '')
+                trail.append(nav, pagePosition() ?? '')
                 section.prepend(trail)
                 lastTrail = trail.outerHTML
             })
