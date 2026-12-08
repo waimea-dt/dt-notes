@@ -22,6 +22,8 @@
  *   extractMarker(text, marker)         - Remove marker prefix and report match
  *   extractTrailingMarker(text, marker) - Remove marker suffix and report match
  *   renderErrorBox(container, msg, cls) - Render a standard inline error box
+ *   toast({ title, message, icon, type }) - Brief message at the bottom centre; type good / error /
+ *                                         warning colours it (core/plugin-parts.css)
  *   pluginHeader(prefix, title, sub, controls) - Shared plugin header markup, controls on the right (core/plugin-parts.css)
  *   selectSegment(button)               - Select one button of a .btn-segments toggle
  *   processBlocks(lang, fn, options)    - Iterate docsify language blocks safely
@@ -426,6 +428,48 @@
         error.textContent = String(message || '')
         container.appendChild(error)
         return error
+    }
+
+    const TOAST_MS = 4000
+    const TOAST_ICONS = { good: 'circle-check', error: 'circle-x', warning: 'triangle-alert' }
+    let toastEl = null
+    let toastTimer = null
+
+    /**
+     * Show a brief toast at the bottom centre of the screen (styles in core/plugin-parts.css).
+     * A new toast replaces one still showing; a click dismisses it. All options are optional; text is plain text.
+     * @param {object} options
+     * @param {string} options.title   - Bold first line.
+     * @param {string} options.message - Line under the title.
+     * @param {string} options.icon    - Lucide icon name (a type has a default).
+     * @param {string} options.type    - good / error / warning: colours the toast.
+     */
+    function toast({ title = '', message = '', icon = '', type = '' } = {}) {
+        // One element, kept: a live region already in the page is announced when its content changes
+        if (!toastEl) {
+            toastEl = document.createElement('div')
+            toastEl.setAttribute('role', 'status')
+            toastEl.popover = 'manual'   // top layer: above every plugin without z-index fights
+            toastEl.addEventListener('click', () => {
+                clearTimeout(toastTimer)
+                toastEl.hidePopover()
+            })
+            document.body.append(toastEl)
+        }
+        clearTimeout(toastTimer)
+        if (toastEl.matches(':popover-open')) toastEl.hidePopover()   // re-shown, so it fades in again
+
+        const iconName = icon || TOAST_ICONS[type]
+        toastEl.className = type ? `toast toast-${type}` : 'toast'
+        toastEl.showPopover()
+        toastEl.innerHTML = `${iconName ? `<i data-lucide="${escapeHtml(iconName)}"></i>` : ''}
+            <span class="toast-text">
+                ${title ? `<strong class="toast-title">${escapeHtml(title)}</strong>` : ''}
+                ${message ? `<span class="toast-message">${escapeHtml(message)}</span>` : ''}
+            </span>`
+        if (iconName) createLucideIcons()
+
+        toastTimer = setTimeout(() => toastEl.hidePopover(), TOAST_MS)
     }
 
     // -------------------------------------------------------------------------
@@ -1142,6 +1186,7 @@
         extractMarker,
         extractTrailingMarker,
         renderErrorBox,
+        toast,
         pluginHeader,
         selectSegment,
         processBlocks,

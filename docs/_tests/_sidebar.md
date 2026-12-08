@@ -7,6 +7,7 @@
     - [Utils Library](/_tests/_utils.md)
     - [Breadcrumb](/_tests/breadcrumb.md)
     - [Topic Rail](/_tests/rail.md)
+    - [Toast](/_tests/toast.md)
     - [Plugin Smoke](/_tests/_smoke.md)
 
 - <i data-lucide="binary"></i> Coding

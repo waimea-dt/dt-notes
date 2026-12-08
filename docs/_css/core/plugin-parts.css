@@ -3,9 +3,12 @@
  *
  * Scope:    :where(the boxes with nested radii), .markdown-section .plugin-wrapper, .plugin-header, .plugin-header-row, .plugin-title,
  *           .plugin-subtitle, .plugin-panel-title, .plugin-stats, .plugin-stat (+ -label, -value,
- *           -status)
+ *           -status), .toast
  * Features: Nested radii (a smaller --border-radius inside a rounded box), Wrapper box (a tinted panel with a hairline border), header with title and subtitle (and optional controls on the right),
- *           small uppercase panel titles, stat panels (label, value, optional status line)
+ *           small uppercase panel titles, stat panels (label, value, optional status line),
+ *           toast (DocsifyUtils.toast: icon, title and message on an ink, bottom centre, fades in;
+ *           .toast-good / -error / -warning take that state's ink)
+ * Vars:     --toast-bg, --toast-text (flipped from --toast-bg)
  * Gotchas:  Use the shared class next to the plugin's own, e.g. class="plugin-header knapsack-header":
  *           the plugin's rule keeps only what differs. Shared rules are .markdown-section .plugin-x
  *           (0,2,0), enough to beat Docsify's heading styles (titles are often <h3>); plugin rules
@@ -131,5 +134,62 @@
         font-style: italic;
         line-height: 1.3;
         color: var(--plugin-label-color);
+    }
+}
+
+/* Toast (DocsifyUtils.toast): a popover in the top layer, bottom centre on every screen size */
+.toast {
+    --toast-bg: var(--text);   /* near-black on the light theme, near-white on the dark */
+    /* white on a dark ink, black on a light one (as --text-on-topic-ink): follows the type's ink */
+    --toast-text: oklch(from var(--toast-bg) round(1 - l, 1) 0 h);
+
+    &.toast-good { --toast-bg: var(--text-good); }
+    &.toast-error { --toast-bg: var(--text-error); }
+    &.toast-warning { --toast-bg: var(--text-warning); }
+
+    /* Only while open: a display on .toast would beat the popover's own display: none when closed */
+    &:popover-open {
+        display: flex;
+    }
+
+    inset: auto 0 var(--space-l);
+    width: fit-content;
+    max-width: 90vw;   /* narrow screens: a margin either side */
+    margin: 0 auto;
+    padding: var(--space-xs) var(--space-m);
+    align-items: center;
+    gap: var(--space-s);
+    font-size: var(--font-size-s);
+    color: var(--toast-text);
+    background: var(--toast-bg);
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow-m);
+    cursor: pointer;   /* a click dismisses it early */
+    opacity: 1;
+    transition: opacity 0.3s;
+
+    @starting-style {
+        opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+
+    .lucide.icon {
+        --icon-size: 2.4em;   /* twice icons.css's 1.2em: as its .large */
+
+        flex-shrink: 0;
+    }
+
+    .toast-text {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .toast-title {
+        font-weight: 700;
+        color: inherit;   /* the site's <strong> colour is the theme ink: the toast's background */
     }
 }

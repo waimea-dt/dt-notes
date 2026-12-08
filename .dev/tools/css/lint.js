@@ -40,6 +40,7 @@ const SIZE_TOKEN = /^--(space-(xxxs|xxs|xs|s|m|l|xl|xxl|xxxl)|font-size-(xxs|xs|
 // Files with more than one legitimate var prefix (sub-components of one plugin)
 const EXTRA_PREFIXES = {
   'database/database.css': ['--schema-', '--db-'],
+  'core/plugin-parts.css': ['--border-radius-', '--toast-'],
 }
 const CORE_TOKEN =/^--(space-|font-size-|border-radius|color-|theme-color|secondary-color|tertiary-color|palette-color|shadow-color)/
 const COLOUR =/#[0-9a-f]{3,8}\b|\b(rgba?|hsla?|oklch|oklab|lab|lch)\(|\b(white|black|red|green|blue|yellow|orange|purple|pink|grey|gray|navy|teal|lime|silver|maroon|olive|aqua|fuchsia)\b/i
