@@ -179,7 +179,8 @@
     function loadStyle(href) {
         return addOnce(href, () => {
             const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href })
-            document.head.insertBefore(link, document.querySelector('link[rel="stylesheet"][href^="_css/"]'))
+            // Before our own CSS, so it wins. *= not ^=: Live Server's CSS reload makes every href absolute.
+            document.head.insertBefore(link, document.querySelector('link[rel="stylesheet"][href*="_css/"]'))
             return link
         })
     }
