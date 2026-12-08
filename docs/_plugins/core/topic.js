@@ -42,13 +42,10 @@
         const [topics = [], ...others] = await fetchSidebarLinks()
         const key = item => folders(item.path)[0].replace(/\.md$/, '')
         return new Map([
-            ...topics.map((item, i) => [key(item), { slot: i + 1, name: item.text, icon: iconOf(item.label), path: item.path }]),
-            ...others.flat().map(item => [key(item), { name: item.text, icon: iconOf(item.label), path: item.path }]),
+            ...topics.map((item, i) => [key(item), { slot: i + 1, name: item.text, icon: item.icon, path: item.path }]),
+            ...others.flat().map(item => [key(item), { name: item.text, icon: item.icon, path: item.path }]),
         ])
     }
-
-    // A menu label's icon tag: <i data-lucide="binary"></i> or <i class="ti ti-brand-python"></i>
-    const iconOf = label => label.match(/<i\b[^>]*><\/i>/)?.[0] ?? ''
 
     // A page in the docs root (/_glossary), not the home page or a folder's README (/cs/)
     const isRootPage = path => folders(path).length === 1 && !path.endsWith('/')
@@ -61,7 +58,7 @@
         const index = menu.findIndex(item => folders(item.path)[1]?.replace(/\.md$/, '') === subtopic)
         if (index < 0) return { step: 0 }
         const step = menu.length < 2 ? 0 : index / (menu.length - 1)
-        return { step, name: menu[index].text, icon: iconOf(menu[index].label), path: menu[index].path }
+        return { step, name: menu[index].text, icon: menu[index].icon, path: menu[index].path }
     }
 
     // Mark an element with its topic's classes (theme.css colours them): the slot's, or neutral,

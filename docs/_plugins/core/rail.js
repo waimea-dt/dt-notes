@@ -57,9 +57,8 @@
 
     // A rail link: the menu item's icon, its name as the label and tooltip
     function railLink(link, className) {
-        const icon = link.label.match(/<i [^>]*><\/i>/)?.[0] ?? ''
         const name = escapeHtml(link.text)
-        return `<a class="${className}" href="#${link.path}" aria-label="${name}" title="${name}">${icon}</a>`
+        return `<a class="${className}" href="#${link.path}" aria-label="${name}" title="${name}">${link.icon}</a>`
     }
 
     // Topics take the palette slots in menu order, as in core/topic.js (theme.css colours the classes)

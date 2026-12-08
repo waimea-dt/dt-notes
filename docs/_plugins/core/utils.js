@@ -753,8 +753,8 @@
     /**
      * The linked top-level items of a folder's _sidebar.md "#### Menu" list, in the groups its
      * --- lines make: [[{ label: '<i data-lucide="binary"></i> **Computer** Science',
-     *                     text: 'Computer Science', path: '/cs/' }, ...], [...]]
-     * (text: no icon or emphasis). Unlinked group labels and indented items are skipped.
+     *                     text: 'Computer Science', icon: '<i data-lucide="binary"></i>', path: '/cs/' }, ...], [...]]
+     * (text: no icon or emphasis; icon: '' if none). Unlinked group labels and indented items are skipped.
      *
      * @param {string} folder - Folder from the docs root ('cs'); '' for the root sidebar.
      * @returns {Promise<Array[]>} Cached per folder; [] if the sidebar or its menu is missing.
@@ -783,6 +783,7 @@
             [...group.matchAll(/^ *- \[(.*)\]\((\/[^)\s]*)\)/gm)].map(([, label, path]) => ({
                 label,
                 text: label.replace(/<[^>]*>/g, '').replace(/[*_]/g, '').trim(),
+                icon: label.match(/<i\b[^>]*><\/i>/)?.[0] ?? '',
                 path,
             })))
     }
