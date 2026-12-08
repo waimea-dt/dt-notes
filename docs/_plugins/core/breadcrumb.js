@@ -3,9 +3,9 @@
  *
  * Built from the route and the sidebar menus, so there is no trail to write by hand: each folder
  * on the way to the page is named by its link in the parent folder's _sidebar.md Menu list (the
- * root menu names the topics, and after its --- Computing History, Useful Tools...). A folder that no parent menu lists is left out. The last crumb is
- * the sidebar group holding the current page, when it has one. A folder's README doesn't link
- * to itself.
+ * root menu names the topics, and after its --- Computing History, Useful Tools...). A folder that
+ * no parent menu lists is left out. The last crumb is the sidebar group holding the current page,
+ * when it has one. A folder's README doesn't link to itself.
  *
  * After the trail (both in .page-trail), the page's place in its sidebar list: "4 of 7" and a dot
  * per page, each a link to it (its name on hover), the current one ringed. None for a list of one.

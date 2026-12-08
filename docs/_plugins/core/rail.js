@@ -10,13 +10,14 @@
  * own pages. The panel's header names the menu beside its icon on a tile (as on the menu's row in
  * its topic's menu) - a link to the menu's landing page - with a link back to the topic for a
  * sub-topic's menu. The group holding the current page gets data-current-group (its tint, sidebar.css).
- * Every tile goes to its topic's
- * home page and opens the panel; the header's hide button (or Docsify's \ shortcut) hides it, through
- * Docsify's own toggle; while it's hidden, a show button under search brings it back. Search, and Docsify's search shortcuts (/, Ctrl+K), open the panel and
- * focus its search box. On phones the rail and panel are Docsify's drawer: picking a page closes
- * it, moving to another menu keeps it open. On wide screens the
- * panel closes when you arrive on the home page, or a root page the root menu doesn't list (mac.md),
- * and opens again when you leave.
+ *
+ * Every tile goes to its topic's home page and opens the panel; the header's hide button (or
+ * Docsify's \ shortcut) hides it, through Docsify's own toggle; while it's hidden, a show button
+ * under search brings it back. Search, and Docsify's search shortcuts (/, Ctrl+K), open the panel
+ * and focus its search box. On phones the rail and panel are Docsify's drawer: picking a page
+ * closes it, moving to another menu keeps it open. On wide screens the panel closes when you
+ * arrive on the home page, or a root page the root menu doesn't list (mac.md), and opens again
+ * when you leave.
  *
  * Usage in markdown:
  *   No markdown syntax. The rail is built from the root _sidebar.md.

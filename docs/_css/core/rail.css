@@ -3,9 +3,9 @@
  * links and the theme toggle
  *
  * Scope:    :root, .rail, :is(.sidebar.show ~ .rail, .rail[data-no-menu])
- * Features: Panel on the ground colour, Mascot home link, Show-menu button (while the panel is hidden), Topic tiles (a pip beside the current
- *           topic, and a faint short one on hover), Plain icon links and buttons (also the topic panel's hide button),
- *           Theme toggle at the foot
+ * Features: Panel on the ground colour, Mascot home link, Show-menu button (while the panel is
+ *           hidden), Topic tiles (a pip beside the current topic, and a faint short one on hover),
+ *           Plain icon links and buttons (also the topic panel's hide button), Theme toggle at the foot
  * Vars:     --rail-width, --rail-tile (the tiles' and buttons' size; also the panel's hide button),
  *           --rail-tile-min (how short the tiles and links get before the rail scrolls),
  *           --rail-rows (on each group, from rail.js), --rail-gap
@@ -75,7 +75,7 @@
     }
 
     /* The foot: the easter eggs' trophy (easter/easter.js) over the theme toggle */
-    :is(.rail-end) {
+    .rail-end {
         display: flex;
         flex-direction: column;
         align-items: center;

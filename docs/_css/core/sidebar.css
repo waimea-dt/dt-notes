@@ -7,13 +7,15 @@
  * Features: Docsify's toggle (phones only: the rail and the panel header toggle it on wider
  *           screens), Panel beside the rail (core/rail.css), Header (the menu's name, a back link
  *           to the topic and the hide button, from core/rail.js), Search box with icon, Links (no
- *           icons on pages), Current page (a pill in the menu's colour), Topic icon tiles and chevrons (drill
- *           down), Group headings (the current page's group tinted, no rules between), Headings list (under the current page; its own panel on the
- *           right on very wide screens), Scroll fades instead of a scrollbar (core/sidebar-scroll.js)
+ *           icons on pages), Current page (a pill in the menu's colour), Topic icon tiles and
+ *           chevrons (drill down), Group headings (the current page's group tinted, no rules
+ *           between), Headings list (under the current page; its own panel on the right on very
+ *           wide screens), Scroll fades instead of a scrollbar (core/sidebar-scroll.js)
  * Vars:     --sidebar-toc-width (the headings panel), --sidebar-scrollbar, --sidebar-fade-top /
  *           --sidebar-fade-bottom (the menu's scroll fades), --sidebar-group-bg /
- *           --sidebar-group-hover-bg (the current group's tint, a link hovered in it), --sidebar-chevron / --sidebar-search-icon
- *           (masks); Docsify's --sidebar-* and --plugin-search-*
+ *           --sidebar-group-hover-bg (the current group's tint, a link hovered in it),
+ *           --sidebar-chevron / --sidebar-search-icon (masks); Docsify's --sidebar-* and
+ *           --plugin-search-*
  * Gotchas:  Docsify shows and hides the sidebar with translate, which makes it the containing block
  *           for fixed children: on wide screens the shown sidebar gets translate: none so the
  *           headings panel pins to the window.

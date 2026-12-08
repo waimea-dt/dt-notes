@@ -11,9 +11,9 @@
  *
  * Marks <body>:    .topic and the topic's slot class (.topic-2...) or .topic-neutral: theme.css
  *                  turns those into --topic-color / --topic-ink and the topic uses.
- *                  --topic-name: the
- *                  name of the menu the panel shows (a sub-topic with its own _sidebar.md, else its topic's root menu
- *                  label: Computer Science, Useful Tools...) as a CSS string for content,
+ *                  --topic-name: the name of the menu the panel shows (a sub-topic with its own
+ *                  _sidebar.md, else its topic's root menu label: Computer Science, Useful Tools...)
+ *                  as a CSS string for content,
  *                  data-topic-icon (the topic's icon from the root menu, as rail.js shows it),
  *                  data-menu-icon / data-menu-home (the icon from that menu's label and its
  *                  landing page: core/rail.js's header),
@@ -43,7 +43,7 @@
     // each folder or root page the root menu links to. Only the topics (before its first ---) take slots.
     async function topicsByFolder() {
         const [topics = [], ...others] = await fetchSidebarLinks()
-        const key = item => folders(item.path)[0].replace(/\.md$/, '')
+        const key = item => folders(item.path)[0]
         return new Map([
             ...topics.map((item, i) => [key(item), { slot: i + 1, name: item.text, icon: item.icon, path: item.path }]),
             ...others.flat().map(item => [key(item), { name: item.text, icon: item.icon, path: item.path }]),
@@ -58,7 +58,7 @@
     async function findSubtopic(topic, subtopic) {
         const isSubtopic = item => item.path.endsWith('/') && folders(item.path).length === 2
         const menu = subtopic ? (await fetchSidebarMenu(topic)).filter(isSubtopic) : []
-        const index = menu.findIndex(item => folders(item.path)[1]?.replace(/\.md$/, '') === subtopic)
+        const index = menu.findIndex(item => folders(item.path)[1] === subtopic)
         if (index < 0) return { step: 0 }
         const step = menu.length < 2 ? 0 : index / (menu.length - 1)
         return { step, name: menu[index].text, icon: menu[index].icon, path: menu[index].path }
