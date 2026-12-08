@@ -541,6 +541,7 @@
     function unlockConsole() {
         safeSet(CONSOLE_KEY, true)
         playSoundFile('fanfare.wav')
+        window.DocsifyUtils.toast({ title: 'Secret unlocked', message: 'Secret console', icon: 'terminal', type: 'good' })
     }
 
     function consoleIsUnlocked() {
@@ -726,10 +727,10 @@
     function handleSecretFound(id) {
         if (isDeleting || SECRETS[id].isBusy?.()) return
 
-        const achievements = loadAchievements()
-        if (!achievements.includes(id)) saveAchievement(id)
+        const isNew = !loadAchievements().includes(id)
+        if (isNew) saveAchievement(id)
 
-        const { effect, theme, callback } = SECRETS[id]
+        const { name, icon, effect, theme, callback } = SECRETS[id]
         // Secrets with no theme, effect or callback always count as a success
         const noActions = !effect && !theme && !callback
         const effectApplied = handleEffect(id)
@@ -741,9 +742,13 @@
         if (noActions || effectApplied || themeApplied || callbackRan) {
             playSound(id)
             logAchievement(id, true)
+            window.DocsifyUtils.toast(isNew
+                ? { title: 'Secret unlocked', message: name, icon, type: 'good' }
+                : { title: name, icon })
         }
         else {
             logAchievement(id, false)
+            window.DocsifyUtils.toast({ title: name, message: 'Off', icon })
             playSoundFile('negative.wav')
         }
     }
