@@ -141,6 +141,7 @@
        swap doesn't jump and every load looks the same */
     .CodeMirror-lines {
         padding-block: var(--space-m);
+        margin: 0;
     }
 
     pre:is(.CodeMirror-line, .CodeMirror-line-like) {
