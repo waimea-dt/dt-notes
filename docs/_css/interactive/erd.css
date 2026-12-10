@@ -2,18 +2,16 @@
  * Interactive SQLite ERD Generator
  *
  * Scope:    .markdown-section erd, .erd-diagram
- * Features: Foreign Key highlighting, Hover highlights for non-exported SVGs
- * Vars:     --erd-bg-sub-header, --erd-bg-section, --erd-border, --erd-label-color,
- *           … (13 in all)
+ * Features: Foreign Key highlighting, Hover highlights for non-exported SVGs, SVG / PNG downloads
+ *           in the diagram's top-right hover group (coding/code-copy.css)
+ * Vars:     --erd-bg-section, --erd-border, --erd-muted, … (11 in all)
  */
 
 /* ---- Design tokens ---- */
 .markdown-section erd {
 
-    --erd-bg-sub-header: var(--bg-widget);
     --erd-bg-section: var(--bg-panel);
     --erd-border: var(--border-widget);
-    --erd-label-color: var(--text);
     --erd-muted: var(--text-muted);
 
 
@@ -23,35 +21,14 @@
 
     /* ---- Wrapper ---- */
     .erd-wrapper {
-        border-radius: var(--border-radius) var(--border-radius) 0 0;
-
         /* ---- Header ---- */
-        .erd-header {
+        .erd-header-text {
             display: flex;
             flex-direction: column;
-            gap: var(--space-m);
+            gap: var(--space-xxs);
 
-            @container (min-width: 600px) {
-                flex-direction: row;
-                align-items: center;
-                justify-content: space-between;
-            }
-
-            .erd-header-text {
-                display: flex;
-                flex-direction: column;
-                gap: var(--space-xxs);
-
-                .erd-title {
-                    margin: 0;
-                }
-
-            }
-
-            .erd-controls {
-                display: flex;
-                gap: var(--space-xs);
-                align-items: center;
+            .erd-title {
+                margin: 0;
             }
         }
 
@@ -60,7 +37,7 @@
             display: grid;
             grid-template-columns: 1fr;
 
-            @container (min-width: 1024px) {
+            @container (min-width: 900px) {
                 grid-template-columns: 2fr 3fr;
             }
 
@@ -68,28 +45,17 @@
             .erd-diagram-section {
                 display: flex;
                 flex-direction: column;
-                min-height: 400px;
             }
 
+            /* The divider: right when side by side (900px and up, as the grid above), else below */
             .erd-editor-section {
                 background: var(--erd-bg-section);
                 border-right: 1px solid var(--erd-border);
                 overflow-x: auto;
                 overflow-y: auto;
 
-                @container (max-width: 1023px) {
+                @container (max-width: 899px) {
                     border-right: none;
-                    border-bottom: 1px solid var(--erd-border);
-                }
-
-                .erd-editor-label {
-                    padding: var(--space-xs) var(--space-m);
-                    font-size: var(--font-size-s);
-                    font-weight: 600;
-                    color: var(--erd-label-color);
-                    text-transform: uppercase;
-                    letter-spacing: 0.05em;
-                    background: var(--erd-bg-sub-header);
                     border-bottom: 1px solid var(--erd-border);
                 }
 
@@ -97,25 +63,42 @@
                     height: 100%;
                     font-size: calc(var(--code-font-size) * 0.8);
                     border: none;
+                    border-radius: 0;   /* fills a square pane */
                     padding-inline: var(--space-xs);
+
+                    /* The focus border other editors get (coding/codemirror.css), drawn inside the pane */
+                    &.CodeMirror-focused {
+                        outline: 1px solid var(--border-theme);
+                        outline-offset: -1px;
+                    }
+
+                }
+            }
+
+            /* Side by side, the editor fills the wrapper's rounded bottom-left corner: its focus
+               outline takes the wrapper's corner, passed down (inside, --border-radius is the nested size) */
+            @container (min-width: 900px) {
+                &,
+                .erd-editor-section,
+                .erd-editor-section .CodeMirror {
+                    border-end-start-radius: inherit;
                 }
             }
 
             .erd-diagram-section {
                 background: var(--erd-bg-section);
 
-                .erd-diagram-label {
-                    padding: var(--space-xs) var(--space-m);
-                    font-size: var(--font-size-s);
-                    font-weight: 600;
-                    color: var(--erd-label-color);
-                    text-transform: uppercase;
-                    letter-spacing: 0.05em;
-                    background: var(--erd-bg-sub-header);
-                    border-bottom: 1px solid var(--erd-border);
+                /* SVG / PNG downloads, top right of the diagram (coding/code-copy.css); a tick once done */
+                .erd-download {
+                    --code-actions-icon: var(--button-icon-download);
+
+                    &.is-done {
+                        --code-actions-icon: var(--button-icon-check);
+                    }
                 }
 
                 .erd-diagram-container {
+                    position: relative;   /* holds the downloads group */
                     flex: 1;
                     padding: var(--space-m);
                     overflow: auto;

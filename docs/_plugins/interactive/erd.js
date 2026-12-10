@@ -470,35 +470,36 @@
                             <h3 class="plugin-title erd-title">Entity-Relationship Diagram</h3>
                             <p class="plugin-subtitle erd-subtitle">Edit SQL to update diagram</p>
                         </div>
-                        <div class="erd-controls">
-                            <button class="erd-btn erd-save-svg-btn btn-save" title="Save as SVG">
-                                Save SVG
-                            </button>
-                            <button class="erd-btn erd-save-png-btn btn-save" title="Save as PNG">
-                                Save PNG
-                            </button>
-                        </div>
                     </div>
 
                     <div class="erd-content">
                         <div class="erd-editor-section">
-                            <div class="erd-editor-label">SQL Schema</div>
                             <textarea class="erd-editor"></textarea>
                         </div>
 
                         <div class="erd-diagram-section">
-                            <div class="erd-diagram-label">Diagram</div>
                             <div class="erd-diagram-container"></div>
                         </div>
                     </div>
                 </div>
             `
 
-            // Setup save buttons
-            const saveSvgBtn = this.element.querySelector('.erd-save-svg-btn')
-            const savePngBtn = this.element.querySelector('.erd-save-png-btn')
-            saveSvgBtn.addEventListener('click', () => this.saveSVG())
-            savePngBtn.addEventListener('click', () => this.savePNG())
+            // Downloads: top right of the diagram, shown on hover or focus, as code blocks' Copy (coding/code-copy.js)
+            const diagram = this.element.querySelector('.erd-diagram-container')
+            this.downloadSvgBtn = this.addDownload(diagram, 'SVG', () => this.saveSVG())
+            this.downloadPngBtn = this.addDownload(diagram, 'PNG', () => this.savePNG())
+        }
+
+        addDownload(host, format, onClick) {
+            const button = window.CodeCopy?.addAction(host, format, onClick, 'erd-download')
+            button?.setAttribute('aria-label', `Download ${format}`)
+            return button
+        }
+
+        // A tick in place of the download icon for 2 seconds
+        showDownloaded(button) {
+            button?.classList.add('is-done')
+            setTimeout(() => button?.classList.remove('is-done'), 2000)
         }
 
         initializeEditor() {
@@ -536,7 +537,9 @@
             const diagramHTML = renderERD(tables)
 
             const container = this.element.querySelector('.erd-diagram-container')
+            const downloads = container.querySelector(':scope > .code-actions')
             container.innerHTML = diagramHTML
+            if (downloads) container.append(downloads)   // kept across redraws
         }
 
         async fetchERDCSS() {
@@ -702,14 +705,7 @@
             a.download = this.generateFilename('svg')
             a.click()
             URL.revokeObjectURL(url)
-
-            // Visual feedback
-            const btn = this.element.querySelector('.erd-save-svg-btn')
-            const originalText = btn.textContent
-            btn.textContent = 'Saved!'
-            setTimeout(() => {
-                btn.textContent = originalText
-            }, 2000)
+            this.showDownloaded(this.downloadSvgBtn)
         }
 
         async savePNG() {
@@ -753,14 +749,7 @@
                     a.download = this.generateFilename('png')
                     a.click()
                     URL.revokeObjectURL(pngUrl)
-
-                    // Visual feedback
-                    const btn = this.element.querySelector('.erd-save-png-btn')
-                    const originalText = btn.textContent
-                    btn.textContent = 'Saved!'
-                    setTimeout(() => {
-                        btn.textContent = originalText
-                    }, 2000)
+                    this.showDownloaded(this.downloadPngBtn)
                 })
             }
 
