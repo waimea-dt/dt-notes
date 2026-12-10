@@ -14,6 +14,11 @@
         border-radius: 0;   /* its rounded overflow clip would shave the parts' own rounded borders */
         overflow: visible;
         background: none;
+
+        /* Docsify's language label: the editor's actions group has its own (code-copy.js) */
+        &::after {
+            content: none;
+        }
     }
 
     .code-area {

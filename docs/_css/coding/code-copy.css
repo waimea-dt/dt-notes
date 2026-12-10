@@ -1,38 +1,118 @@
-/** Code Copy (coding/code-copy.js)
- * Bare copy icon at the bottom right of code blocks
+/** Code Actions (coding/code-copy.js)
+ * The top-right group on code blocks and editors: language label and Copy (core/persist.js adds the saved dot and Reset)
  *
- * Scope:    .markdown-section .code-copy (in a code block's <pre> or a runner's .CodeMirror)
- * Features: Hidden until the block is hovered or the icon focused; always shown on touch screens
- * Gotchas:  Absolute inside the scrolling <pre>, so it scrolls sideways with wide code (as Docsify's lang label does)
+ * Scope:    .markdown-section .code-actions (in a code block's <pre> or an editor's .CodeMirror: .code-actions-host)
+ * Features: At rest only the label shows; on hover or focus (always on touch screens, and while the
+ *           editor is edited) a lighter, borderless pill with Copy, always the right-most button. "✓ Copied" for
+ *           2 seconds after a copy. Other panes reuse the group for labelled buttons (CodeCopy.addAction:
+ *           the ERD's downloads).
+ * Vars:     --code-actions-bg, --code-actions-icon (a button's mask: its class sets it), --code-actions-text, --code-actions-text-hover,
+ *           --code-actions-done-text
+ * Gotchas:  Absolute in the host; Docsify scrolls the <pre>'s <code>, not the <pre>, so it stays in the corner
  *           z-index lifts it above CodeMirror's own layers (its gutters are z-index 3)
+ *           The closed state names persist.js's .persist-edited: an edited editor keeps its pill open
+ *           Copy is taken out of the flow at rest, not display: none, so Tab still reaches it
  */
 
-.markdown-section .code-copy {
+/* Docsify core's language label (pre::after): the group has its own */
+.markdown-section pre.code-actions-host::after {
+    content: none;
+}
+
+.markdown-section .code-actions {
+    /* A lighter pill: the well in light; in dark the well is near the code's black, so the panel a step towards the text */
+    --code-actions-bg: light-dark(var(--code-output-bg), color-mix(in oklab, var(--bg-panel), var(--text) 10%));
+    --code-actions-text: var(--code-control-color);
+    --code-actions-text-hover: var(--code-control-color--high);
+    --code-actions-done-text: var(--code-color-green);
+
     position: absolute;
-    inset-block-end: var(--space-s);
-    inset-inline-end: var(--space-s);
+    inset-block-start: var(--space-xs);
+    inset-inline-end: var(--space-xs);
     z-index: 4;
-    inline-size: var(--space-m);
-    block-size: var(--space-m);
-    padding: 0;
-    border: 0;
-    background-color: var(--code-control-color);
-    mask: var(--button-icon-copy) center / contain no-repeat;
-    cursor: pointer;
-    opacity: 0;
-    transition: opacity 0.2s, background-color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    padding: var(--space-xxs) var(--space-s);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-xs);
+    line-height: 1.5;
+    color: var(--code-actions-text);
+    background: var(--code-actions-bg);
+    border-radius: var(--border-radius-s);
+    transition: background-color 0.2s;
 
-    :is(pre, .CodeMirror):hover > &,
-    &:focus-visible {
-        opacity: 1;
+    /* Copy, and other plugins' labelled buttons (CodeCopy.addAction): the icon from --code-actions-icon */
+    .code-actions-button {
+        all: unset;
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-xxs);
+        cursor: pointer;
+        font-family: var(--font-family);
+        font-weight: 700;
+
+        &::before {
+            content: "";
+            inline-size: var(--space-m);
+            block-size: var(--space-m);
+            background-color: currentColor;
+            mask: var(--code-actions-icon) center / contain no-repeat;
+        }
+
+        &:hover,
+        &:focus-visible {
+            color: var(--code-actions-text-hover);
+        }
+
+        &:hover {
+            outline: none;   /* Docsify core outlines button[type] on hover */
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--code-actions-text-hover);
+            outline-offset: 2px;
+            border-radius: var(--border-radius-xs);
+        }
     }
 
-    &:hover,
-    &:focus-visible {
-        background-color: var(--code-control-color--high);
+    .code-copy {
+        --code-actions-icon: var(--button-icon-copy);
     }
 
-    @media (hover: none) {
-        opacity: 1;
+    /* "✓ Copied" alone in the pill */
+    &.is-copied {
+        > :not(.code-copy) {
+            display: none;
+        }
+
+        .code-copy {
+            color: var(--code-actions-done-text);
+
+            --code-actions-icon: var(--button-icon-check);
+        }
+    }
+
+    .code-copy-status:empty {
+        display: none;
+    }
+}
+
+/* At rest (devices that hover): no pill, just the label, the buttons out of the flow */
+@media (hover: hover) {
+    .markdown-section .code-actions-host:not(:hover, .persist-edited) > .code-actions:not(:focus-within, .is-copied) {
+        background: transparent;
+
+        .code-actions-button {
+            position: absolute;
+            inset-inline-end: 0;   /* inside the group: left where they were, they'd overhang and scroll a scrolling host (the ERD's diagram) */
+            opacity: 0;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .markdown-section .code-actions {
+        transition: none;
     }
 }

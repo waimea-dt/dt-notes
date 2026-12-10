@@ -111,7 +111,30 @@
                     }
                 },
             })
+            this.persisted = persisted
             this.persistSave = persisted?.save
+            this.addPersistActions()
+        }
+
+        // The saved prediction's Reset (the whole widget: the observations belong to it) and the
+        // observations' Clear, each with the saved-work dot (core/persist.js). Again after each render.
+        addPersistActions() {
+            const persist = window.DocsifyPersist
+            if (!persist || !this.persisted) return
+
+            this.updatePredictionActions = persist.addFieldActions(this.predictionOutputEl, this.persisted, {
+                edited: () => this.predictionSaved,
+                action: 'reset',
+                label: 'Reset prediction',
+                title: 'Prediction reset',
+            })
+
+            const observations = this.observationsInputEl
+            persist.addFieldActions(observations, {
+                read: () => observations.value,
+                reset: () => { observations.value = ''; this.persistSave() },
+                restore: value => { observations.value = value; this.persistSave() },
+            }, { edited: () => observations.value !== '' })
         }
 
         // Older saves were the plain prediction string
@@ -130,6 +153,7 @@
             this.runnerInitialised = false
             this.render()
             this.bindEvents()
+            this.addPersistActions()
         }
 
         render() {
@@ -164,7 +188,7 @@
                                     placeholder="${UI_TEXT.predictionsPlaceholder}"
                                     spellcheck="false"
                                 ></textarea>
-                                <pre class="primm-prediction-output" data-persist-answer style="display: none;"></pre>
+                                <pre class="primm-prediction-output" style="display: none;"></pre>
                             </div>
                         </div>
 
@@ -181,7 +205,6 @@
                         <!-- Observations (shown after run) -->
                         <textarea
                             class="primm-observations-input"
-                            data-persist-answer
                             placeholder="${UI_TEXT.observationsPlaceholder}"
                             spellcheck="false"
                             hidden
@@ -327,6 +350,7 @@
             }
 
             this.persistSave?.()
+            this.updatePredictionActions?.()
         }
 
         activateLanguageRunner() {

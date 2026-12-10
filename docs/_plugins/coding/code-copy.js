@@ -1,38 +1,78 @@
 /**
- * code-copy.js - Copy button on fenced code blocks and code runner editors.
+ * code-copy.js - The top-right actions group on fenced code blocks and code editors: language label and Copy.
  *
- * Every code block gets a bare copy icon (a button) at its bottom right, shown on
- * hover or keyboard focus (always on touch screens). A click copies the code
- * and confirms with a toast. Scratch blocks are skipped: they render as blocks,
- * not text. Styles in coding/code-copy.css.
+ * At rest the group shows only the language label. On hover or keyboard focus (always on touch
+ * screens) it becomes a pill with a Copy button, always the right-most button. A click copies
+ * the code and the button says "Copied" for 2 seconds. Scratch blocks are skipped: they render
+ * as blocks, not text. Styles in coding/code-copy.css.
  *
  * Widgets that build their own code (Python / JS / Kotlin / SQL runners, web playground, PRIMM, ERD) add
  * theirs, e.g. copying what's in an editor now:
  *   window.CodeCopy?.addButton(cm.getWrapperElement(), () => cm.getValue(), 'python')
+ *
+ * Other plugins put their own buttons in the same group (core/persist.js: the saved dot and Reset):
+ *   window.CodeCopy?.actions(host)   - the host's group, made if it has none
+ * or add a labelled button that only shows with the pill (e.g. the ERD's downloads); its class sets
+ * the icon (--code-actions-icon):
+ *   window.CodeCopy?.addAction(host, 'Download SVG', onClick, 'erd-download')
  */
 
 (function () {
     // Kotlin Playground keeps the <pre> around its editor, which gets its own icon (kotlin-runner.js)
     const SELECTOR = '.markdown-section pre[data-lang]:not([data-lang^="scratch"], .kotlin-run pre)'
+    const COPIED_MS = 2000
 
-    async function copyText(text, lang) {
-        try {
-            await navigator.clipboard.writeText(text)
-            window.DocsifyUtils.toast({ title: 'Copied', message: `${lang} code copied to the clipboard`, type: 'good' })
-        } catch (err) {
-            window.DocsifyUtils.toast({ title: 'Copy failed', message: 'Select the code and press Ctrl+C instead', type: 'error' })
-        }
+    // host must be positioned (relative): the group sits at its top right
+    function actions(host) {
+        const existing = host.querySelector(':scope > .code-actions')
+        if (existing) return existing
+
+        const group = document.createElement('div')
+        group.className = 'code-actions'
+        host.classList.add('code-actions-host')
+        host.append(group)
+        return group
     }
 
-    // container must be positioned (relative): the icon sits at its bottom right
-    function addButton(container, getText, lang) {
+    async function copyText(group, status, text) {
+        try {
+            await navigator.clipboard.writeText(text)
+        } catch {
+            window.DocsifyUtils.toast({ title: 'Copy failed', message: 'Select the code and press Ctrl+C instead', type: 'error' })
+            return
+        }
+        group.classList.add('is-copied')
+        status.textContent = 'Copied'
+        clearTimeout(group.copiedTimer)
+        group.copiedTimer = setTimeout(() => {
+            group.classList.remove('is-copied')
+            status.textContent = ''
+        }, COPIED_MS)
+    }
+
+    function addButton(host, getText, lang) {
+        const group = actions(host)
+        if (lang) {
+            const label = document.createElement('span')
+            label.className = 'code-actions-lang'
+            label.textContent = lang
+            group.prepend(label)
+        }
+
+        const button = addAction(host, '', () => copyText(group, button.firstChild, getText()), 'code-copy')
+        button.setAttribute('aria-label', 'Copy code')
+        button.innerHTML = '<span class="code-copy-status" aria-live="polite"></span>'
+    }
+
+    // A button in the host's group, after any already there; returns it
+    function addAction(host, label, onClick, className) {
         const button = document.createElement('button')
         button.type = 'button'
-        button.className = 'code-copy'
-        button.setAttribute('aria-label', 'Copy code')
-        button.title = 'Copy code'
-        button.addEventListener('click', () => copyText(getText(), lang))
-        container.append(button)
+        button.className = `code-actions-button ${className}`
+        button.textContent = label
+        button.addEventListener('click', onClick)
+        actions(host).append(button)
+        return button
     }
 
     const docsifyCodeCopy = function (hook) {
@@ -44,6 +84,6 @@
         })
     }
 
-    window.CodeCopy = { addButton }
+    window.CodeCopy = { addButton, addAction, actions }
     window.DocsifyUtils.registerPlugin(docsifyCodeCopy)
 })()

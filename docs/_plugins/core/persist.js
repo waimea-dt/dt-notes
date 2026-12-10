@@ -4,10 +4,11 @@
  * Exposes window.DocsifyPersist for other plugins:
  *   bindField(el, type)           - Persist a textarea / input / checkbox
  *   bindCustom({ el, type, original, read, write }) - Persist a widget with its own state;
- *                                   returns { save } to call after each change.
- *                                   Mark answer elements inside el with data-persist-answer
- *                                   to get the edited highlight outline.
+ *                                   returns { save, reset, restore }: call save after each change.
  *   bindEditor(cm, options)       - Persist a CodeMirror editor
+ *   addFieldActions(field, item, { edited, action, label, title }) - A field's dot and Clear / Reset
+ *                                   in a custom widget; item: { read, reset, restore } (e.g. from
+ *                                   bindCustom); action 'clear' (default) or 'reset'. Returns update().
  *
  * bindEditor options: { el, type, sub, original, read, write }
  *   el       - Element used to locate the editor on the page (nearest prior heading + index)
@@ -24,26 +25,26 @@
  * Behaviour:
  *   - Saved values only restore if the page version they were based on is unchanged.
  *   - Values equal to the page version are not stored.
- *   - Edited elements get the .persist-edited class.
- *   - Editors get a top-right "Reset code" button (with tooltip) when edited.
- *   - A "Clear My Edits" icon button (top right of the page, beside the breadcrumb) shows while
- *     anything on the page is edited.
- *   - Toasts: Restored (once per page visit, when saved edits come back), Cleared (after Clear
- *     My Edits) and Not saved (once per session, when storage is blocked or full).
+ *   - Edited elements get the .persist-edited class, and an amber dot ("has your saved work", with
+ *     a tooltip and label) beside their reset button:
+ *       - Editors: dot and Reset in the editor's top-right group (coding/code-copy.js), in place of
+ *         the language label.
+ *       - Text fields: dot and Clear (✕) inside the field's top-right / right end. Checkboxes get neither.
+ *   - A single Reset / Clear acts at once and offers Undo in a toast.
+ *   - A pill at the top right of the page (beside the breadcrumb) shows while anything is edited:
+ *     dot, "N saved" and a reset icon. It opens a dialog to reset the whole page; a toast then offers Undo.
+ *   - Toasts: Restored (once per page visit, when saved edits come back) and Not saved (once per
+ *     session, when storage is blocked or full).
  */
 
 (function () {
     const STORAGE_PREFIX = 'dtnotes:'
     const EDITED_CLASS = 'persist-edited'
-    const HOST_CLASS = 'persist-host'
     const HEADING_SELECTOR = 'h1,h2,h3,h4,h5,h6'
+    const PAGE_BUTTON_CLASS = 'persist-page'
+    const DOT_TEXT = 'Edited: your changes are saved on this device'
 
-    const CLEAR_BUTTON_CLASS = 'persist-clear-all'
-    const RESET_BUTTON_CLASS = 'persist-reset-code'
-    const CLEAR_BUTTON_TEXT  = 'Clear My Edits'
-    const CLEAR_CONFIRM_TEXT = 'Clear all your saved answers, inputs and edited code on this page?'
-
-    // Everything tracked on the current page, so "Clear Answers" can reset it live.
+    // Everything tracked on the current page, so the page reset can reset it live
     const registry = new Set()
 
     const storage = (() => {
@@ -141,13 +142,14 @@
     // Tracking
     // -------------------------------------------------------------------------
 
-    function track({ el, type, sub, original, read, write, indicator = el }) {
+    // kind: 'editor' or 'answer', for the page pill's summary
+    function track({ el, type, sub, original, read, write, indicator = el, kind = 'answer' }) {
         const storageKey = buildKey(el, type, sub)
         const base = hashValue(original)
         const isOriginal = value => JSON.stringify(value) === JSON.stringify(original)
         const markEdited = edited => {
             indicator.classList.toggle(EDITED_CLASS, edited)
-            updateClearButton()
+            updatePageButton()
         }
 
         const saved = readRecord(storageKey)
@@ -176,17 +178,76 @@
             markEdited(false)
         }
 
-        registry.add({ indicator, reset })
-        ensureClearButton(el)
-        updateClearButton()
+        // Undo: put back a value read before a reset
+        const restore = value => {
+            write(value)
+            save()
+        }
 
-        return { save, reset }
+        const item = { indicator, kind, read, save, reset, restore }
+        registry.add(item)
+        ensurePageButton(el)
+        updatePageButton()
+
+        return item
     }
 
     function showRestored() {
         if (restoredShown) return
         restoredShown = true
-        window.DocsifyUtils?.toast({ title: 'Restored', message: 'This page has your edits loaded. Clear them with the button at top-right', icon: 'history' })
+        window.DocsifyUtils?.toast({ title: 'Restored', message: 'This page has your saved work. Reset it with the button at top-right', icon: 'history' })
+    }
+
+    // Resets one item at once; the toast's Undo puts it back
+    function resetWithUndo(item, title, focus) {
+        const value = item.read()
+        item.reset()
+        focus()
+        window.DocsifyUtils?.toast({
+            title,
+            icon: 'rotate-ccw',
+            action: { label: 'Undo', icon: 'undo-2', onClick: () => { item.restore(value); focus() } },
+        })
+    }
+
+    // -------------------------------------------------------------------------
+    // Dot and reset buttons
+    // -------------------------------------------------------------------------
+
+    function createDot() {
+        const dot = document.createElement('span')
+        dot.className = 'persist-dot'
+        dot.setAttribute('role', 'img')
+        dot.setAttribute('aria-label', DOT_TEXT)
+        dot.dataset.tooltip = DOT_TEXT
+        return dot
+    }
+
+    function createActionButton(className, label, onClick) {
+        const button = document.createElement('button')
+        button.type = 'button'
+        button.className = `persist-action ${className}`
+        button.dataset.tooltip = label
+        button.setAttribute('aria-label', label)
+        button.addEventListener('click', onClick)
+        return button
+    }
+
+    // A positioned box around a text field, to hold its dot and Clear
+    function wrapField(el) {
+        const wrap = document.createElement('span')
+        wrap.className = `persist-field persist-field-${el.localName}`
+        el.before(wrap)
+        wrap.append(el)
+        return wrap
+    }
+
+    // The dot and a Clear (✕) or Reset (↺) button, inside a wrapped field's corner
+    function appendFieldActions(wrap, field, item, { action = 'clear', label = 'Clear answer', title = 'Answer cleared' } = {}) {
+        const actions = document.createElement('span')
+        actions.className = 'persist-actions'
+        actions.append(createDot(), createActionButton(`persist-${action}`, label, () => resetWithUndo(item, title, () => field.focus())))
+        wrap.append(actions)
     }
 
     function bindField(el, type) {
@@ -194,40 +255,49 @@
         el.dataset.persistBound = 'true'
 
         const isCheckbox = el.type === 'checkbox'
-        const { save } = track({
+        const indicator = isCheckbox ? el : wrapField(el)
+        const item = track({
             el,
             type,
+            indicator,
             original: isCheckbox ? el.defaultChecked : el.defaultValue,
             read: () => isCheckbox ? el.checked : el.value,
             write: value => { isCheckbox ? (el.checked = value) : (el.value = value) },
         })
 
-        el.addEventListener(isCheckbox ? 'change' : 'input', save)
+        el.addEventListener(isCheckbox ? 'change' : 'input', item.save)
+        // no dot or Clear beside a tick box: too busy
+        // shortcut: fields start empty (form-fields.js), so Clear; one with starting text would want Reset
+        if (!isCheckbox) appendFieldActions(indicator, el, item)
     }
 
-    function createResetButton(reset) {
-        const button = document.createElement('button')
-        button.type = 'button'
-        button.className = RESET_BUTTON_CLASS
-        button.dataset.tooltip = 'Reset code'
-        button.setAttribute('aria-label', 'Reset code')
-        button.innerHTML = '<i data-lucide="list-restart"></i>'
-        button.addEventListener('click', reset)
-        return button
+    // For a field inside a custom widget (bindCustom): its dot and button, shown while edited() is
+    // true. item: { read, reset, restore }. Returns update(), to call when edited() may have changed.
+    function addFieldActions(field, item, { edited, ...options }) {
+        const wrap = wrapField(field)
+        const update = () => wrap.classList.toggle(EDITED_CLASS, edited())
+        appendFieldActions(wrap, field, {
+            read: item.read,
+            reset: () => { item.reset(); update() },
+            restore: value => { item.restore(value); update() },
+        }, options)
+        field.addEventListener('input', update)
+        update()
+        return update
     }
 
     function bindEditor(cm, { el, type, sub, original = cm.getValue(), read, write }) {
         const host = cm.getWrapperElement()
         if (host.dataset.persistBound) return
         host.dataset.persistBound = 'true'
-        host.classList.add(HOST_CLASS)
 
-        const { save, reset } = track({
+        const item = track({
             el,
             type,
             sub,
             original,
             indicator: host,
+            kind: 'editor',
             read: read ?? (() => cm.getValue()),
             write: write ?? (value => {
                 cm.setValue(value)
@@ -235,58 +305,116 @@
             }),
         })
 
-        cm.on('change', save)
-        host.append(createResetButton(reset))
-        window.DocsifyUtils?.createLucideIcons()
+        cm.on('change', item.save)
+        window.CodeCopy.actions(host).prepend(
+            createDot(),
+            createActionButton('persist-reset', 'Reset code', () => resetWithUndo(item, 'Editor reset', () => cm.focus())),
+        )
     }
 
-    // -------------------------------------------------------------------------
-    // Clear all
-    // -------------------------------------------------------------------------
-
-    function clearPage() {
-        if (!window.confirm(CLEAR_CONFIRM_TEXT)) return
-
-        removeRecordsWithPrefix(`${STORAGE_PREFIX}${getRouteKey()}:`)
-        registry.forEach(entry => {
-            if (entry.indicator.isConnected) entry.reset()
-            else registry.delete(entry)
-        })
-        window.DocsifyUtils?.toast({ title: 'Edits Cleared', message: 'Your edits are gone and this page is back to the original', icon: 'list-restart', type: 'good' })
-    }
-
-    // The button is only shown while something on the page is edited
-    function updateClearButton() {
-        const button = document.querySelector(`.${CLEAR_BUTTON_CLASS}`)
-        if (!button) return
-        button.hidden = ![...registry].some(entry =>
-            entry.indicator.isConnected && entry.indicator.classList.contains(EDITED_CLASS))
-        button.parentElement.toggleAttribute('data-persist-edited', !button.hidden)   // breadcrumb.css makes room for it
-    }
-
-    function ensureClearButton(el) {
-        const root = el.closest('.markdown-section')
-        if (!root || root.querySelector(`:scope > .${CLEAR_BUTTON_CLASS}`)) return
-
-        const button = document.createElement('button')
-        button.type = 'button'
-        button.className = CLEAR_BUTTON_CLASS
-        button.hidden = true
-        button.dataset.tooltip = CLEAR_BUTTON_TEXT
-        button.setAttribute('aria-label', CLEAR_BUTTON_TEXT)
-        button.innerHTML = '<i data-lucide="list-restart"></i>'
-        button.addEventListener('click', clearPage)
-        root.append(button)
-
-        window.DocsifyUtils?.createLucideIcons()
-    }
-
-    // For widgets with their own state: returns { save } and calls write() to restore saved state.
+    // For widgets with their own state: returns { save, reset, restore } and calls write() to restore saved state.
     function bindCustom(options) {
         if (options.el.dataset.persistBound) return null
         options.el.dataset.persistBound = 'true'
         return track(options)
     }
 
-    window.DocsifyPersist = Object.freeze({ bindField, bindEditor, bindCustom })
+    // -------------------------------------------------------------------------
+    // Page reset
+    // -------------------------------------------------------------------------
+
+    function editedItems() {
+        return [...registry].filter(item => {
+            if (!item.indicator.isConnected) registry.delete(item)   // from a page since left
+            return item.indicator.isConnected && item.indicator.classList.contains(EDITED_CLASS)
+        })
+    }
+
+    function plural(count, word) {
+        return `${count} ${word}${count === 1 ? '' : 's'}`
+    }
+
+    // e.g. "2 code editors and 3 answers"
+    function describe(items) {
+        const editors = items.filter(item => item.kind === 'editor').length
+        const answers = items.length - editors
+        return [editors && plural(editors, 'code editor'), answers && plural(answers, 'answer')].filter(Boolean).join(' and ')
+    }
+
+    // The pill only shows while something on the page is edited
+    function updatePageButton() {
+        const button = document.querySelector(`.${PAGE_BUTTON_CLASS}`)
+        if (!button) return
+        const edited = editedItems()
+        button.hidden = !edited.length
+        button.parentElement.toggleAttribute('data-persist-edited', !button.hidden)   // persist.css keeps the breadcrumb clear of it
+        if (button.hidden) return
+
+        const summary = describe(edited)
+        button.querySelector('.persist-page-count').textContent = edited.length
+        button.dataset.tooltip = `Saved on this device: ${summary}. Click to reset the page`
+        button.setAttribute('aria-label', `Reset page: ${summary} saved on this device`)
+    }
+
+    function ensurePageButton(el) {
+        const root = el.closest('.markdown-section')
+        if (!root || root.querySelector(`:scope > .${PAGE_BUTTON_CLASS}`)) return
+
+        const button = document.createElement('button')
+        button.type = 'button'
+        button.className = PAGE_BUTTON_CLASS
+        button.hidden = true
+        button.innerHTML = '<span class="persist-dot" aria-hidden="true"></span><span class="persist-page-count"></span><span class="persist-page-word">saved</span>'
+        button.addEventListener('click', () => confirmPageReset(root))
+        root.append(button)
+    }
+
+    function createDialog(root) {
+        const dialog = document.createElement('dialog')
+        dialog.className = 'persist-dialog'
+        dialog.setAttribute('aria-labelledby', 'persist-dialog-title')
+        dialog.innerHTML = `<form method="dialog">
+                <p class="persist-dialog-title" id="persist-dialog-title">Reset everything on this page?</p>
+                <p class="persist-dialog-text"></p>
+                <div class="persist-dialog-buttons">
+                    <button value="cancel" class="btn-bordered" autofocus>Cancel</button>
+                    <button value="reset" class="btn-reset">Reset page</button>
+                </div>
+            </form>`
+        dialog.addEventListener('close', () => {
+            if (dialog.returnValue === 'reset') resetPage()
+        })
+        root.append(dialog)   // in the page, so buttons.css styles its buttons
+        return dialog
+    }
+
+    function confirmPageReset(root) {
+        const dialog = root.querySelector(':scope > .persist-dialog') ?? createDialog(root)
+        dialog.querySelector('.persist-dialog-text').textContent =
+            `Your ${describe(editedItems())} will go back to how they started. You can undo this straight after.`
+        dialog.returnValue = ''   // Esc keeps the last one
+        dialog.showModal()
+    }
+
+    function resetPage() {
+        const edited = editedItems()
+        const snapshot = edited.map(item => [item, item.read()])
+
+        removeRecordsWithPrefix(`${STORAGE_PREFIX}${getRouteKey()}:`)
+        registry.forEach(item => item.reset())
+
+        const undo = () => {
+            snapshot.forEach(([item, value]) => item.restore(value))
+            document.querySelector(`.${PAGE_BUTTON_CLASS}`)?.focus()
+        }
+        const undoButton = window.DocsifyUtils?.toast({
+            title: 'Page reset',
+            message: `${describe(edited)} back to how they started`,
+            icon: 'rotate-ccw',
+            action: { label: 'Undo', icon: 'undo-2', onClick: undo },
+        })
+        undoButton?.focus()   // the pill it came from is gone: keyboard users land on Undo
+    }
+
+    window.DocsifyPersist = Object.freeze({ bindField, bindEditor, bindCustom, addFieldActions })
 })()

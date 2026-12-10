@@ -1,78 +1,248 @@
 /** Saved answers / code (core/persist.js)
- * Saves user-edited answers and code in localStorage so they survive a page
- * refresh.
+ * The saved-work dot, reset / clear buttons on editors and text fields, and the page reset pill and dialog
  *
  * Scope:    .markdown-section
+ * Features: Amber dot (.persist-dot) on anything holding saved work. Editors: dot and Reset in the
+ *           code actions group (coding/code-copy.css), in place of the language label. Text fields:
+ *           dot and Clear inside the field's top right (textarea, or a box like PRIMM's prediction)
+ *           or right end (input), with room kept for them. Page pill (dot, "N saved", reset icon) top right, on the breadcrumb's row.
+ *           Confirm dialog (native <dialog>).
+ * Vars:     --persist-dot-color, --persist-action-icon (each button's mask), --persist-page-bg,
+ *           --persist-page-border, --persist-page-text, --persist-dialog-bg, --persist-dialog-border,
+ *           --persist-backdrop
+ * Gotchas:  The dot and buttons in an editor take the group's colours (currentColor), so they suit
+ *           the code theme; in a field they take the muted text
  */
 
 .markdown-section {
+    --persist-dot-color: var(--border-warning);
+    --persist-page-bg: var(--bg-widget);
+    --persist-page-border: var(--border-widget);
+    --persist-page-text: var(--text-muted);
+    --persist-dialog-bg: var(--bg-widget);
+    --persist-dialog-border: var(--border-widget);
+    --persist-backdrop: color-mix(in srgb, var(--shadow-color) 40%, transparent);
+
     position: relative;
 
-    /* Page-level "Clear My Edits" icon button: top right, on the breadcrumb's row (breadcrumb.css
-       keeps the row clear of it while it shows: data-persist-edited) */
-    .persist-clear-all {
+    /* "Has your saved work": a dot in a bigger hover area for its tooltip */
+    .persist-dot {
+        display: inline-block;
+        flex-shrink: 0;
+        inline-size: var(--space-xs);
+        block-size: var(--space-xs);
+        border-radius: 50%;
+        background: var(--persist-dot-color);
+    }
+
+    /* Bare icon buttons: Reset (editors), Clear (fields) */
+    .persist-action {
+        all: unset;
+        display: inline-flex;
+        cursor: pointer;
+        color: inherit;
+
+        &::before {
+            content: "";
+            inline-size: var(--space-m);
+            block-size: var(--space-m);
+            background-color: currentColor;
+            mask: var(--persist-action-icon) center / contain no-repeat;
+        }
+
+        &:hover,
+        &:focus-visible {
+            color: var(--text);
+        }
+
+        &:hover {
+            outline: none;   /* Docsify core outlines button[type] on hover */
+        }
+
+        &:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 2px;
+            border-radius: var(--border-radius-xs);
+        }
+    }
+
+    .persist-reset { --persist-action-icon: var(--button-icon-reset); }
+    .persist-clear { --persist-action-icon: var(--button-icon-clear); }
+
+    /* Editors: the dot and Reset replace the language label while edited */
+    .code-actions {
+        .persist-action:hover,
+        .persist-action:focus-visible {
+            color: var(--code-actions-text-hover);
+        }
+
+        > :is(.persist-dot, .persist-reset) {
+            display: none;
+        }
+    }
+
+    /* A group holding only the dot and Reset (an editor with no label or Copy, e.g. Python tests'):
+       nothing to show, not even an empty pill on hover, until it's edited */
+    .code-actions-host:not(.persist-edited) > .code-actions:not(:has(.code-actions-button, .code-actions-lang)) {
+        display: none;
+    }
+
+    .persist-edited > .code-actions {
+        > :is(.persist-dot, .persist-reset) {
+            display: inline-flex;
+        }
+
+        > .code-actions-lang {
+            display: none;
+        }
+    }
+
+    /* Text fields: dot and Clear inside the field, once there's an answer */
+    .persist-field {
+        position: relative;
+        display: inline-block;
+        max-inline-size: 100%;
+    }
+
+    /* Textareas, and boxes like PRIMM's saved prediction (a <pre>): a block, buttons top right */
+    .persist-field:not(.persist-field-input) {
+        display: block;
+    }
+
+    .persist-actions {
+        position: absolute;
+        display: none;
+        align-items: center;
+        gap: var(--space-xs);
+        color: var(--text-muted);
+    }
+
+    .persist-field:not(.persist-field-input) > .persist-actions {
+        inset-block-start: var(--space-s);
+        inset-inline-end: var(--space-s);
+    }
+
+    .persist-field-input > .persist-actions {
+        inset-block: 0;
+        inset-inline-end: var(--space-xs);
+    }
+
+    .persist-field.persist-edited {   /* two classes: beats form-fields.css's input width (0,3,2) */
+        > .persist-actions {
+            display: flex;
+        }
+
+        > :is(textarea, input, pre) {
+            padding-inline-end: var(--space-xxl);   /* text clear of the dot and Clear */
+        }
+
+        > input.value {
+            inline-size: calc(4em + var(--space-xxl));   /* form-fields.css's 4em, plus the room above */
+        }
+    }
+
+    /* Page pill: top right, on the breadcrumb's row (data-persist-edited keeps the row clear of it, below) */
+    .persist-page {
         all: unset;
         position: absolute;
-        top: var(--space-l);   /* in the page panel's corner, level with the breadcrumb */
-        right: var(--space-l);
+        inset-block-start: var(--space-l);   /* in the page panel's corner, level with the breadcrumb */
+        inset-inline-end: var(--space-l);
         display: inline-flex;
-        font-size: var(--font-size-s);
-        opacity: 0.5;
+        align-items: center;
+        gap: var(--space-xs);
+        padding: var(--space-xxs) var(--space-s);
+        font-size: var(--font-size-xs);
+        font-weight: 600;
+        color: var(--persist-page-text);
+        background: var(--persist-page-bg);
+        border: 1px solid var(--persist-page-border);
+        border-radius: var(--border-radius);
         cursor: pointer;
-        transition: opacity 0.2s;
+        transition: color 0.2s, box-shadow 0.2s;
 
         &[hidden] {
             display: none;
         }
 
+        &::after {
+            content: "";
+            inline-size: var(--space-m);
+            block-size: var(--space-m);
+            background-color: currentColor;
+            mask: var(--button-icon-reset) center / contain no-repeat;
+        }
+
         &:hover,
         &:focus-visible {
-            opacity: 1;
+            color: var(--text);
+            box-shadow: var(--box-shadow-s);
         }
 
-        .icon {
-            width: 1.4em;
-            height: 1.4em;
+        &:hover {
+            outline: none;   /* Docsify core outlines button[type] on hover */
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--text);
+            outline-offset: 2px;
+        }
+
+        .persist-page-count {
+            color: var(--text);
         }
     }
 
-    /* Custom widgets mark the elements holding the student's saved answer with data-persist-answer */
-    .persist-edited [data-persist-answer]:not([hidden]) {
-        outline: 1px solid var(--border-highlight);
+    &[data-persist-edited] > .page-trail {
+        padding-inline-end: calc(var(--space-xxxl) + var(--space-xl));   /* the pill's width */
     }
 
-    /* Edited code editors: highlight outline, plus a "Reset code" button top-right */
-    .CodeMirror {
-        .persist-reset-code {
-            all: unset;
+    /* Confirm dialog, in the top layer */
+    .persist-dialog {
+        max-inline-size: min(24rem, 90vw);   /* a short message: a readable measure */
+        padding: var(--space-l);
+        color: var(--text);
+        background: var(--persist-dialog-bg);
+        border: 1px solid var(--persist-dialog-border);
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow-l);
+
+        &::backdrop {
+            background: var(--persist-backdrop);
+        }
+
+        form {
+            margin: 0;   /* the page's block margin: the dialog's padding is the only space */
+        }
+
+        .persist-dialog-title {
+            margin: 0 0 var(--space-xs);
+            font-size: var(--font-size-l);
+            font-weight: 700;
+        }
+
+        .persist-dialog-text {
+            margin: 0 0 var(--space-l);
+            font-size: var(--font-size-s);
+            color: var(--text-muted);
+        }
+
+        .persist-dialog-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--space-s);
+        }
+    }
+}
+
+/* Phones: the pill shrinks to the dot, the count and the icon */
+@media screen and (max-width: 640px) {
+    .markdown-section {
+        .persist-page-word {
             display: none;
-            position: absolute;
-            top: 0.5rem;
-            right: 1rem;
-            z-index: 10;
-            cursor: pointer;
-            opacity: 0.25;
-            transition: opacity 0.2s;
-
-            &:hover,
-            &:focus-visible {
-                opacity: 0.8;
-            }
-
-            .icon {
-                display: block;
-                width: 1.4rem;
-                height: 1.4rem;
-            }
         }
 
-        &.persist-edited {
-            outline: 1px solid var(--border-highlight);
-            outline-offset: -1px;
-
-            .persist-reset-code {
-                display: block;
-            }
+        &[data-persist-edited] > .page-trail {
+            padding-inline-end: var(--space-xxxl);   /* the smaller pill's width */
         }
     }
 }

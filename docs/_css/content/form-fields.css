@@ -10,10 +10,6 @@
     input.value {
         --form-element-border-color: var(--border-theme);
 
-        &.persist-edited {
-            --form-element-border-color: var(--border-highlight);
-        }
-
         &:focus {
             --form-element-border-color: var(--text-theme);
             outline: none;
@@ -30,12 +26,6 @@
             width: 4em;
             text-align: center;
         }
-    }
-
-    input[type=checkbox].persist-edited {
-        outline: 2px solid var(--border-highlight);
-        outline-offset: 2px;
-        border-radius: var(--border-radius-xs);
     }
 
     li:has(input[type=checkbox][data-persist-bound]:first-child) {

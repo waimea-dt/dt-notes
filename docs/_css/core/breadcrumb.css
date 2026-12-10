@@ -22,11 +22,6 @@
     margin-bottom: var(--space-xl);   /* well clear of the title: labels for the page, not part of its heading */
 }
 
-/* Clear of the "Clear My Edits" button, while it shows (persist.js / persist.css) */
-.markdown-section[data-persist-edited] > .page-trail {
-    padding-right: var(--space-xl);
-}
-
 .markdown-section .breadcrumb {
     font-size: var(--font-size-s);
     line-height: 1.3;

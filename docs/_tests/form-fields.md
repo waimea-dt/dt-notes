@@ -30,4 +30,4 @@ Name: <value>
 
 ## Saved answers
 
-Type in the fields above and refresh - values persist (highlighted border). Use **Clear Answers** (top-left) to reset the page.
+Type in the fields above and refresh - values persist (amber dot and ✕ Clear). The pill at the top right resets the page. More in [Saved Work](/_tests/persist.md).

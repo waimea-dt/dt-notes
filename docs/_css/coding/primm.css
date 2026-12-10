@@ -141,7 +141,8 @@
         }
     }
 
-    .primm-observations-input {
+    /* The observations box, or the wrapper core/persist.js puts round it for its dot and Clear */
+    .primm-body > :is(.primm-observations-input, .persist-field) {
         grid-area: observe;
     }
 
