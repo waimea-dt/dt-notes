@@ -10,7 +10,7 @@
  *           icons on pages), Current page (a pill in the menu's colour), Topic icon tiles and
  *           chevrons (drill down), Group headings (the current page's group tinted, no rules
  *           between), Headings list (under the current page; its own panel on the right on very
- *           wide screens), Scroll fades instead of a scrollbar (core/sidebar-scroll.js)
+ *           wide screens), Scroll fades (core/sidebar-scroll.js), and a thin scrollbar in the menu shown on hover
  * Vars:     --sidebar-toc-width (the headings panel), --sidebar-scrollbar, --sidebar-fade-top /
  *           --sidebar-fade-bottom (the menu's scroll fades), --sidebar-fade-color (their colour), --sidebar-group-bg /
  *           --sidebar-group-hover-bg (the current group's tint, a link hovered in it),
@@ -390,6 +390,18 @@
 
     &.rail::after {
         bottom: calc(0px - var(--space-s));
+    }
+}
+
+/* The menu also gets a thin scrollbar, clear until the pointer is over it or focus is in it: something to
+   drag and a sense of position, without one on show. Clear, it still keeps its room, so nothing shifts */
+.sidebar .sidebar-nav {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+    transition: --sidebar-fade-top 200ms, --sidebar-fade-bottom 200ms, scrollbar-color 200ms;
+
+    &:is(:hover, :focus-within) {
+        scrollbar-color: var(--border) transparent;
     }
 }
 
