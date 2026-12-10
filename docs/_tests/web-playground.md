@@ -406,13 +406,13 @@ Large:
 
 ## Layout (data-layout and the layout button)
 
-The button next to Reload swaps between side by side and stacked. Under 600px wide it hides and the playground stacks.
+The button next to Reload swaps between the editors beside the preview and the editors above it. Above, the editors sit side by side when each gets 300px, else they stack. Under 600px wide the button hides and the playground stacks.
 
-Starts stacked, even on a wide screen (`data-layout="vertical"`):
+Starts with the editors above the preview, even on a wide screen (`data-layout="vertical"`):
 
-<web-playground data-layout="vertical" data-height="14em" show-css></web-playground>
+<web-playground data-layout="vertical" data-height="14em" show-css show-js></web-playground>
 
-Starts side by side (`data-layout="horizontal"`), from 600px wide:
+Starts with the editors beside the preview (`data-layout="horizontal"`), from 600px wide:
 
 <web-playground data-layout="horizontal" data-height="14em" show-css></web-playground>
 

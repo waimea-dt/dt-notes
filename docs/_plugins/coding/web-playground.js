@@ -57,9 +57,10 @@
  * Attributes:
  *   data-height="40em"  - Set container height (default: 80vh)
  *   data-width="30%"    - Set preview panel width in wide layout (default: 50%)
- *   data-layout="horizontal" - Start side by side (or "vertical": stacked); default: side by side
- *                         from 900px wide. The layout button (next to Reload) swaps them; under 600px
- *                         it's always stacked and the button hides.
+ *   data-layout="horizontal" - Start with the editors beside the preview (or "vertical": above it, side
+ *                         by side when each gets 300px, else stacked); default: beside from 900px wide.
+ *                         The layout button (next to Reload) swaps them; under 600px it's always
+ *                         stacked and the button hides.
  *   show-html           - Show HTML panel with placeholder if no content provided
  *   show-css            - Show CSS panel with placeholder if no content provided
  *   show-js             - Show JS panel with placeholder if no content provided
@@ -89,6 +90,10 @@
     const WIDE_LAYOUT_BREAKPOINT_PX = 900
     const MIN_SIDE_BY_SIDE_PX = 600   // narrower, side by side is unusable: always stacked
     const LAYOUTS = ['horizontal', 'vertical']
+    const MIN_EDITOR_WIDTH_PX = 300      // each editor's share of a row above the preview; less, and they stack
+    const PANE_GUTTER_PX = 5
+    const MIN_SIDE_COLUMN_PX = 120       // side by side: the editors' and the preview's least width
+    const MIN_STACKED_PREVIEW_PX = 60
     const DEFAULT_HTML_CONTENT = '<h1>Hello, World!</h1>\n<p>This is a test page</p>'
     const DEFAULT_CSS_CONTENT = '/* Add CSS rules here */'
     const DEFAULT_JS_CONTENT = '// Add JS code here'
@@ -290,7 +295,19 @@
         return editor
     }
 
-    // Build the widget: editors column on the left, live preview on the right.
+    const MAXIMISE_ICON = '<svg class="no-zoom" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>'
+
+    // An editor pane: its language label with a maximise button, and an empty box for CodeMirror
+    function createPane(lang) {
+        const pane = document.createElement('div')
+        pane.className = 'wp-editor-pane'
+        pane.innerHTML = `<div class="wp-editor-label"><span>${lang.toUpperCase()}</span>`
+            + `<button class="wp-editor-maximise" aria-label="Maximise editor" title="Maximise / restore">${MAXIMISE_ICON}</button></div>`
+            + '<div class="wp-editor-code"></div>'
+        return pane
+    }
+
+    // Build the widget: editors beside or above the live preview (syncLayout).
     // All editors are always visible - no tabs.
     function buildWidget(container, contents, contentObjs, initialMaxLang, previewWidth) {
         function createGutter(direction) {
@@ -333,35 +350,133 @@
         reloadBtn.addEventListener('click', () => renderPreview(iframe, editors, contentObjs))
         previewActions.appendChild(reloadBtn)
 
-        const paneEls = []
+        // Panes now, editors after the splits: CodeMirror then measures itself once, at its final size
+        const langs = Object.keys(contents)
+        const paneEls = langs.map(lang => editorsCol.appendChild(createPane(lang)))
+        const firstLabel = paneEls[0]?.querySelector('.wp-editor-label')
 
-        Object.entries(contents).forEach(([name, content]) => {
-            const pane = document.createElement('div')
-            pane.className = 'wp-editor-pane'
-            paneEls.push(pane)
+        const refreshAll = () => Object.values(editors).forEach(ed => ed.refresh())
+        const lineCount = lang => editors[lang]?.lineCount() ?? contents[lang].split('\n').length
 
-            const label = document.createElement('div')
-            label.className = 'wp-editor-label'
+        // Layout: side by side (.wp-wide) or editors above the preview, in a row (.wp-editors-row) when
+        // there's room for each. The author's data-layout, then the student's choice from the layout
+        // button, override the width-based default; narrow is always stacked
+        let chosenLayout = LAYOUTS.includes(container.dataset.layout) ? container.dataset.layout : null
 
-            const labelText = document.createElement('span')
-            labelText.textContent = name.toUpperCase()
-            label.appendChild(labelText)
+        function isSideBySide(width) {
+            if (width < MIN_SIDE_BY_SIDE_PX) return false
+            if (chosenLayout) return chosenLayout === 'horizontal'
+            return width >= WIDE_LAYOUT_BREAKPOINT_PX
+        }
 
-            const btn = document.createElement('button')
-            btn.className = 'wp-editor-maximise'
-            btn.setAttribute('aria-label', 'Maximise editor')
-            btn.setAttribute('title', 'Maximise / restore')
-            btn.innerHTML = '<svg class="no-zoom" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>'
-            label.appendChild(btn)
+        // The button offers the other layout
+        function updateLayoutButton(wide, width) {
+            const label = wide ? 'Editors above the preview' : 'Editors beside the preview'
+            layoutBtn.hidden = width < MIN_SIDE_BY_SIDE_PX
+            layoutBtn.dataset.tooltip = label
+            layoutBtn.setAttribute('aria-label', label)
+        }
 
-            pane.appendChild(label)
+        layoutBtn.addEventListener('click', () => {
+            chosenLayout = container.classList.contains('wp-wide') ? 'vertical' : 'horizontal'
+            syncLayout()
+        })
 
-            const code = document.createElement('div')
-            code.className = 'wp-editor-code'
-            pane.appendChild(code)
+        // Split between editor panes: down the editors column, or across when they sit in a row
+        let paneSplit = null
+        let paneSplitIsRow = null
+        let maximisedPane = paneEls[langs.indexOf(initialMaxLang)] ?? null
 
-            editorsCol.appendChild(pane)
-            editors[name] = createEditor(code, content, name, container)
+        // A maximised pane takes all but a sliver of the others. Otherwise a row shares the width equally
+        // and a column sizes panes by line count, floored at 10 lines so small files still get space
+        function paneSizes(isRow) {
+            if (maximisedPane) return paneEls.map(pane => pane === maximisedPane ? 100 - (paneEls.length - 1) * 2 : 2)
+            if (isRow) return paneEls.map(() => 100 / paneEls.length)
+            const lineCounts = langs.map(lang => Math.max(lineCount(lang), 10))
+            const totalLines = lineCounts.reduce((a, b) => a + b, 0)
+            return lineCounts.map(n => (n / totalLines) * 100)
+        }
+
+        function syncPaneSplit(isRow, headerPx) {
+            if (paneEls.length < 2 || paneSplitIsRow === isRow) return false
+            paneSplit?.destroy()
+            const direction = isRow ? 'horizontal' : 'vertical'
+            paneSplit = Split(paneEls, {
+                direction,
+                sizes: paneSizes(isRow),
+                minSize: headerPx,   // a squeezed pane keeps its header (in a row, turned to run down: CSS)
+                gutterSize: PANE_GUTTER_PX,
+                gutterAlign: 'center',
+                gutter: () => createGutter(direction),
+                onDragEnd: () => {
+                    maximisedPane = null   // a drag after a maximise clears it
+                    refreshAll()
+                },
+            })
+            paneSplitIsRow = isRow
+            return true
+        }
+
+        paneEls.forEach(pane => {
+            pane.querySelector('.wp-editor-maximise').addEventListener('click', () => {
+                if (!paneSplit) return
+                maximisedPane = maximisedPane === pane ? null : pane
+                paneSplit.setSizes(paneSizes(paneSplitIsRow))
+                refreshAll()
+            })
+        })
+
+        // Split between editors and preview: across when side by side, down when stacked. Rebuilt when
+        // the layout changes, so Split.js inline sizes stay in step with the CSS
+        let layoutSplit = null
+        let layoutSplitKey = null
+
+        // Stacked, the editors shrink no further than their headers: one row of them, or all of them and the bars between
+        function editorsMinPx(isWide, isRow, headerPx) {
+            if (isWide) return MIN_SIDE_COLUMN_PX
+            return isRow ? headerPx : paneEls.length * headerPx + (paneEls.length - 1) * PANE_GUTTER_PX
+        }
+
+        function syncLayoutSplit(isWide, isRow, containerWidth, headerPx) {
+            const key = `${isWide} ${isRow}`
+            if (layoutSplitKey === key) return false
+            layoutSplit?.destroy()   // removes gutter + inline size styles
+            const previewPercent = isWide ? parseCSSWidth(previewWidth, containerWidth) : 50
+            const direction = isWide ? 'horizontal' : 'vertical'
+            layoutSplit = Split([editorsCol, previewCol], {
+                direction,
+                sizes: [100 - previewPercent, previewPercent],
+                minSize: [editorsMinPx(isWide, isRow, headerPx), isWide ? MIN_SIDE_COLUMN_PX : MIN_STACKED_PREVIEW_PX],
+                gutterSize: 6,
+                gutterAlign: 'center',
+                gutter: () => createGutter(direction),
+                onDragEnd: refreshAll,
+            })
+            layoutSplitKey = key
+            return true
+        }
+
+        let headerPx = null
+        function syncLayout() {
+            if (!hasEditors) return
+            const containerWidth = container.getBoundingClientRect().width
+            const isWide = isSideBySide(containerWidth)
+            const isRow = !isWide && containerWidth >= paneEls.length * MIN_EDITOR_WIDTH_PX
+            // measured once, before panes go in a row, where a squeezed pane's header turns (CSS)
+            headerPx ??= firstLabel.offsetHeight
+            container.classList.toggle('wp-wide', isWide)
+            editorsCol.classList.toggle('wp-editors-row', isRow)
+            updateLayoutButton(isWide, containerWidth)
+            const layoutChanged = syncLayoutSplit(isWide, isRow, containerWidth, headerPx)
+            const panesChanged = syncPaneSplit(isRow, headerPx)
+            // CodeMirror doesn't see its box resize; no editors yet on the first build
+            if ((layoutChanged || panesChanged) && Object.keys(editors).length) setTimeout(refreshAll, 0)
+        }
+
+        syncLayout()
+
+        langs.forEach((lang, i) => {
+            editors[lang] = createEditor(paneEls[i].querySelector('.wp-editor-code'), contents[lang], lang, container)
         })
 
         // Re-render the preview after every edit, debounced so it's not thrashing the iframe.
@@ -373,134 +488,15 @@
             })
         })
 
-        const refreshAll = () => Object.values(editors).forEach(ed => ed.refresh())
-
-        // Vertical split between editor panes - always active.
-        let vSplit = null
-        let maximisedPane = null
-
-        if (paneEls.length > 1) {
-            const editorList = Object.values(editors)
-            const langs = Object.keys(contents)
-
-            // Determine initial sizes
-            let defaultSizes
-            const initialMaxIndex = initialMaxLang ? langs.indexOf(initialMaxLang) : -1
-
-            if (initialMaxIndex >= 0) {
-                // Start with a panel maximized
-                defaultSizes = paneEls.map((_, j) =>
-                    j === initialMaxIndex ? 100 - (paneEls.length - 1) * 2 : 2
-                )
-                maximisedPane = paneEls[initialMaxIndex]
-            } else {
-                // Size each pane proportionally to its line count so larger files
-                // get more initial space. Floor at 10 lines so small files still get space.
-                const lineCounts = editorList.map(ed => Math.max(ed.lineCount(), 10))
-                const totalLines = lineCounts.reduce((a, b) => a + b, 0)
-                defaultSizes = lineCounts.map(n => (n / totalLines) * 100)
-            }
-
-            vSplit = Split(paneEls, {
-                direction: 'vertical',
-                sizes: defaultSizes,
-                minSize: 28,
-                gutterSize: 5,
-                gutterAlign: 'center',
-                gutter: () => createGutter('vertical'),
-                onDragEnd: () => {
-                    // If the user drags after a maximise, clear the maximised state.
-                    maximisedPane = null
-                    refreshAll()
-                },
-            })
-
-            // Wire up maximise buttons.
-            paneEls.forEach((pane, i) => {
-                pane.querySelector('.wp-editor-maximise').addEventListener('click', () => {
-                    if (maximisedPane === pane) {
-                        // Restore - recalculate line-count proportional sizes
-                        const lineCounts = editorList.map(ed => Math.max(ed.lineCount(), 10))
-                        const totalLines = lineCounts.reduce((a, b) => a + b, 0)
-                        const restoreSizes = lineCounts.map(n => (n / totalLines) * 100)
-                        vSplit.setSizes(restoreSizes)
-                        maximisedPane = null
-                    } else {
-                        // Maximise this pane
-                        maximisedPane = pane
-                        const expandedSizes = paneEls.map((_, j) =>
-                            j === i ? 100 - (paneEls.length - 1) * 2 : 2
-                        )
-                        vSplit.setSizes(expandedSizes)
-                    }
-                    refreshAll()
-                })
-            })
-        }
-
-        // Layout: side by side (.wp-wide) or stacked. The author's data-layout, then the student's
-        // choice from the layout button, override the width-based default; narrow is always stacked
-        let chosenLayout = LAYOUTS.includes(container.dataset.layout) ? container.dataset.layout : null
-
-        function isSideBySide(width) {
-            if (width < MIN_SIDE_BY_SIDE_PX) return false
-            if (chosenLayout) return chosenLayout === 'horizontal'
-            return width >= WIDE_LAYOUT_BREAKPOINT_PX
-        }
-
-        // The button offers the other layout
-        function updateLayoutButton(wide, width) {
-            const label = wide ? 'Stack editors above the preview' : 'Editors beside the preview'
-            layoutBtn.hidden = width < MIN_SIDE_BY_SIDE_PX
-            layoutBtn.dataset.tooltip = label
-            layoutBtn.setAttribute('aria-label', label)
-        }
-
-        layoutBtn.addEventListener('click', () => {
-            chosenLayout = container.classList.contains('wp-wide') ? 'vertical' : 'horizontal'
-            syncLayout()
-        })
-
-        // Horizontal split between editors and preview: created/destroyed with the side-by-side
-        // layout so Split.js inline styles stay in sync with the .wp-wide CSS
-        let hSplit = null
-        function syncLayout() {
-            if (!hasEditors) return
-            const containerWidth = container.getBoundingClientRect().width
-            const isWide = isSideBySide(containerWidth)
-            container.classList.toggle('wp-wide', isWide)
-            updateLayoutButton(isWide, containerWidth)
-            if (isWide && !hSplit) {
-                const previewPercent = parseCSSWidth(previewWidth, containerWidth)
-                const editorPercent = 100 - previewPercent
-
-                hSplit = Split([editorsCol, previewCol], {
-                    direction: 'horizontal',
-                    sizes: [editorPercent, previewPercent],
-                    minSize: 120,
-                    gutterSize: 6,
-                    gutterAlign: 'center',
-                    gutter: () => createGutter('horizontal'),
-                    onDragEnd: refreshAll,
-                })
-                setTimeout(refreshAll, 0)
-            } else if (!isWide && hSplit) {
-                hSplit.destroy()  // removes gutter + inline width styles
-                hSplit = null
-                setTimeout(refreshAll, 0)
-            }
-        }
-
         // Leaving the page also changes the container's size (to nothing), so this observer is
         // where the widget cleans up after itself
         const resizeObserver = new ResizeObserver(() => {
             if (container.isConnected) return syncLayout()
-            hSplit?.destroy()
+            layoutSplit?.destroy()
+            paneSplit?.destroy()
             resizeObserver.disconnect()
         })
         resizeObserver.observe(container)
-
-        syncLayout()
 
         return { editors, iframe }
     }
