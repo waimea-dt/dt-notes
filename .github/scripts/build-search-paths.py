@@ -21,7 +21,7 @@ paths = []
 pages = {}   # file path -> markdown
 for md in sorted(DOCS.rglob('*.md')):
     rel = md.relative_to(DOCS)
-    # Skip _sidebar, _glossary, _coverpage and anything under _tests, _plugins etc.
+    # Skip _sidebar, _glossary and anything under _tests, _plugins etc.
     if any(part.startswith('_') or part in SKIP_DIRS for part in rel.parts) or md.name in SKIP_FILES:
         continue
     route = '/' + rel.with_suffix('').as_posix()
