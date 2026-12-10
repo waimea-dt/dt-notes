@@ -37,10 +37,12 @@
         text-decoration: none;
         color: var(--text);
         background-color: var(--bg-widget);
+        outline: 2px solid transparent;   /* inked on hover and focus (below): only its colour changes, so it fades */
 
         transition:
-            transform  800ms var(--topic-menu-easing),
-            box-shadow 250ms ease;
+            transform     800ms var(--topic-menu-easing),
+            box-shadow    250ms ease,
+            outline-color 250ms ease;
 
         > * {
             margin: 0;
@@ -98,8 +100,12 @@
             }
         }
 
+        /* The outline is also the focus ring: the transparent one above would hide the browser's */
+        &:is(:hover, :focus-visible) {
+            outline-color: var(--topic-menu-ink, var(--topic-ink));
+        }
+
         &:hover {
-            outline: 2px solid var(--topic-menu-ink, var(--topic-ink));
             box-shadow: var(--box-shadow-s);
             transform: translateY(calc(0px - var(--space-xxs)));
 
