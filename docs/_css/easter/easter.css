@@ -406,7 +406,7 @@
     --pink-fill:    oklch(var(--fill-l) var(--fill-c) 135);  --pink-edge:    oklch(var(--edge-l) var(--edge-c) 135);  --pink-ink:    oklch(var(--ink-l) var(--ink-c) 135);
     --blue:         #390;
 
-    /* Topics: greens of different strengths, black text on them; the courses grey-white */
+    /* The palette's greens of different strengths (accents, speech frames) */
     --orange:  oklch(0.80 0.22 135);
     --amber:   oklch(0.72 0.19 135);
     --lime:    oklch(0.88 0.22 135);
@@ -416,7 +416,18 @@
     --violet:  oklch(0.68 0.18 135);
     --pink:    oklch(0.92 0.15 135);
     --black:   #000;
+
+    /* Topics: the green stepping darker down the rail, in menu order (set by slot, not through the
+       palette names above, so the ramp holds if topics are reordered); black text on them; the courses grey-white */
     --topic-1: #ccc;
+    --topic-2: oklch(0.90 0.22 135);
+    --topic-3: oklch(0.86 0.21 135);
+    --topic-4: oklch(0.82 0.20 135);
+    --topic-5: oklch(0.78 0.19 135);
+    --topic-6: oklch(0.74 0.19 135);
+    --topic-7: oklch(0.70 0.18 135);
+    --topic-8: oklch(0.66 0.17 135);
+    --topic-9: oklch(0.62 0.16 135);
 
     .topic-shaded {
         --topic-shade: var(--topic-base);   /* no sub-topic hue shift: it would leave the greens */
