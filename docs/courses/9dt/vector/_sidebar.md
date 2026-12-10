@@ -1,5 +1,7 @@
 #### Menu
 
+- [<i data-lucide="info"></i> Overview](/courses/9dt/vector/)
+
 - <i data-lucide="calendar"></i> Week 1: **Coming Soon**
     - [Overview](/courses/9dt/vector/week1-intro.md)
     - [Lesson 1: Coming Soon](/courses/9dt/vector/week1-lesson1.md)

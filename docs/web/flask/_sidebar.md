@@ -1,5 +1,7 @@
 #### Menu
 
+- [<i data-lucide="info"></i> Overview](/web/flask/)
+
 - <i data-lucide="flask-conical"></i> Flask
     - [What is Flask?](/web/flask/flask.md)
     - [How Does Flask Work?](/web/flask/request.md)

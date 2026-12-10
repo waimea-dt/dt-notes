@@ -1,5 +1,7 @@
 #### Menu
 
+- [<i data-lucide="info"></i> Overview](/cs/formal-langs/)
+
 - <i data-lucide="workflow"></i> Formal Languages Basics
     - [What is a Formal Language?](/cs/formal-langs/formal-langs.md)
     - [Alphabets & Strings](/cs/formal-langs/alphabets.md)

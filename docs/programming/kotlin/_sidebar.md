@@ -1,5 +1,7 @@
 #### Menu
 
+- [<i data-lucide="info"></i> Overview](/programming/kotlin/)
+
 - <i data-lucide="flag"></i> Getting Started
     - [The Kotlin Language](/programming/kotlin/kotlin.md)
     - [Cheatsheet](/programming/kotlin/cheatsheet.md)

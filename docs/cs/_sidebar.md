@@ -1,5 +1,7 @@
 #### Menu
 
+- [<i data-lucide="info"></i> Overview](/cs/)
+
 - [<i data-lucide="chart-spline"></i> Complexity & Tractability](/cs/complexity/)
 - [<i data-lucide="file-lock"></i> Encryption](/cs/encryption/)
 - [<i data-lucide="binary"></i> Data Representation](/cs/data-rep/)

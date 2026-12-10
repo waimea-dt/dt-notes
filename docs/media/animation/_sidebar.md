@@ -1,5 +1,7 @@
 #### Menu
 
+- [<i data-lucide="info"></i> Overview](/media/animation/)
+
 - <i data-lucide="circle-play"></i> Animation Basics
     - [What is the Wick Editor?](/media/animation/wick.md)
     - [Why Animate?](/media/animation/why.md)

@@ -1,5 +1,7 @@
 #### Menu
 
+- [<i data-lucide="info"></i> Overview](/courses/200dtd/kaplay/)
+
 - <i data-lucide="move"></i> Week 1: **Things that Move**
     - [Overview](/courses/200dtd/kaplay/week1-intro.md)
     - [Lesson 1: Variables](/courses/200dtd/kaplay/week1-lesson1.md)

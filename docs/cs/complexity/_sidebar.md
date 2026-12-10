@@ -1,5 +1,7 @@
 #### Menu
 
+- [<i data-lucide="info"></i> Overview](/cs/complexity/)
+
 - <i data-lucide="chart-spline"></i> Algorithmic Complexity
     - [What is Complexity?](/cs/complexity/complexity.md)
     - [Big-O Notation](/cs/complexity/big-o.md)

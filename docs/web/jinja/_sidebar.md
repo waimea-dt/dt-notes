@@ -1,5 +1,7 @@
 #### Menu
 
+- [<i data-lucide="info"></i> Overview](/web/jinja/)
+
 - <i data-lucide="file-code"></i> Jinja Templates
     - [What is Jinja?](/web/jinja/jinja.md)
     - [How Do Templates Work?](/web/jinja/templates.md)

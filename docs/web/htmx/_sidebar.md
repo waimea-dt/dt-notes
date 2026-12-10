@@ -1,5 +1,7 @@
 #### Menu
 
+- [<i data-lucide="info"></i> Overview](/web/htmx/)
+
 - <i data-lucide="zap"></i> HTMX Introduction
     - [What is HTMX?](/web/htmx/htmx.md)
 

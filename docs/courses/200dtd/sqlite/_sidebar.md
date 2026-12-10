@@ -1,5 +1,7 @@
 #### Menu
 
+- [<i data-lucide="info"></i> Overview](/courses/200dtd/sqlite/)
+
 - <i data-lucide="search"></i> Week 1: **Asking Questions**
     - [Overview](/courses/200dtd/sqlite/week1-intro.md)
     - [Lesson 1: Tables & SELECT](/courses/200dtd/sqlite/week1-lesson1.md)

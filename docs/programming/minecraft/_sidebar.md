@@ -1,5 +1,7 @@
 #### Menu
 
+- [<i data-lucide="info"></i> Overview](/programming/minecraft/)
+
 - <i data-lucide="flag"></i> Getting Started
     - [Setting Up Minecraft](/programming/minecraft/setup.md)
 

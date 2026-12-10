@@ -1,5 +1,7 @@
 #### Menu
 
+- [<i data-lucide="info"></i> Overview](/programming/scratch/)
+
 - <i data-lucide="flag"></i> Getting Started
     - [What is Scratch?](/programming/scratch/scratch.md)
     - [Project Structure](/programming/scratch/structure.md)

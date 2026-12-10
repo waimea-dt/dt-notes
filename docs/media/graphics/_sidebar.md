@@ -1,5 +1,7 @@
 #### Menu
 
+- [<i data-lucide="info"></i> Overview](/media/graphics/)
+
 - <i data-lucide="image"></i> Graphics Basics
     - [What are Digital Graphics?](/media/graphics/graphics.md)
     - [Raster vs Vector Graphics](/media/graphics/raster-vector.md)

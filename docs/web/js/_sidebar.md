@@ -1,5 +1,7 @@
 #### Menu
 
+- [<i data-lucide="info"></i> Overview](/web/js/)
+
 - <i data-lucide="brand-javascript"></i> JavaScript
     - [What is JavaScript?](/web/js/intro/about.md)
 

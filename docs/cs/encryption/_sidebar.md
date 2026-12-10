@@ -1,5 +1,7 @@
 #### Menu
 
+- [<i data-lucide="info"></i> Overview](/cs/encryption/)
+
 - <i data-lucide="lock"></i> Encryption Basics
     - [What is Encryption?](/cs/encryption/encryption.md)
     - [Why Encryption Matters](/cs/encryption/why.md)
