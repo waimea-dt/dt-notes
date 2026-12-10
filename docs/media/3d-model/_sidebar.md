@@ -6,7 +6,7 @@
     - [Vertices, Edges, and Faces](/media/3d-model/geometry.md)
     - [Meshes & Polygons](/media/3d-model/meshes.md)
 
-- <i data-lucide="cube"></i> Modelling Techniques
+- <i data-lucide="box"></i> Modelling Techniques
     - [Box Modelling](/media/3d-model/box-modelling.md)
     - [Primitive Shapes](/media/3d-model/primitives.md)
     - [Boolean Operations](/media/3d-model/boolean.md)
