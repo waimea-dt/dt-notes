@@ -16,8 +16,6 @@
         EXAMPLE: 'pointer',
         IMPORTANT: 'circle-alert',
         WARNING: 'triangle-alert',
-        ATTENTION: 'bell-ring',
-        DANGER: 'skull',
         CAUTION: 'octagon-alert',
     }
 
@@ -28,8 +26,6 @@
         EXAMPLE: 'Example',
         IMPORTANT: 'Important',
         WARNING: 'Warning',
-        ATTENTION: 'Attention',
-        DANGER: 'Danger',
         CAUTION: 'Caution',
     }
 

@@ -361,7 +361,6 @@
     --bg-tip:       var(--green-tint);   --bg-tip-soft:       var(--green-soft);   --bg-tip-fill:       var(--green-fill);   --border-tip:       var(--green-edge);   --text-tip:       var(--green-ink);
     --bg-important: var(--violet-tint);  --bg-important-soft: var(--violet-soft);  --bg-important-fill: var(--violet-fill);  --border-important: var(--violet-edge);  --text-important: var(--violet-ink);
     --bg-warning:   var(--amber-tint);   --bg-warning-soft:   var(--amber-soft);   --bg-warning-fill:   var(--amber-fill);   --border-warning:   var(--amber-edge);   --text-warning:   var(--amber-ink);
-    --bg-attention: var(--pink-tint);    --bg-attention-soft: var(--pink-soft);    --bg-attention-fill: var(--pink-fill);    --border-attention: var(--pink-edge);    --text-attention: var(--pink-ink);
     --bg-danger:    var(--red-tint);     --bg-danger-soft:    var(--red-soft);     --bg-danger-fill:    var(--red-fill);     --border-danger:    var(--red-edge);     --text-danger:    var(--red-ink);
     --bg-question:  var(--aqua-tint);    --bg-question-soft:  var(--aqua-soft);    --bg-question-fill:  var(--aqua-fill);    --border-question:  var(--aqua-edge);    --text-question:  var(--aqua-ink);
     --bg-example:   var(--lime-tint);    --bg-example-soft:   var(--lime-soft);    --bg-example-fill:   var(--lime-fill);    --border-example:   var(--lime-edge);    --text-example:   var(--lime-ink);

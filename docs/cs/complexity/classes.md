@@ -81,7 +81,7 @@ Problems that are **hard to solve** (assumed to be **intractable**), but which a
 <p-np markers>
 
 
-> [!ATTENTION]
+> [!IMPORTANT]
 > The **TSP**, **Knapsack** and **Bin-Packing** problems above and discussed in these notes are specifically the **optimal solution** versions:
 > - TSP: *"What is the **shortest** route?"*
 > - Knapsack: *"What is the **maximum** value?"*

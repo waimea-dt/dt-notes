@@ -130,7 +130,7 @@ Here's a practical guide to the time complexities you'll encounter most often, w
 - 30 items = ~1,000,000,000 ops
 - 40 items = ~1,000,000,000,000 ops
 
-> [!DANGER]
+> [!CAUTION]
 > Exponential algorithms are **only usable for tiny inputs** (usually N < 25). Beyond that, they take longer than the age of the universe!
 
 ---
@@ -151,7 +151,7 @@ Here's a practical guide to the time complexities you'll encounter most often, w
 - 15 items = 1,307,674,368,000 ops
 - 20 items = 2,432,902,008,176,640,000 ops
 
-> [!DANGER]
+> [!CAUTION]
 > Like exponential algorithms, factorial algorithms are **only usable for tiny inputs** (usually N < 20). Beyond that, they take longer than the age of the universe!
 
 </cards>

@@ -208,8 +208,8 @@ Every part below reads tier 2 only (or tier 3, set from it). The small line unde
 > [!WARNING]
 > A warning: needs care.
 
-> [!DANGER]
-> Danger: could break things.
+> [!CAUTION]
+> Caution: could break things.
 
 > [!QUESTION]
 > A question: something to think about.
@@ -355,7 +355,6 @@ Inline: <span class="ct-mark">a highlighted phrase</span> in a sentence. The <sp
             ['--bg-tip',        '--bg-tip-soft',        '--bg-tip-fill',        '--border-tip',        '--text-tip'],
             ['--bg-important',  '--bg-important-soft',  '--bg-important-fill',  '--border-important',  '--text-important'],
             ['--bg-warning',    '--bg-warning-soft',    '--bg-warning-fill',    '--border-warning',    '--text-warning'],
-            ['--bg-attention',  '--bg-attention-soft',  '--bg-attention-fill',  '--border-attention',  '--text-attention'],
             ['--bg-danger',     '--bg-danger-soft',     '--bg-danger-fill',     '--border-danger',     '--text-danger'],
             ['--bg-question',   '--bg-question-soft',   '--bg-question-fill',   '--border-question',   '--text-question'],
             ['--bg-example',    '--bg-example-soft',    '--bg-example-fill',    '--border-example',    '--text-example'],

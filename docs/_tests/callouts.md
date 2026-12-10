@@ -12,12 +12,6 @@
 > [!WARNING]
 > This is a warning callout about potential issues.
 
-> [!ATTENTION]
-> This is an attention callout for urgent matters.
-
-> [!DANGER]
-> This is a danger callout for critical warnings.
-
 > [!CAUTION]
 > This is a caution callout for risks, as in GitHub's alerts.
 

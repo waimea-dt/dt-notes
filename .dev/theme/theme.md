@@ -28,7 +28,7 @@ Three tiers (the usual design-token pattern: Material, Primer, Atlassian):
     - Red (errors, danger) is off the recipe (at the shared lightness and chroma it's salmon): fill / edge / ink per theme.
     - Greys `--grey-0…7`, furthest from the text to the text, with a trace of the blue.
 2. **Uses** - what plugins read: `--<bg|text|border>-<meaning>[-soft|-fill]`; `--bg-x` = tint, `-soft` = soft, `-fill` = fill, `--border-x` = edge, `--text-x` = ink.
-    - Status: note blue, tip / good green, important violet, warning amber, attention pink, danger / error red, question aqua, example lime.
+    - Status: note blue, tip / good green, important violet, warning amber, danger / caution / error red, question aqua, example lime.
     - Palette slots, taken in order, never by name: 1 aqua, 2 violet, 3 orange, 4 green, 5 magenta, 6 amber, 7 sky, 8 pink, 9 lime, 10 blue.
     - Neutral surfaces and lines: `--bg-ground / -sunken / -page / -widget / -panel / -well`, `--border-line` (dividers), `--border-widget`, `--border` (inputs), `--text`, `--text-muted`.
     - Theme, accents (accent-2 is the frame orange), highlight (a yellow highlighter), and the topic uses.

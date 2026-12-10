@@ -198,25 +198,13 @@ This aside uses the warning color variant. It alerts readers to potential issues
 
 One of the most frightening things about your true nerd, for many people, is not that he's socially inept - because everybody's been there - but rather his complete lack of embarrassment about it.
 
-### Attention Aside
+### Caution Aside
 
-<aside attention>
+<aside caution>
 
-### Attention
+### Caution
 
-This aside uses the attention color variant. It highlights critical information that requires immediate attention or careful consideration.
-
-</aside>
-
-The knack lies in learning how to throw yourself at the ground and miss. It is commonly the case with technologies that you can get the best insight about how they work by watching them fail.
-
-### Danger Aside
-
-<aside danger>
-
-### Danger
-
-This aside uses the danger color variant. It warns about serious risks or critical errors that must be avoided.
+This aside uses the caution color variant. It warns about serious risks or critical errors that must be avoided.
 
 </aside>
 

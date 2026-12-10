@@ -5,7 +5,7 @@
  * Features: Type variants, a tinted box in the type's colour with its icon on a tile
  * Vars:     Colours (from tier 2, read by the rules): --callout-bg, --callout-text,
  *           --callout-title-text, --callout-icon-bg / -text; each type sets the bg, title text and icon bg
- *           from its status tokens (caution shares danger's, as in GitHub's alert set)
+ *           from its status tokens (caution uses the danger ones)
  */
 
 .markdown-section .callout {
@@ -29,8 +29,6 @@
     &.example   { --callout-bg: var(--bg-example);     --callout-title-text: var(--text-example);     --callout-icon-bg: var(--bg-example-fill); }
     &.important { --callout-bg: var(--bg-important);   --callout-title-text: var(--text-important);   --callout-icon-bg: var(--bg-important-fill); }
     &.warning   { --callout-bg: var(--bg-warning);     --callout-title-text: var(--text-warning);     --callout-icon-bg: var(--bg-warning-fill); }
-    &.attention { --callout-bg: var(--bg-attention);   --callout-title-text: var(--text-attention);   --callout-icon-bg: var(--bg-attention-fill); }
-    &.danger    { --callout-bg: var(--bg-danger);      --callout-title-text: var(--text-danger);      --callout-icon-bg: var(--bg-danger-fill); }
     &.caution   { --callout-bg: var(--bg-danger);      --callout-title-text: var(--text-danger);      --callout-icon-bg: var(--bg-danger-fill); }
 
     /* Base styling */

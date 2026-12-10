@@ -4,8 +4,8 @@
  * Scope:    .markdown-section :is(h1, h2, h3), .markdown-section > aside, .markdown-section
  *           :not(.reveal) aside
  * Features: Color palette for aside variants, Type variants - attribute selectors
- * Vars:     --aside-note-color, --aside-tip-color, --aside-question-color,
- *           --aside-example-color, --aside-important-color, … (10 in all)
+ * Vars:     Colours (from tier 2): --aside-text, --aside-bg, --aside-border, plus --aside-border-width;
+ *           each type sets them from its status tokens (caution uses the danger ones)
  */
 
 /* Asides are the only floats on the site, so this has no effect on pages without them */
@@ -28,8 +28,7 @@
     &[example]    { --aside-border-width: 3px; --aside-text: var(--text-example); --aside-bg: var(--bg-example); --aside-border: var(--bg-example-soft); }
     &[important]  { --aside-border-width: 3px; --aside-text: var(--text-important); --aside-bg: var(--bg-important); --aside-border: var(--bg-important-soft); }
     &[warning]    { --aside-border-width: 3px; --aside-text: var(--text-warning); --aside-bg: var(--bg-warning); --aside-border: var(--bg-warning-soft); }
-    &[attention]  { --aside-border-width: 3px; --aside-text: var(--text-attention); --aside-bg: var(--bg-attention); --aside-border: var(--bg-attention-soft); }
-    &[danger]     { --aside-border-width: 3px; --aside-text: var(--text-danger); --aside-bg: var(--bg-danger); --aside-border: var(--bg-danger-soft); }
+    &[caution]    { --aside-border-width: 3px; --aside-text: var(--text-danger); --aside-bg: var(--bg-danger); --aside-border: var(--bg-danger-soft); }
 
     width: 100%;
     margin-block: var(--margin-block);
