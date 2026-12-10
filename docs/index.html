@@ -40,8 +40,7 @@
 
     <!-- Libraries only some pages use (CodeMirror, codapi, reveal.js...) load on demand: see LIBRARIES in _plugins/core/utils.js -->
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-highlight/prism-line-highlight.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/inline-color/prism-inline-color.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/npm/prismjs@1.30.0/plugins/line-highlight/prism-line-highlight.min.css,npm/prismjs@1.30.0/plugins/inline-color/prism-inline-color.min.css">
 
     <!-- Core -->
     <link rel="stylesheet" href="_css/core/theme.css">
@@ -204,25 +203,8 @@
     <script src="https://cdn.jsdelivr.net/npm/docsify@5.1.0/dist/plugins/search.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/docsify@5.1.0/dist/plugins/zoom-image.min.js"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-markup.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-markdown.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-css.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-css-extras.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-javascript.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-kotlin.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-python.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-clike.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-c.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-cpp.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-csharp.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-java.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-sql.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-json.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-yaml.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-django.min.js"></script>
-
-    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-highlight/prism-line-highlight.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/inline-color/prism-inline-color.min.js"></script>
+    <!-- Prism languages and plugins in one request (jsDelivr combine, kept in this order) -->
+    <script src="https://cdn.jsdelivr.net/combine/npm/prismjs@1.30.0/components/prism-markup.min.js,npm/prismjs@1.30.0/components/prism-markdown.min.js,npm/prismjs@1.30.0/components/prism-css.min.js,npm/prismjs@1.30.0/components/prism-css-extras.min.js,npm/prismjs@1.30.0/components/prism-javascript.min.js,npm/prismjs@1.30.0/components/prism-kotlin.min.js,npm/prismjs@1.30.0/components/prism-python.min.js,npm/prismjs@1.30.0/components/prism-clike.min.js,npm/prismjs@1.30.0/components/prism-c.min.js,npm/prismjs@1.30.0/components/prism-cpp.min.js,npm/prismjs@1.30.0/components/prism-csharp.min.js,npm/prismjs@1.30.0/components/prism-java.min.js,npm/prismjs@1.30.0/components/prism-sql.min.js,npm/prismjs@1.30.0/components/prism-json.min.js,npm/prismjs@1.30.0/components/prism-yaml.min.js,npm/prismjs@1.30.0/components/prism-django.min.js,npm/prismjs@1.30.0/plugins/line-highlight/prism-line-highlight.min.js,npm/prismjs@1.30.0/plugins/inline-color/prism-inline-color.min.js"></script>
 
 
 
