@@ -140,6 +140,8 @@
     }
 
     .rt-table {
+        --table-border-color: var(--rt-table-border);   /* tables.css's edge, as dark as the row lines */
+
         width: auto;
         border-collapse: collapse;
         font-size: var(--font-size-s);
