@@ -89,7 +89,7 @@
         }
 
         &:hover {
-            box-shadow: var(--box-shadow-m);
+            box-shadow: var(--box-shadow-s);
             transform: translateY(calc(0px - var(--space-xs)));
 
             svg.icon,

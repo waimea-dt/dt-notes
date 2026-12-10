@@ -122,7 +122,7 @@
 
 .markdown-section .sequence > li.sequence-item:hover {
     border-color: var(--sequence-block-border-color--focus);
-    box-shadow: var(--box-shadow-m);
+    box-shadow: var(--box-shadow-s);   /* subtle: for pointing at a step while teaching */
 }
 
 

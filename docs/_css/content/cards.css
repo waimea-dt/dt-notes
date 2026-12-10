@@ -34,7 +34,7 @@
         border: 1px solid var(--card-border-color);
         border-radius: var(--border-radius);
         padding: var(--space-m);
-        transition: box-shadow 250ms, transform 250ms;
+        transition: box-shadow 250ms;
 
         > :first-child {
             margin-top: 0;
@@ -45,8 +45,7 @@
         }
 
         &:hover {
-            box-shadow: var(--box-shadow-m);
-            transform: translateY(-2px);
+            box-shadow: var(--box-shadow-s);   /* subtle: for pointing at a card while teaching */
         }
     }
 }
