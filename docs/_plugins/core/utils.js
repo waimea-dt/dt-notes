@@ -22,8 +22,9 @@
  *   extractMarker(text, marker)         - Remove marker prefix and report match
  *   extractTrailingMarker(text, marker) - Remove marker suffix and report match
  *   renderErrorBox(container, msg, cls) - Render a standard inline error box
- *   toast({ title, message, icon, type }) - Brief message at the bottom centre; type good / error /
- *                                         warning colours it (core/plugin-parts.css)
+ *   toast({ title, message, icon, type, action }) - Brief message at the bottom centre; type good / error /
+ *                                         warning colours it; action { label, icon, onClick } adds a
+ *                                         button, e.g. Undo (core/plugin-parts.css). Returns the action button.
  *   pluginHeader(prefix, title, sub, controls) - Shared plugin header markup, controls on the right (core/plugin-parts.css)
  *   selectSegment(button)               - Select one button of a .btn-segments toggle
  *   processBlocks(lang, fn, options)    - Iterate docsify language blocks safely
@@ -432,9 +433,39 @@
     }
 
     const TOAST_MS = 4000
+    const TOAST_ACTION_MS = 8000   // time to read it and reach the button
     const TOAST_ICONS = { good: 'circle-check', error: 'circle-x', warning: 'triangle-alert' }
     let toastEl = null
     let toastTimer = null
+    let toastMs = TOAST_MS
+
+    function hideToast() {
+        clearTimeout(toastTimer)
+        toastEl.hidePopover()
+    }
+
+    // Held open while pointed at or focused (WCAG 2.2.1: enough time for its button)
+    function holdToast() {
+        clearTimeout(toastTimer)
+    }
+
+    function releaseToast() {
+        clearTimeout(toastTimer)
+        if (!toastEl.matches(':hover, :focus-within')) toastTimer = setTimeout(hideToast, toastMs)
+    }
+
+    function createToastElement() {
+        toastEl = document.createElement('div')
+        toastEl.setAttribute('role', 'status')
+        toastEl.popover = 'manual'   // top layer: above every plugin without z-index fights
+        toastEl.addEventListener('click', hideToast)
+        toastEl.addEventListener('mouseenter', holdToast)
+        toastEl.addEventListener('focusin', holdToast)
+        toastEl.addEventListener('mouseleave', releaseToast)
+        toastEl.addEventListener('focusout', releaseToast)
+        toastEl.addEventListener('keydown', event => { if (event.key === 'Escape') hideToast() })
+        document.body.append(toastEl)
+    }
 
     /**
      * Show a brief toast at the bottom centre of the screen (styles in core/plugin-parts.css).
@@ -444,19 +475,12 @@
      * @param {string} options.message - Line under the title.
      * @param {string} options.icon    - Lucide icon name (a type has a default).
      * @param {string} options.type    - good / error / warning: colours the toast.
+     * @param {object} options.action  - { label, icon, onClick }: a button (e.g. Undo); the toast stays longer.
+     * @returns {HTMLButtonElement|null} The action button, e.g. to move focus to it.
      */
-    function toast({ title = '', message = '', icon = '', type = '' } = {}) {
+    function toast({ title = '', message = '', icon = '', type = '', action = null } = {}) {
         // One element, kept: a live region already in the page is announced when its content changes
-        if (!toastEl) {
-            toastEl = document.createElement('div')
-            toastEl.setAttribute('role', 'status')
-            toastEl.popover = 'manual'   // top layer: above every plugin without z-index fights
-            toastEl.addEventListener('click', () => {
-                clearTimeout(toastTimer)
-                toastEl.hidePopover()
-            })
-            document.body.append(toastEl)
-        }
+        if (!toastEl) createToastElement()
         clearTimeout(toastTimer)
         if (toastEl.matches(':popover-open')) toastEl.hidePopover()   // re-shown, so it fades in again
 
@@ -467,10 +491,19 @@
             <span class="toast-text">
                 ${title ? `<strong class="toast-title">${escapeHtml(title)}</strong>` : ''}
                 ${message ? `<span class="toast-message">${escapeHtml(message)}</span>` : ''}
-            </span>`
-        if (iconName) createLucideIcons()
+            </span>
+            ${action ? `<button type="button" class="toast-action">${action.icon ? `<i data-lucide="${escapeHtml(action.icon)}"></i>` : ''}${escapeHtml(action.label)}</button>` : ''}`
+        if (iconName || action?.icon) createLucideIcons()
 
-        toastTimer = setTimeout(() => toastEl.hidePopover(), TOAST_MS)
+        const button = toastEl.querySelector('.toast-action')
+        button?.addEventListener('click', event => {
+            event.stopPropagation()   // the toast's own click would hide a toast that onClick shows
+            hideToast()
+            action.onClick()
+        })
+        toastMs = action ? TOAST_ACTION_MS : TOAST_MS
+        toastTimer = setTimeout(hideToast, toastMs)
+        return button
     }
 
     // -------------------------------------------------------------------------

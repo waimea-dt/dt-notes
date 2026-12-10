@@ -7,9 +7,11 @@
  * Features: Nested radii (a smaller --border-radius inside a rounded box), Wrapper box (a tinted panel with a hairline border), header with title and subtitle (and optional controls on the right),
  *           small uppercase panel titles, stat panels (label, value, optional status line),
  *           toast (DocsifyUtils.toast: icon, title and message in the text colour's inverse, bottom
- *           centre, fades in; .toast-good / -error / -warning colour the icon in that state's ink)
+ *           centre, fades in; .toast-good / -error / -warning colour the icon in that state's ink;
+ *           an optional action button, .toast-action)
  * Vars:     --toast-bg, --toast-text (flipped from --toast-bg), --toast-ink (the type's ink),
- *           --toast-accent (the icon: that ink, lightness swapped for the other theme)
+ *           --toast-accent (the icon: that ink, lightness swapped for the other theme),
+ *           --toast-action-text / -bg / -bg-hover (the action button)
  * Gotchas:  Use the shared class next to the plugin's own, e.g. class="plugin-header knapsack-header":
  *           the plugin's rule keeps only what differs. Shared rules are .markdown-section .plugin-x
  *           (0,2,0), enough to beat Docsify's heading styles (titles are often <h3>); plugin rules
@@ -144,6 +146,9 @@
     /* white on a dark background, black on a light one (as --text-on-topic-ink) */
     --toast-text: oklch(from var(--toast-bg) round(1 - l, 1) 0 h);
     --toast-accent: var(--toast-text);
+    --toast-action-text: oklch(from var(--text-example) calc(1.3 - l) c h);
+    --toast-action-bg: color-mix(in oklab, var(--toast-bg), var(--toast-text) 12%);
+    --toast-action-bg-hover: color-mix(in oklab, var(--toast-bg), var(--toast-text) 24%);
 
     /* The type's ink for the other theme: the toast's background is the page's opposite, and the
        inks' lightness is 0.46 on light, 0.84 on dark - so 1.3 - l swaps one for the other */
@@ -201,5 +206,40 @@
         font-size: var(--font-size-m);
         font-weight: 700;
         color: inherit;   /* not the accent: the swapped red ink is 4:1 on the dark theme's toast, short of 4.5 for text */
+    }
+
+    /* Action button (e.g. Undo): a pill a step lighter than the toast, its label in the lime ink
+       swapped for the other theme (as --toast-accent) */
+    .toast-action {
+        all: unset;   /* in the top layer, outside .markdown-section: none of buttons.css applies anyway */
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-xxs);
+        flex-shrink: 0;
+        padding: var(--space-xxs) var(--space-s);
+        border-radius: var(--border-radius);
+        font-weight: 700;
+        color: var(--toast-action-text);
+        background: var(--toast-action-bg);
+        cursor: pointer;
+
+        &:hover,
+        &:focus-visible {
+            background: var(--toast-action-bg-hover);
+        }
+
+        &:hover {
+            outline: none;   /* Docsify core outlines button[type] on hover */
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--toast-action-text);
+            outline-offset: 2px;
+        }
+
+        .lucide.icon {
+            --icon-size: 1.2em;
+            color: inherit;
+        }
     }
 }
