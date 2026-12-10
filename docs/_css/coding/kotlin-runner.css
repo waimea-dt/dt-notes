@@ -21,6 +21,12 @@
         }
     }
 
+    /* Waiting for Kotlin Playground (kotlin-runner.js): the raw code still holds the template wrapper.
+       It keeps its space; the class goes when the editor replaces it, or if the library fails */
+    code.kotlin-runner-target {
+        visibility: hidden;
+    }
+
     .code-area {
         order: 1;
     }
