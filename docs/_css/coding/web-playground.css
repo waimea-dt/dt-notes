@@ -10,7 +10,7 @@
 .markdown-section web-playground {
 
     --wp-panel-label:       var(--text);
-    --wp-panel-label-bg:    var(--bg-theme-soft);
+    --wp-panel-label-bg:    var(--code-bar-bg);   /* as the runners' Run bars (code.css) */
     --wp-panel-gutter-bg:   var(--code-border-color);   /* the resize bars: dark enough to spot */
 
     --wp-border-color:      var(--code-border-color);   /* one frame for editors, headers and preview, matching code blocks */

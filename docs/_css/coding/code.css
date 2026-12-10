@@ -41,6 +41,9 @@
 
     --code-fg-color:             var(--code-color-normal);
     --code-bg-color:             var(--code-color-back);
+    --code-output-bg:            var(--bg-well);   /* runner output: set apart from the code above it */
+    --code-panel-bg:             color-mix(in oklab, var(--code-bg-color), var(--code-fg-color) 6%);   /* a step from the code: gutters */
+    --code-bar-bg:               light-dark(var(--bg-theme-soft), var(--bg-theme));   /* Run bars and the web playground's headers: the tint in dark, where soft is too bright */
     --code-border-color:         var(--code-color-border);
 
     /* Syntax highlighting colors */
@@ -75,7 +78,7 @@
 .markdown-section code[class*="language-"],
 .markdown-section pre[class*="language-"],
 .markdown-section .code-output,
-.markdown-section code:not([class*="lang-"]):not([class*="language-"]),
+.markdown-section code:where(:not([class*="lang-"], [class*="language-"])),   /* :where(): Docsify's own specificity, so plugins (codapi's output) win */
 .markdown-section :not(pre) > code[class*="language-"] {
     color: var(--code-fg-color);
     background-color: var(--code-bg-color);
@@ -96,6 +99,11 @@
     -moz-hyphens: none;
     -ms-hyphens: none;
     hyphens: none;
+}
+
+/* Runner output (Kotlin Playground's class): the well, not the code's background */
+.markdown-section .code-output {
+    background-color: var(--code-output-bg);
 }
 
 /* Block and inline code containers */

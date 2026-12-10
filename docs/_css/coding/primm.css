@@ -79,9 +79,9 @@
             margin: 0;
             height: 100%;
 
-            /* codapi makes it the .codapi-runner, whose background shows past the output's rounded corners
-               (the JS runner's background is wanted: it fills behind its output) */
-            &.codapi-runner {
+            /* The runners make it their box (.codapi-runner / .js-run), whose background would show past
+               the output's rounded corners and, stretched to the grid row, below it */
+            &:is(.codapi-runner, .js-run) {
                 background: none;
             }
 

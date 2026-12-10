@@ -40,7 +40,7 @@
         transform: none;
         transition: none;
         font-weight: normal;
-        background-color: var(--code-control-back-color);
+        background-color: var(--code-bar-bg);
         background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'><polygon fill='transparent' stroke='%23777' stroke-width='2' stroke-linejoin='round' points='15,10 1,19 1,1'/></svg>");
         background-repeat: no-repeat;
         background-size: 16px 20px;
@@ -57,7 +57,7 @@
         &:hover,
         &:active,
         &:focus {
-            background-color: var(--code-control-back-color);
+            background-color: var(--code-bar-bg);
         }
 
         &:hover {
@@ -67,6 +67,7 @@
     }
 
     .js-run-output {
+        background-color: var(--code-output-bg);
         border: 1px solid var(--code-border-color);
         border-top: none;
         border-radius: 0 0 var(--border-radius) var(--border-radius);
@@ -75,13 +76,18 @@
             display: none;
         }
 
+        /* The output's well shows through: no code background or corners of their own */
         pre {
             margin: 0;
+            background: transparent;
+            border-radius: 0;
 
             code {
                 display: block;
                 padding: var(--space-m);
                 border: none;
+                border-radius: 0;
+                background: transparent;
                 overflow-x: auto;
             }
         }

@@ -43,7 +43,7 @@
     /* Gutter marker colors */
     --python-test-gutter-hit-color: var(--python-test-coverage-hit-color);
     --python-test-gutter-miss-color: var(--python-test-coverage-miss-color);
-    --python-test-gutter-bg: color-mix(in srgb, var(--code-fg-color) 6%, var(--code-bg-color));   /* part of the code block */
+    --python-test-gutter-bg: var(--code-panel-bg);
 
     /* Typography */
     --python-test-font-family: var(--font-family-mono);

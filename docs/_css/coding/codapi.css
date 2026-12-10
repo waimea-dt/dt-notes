@@ -41,7 +41,7 @@
         align-items: center;
         justify-content: space-between;
         gap: var(--space-m);
-        background-color: var(--code-control-back-color);
+        background-color: var(--code-bar-bg);
         border: 1px solid var(--code-border-color);
         border-top: none;
 
@@ -85,7 +85,7 @@
 
         display: block;
         position: relative;
-        /* background-color: var(--code-control-back-color); */
+        background-color: var(--code-output-bg);
         border: 1px solid var(--code-border-color);
         border-top: none;
         border-radius: 0 0 var(--border-radius) var(--border-radius);
@@ -100,7 +100,7 @@
             border-radius: 0 0 var(--border-radius) var(--border-radius);
 
             code {
-                background-color: var(--code-bg-color);
+                background-color: transparent;   /* codapi-output's well shows through */
                 display: block;
                 width: 100%;
                 margin: 0;

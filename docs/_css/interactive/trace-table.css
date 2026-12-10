@@ -3,7 +3,7 @@
  *
  * Scope:    .markdown-section .trace-table-container
  * Features: Progressive row reveal when stepping, hover linking code lines and their rows
- * Vars:     --trace-bg-code, --trace-muted, --trace-value-color, --trace-empty,
+ * Vars:     --trace-bg-code, --trace-gutter-bg, --trace-muted, --trace-value-color, --trace-empty,
  *           --trace-line-active, … (7 in all)
  */
 
@@ -13,6 +13,7 @@
 
     /* ---- Design tokens ---- */
     --trace-bg-code: var(--code-bg-color);
+    --trace-gutter-bg: var(--code-panel-bg);   /* the line numbers' strip, as Python tests' */
     --trace-code-color: var(--text);   /* set on the panel, not inherited: dark code has its own */
     --trace-muted: var(--text-muted);
 
@@ -65,7 +66,7 @@
         background: var(--trace-bg-code);
         background-image: linear-gradient(
             to right,
-            var(--trace-bg-code) 2.8rem,
+            var(--trace-gutter-bg) 2.8rem,
             var(--code-border-color) 2.8rem,
             var(--trace-bg-code) calc(2.8rem + 1px)
         );
