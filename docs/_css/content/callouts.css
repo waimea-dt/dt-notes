@@ -55,9 +55,9 @@
         .icon {
             flex-shrink: 0;
             box-sizing: content-box;
-            width: 1.25em;
-            height: 1.25em;
-            padding: var(--space-xs);
+            width: 1.1em;
+            height: 1.1em;
+            padding: var(--space-xxs);
             border-radius: var(--border-radius-s);
             background: var(--callout-icon-bg);
             color: var(--callout-icon-text);
