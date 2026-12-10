@@ -6,7 +6,8 @@
  * All editors are visible at once so students can see the effect of their edits immediately.
  *
  * CodeMirror and Split.js are loaded on demand (DocsifyUtils.withLibraries), only on pages
- * with a playground.
+ * with a playground. Each playground is built as it comes within a screen of the viewport
+ * (until then it's an empty box of its height), so long pages load quickly.
  *
  * Usage in markdown:
  *   <web-playground data-height="40em" data-width="30%" show-css max-html>
@@ -501,18 +502,19 @@
         return { editors, iframe }
     }
 
+    // Expose height and width as CSS custom properties for the stylesheet: set before the widget
+    // is built, so a playground waiting to be built already takes its space.
+    // Height sizes the box; width sets the preview panel size side by side.
+    function setSizeVars(container) {
+        container.style.setProperty('--wp-height', container.dataset.height ?? '80vh')
+        container.style.setProperty('--wp-width', container.dataset.width ?? '50%')
+    }
+
     function initPlayground(container, hiddenBlocks, ownBlocksByPlayground) {
-        const height = container.dataset.height ?? '80vh'
         const width = container.dataset.width ?? '50%'
-
-        // Expose height and width as CSS custom properties for the stylesheet.
-        // Height sizes sections on narrow screens; on wide layouts uses CSS media query.
-        // Width sets the preview panel size in wide layout.
-        container.style.setProperty('--wp-height', height)
-        container.style.setProperty('--wp-width', width)
-
         const contentObjs = parseContents(container, hiddenBlocks, ownBlocksByPlayground[container.dataset.wpIndex] ?? {})
         container.innerHTML = ''
+        container.classList.add('wp-built')
 
         // Extract visible content for editors
         const contents = {}
@@ -578,6 +580,18 @@
         let hiddenBlocks = {}
         // Each playground's own id blocks, indexed by playground order on the page
         let ownBlocksByPlayground = []
+        // Playgrounds waiting to be built, each with its build; built as it nears the viewport (doneEach)
+        const waiting = new Map()
+        const stopWaiting = el => {
+            nearObserver.unobserve(el)
+            waiting.delete(el)
+        }
+        const nearObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+            if (!entry.isIntersecting) return
+            const build = waiting.get(entry.target)
+            stopWaiting(entry.target)
+            build?.(entry.target)
+        }), { rootMargin: '100% 0px' })
 
         hook.beforeEach(function (content, next) {
             content = content.replace(/\r\n/g, '\n')
@@ -631,7 +645,17 @@
             // This page's blocks, kept now: the next page's beforeEach replaces them
             const blocks = hiddenBlocks
             const ownBlocks = ownBlocksByPlayground
-            window.DocsifyUtils.withLibraries(['codemirror', 'split'], shown, el => initPlayground(el, blocks, ownBlocks))
+            const build = el => window.DocsifyUtils.withLibraries(['codemirror', 'split'], [el], container => initPlayground(container, blocks, ownBlocks))
+
+            // Building is slow (each editor measures itself against the whole page), so each
+            // playground is built as it comes within a screen of the viewport
+            // (doneEach can run again on one page, so earlier playgrounds stay watched; ones a new page dropped are let go)
+            shown.forEach(setSizeVars)
+            waiting.forEach(el => el.isConnected || stopWaiting(el))
+            shown.forEach(el => {
+                waiting.set(el, build)
+                nearObserver.observe(el)
+            })
         })
     }
 

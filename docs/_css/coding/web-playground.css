@@ -33,6 +33,11 @@
     resize: vertical;
     min-height: 10rem;
 
+    /* Waiting to be built (web-playground.js builds it near the viewport): an empty box of its height */
+    &:not(.wp-built) > * {
+        display: none;
+    }
+
     .wp-gutter {
         flex: 0 0 auto;
         background: var(--wp-panel-gutter-bg);
