@@ -529,6 +529,8 @@
     --text-topic:    oklch(from var(--topic-shade) var(--topic-ink-l) min(c, var(--ink-c)) h);   /* an ink at the topic's hue (as the palette's); a grey stays grey */
     --text-emphasis: var(--text-topic);   /* bold and italic on a page, bold in its menu: the theme's bold colour in a grey topic (below) */
     --text-on-topic-ink: oklch(from var(--topic-ink) round(1 - l, 1) 0 h);   /* white on a dark ink, black on a light one (DT Courses in dark): the Explore / Continue pills */
+
+    --plugin-header-title: var(--text-emphasis);   /* the topic's ink, as bold: set here, where that is (the theme's outside a topic) */
 }
 
 .topic-1       { --topic-base: var(--topic-1); --topic-ink: var(--topic-1-ink); --text-emphasis: var(--strong-color); }
