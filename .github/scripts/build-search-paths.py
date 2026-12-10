@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Write docs/_search-paths.js: every content page, for Docsify's search plugin.
+"""Write docs/_search-paths.js (every content page, for Docsify's search plugin) and
+docs/_search-pages.json (their markdown, so search fetches one file: core/search-pages.js).
 
 Docsify's `paths: 'auto'` only indexes links in the sidebar currently on screen,
 so a student searching from the home page can't find pages in sections they
 haven't opened yet. This gives search the full list instead.
 
 Run from the repo root:  python3 .github/scripts/build-search-paths.py
-The deploy workflow regenerates it on every push.
+The deploy workflow regenerates both on every push. The JSON isn't committed: without it,
+search fetches the pages one by one.
 """
 import json
 from pathlib import Path
@@ -16,6 +18,7 @@ SKIP_DIRS = {'temp'}                       # drafts
 SKIP_FILES = {'CLAUDE.md', 'AGENTS.md'}    # AI assistant notes
 
 paths = []
+pages = {}   # file path -> markdown
 for md in sorted(DOCS.rglob('*.md')):
     rel = md.relative_to(DOCS)
     # Skip _sidebar, _glossary, _coverpage and anything under _tests, _plugins etc.
@@ -25,6 +28,7 @@ for md in sorted(DOCS.rglob('*.md')):
     if route.endswith('/README'):
         route = route[:-len('README')]     # folder home page, e.g. /history/
     paths.append(route)
+    pages[rel.as_posix()] = md.read_text(encoding='utf-8')
 
 out = DOCS / '_search-paths.js'
 out.write_text(
@@ -32,3 +36,7 @@ out.write_text(
     'window.$docsify.search.paths = ' + json.dumps(paths, indent=1) + '\n'
 )
 print(f'{out}: {len(paths)} pages')
+
+out = DOCS / '_search-pages.json'
+out.write_text(json.dumps(pages, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+print(f'{out}: {out.stat().st_size // 1000} KB')

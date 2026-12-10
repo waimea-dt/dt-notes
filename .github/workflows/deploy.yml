@@ -43,8 +43,8 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v6
 
-      # Full page list for search (runs before dev files are removed; it skips them anyway)
-      - name: Build search page list
+      # Full page list for search, and every page in one file (runs before dev files are removed; it skips them anyway)
+      - name: Build search page list and pages file
         run: python3 .github/scripts/build-search-paths.py
 
       # Dev / reference material stays in the repo but off the live site:
