@@ -5,4 +5,4 @@
 Thumbs.db
 
 # Built by the deploy (.github/scripts/build-search-paths.py)
-docs/_search-pages.json
+docs/_search/pages.json
