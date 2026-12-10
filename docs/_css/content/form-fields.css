@@ -16,6 +16,7 @@
         }
 
         &:is(textarea.response) {
+            padding: var(--space-s) var(--space-m);
             width: 100%;
             min-width: 10rem;
             min-height: 3.5em;
