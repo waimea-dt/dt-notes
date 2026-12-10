@@ -57,6 +57,9 @@
  * Attributes:
  *   data-height="40em"  - Set container height (default: 80vh)
  *   data-width="30%"    - Set preview panel width in wide layout (default: 50%)
+ *   data-layout="horizontal" - Start side by side (or "vertical": stacked); default: side by side
+ *                         from 900px wide. The layout button (next to Reload) swaps them; under 600px
+ *                         it's always stacked and the button hides.
  *   show-html           - Show HTML panel with placeholder if no content provided
  *   show-css            - Show CSS panel with placeholder if no content provided
  *   show-js             - Show JS panel with placeholder if no content provided
@@ -84,6 +87,8 @@
     const { clamp } = window.DocsifyUtils
     const UPDATE_DEBOUNCE_MS = 1500
     const WIDE_LAYOUT_BREAKPOINT_PX = 900
+    const MIN_SIDE_BY_SIDE_PX = 600   // narrower, side by side is unusable: always stacked
+    const LAYOUTS = ['horizontal', 'vertical']
     const DEFAULT_HTML_CONTENT = '<h1>Hello, World!</h1>\n<p>This is a test page</p>'
     const DEFAULT_CSS_CONTENT = '/* Add CSS rules here */'
     const DEFAULT_JS_CONTENT = '// Add JS code here'
@@ -311,13 +316,22 @@
         previewCol.appendChild(iframe)
 
         const editors = {}
+        const previewActions = document.createElement('div')
+        previewActions.className = 'wp-preview-actions'
+        previewCol.appendChild(previewActions)
+
+        const layoutBtn = document.createElement('button')
+        layoutBtn.type = 'button'
+        layoutBtn.className = 'wp-preview-action wp-layout'
+        if (hasEditors) previewActions.appendChild(layoutBtn)
+
         const reloadBtn = document.createElement('button')
         reloadBtn.type = 'button'
-        reloadBtn.className = 'wp-reload'
+        reloadBtn.className = 'wp-preview-action wp-reload'
         reloadBtn.dataset.tooltip = 'Reload preview'
         reloadBtn.setAttribute('aria-label', 'Reload preview')
         reloadBtn.addEventListener('click', () => renderPreview(iframe, editors, contentObjs))
-        previewCol.appendChild(reloadBtn)
+        previewActions.appendChild(reloadBtn)
 
         const paneEls = []
 
@@ -424,15 +438,39 @@
             })
         }
 
-        // Horizontal split between editors and preview - created/destroyed as the
-        // container crosses the wide-screen breakpoint so Split.js inline styles
-        // stay in sync with the CSS container query layout.
+        // Layout: side by side (.wp-wide) or stacked. The author's data-layout, then the student's
+        // choice from the layout button, override the width-based default; narrow is always stacked
+        let chosenLayout = LAYOUTS.includes(container.dataset.layout) ? container.dataset.layout : null
+
+        function isSideBySide(width) {
+            if (width < MIN_SIDE_BY_SIDE_PX) return false
+            if (chosenLayout) return chosenLayout === 'horizontal'
+            return width >= WIDE_LAYOUT_BREAKPOINT_PX
+        }
+
+        // The button offers the other layout
+        function updateLayoutButton(wide, width) {
+            const label = wide ? 'Stack editors above the preview' : 'Editors beside the preview'
+            layoutBtn.hidden = width < MIN_SIDE_BY_SIDE_PX
+            layoutBtn.dataset.tooltip = label
+            layoutBtn.setAttribute('aria-label', label)
+        }
+
+        layoutBtn.addEventListener('click', () => {
+            chosenLayout = container.classList.contains('wp-wide') ? 'vertical' : 'horizontal'
+            syncLayout()
+        })
+
+        // Horizontal split between editors and preview: created/destroyed with the side-by-side
+        // layout so Split.js inline styles stay in sync with the .wp-wide CSS
         let hSplit = null
-        function syncHorizontalSplit() {
+        function syncLayout() {
             if (!hasEditors) return
-            const isWide = container.getBoundingClientRect().width >= WIDE_LAYOUT_BREAKPOINT_PX
+            const containerWidth = container.getBoundingClientRect().width
+            const isWide = isSideBySide(containerWidth)
+            container.classList.toggle('wp-wide', isWide)
+            updateLayoutButton(isWide, containerWidth)
             if (isWide && !hSplit) {
-                const containerWidth = container.getBoundingClientRect().width
                 const previewPercent = parseCSSWidth(previewWidth, containerWidth)
                 const editorPercent = 100 - previewPercent
 
@@ -456,13 +494,13 @@
         // Leaving the page also changes the container's size (to nothing), so this observer is
         // where the widget cleans up after itself
         const resizeObserver = new ResizeObserver(() => {
-            if (container.isConnected) return syncHorizontalSplit()
+            if (container.isConnected) return syncLayout()
             hSplit?.destroy()
             resizeObserver.disconnect()
         })
         resizeObserver.observe(container)
 
-        syncHorizontalSplit()
+        syncLayout()
 
         return { editors, iframe }
     }

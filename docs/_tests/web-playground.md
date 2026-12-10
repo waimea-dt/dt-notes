@@ -404,6 +404,18 @@ Large:
 
 </web-playground>
 
+## Layout (data-layout and the layout button)
+
+The button next to Reload swaps between side by side and stacked. Under 600px wide it hides and the playground stacks.
+
+Starts stacked, even on a wide screen (`data-layout="vertical"`):
+
+<web-playground data-layout="vertical" data-height="14em" show-css></web-playground>
+
+Starts side by side (`data-layout="horizontal"`), from 600px wide:
+
+<web-playground data-layout="horizontal" data-height="14em" show-css></web-playground>
+
 ## Hidden Setup Code (id= and depends=)
 
 Like Python and SQL runners, you can hide boilerplate code using `id=NAME` blocks.

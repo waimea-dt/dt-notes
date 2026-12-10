@@ -2,9 +2,10 @@
  * Responsive editor widget with split panes and live preview
  *
  * Scope:    .markdown-section web-playground
- * Features: Editors column, Preview column
+ * Features: Editors column, Preview column with Layout / Reload buttons, Side by side (.wp-wide)
  * Vars:     --wp-panel-label, --wp-panel-label-bg, --wp-panel-gutter-bg, --wp-border-color, --wp-focus-color, --wp-preview-bg,
- *           --wp-reload-color, --wp-scrollbar-thumb (on .wp-editor-code)
+ *           --wp-reload-color, --wp-icon-columns / -rows (the layout button), --wp-preview-action-icon (each
+ *           button's mask), --wp-scrollbar-thumb (on .wp-editor-code)
  */
 
 .markdown-section web-playground {
@@ -17,9 +18,11 @@
     --wp-focus-color:       var(--border-theme);        /* a focused editor, as CodeMirror's border shows elsewhere */
     --wp-preview-bg:        white;   /* fixed look: a web page renders on white, as in a browser, in either theme */
     --wp-reload-color:      black;   /* fixed look: sits on the white preview */
+    --wp-icon-columns:      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3Cpath d='M12 3v18'/%3E%3C/svg%3E");
+    --wp-icon-rows:         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3Cpath d='M3 12h18'/%3E%3C/svg%3E");
 
 
-    /* Mobile-first: editors stacked above preview */
+    /* Stacked: editors above the preview. Side by side is .wp-wide (below) */
     display: flex;
     flex-direction: column;
     border: 1px solid var(--wp-border-color);
@@ -28,12 +31,6 @@
     margin: var(--space-m) 0;
     resize: vertical;
     min-height: 10rem;
-
-    /* Wide screens: side-by-side layout */
-    @container (min-width: 900px) {
-        flex-direction: row;
-        height: var(--wp-height, 20em);
-    }
 
     .wp-gutter {
         flex: 0 0 auto;
@@ -57,11 +54,6 @@
         height: var(--wp-height, 20em);
         overflow: hidden;
         border-bottom: 1px solid var(--wp-border-color);
-
-        @container (min-width: 900px) {
-            border-bottom: none;
-            height: 100%;
-        }
 
         /* Vertical gutter between editor panes (HTML/CSS/JS) */
         > .wp-gutter-vertical {
@@ -156,14 +148,6 @@
                     background: transparent;
                 }
             }
-
-            /* Side by side, the last editor takes the box's bottom-left corner (stacked, the preview is below it):
-               rounded so its focus border follows the corner */
-            @container (min-width: 900px) {
-                &:last-of-type .wp-editor-code .CodeMirror {
-                    border-bottom-left-radius: var(--border-radius);
-                }
-            }
         }
     }
 
@@ -186,29 +170,43 @@
         min-height: 0;
         height: var(--wp-height, 20em);
 
-        @container (min-width: 900px) {
-            height: 100%;
-        }
-
-        /* Reload button, top-right (styled like the persist "Reset code" button) */
-        .wp-reload {
-            all: unset;
+        /* Layout and Reload buttons, top right: faint icons on the preview until hovered */
+        .wp-preview-actions {
             position: absolute;
             top: var(--space-xs);
             right: var(--space-xs);
             z-index: 10;
-            width: 1.4rem;
-            height: 1.4rem;
+            display: flex;
+            gap: var(--space-xs);
+        }
+
+        .wp-preview-action {
+            all: unset;
+            width: 1.1rem;
+            height: 1.1rem;
             cursor: pointer;
             opacity: 0.15;
             transition: opacity 0.2s;
             background-color: var(--wp-reload-color);
-            mask: var(--button-icon-reset) center / contain no-repeat;
+            mask: var(--wp-preview-action-icon) center / contain no-repeat;
+
+            &[hidden] {
+                display: none;
+            }
 
             &:hover,
             &:focus-visible {
                 opacity: 0.8;
             }
+        }
+
+        .wp-reload {
+            --wp-preview-action-icon: var(--button-icon-reset);
+        }
+
+        /* Shows the layout it switches to: side by side (columns) from stacked, and back */
+        .wp-layout {
+            --wp-preview-action-icon: var(--wp-icon-columns);
         }
 
         /* Result iframe */
@@ -219,6 +217,31 @@
             border: none;
             margin: 0;
             background: var(--wp-preview-bg);
+        }
+    }
+
+    /* Side by side (web-playground.js sets .wp-wide: from its width, data-layout or the layout button) */
+    &.wp-wide {
+        flex-direction: row;
+        height: var(--wp-height, 20em);
+
+        .wp-editors {
+            border-bottom: none;
+            height: 100%;
+        }
+
+        /* The last editor takes the box's bottom-left corner (stacked, the preview is below it):
+           rounded so its focus border follows the corner */
+        .wp-editor-pane:last-of-type .wp-editor-code .CodeMirror {
+            border-bottom-left-radius: var(--border-radius);
+        }
+
+        .wp-preview {
+            height: 100%;
+        }
+
+        .wp-layout {
+            --wp-preview-action-icon: var(--wp-icon-rows);
         }
     }
 }
