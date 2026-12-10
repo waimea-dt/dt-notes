@@ -46,7 +46,7 @@
     --code-bg-color:             var(--code-color-back);
     --code-output-bg:            var(--bg-well);   /* runner output: set apart from the code above it */
     --code-panel-bg:             color-mix(in oklab, var(--code-bg-color), var(--code-fg-color) 6%);   /* a step from the code: gutters */
-    --code-bar-bg:               light-dark(var(--bg-theme-soft), var(--bg-theme));   /* Run bars and the web playground's headers: the tint in dark, where soft is too bright */
+    --code-bar-bg:               var(--bg-theme);   /* Run bars and the web playground's headers: a step darker than light code */
     --code-border-color:         var(--code-color-border);
 
     /* Syntax highlighting colors */

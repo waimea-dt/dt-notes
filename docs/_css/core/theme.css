@@ -194,8 +194,8 @@
     --text-accent-2:   oklch(from var(--orange) 0.54 c h);
 
     /* Code */
-    --code-color-back:   var(--bg-theme);
-    --code-color-border: color-mix(in oklab, var(--border-theme), var(--bg-theme));
+    --code-color-back:   color-mix(in oklab, var(--bg-theme), var(--bg-page) 40%);   /* the theme tint, a step lighter: Run bars and headers keep the tint */
+    --code-color-border: color-mix(in oklab, var(--border-theme) 40%, var(--bg-theme));
     --code-color-normal: #232325;
     --code-color-bright: #3f4146;
     --code-color-muted:  #656a73;
