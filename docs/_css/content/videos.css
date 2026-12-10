@@ -17,6 +17,7 @@
     --video-border-color: var(--border-widget);
 
     border: 1px solid var(--video-border-color);
+    border-radius: var(--border-radius);
 }
 
 
