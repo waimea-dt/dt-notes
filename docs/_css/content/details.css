@@ -29,7 +29,7 @@
         color: var(--details-summary-color);
         font-weight: 500;
         margin: calc(-1 * var(--space-m));
-        padding: var(--space-m);
+        padding: var(--space-s) var(--space-m);
         background-color: var(--details-summary-back-color);
 
         &::marker {
