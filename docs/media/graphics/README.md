@@ -20,9 +20,9 @@ Every one of them counts!
 
 <menu>
 
-### Graphics Basics
+### Introduction
 
-<i data-lucide="image"></i>
+<i data-lucide="flag"></i>
 
 [Link](/media/graphics/graphics.md)
 
@@ -50,7 +50,7 @@ Draw with paths and curves that scale to any size
 
 ---
 
-### Graphics Tools
+### Tools
 
 <i data-lucide="paintbrush"></i>
 
@@ -60,7 +60,7 @@ Meet the apps and hardware used to create and edit images
 
 ---
 
-### Optimization
+### Optimisation
 
 <i data-lucide="gauge"></i>
 

@@ -32,7 +32,7 @@ Complexity is the study of how some computing problems are harder than others. I
 
 ### Encryption
 
-<i data-lucide="lock"></i>
+<i data-lucide="file-lock"></i>
 
 [Link](/cs/encryption/)
 

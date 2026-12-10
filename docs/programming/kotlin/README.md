@@ -20,9 +20,9 @@ Fun fact: Kotlin is named after an **island** in the Baltic Sea!
 
 <menu>
 
-### Kotlin
+### Introduction
 
-<i data-lucide="brand-kotlin"></i>
+<i data-lucide="flag"></i>
 
 [Link](/programming/kotlin/kotlin.md)
 
@@ -30,7 +30,7 @@ Find out what Kotlin is and why it's a great language to learn
 
 ---
 
-### Kotlin Basics
+### The Basics
 
 <i data-lucide="scooter"></i>
 
@@ -40,7 +40,7 @@ Learn the fundamentals: variables, numbers, text, logic and loops
 
 ---
 
-### Kotlin Advanced
+### Advanced Concepts
 
 <i data-lucide="rocket"></i>
 
@@ -50,7 +50,7 @@ Handle errors, write functions, and work with lists and maps
 
 ---
 
-### Kotlin OOP
+### Object-Oriented Programming (OOP)
 
 <i data-lucide="shapes"></i>
 
@@ -60,7 +60,7 @@ Build programs around classes and objects
 
 ---
 
-### Kotlin GUIs
+### Graphical Interfaces (GUIs)
 
 <i data-lucide="app-window"></i>
 

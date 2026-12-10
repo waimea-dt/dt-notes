@@ -2,7 +2,7 @@
 
 - [<i data-lucide="info"></i> Overview](/programming/general/)
 
-- <i data-lucide="cpu"></i> Programming Basics
+- <i data-lucide="flag"></i> Introduction
     - [What is Programming?](/programming/general/programming.md)
     - [Why Learn to Program?](/programming/general/important.md)
     - [Problem Solving](/programming/general/problem-solving.md)

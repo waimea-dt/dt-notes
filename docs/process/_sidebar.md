@@ -2,7 +2,7 @@
 
 - [<i data-lucide="info"></i> Overview](/process/)
 
-- <i data-lucide="route"></i> The Design Process
+- <i data-lucide="flag"></i> Introduction
     - [What is the Design Process?](/process/process.md)
     <!-- - [<i data-lucide="lightbulb"></i> Why Use a Design Process?](/process/why.md) -->
 

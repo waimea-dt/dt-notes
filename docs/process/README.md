@@ -19,9 +19,9 @@ Good products don't happen by accident - they follow a structured process of res
 
 <menu>
 
-### The Design Process
+### Introduction
 
-<i data-lucide="route"></i>
+<i data-lucide="flag"></i>
 
 [Link](/process/process.md)
 

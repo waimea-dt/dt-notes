@@ -20,9 +20,9 @@ Python, meet the web!
 
 <menu>
 
-### Flask
+### Introduction
 
-<i data-lucide="flask-conical"></i>
+<i data-lucide="flag"></i>
 
 [Link](/web/flask/flask.md)
 
@@ -30,7 +30,7 @@ Find out what Flask is and see a minimal app in action
 
 ---
 
-### Flask Basics
+### The Basics
 
 <i data-lucide="route"></i>
 
@@ -40,7 +40,7 @@ Set up a Flask project and define your first routes
 
 ---
 
-### Flask Routing
+### Routing
 
 <i data-lucide="map"></i>
 
@@ -50,7 +50,7 @@ Route URLs to views, pass parameters, and parse the URL
 
 ---
 
-### Flask Security
+### Security
 
 <i data-lucide="shield"></i>
 
@@ -60,7 +60,7 @@ Hash passwords and manage logging users in and out
 
 ---
 
-### Flask Sessions
+### Sessions
 
 <i data-lucide="layers"></i>
 

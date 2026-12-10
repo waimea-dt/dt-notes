@@ -16,7 +16,7 @@ Here are some lists of the finest nerdy stuff out there: movies, books, TV shows
 
 <menu>
 
-### Nerdy Books
+### Books
 
 <i data-lucide="book"></i>
 
@@ -26,7 +26,7 @@ Books to capture your imagination
 
 ---
 
-### Nerdy Movies
+### Movies
 
 <i data-lucide="clapperboard"></i>
 
@@ -36,7 +36,7 @@ Awesome movies, full of geeky excitement
 
 ---
 
-### Nerdy TV
+### TV Shows
 
 <i data-lucide="tv"></i>
 
@@ -46,7 +46,7 @@ TV series full of the good stuff
 
 ---
 
-### Nerdy Documentaries
+### Documentaries
 
 <i data-lucide="eye"></i>
 

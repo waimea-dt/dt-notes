@@ -2,7 +2,7 @@
 
 - [<i data-lucide="info"></i> Overview](/programming/scratch/)
 
-- <i data-lucide="flag"></i> Getting Started
+- <i data-lucide="flag"></i> Introduction
     - [What is Scratch?](/programming/scratch/scratch.md)
     - [Project Structure](/programming/scratch/structure.md)
 

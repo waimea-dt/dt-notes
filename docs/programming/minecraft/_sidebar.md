@@ -2,7 +2,7 @@
 
 - [<i data-lucide="info"></i> Overview](/programming/minecraft/)
 
-- <i data-lucide="flag"></i> Getting Started
+- <i data-lucide="flag"></i> Introduction
     - [Setting Up Minecraft](/programming/minecraft/setup.md)
 
 - <i data-lucide="box"></i> Command Blocks

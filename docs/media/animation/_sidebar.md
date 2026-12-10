@@ -2,12 +2,12 @@
 
 - [<i data-lucide="info"></i> Overview](/media/animation/)
 
-- <i data-lucide="circle-play"></i> Animation Basics
+- <i data-lucide="flag"></i> Introduction
     - [What is the Wick Editor?](/media/animation/wick.md)
     - [Why Animate?](/media/animation/why.md)
     - [Getting Started](/media/animation/setup.md)
 
-- <i data-lucide="film"></i> Animation Techniques
+- <i data-lucide="film"></i> Techniques
     - [Frame-by-Frame Animation](/media/animation/frame.md)
     - [Tweening & Motion](/media/animation/tweens.md)
     - [Using Layers](/media/animation/layers.md)

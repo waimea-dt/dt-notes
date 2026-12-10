@@ -2,7 +2,7 @@
 
 - [<i data-lucide="info"></i> Overview](/courses/200dtd/kaplay/)
 
-- <i data-lucide="move"></i> Week 1: **Things that Move**
+- <i data-lucide="move"></i> Week 1: **Things That Move**
     - [Overview](/courses/200dtd/kaplay/week1-intro.md)
     - [Lesson 1: Variables](/courses/200dtd/kaplay/week1-lesson1.md)
     - [Lesson 2: Choices & Loops](/courses/200dtd/kaplay/week1-lesson2.md)
@@ -16,7 +16,7 @@
     - [Lesson 3: Timers & Randomness](/courses/200dtd/kaplay/week2-lesson3.md)
     - [Lesson 4: Whack-a-Bug](/courses/200dtd/kaplay/week2-lesson4.md)
 
-- <i data-lucide="clipboard-list"></i> Week 3: **Game Data & UI**
+- <i data-lucide="clipboard-list"></i> Week 3: **Game Data & User Interface**
     - [Overview](/courses/200dtd/kaplay/week3-intro.md)
     - [Lesson 1: Arrays](/courses/200dtd/kaplay/week3-lesson1.md)
     - [Lesson 2: Objects](/courses/200dtd/kaplay/week3-lesson2.md)
@@ -37,7 +37,7 @@
     - [Lesson 3: Lives & Difficulty](/courses/200dtd/kaplay/week5-lesson3.md)
     - [Lesson 4: Build a Shooter](/courses/200dtd/kaplay/week5-lesson4.md)
 
-- <i data-lucide="sport-shoe"></i> Week 6: **Gravity & Platforms**
+- <i data-lucide="sport-shoe"></i> Week 6: **Gravity, Physics & Platforms**
     - [Overview](/courses/200dtd/kaplay/week6-intro.md)
     - [Lesson 1: Gravity & Jumping](/courses/200dtd/kaplay/week6-lesson1.md)
     - [Lesson 2: Level Maps](/courses/200dtd/kaplay/week6-lesson2.md)

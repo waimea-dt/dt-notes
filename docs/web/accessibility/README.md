@@ -20,9 +20,9 @@ Built for everyone!
 
 <menu>
 
-### Web Accessibility
+### Introduction
 
-<i data-lucide="accessibility"></i>
+<i data-lucide="flag"></i>
 
 [Link](/web/accessibility/accessibility.md)
 

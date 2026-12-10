@@ -37,7 +37,7 @@
     - [Lesson 3: Forms & Changing Data](/courses/200dtd/sqlite/week5-lesson3.md)
     - [Lesson 4: Build a Streamlit App](/courses/200dtd/sqlite/week5-lesson4.md)
 
-- <i data-lucide="lightbulb"></i> Project: **Design & Build a DB App**
+- <i data-lucide="lightbulb"></i> Project: **Design & Build a Database App**
     - [Overview](/courses/200dtd/sqlite/project-intro.md)
     - [Database Design](/courses/200dtd/sqlite/project-design.md)
     - [App Development](/courses/200dtd/sqlite/project-dev.md)

@@ -2,7 +2,7 @@
 
 - [<i data-lucide="info"></i> Overview](/cs/encryption/)
 
-- <i data-lucide="lock"></i> Encryption Basics
+- <i data-lucide="flag"></i> Introduction
     - [What is Encryption?](/cs/encryption/encryption.md)
     - [Why Encryption Matters](/cs/encryption/why.md)
     - [Cryptography Terms](/cs/encryption/terms.md)
@@ -41,7 +41,7 @@
     - [Digital Signatures](/cs/encryption/signatures.md)
     - [Quiz: Hashing & Signatures](/cs/encryption/quiz-hashing.md)
 
-- <i data-lucide="shield-alert"></i> Applications Using Encryption
+- <i data-lucide="shield-alert"></i> Real-World Uses
     - [HTTPS & TLS](/cs/encryption/https.md)
     - [Virtual Private Networks (VPNs)](/cs/encryption/vpn.md)
     - [WiFi Security](/cs/encryption/wifi.md)
@@ -49,7 +49,7 @@
     - [Password Managers](/cs/encryption/password-manager.md)
     - [Quiz: Applications](/cs/encryption/quiz-applications.md)
 
-- <i data-lucide="shield-question-mark"></i> Impacts of Using Encryption
+- <i data-lucide="shield-question-mark"></i> Impacts on Society
     - [Benefits of Strong Encryption](/cs/encryption/benefits.md)
     - [Downsides of Strong Encryption](/cs/encryption/downsides.md)
     - [The Future of Encryption](/cs/encryption/future.md)

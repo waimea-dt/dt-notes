@@ -20,9 +20,9 @@ Yes, all of them!
 
 <menu>
 
-### SQL Intro
+### Introduction
 
-<i data-lucide="database-search"></i>
+<i data-lucide="flag"></i>
 
 [Link](/db/sql/sql.md)
 

@@ -34,7 +34,7 @@ World War II drove the development and creation of digital computers
 
 ---
 
-### 1950s (Post-War)
+### 1950s (Post-War Boom)
 
 <i data-lucide="briefcase-business"></i>
 
@@ -44,7 +44,7 @@ After WWII, business realised the commercial potential of computers
 
 ---
 
-### 1960s (Space Race)
+### 1960s (The Space Race)
 
 <i data-lucide="rocket"></i>
 
@@ -64,7 +64,7 @@ Microchips shrank computers from room-sized to something you put on a desk
 
 ---
 
-### 1980s (PCs)
+### 1980s (Personal Computers)
 
 <i data-lucide="computer"></i>
 
@@ -74,7 +74,7 @@ The 1980s saw a revolution as small, personal computers arrived
 
 ---
 
-### 1990s (Internet)
+### 1990s (The Internet and WWW)
 
 <i data-lucide="globe"></i>
 
@@ -84,7 +84,7 @@ The rise of the Internet and the birth of the World-Wide-Web
 
 ---
 
-### 2000s (Mobile)
+### 2000s (Mobile Computing)
 
 <i data-lucide="smartphone"></i>
 
@@ -94,7 +94,7 @@ The mobile computing revolution: smartphones put a computer in every pocket
 
 ---
 
-### 2010s (The Cloud)
+### 2010s (Cloud Computing)
 
 <i data-lucide="cloud"></i>
 
@@ -104,7 +104,7 @@ The app revolution saw the rise of 'cloud' computing, and data became big busine
 
 ---
 
-### 2020s (LLMs & AI)
+### 2020s (LLMs and AI)
 
 <i data-lucide="brain"></i>
 

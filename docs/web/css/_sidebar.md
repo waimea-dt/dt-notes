@@ -2,12 +2,12 @@
 
 - [<i data-lucide="info"></i> Overview](/web/css/)
 
-- <i data-lucide="brand-css3"></i> Cascading Style Sheets (CSS)
+- <i data-lucide="flag"></i> Introduction
     - [What is CSS?](/web/css/css.md)
     - [CSS Selectors](/web/css/selectors.md)
     - [Specificity](/web/css/specificity.md)
 
-- <i data-lucide="brand-css3"></i> CSS Properties
+- <i data-lucide="brand-css3"></i> Properties
     - [CSS Properties](/web/css/props.md)
     - [Colour Properties](/web/css/colour.md)
     - [Text Properties](/web/css/text.md)

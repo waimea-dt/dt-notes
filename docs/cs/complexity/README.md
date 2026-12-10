@@ -18,9 +18,9 @@ Arrgh! My brain hurts! Some problems are too hard for me.
 
 <menu>
 
-### Algorithmic Complexity
+### Introduction
 
-<i data-lucide="chart-spline"></i>
+<i data-lucide="flag"></i>
 
 [Link](/cs/complexity/complexity.md)
 
@@ -58,7 +58,7 @@ Explore famous NP-hard problems like the Travelling Salesperson
 
 ---
 
-### Tractability & the Real-World
+### Tractability in the Real World
 
 <i data-lucide="globe"></i>
 

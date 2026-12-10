@@ -2,7 +2,7 @@
 
 - [<i data-lucide="info"></i> Overview](/nerdery/)
 
-- [Nerdy **Books**](/nerdery/books.md)
-- [Nerdy **Movies**](/nerdery/movies.md)
-- [Nerdy **TV Shows**](/nerdery/tv.md)
-- [Nerdy **Documentaries**](/nerdery/docos.md)
+- [Books](/nerdery/books.md)
+- [Movies](/nerdery/movies.md)
+- [TV Shows](/nerdery/tv.md)
+- [Documentaries](/nerdery/docos.md)

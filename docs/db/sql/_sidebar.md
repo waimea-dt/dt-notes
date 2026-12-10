@@ -2,7 +2,7 @@
 
 - [<i data-lucide="info"></i> Overview](/db/sql/)
 
-- <i data-lucide="database-search"></i> SQL Intro
+- <i data-lucide="flag"></i> Introduction
     - [What is SQL?](/db/sql/sql.md)
     - [SQL Cheatsheet](/db/sql/cheatsheet.md)
     - [SQL Injection](/db/sql/injection.md)

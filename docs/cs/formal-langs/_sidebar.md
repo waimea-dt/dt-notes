@@ -2,7 +2,7 @@
 
 - [<i data-lucide="info"></i> Overview](/cs/formal-langs/)
 
-- <i data-lucide="workflow"></i> Formal Languages Basics
+- <i data-lucide="flag"></i> Introduction
     - [What is a Formal Language?](/cs/formal-langs/formal-langs.md)
     - [Alphabets & Strings](/cs/formal-langs/alphabets.md)
     - [Grammar & Syntax](/cs/formal-langs/grammar.md)

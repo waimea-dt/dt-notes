@@ -20,9 +20,9 @@ Making pages come alive!
 
 <menu>
 
-### JavaScript
+### Introduction
 
-<i data-lucide="brand-javascript"></i>
+<i data-lucide="flag"></i>
 
 [Link](/web/js/intro/about.md)
 
@@ -30,7 +30,7 @@ Find out what JavaScript is and what it can do in the browser
 
 ---
 
-### JavaScript Basics
+### The Basics
 
 <i data-lucide="scooter"></i>
 
@@ -60,7 +60,7 @@ Fetch data from a server and handle it with async/await
 
 ---
 
-### Quality
+### Code Quality
 
 <i data-lucide="bug"></i>
 

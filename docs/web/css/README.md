@@ -20,9 +20,9 @@ Let's make it pretty!
 
 <menu>
 
-### Cascading Style Sheets (CSS)
+### Introduction
 
-<i data-lucide="brand-css3"></i>
+<i data-lucide="flag"></i>
 
 [Link](/web/css/css.md)
 
@@ -30,7 +30,7 @@ Find out what CSS is and how selectors target HTML elements
 
 ---
 
-### CSS Properties
+### Properties
 
 <i data-lucide="brand-css3"></i>
 

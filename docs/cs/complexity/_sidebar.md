@@ -2,7 +2,7 @@
 
 - [<i data-lucide="info"></i> Overview](/cs/complexity/)
 
-- <i data-lucide="chart-spline"></i> Algorithmic Complexity
+- <i data-lucide="flag"></i> Introduction
     - [What is Complexity?](/cs/complexity/complexity.md)
     - [Big-O Notation](/cs/complexity/big-o.md)
     - [Common Time Complexities](/cs/complexity/common.md)
@@ -31,5 +31,5 @@
     - [Quiz: Knapsack](/cs/complexity/quiz-kanpsack.md)
     - [Quiz: Bin Packing](/cs/complexity/quiz-bin.md)
 
-- <i data-lucide="globe"></i> Real-World Tractability
+- <i data-lucide="globe"></i> Tractability in the Real World
     - [Impact of Intractability](/cs/complexity/intractability.md)

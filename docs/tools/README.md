@@ -16,7 +16,7 @@ This is a list of tried-and-tested tools for coding, databases, design, and medi
 
 <menu>
 
-### Coding Tools
+### Coding
 
 <i data-lucide="braces"></i>
 
@@ -26,7 +26,7 @@ Editors, online playgrounds and source control for writing code
 
 ---
 
-### Database Tools
+### Databases
 
 <i data-lucide="database"></i>
 
@@ -36,7 +36,7 @@ Design, edit and generate data for your databases
 
 ---
 
-### Design Tools
+### Design
 
 <i data-lucide="paintbrush"></i>
 
@@ -46,7 +46,7 @@ Wireframe, choose colours and pick fonts for your projects
 
 ---
 
-### Image Tools
+### Image Editing
 
 <i data-lucide="image-upscale"></i>
 

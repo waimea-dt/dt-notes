@@ -2,12 +2,12 @@
 
 - [<i data-lucide="info"></i> Overview](/programming/kotlin/)
 
-- <i data-lucide="flag"></i> Getting Started
+- <i data-lucide="flag"></i> Introduction
     - [The Kotlin Language](/programming/kotlin/kotlin.md)
     - [Cheatsheet](/programming/kotlin/cheatsheet.md)
     - [Project Setup](/programming/kotlin/project.md)
 
-- <i data-lucide="scooter"></i> Kotlin Basics
+- <i data-lucide="scooter"></i> The Basics
     - [Variables & Types](/programming/kotlin/basics/variables.md)
     - [Code Blocks](/programming/kotlin/basics/blocks.md)
     - [Numbers](/programming/kotlin/basics/numbers.md)
@@ -19,7 +19,7 @@
     - [Branches / Decisions](/programming/kotlin/basics/branching.md)
     - [Comments](/programming/kotlin/basics/comments.md)
 
-- <i data-lucide="rocket"></i> Kotlin Advanced
+- <i data-lucide="rocket"></i> Advanced Concepts
     - [Error Handling](/programming/kotlin/advanced/errors.md)
     - [Functions](/programming/kotlin/advanced/functions.md)
     - [Lists](/programming/kotlin/advanced/lists.md)
@@ -28,13 +28,13 @@
     - [Saving & Loading Data](/programming/kotlin/advanced/saveload.md)
     - [Extension Functions](/programming/kotlin/advanced/extensions.md)
 
-- <i data-lucide="shapes"></i> Kotlin OOP
+- <i data-lucide="shapes"></i> Object-Oriented Programming (OOP)
     - [What is OOP?](/programming/kotlin/oop/intro.md)
     - [Classes](/programming/kotlin/oop/classes.md)
     - [Object Instantiation](/programming/kotlin/oop/objects.md)
     - [GUIs and OOP](/programming/kotlin/oop/guis.md)
 
-- <i data-lucide="app-window"></i> Kotlin GUIs
+- <i data-lucide="app-window"></i> Graphical Interfaces (GUIs)
     - [Swing](/programming/kotlin/gui/swing.md)
     - [FlatLAF](/programming/kotlin/gui/flatlaf.md)
     - [GUI Project](/programming/kotlin/gui/setup.md)

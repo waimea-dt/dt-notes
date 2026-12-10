@@ -18,9 +18,9 @@ Comic Sans? **Really?**
 
 <menu>
 
-### Design Theory
+### Introduction
 
-<i data-lucide="lightbulb"></i>
+<i data-lucide="flag"></i>
 
 [Link](/media/design/good.md)
 

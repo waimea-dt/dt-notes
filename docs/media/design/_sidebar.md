@@ -2,7 +2,7 @@
 
 - [<i data-lucide="info"></i> Overview](/media/design/)
 
-- <i data-lucide="lightbulb"></i> Design Theory
+- <i data-lucide="flag"></i> Introduction
     - [What is Good Design?](/media/design/good.md)
     - [What is Design Theory?](/media/design/theory.md)
     - [Design Principles](/media/design/principles.md)

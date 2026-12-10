@@ -21,9 +21,9 @@ I love reading Python
 
 <menu>
 
-### Python
+### Introduction
 
-<i data-lucide="brand-python"></i>
+<i data-lucide="flag"></i>
 
 [Link](/programming/python/python.md)
 
@@ -31,7 +31,7 @@ Find out what Python is and why it's such a popular first language
 
 ---
 
-### Python Basics
+### The Basics
 
 <i data-lucide="scooter"></i>
 
@@ -41,7 +41,7 @@ Learn the fundamentals: variables, numbers, text, logic and loops
 
 ---
 
-### Python Advanced
+### Advanced Concepts
 
 <i data-lucide="rocket"></i>
 
@@ -51,7 +51,7 @@ Handle errors, write functions, and work with lists, dicts and tuples
 
 ---
 
-### Python OOP
+### Object-Oriented Programming (OOP)
 
 <i data-lucide="shapes"></i>
 
@@ -61,7 +61,7 @@ Build programs around classes and objects
 
 ---
 
-### Python GUIs
+### Graphical Interfaces (GUIs)
 
 <i data-lucide="app-window"></i>
 

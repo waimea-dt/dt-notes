@@ -20,9 +20,9 @@ Every page starts with a skeleton!
 
 <menu>
 
-### HTML
+### Introduction
 
-<i data-lucide="brand-html5"></i>
+<i data-lucide="flag"></i>
 
 [Link](/web/html/intro/about.md)
 
@@ -30,7 +30,7 @@ Find out what HTML is and see a simple example
 
 ---
 
-### HTML Basics
+### The Basics
 
 <i data-lucide="text-cursor-input"></i>
 
@@ -40,7 +40,7 @@ Add headings, text, lists, images and links to a page
 
 ---
 
-### HTML Structure
+### Page Structure
 
 <i data-lucide="layout-template"></i>
 

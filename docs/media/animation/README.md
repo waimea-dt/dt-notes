@@ -20,9 +20,9 @@ Better get sketching!
 
 <menu>
 
-### Animation Basics
+### Introduction
 
-<i data-lucide="circle-play"></i>
+<i data-lucide="flag"></i>
 
 [Link](/media/animation/wick.md)
 
@@ -30,7 +30,7 @@ Meet the Wick Editor, and get set up to animate
 
 ---
 
-### Animation Techniques
+### Techniques
 
 <i data-lucide="film"></i>
 

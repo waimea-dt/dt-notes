@@ -18,9 +18,9 @@ Welcome to the Web! Sharing information via **websites** is so cool!
 
 <menu>
 
-### Web Development
+### Introduction
 
-<i data-lucide="globe"></i>
+<i data-lucide="flag"></i>
 
 [Link](/web/web.md)
 
@@ -28,7 +28,7 @@ Find out what web development is and how the front-end and back-end fit together
 
 ---
 
-### Front-End Web Dev
+### Front-End
 
 <i data-lucide="layout-template"></i>
 
@@ -38,7 +38,7 @@ Build what users see and interact with using HTML, CSS and JavaScript
 
 ---
 
-### Back-End Web Dev
+### Back-End
 
 <i data-lucide="server"></i>
 

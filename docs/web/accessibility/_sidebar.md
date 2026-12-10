@@ -2,7 +2,7 @@
 
 - [<i data-lucide="info"></i> Overview](/web/accessibility/)
 
-- <i data-lucide="accessibility"></i> Web Accessibility
+- <i data-lucide="flag"></i> Introduction
     - [What is Accessibility?](/web/accessibility/accessibility.md)
     - [Accessibility Checklist](/web/accessibility/checklist.md)
 

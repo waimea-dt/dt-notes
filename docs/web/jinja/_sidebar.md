@@ -2,11 +2,11 @@
 
 - [<i data-lucide="info"></i> Overview](/web/jinja/)
 
-- <i data-lucide="file-code"></i> Jinja Templates
+- <i data-lucide="flag"></i> Introduction
     - [What is Jinja?](/web/jinja/jinja.md)
     - [How Do Templates Work?](/web/jinja/templates.md)
 
-- <i data-lucide="scooter"></i> Jinja Basics
+- <i data-lucide="scooter"></i> The Basics
     - [Jinja Syntax](/web/jinja/syntax.md)
     - [Base Templates](/web/jinja/base.md)
 

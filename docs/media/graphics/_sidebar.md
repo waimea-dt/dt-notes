@@ -2,7 +2,7 @@
 
 - [<i data-lucide="info"></i> Overview](/media/graphics/)
 
-- <i data-lucide="image"></i> Graphics Basics
+- <i data-lucide="flag"></i> Introduction
     - [What are Digital Graphics?](/media/graphics/graphics.md)
     - [Raster vs Vector Graphics](/media/graphics/raster-vector.md)
     - [Image File Formats](/media/graphics/formats.md)
@@ -23,13 +23,13 @@
     - [Creating Vector Graphics](/media/graphics/vector-editing.md)
     - [Scalability Benefits](/media/graphics/scalability.md)
 
-- <i data-lucide="paintbrush"></i> Graphics Tools
+- <i data-lucide="paintbrush"></i> Tools
     - [Photo Editing (Photoshop, GIMP)](/media/graphics/photo-editing.md)
     - [Vector Design (Illustrator, Inkscape)](/media/graphics/vector-tools.md)
     - [Layout Design (Figma, Canva)](/media/graphics/layout-tools.md)
     - [Digital Drawing Tablets](/media/graphics/tablets.md)
 
-- <i data-lucide="gauge"></i> Optimization
+- <i data-lucide="gauge"></i> Optimisation
     - [Image Compression](/media/graphics/optimization.md)
     - [Performance & File Size](/media/graphics/performance.md)
     - [Responsive Images](/media/graphics/responsive-images.md)

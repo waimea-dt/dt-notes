@@ -4,7 +4,7 @@ The Level 2 course builds upon your base knowledge and skills from previous year
 
 <menu>
 
-### Kaplay Game Programming
+### **Game Dev** with Kaplay
 
 <i data-lucide="gamepad-2"></i>
 
@@ -14,7 +14,7 @@ Game development in the JavaScript language, using the Kaplay framework
 
 ---
 
-### SQLite Databases
+### **Databases** with SQLite
 
 <i data-lucide="database"></i>
 
@@ -24,7 +24,7 @@ Creating and working with databases using SQLite
 
 ---
 
-### Web Dev with Flask
+### **Web Dev** with Flask
 
 <i data-lucide="flask-conical"></i>
 
@@ -34,7 +34,7 @@ Web development with the Python Flask back-end library
 
 ---
 
-### Encryption
+### **Computer Science**: Encryption
 
 <i data-lucide="file-lock"></i>
 

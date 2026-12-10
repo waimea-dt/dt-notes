@@ -2,18 +2,18 @@
 
 - [<i data-lucide="info"></i> Overview](/web/html/)
 
-- <i data-lucide="brand-html5"></i> HTML
+- <i data-lucide="flag"></i> Introduction
     - [What is HTML?](/web/html/intro/about.md)
     - [HTML Example](/web/html/intro/example.md)
 
-- <i data-lucide="text-cursor-input"></i> HTML Basics
+- <i data-lucide="text-cursor-input"></i> The Basics
     - [Adding Headings](/web/html/basics/headings.md)
     - [Adding Text](/web/html/basics/text.md)
     - [Adding Lists](/web/html/basics/lists.md)
     - [Adding Images](/web/html/basics/images.md)
     - [Adding Links](/web/html/basics/links.md)
 
-- <i data-lucide="layout-template"></i> HTML Structure
+- <i data-lucide="layout-template"></i> Page Structure
     - [Document Structure](/web/html/structure/document.md)
     - [Page Structure Blocks](/web/html/structure/blocks.md)
     - [Semantic HTML](/web/html/structure/semantic.md)

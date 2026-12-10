@@ -20,9 +20,9 @@ I've only just got the hang of two!
 
 <menu>
 
-### 3D Modelling Basics
+### Introduction
 
-<i data-lucide="box"></i>
+<i data-lucide="flag"></i>
 
 [Link](/media/3d-model/3d-model.md)
 
@@ -30,7 +30,7 @@ Find out how 3D space works: vertices, edges, faces and meshes
 
 ---
 
-### Modelling Techniques
+### Techniques
 
 <i data-lucide="shapes"></i>
 
@@ -70,7 +70,7 @@ Design, rig and animate characters
 
 ---
 
-### 3D Software
+### Software
 
 <i data-lucide="wrench"></i>
 

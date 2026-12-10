@@ -18,9 +18,9 @@ Look at my screen... Things to look at and click; that's my **UI**!
 
 <menu>
 
-### User Interfaces
+### Introduction
 
-<i data-lucide="monitor-smartphone"></i>
+<i data-lucide="flag"></i>
 
 [Link](/ui/ui.md)
 
@@ -28,7 +28,7 @@ Find out what a user interface is and what makes one good
 
 ---
 
-### UI Basics
+### The Basics
 
 <i data-lucide="layout-panel-left"></i>
 
@@ -38,7 +38,7 @@ Learn the components and principles behind every interface
 
 ---
 
-### Platform-Specific UIs
+### Different Platforms
 
 <i data-lucide="smartphone"></i>
 
@@ -58,7 +58,7 @@ Design and test your interface around the people who'll actually use it
 
 ---
 
-### Common UI Patterns
+### Common Patterns
 
 <i data-lucide="grid-2x2"></i>
 

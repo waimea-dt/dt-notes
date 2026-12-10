@@ -20,9 +20,9 @@ Write it once, use it everywhere!
 
 <menu>
 
-### Jinja Templates
+### Introduction
 
-<i data-lucide="file-code"></i>
+<i data-lucide="flag"></i>
 
 [Link](/web/jinja/jinja.md)
 
@@ -30,7 +30,7 @@ Find out what Jinja is and why templates save you repeating HTML
 
 ---
 
-### Jinja Basics
+### The Basics
 
 <i data-lucide="scooter"></i>
 

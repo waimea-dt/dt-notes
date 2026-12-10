@@ -25,7 +25,7 @@ Learn the basics of programming in the Python language
 
 ---
 
-### Simple Vector Graphic Design
+### Simple **Vector** Character Design
 
 <i data-lucide="vector-polygon"></i>
 

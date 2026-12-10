@@ -18,9 +18,9 @@ I just can't seem to follow what you're telling me...!
 
 <menu>
 
-### Formal Languages Basics
+### Introduction
 
-<i data-lucide="workflow"></i>
+<i data-lucide="flag"></i>
 
 [Link](/cs/formal-langs/formal-langs.md)
 

@@ -20,9 +20,9 @@ No JavaScript required!
 
 <menu>
 
-### HTMX Introduction
+### Introduction
 
-<i data-lucide="zap"></i>
+<i data-lucide="flag"></i>
 
 [Link](/web/htmx/htmx.md)
 
@@ -30,7 +30,7 @@ Find out what HTMX is and see it in action
 
 ---
 
-### HTMX Basics
+### The Basics
 
 <i data-lucide="scooter"></i>
 
@@ -40,7 +40,7 @@ Set up HTMX with Flask and send GET/POST requests
 
 ---
 
-### HTMX Patterns
+### Common Patterns
 
 <i data-lucide="puzzle"></i>
 

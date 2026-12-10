@@ -18,9 +18,9 @@ Shh! It's a **secret**... and I won't tell!
 
 <menu>
 
-### Encryption Basics
+### Introduction
 
-<i data-lucide="lock"></i>
+<i data-lucide="flag"></i>
 
 [Link](/cs/encryption/encryption.md)
 
@@ -78,7 +78,7 @@ Fingerprint data to detect tampering and prove who sent it
 
 ---
 
-### Applications Using Encryption
+### Real-World Uses
 
 <i data-lucide="shield-alert"></i>
 
@@ -88,7 +88,7 @@ Encryption at work: HTTPS, VPNs, WiFi, device and password security
 
 ---
 
-### Impacts of Using Encryption
+### Impacts on Society
 
 <i data-lucide="shield-question-mark"></i>
 

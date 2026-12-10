@@ -18,9 +18,9 @@ Snap those **blocks** together and let's create some games!
 
 <menu>
 
-### Scratch
+### Introduction
 
-<i data-lucide="cat"></i>
+<i data-lucide="flag"></i>
 
 [Link](/programming/scratch/scratch.md)
 

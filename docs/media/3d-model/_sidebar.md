@@ -2,13 +2,13 @@
 
 - [<i data-lucide="info"></i> Overview](/media/3d-model/)
 
-- <i data-lucide="box"></i> 3D Modelling Basics
+- <i data-lucide="flag"></i> Introduction
     - [What is 3D Modelling?](/media/3d-model/3d-model.md)
     - [3D Space & Coordinates](/media/3d-model/coordinates.md)
     - [Vertices, Edges, and Faces](/media/3d-model/geometry.md)
     - [Meshes & Polygons](/media/3d-model/meshes.md)
 
-- <i data-lucide="box"></i> Modelling Techniques
+- <i data-lucide="shapes"></i> Techniques
     - [Box Modelling](/media/3d-model/box-modelling.md)
     - [Primitive Shapes](/media/3d-model/primitives.md)
     - [Boolean Operations](/media/3d-model/boolean.md)
@@ -34,7 +34,7 @@
     - [Animation Basics](/media/3d-model/animation.md)
     - [Inverse Kinematics (IK)](/media/3d-model/ik.md)
 
-- <i data-lucide="wrench"></i> 3D Software
+- <i data-lucide="wrench"></i> Software
     - [Blender](/media/3d-model/blender.md)
     - [Unity 3D](/media/3d-model/unity.md)
     - [Other 3D Tools](/media/3d-model/other-tools.md)

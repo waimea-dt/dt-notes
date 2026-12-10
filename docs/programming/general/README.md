@@ -18,9 +18,9 @@ Different languages, same big ideas!
 
 <menu>
 
-### Programming Basics
+### Introduction
 
-<i data-lucide="cpu"></i>
+<i data-lucide="flag"></i>
 
 [Link](/programming/general/programming.md)
 

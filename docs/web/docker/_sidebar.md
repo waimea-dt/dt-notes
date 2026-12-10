@@ -2,7 +2,7 @@
 
 - [<i data-lucide="info"></i> Overview](/web/docker/)
 
-- <i data-lucide="brand-docker"></i> Docker
+- <i data-lucide="flag"></i> Introduction
     - [What is Docker?](/web/docker/docker.md)
     - [Why Use Docker?](/web/docker/why.md)
     - [Docker Commands](/web/docker/commands.md)
