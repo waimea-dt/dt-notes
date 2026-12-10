@@ -7,7 +7,8 @@
  * pages in no menu get none at all.
  * Both go side by side at the end of every page, with a chevron. On very wide screens the same Up
  * next link is also pinned under the headings panel, at the panel's height (--up-next-panel-height
- * on <body>, kept up to date here); up-next.css hides it below that width.
+ * on <body>, kept up to date here), the panel stopping short of it (--up-next-link-height);
+ * up-next.css hides it below that width.
  *
  * Marks <body>:    data-up-next while the page has a next page.
  * Marks .markdown-section: data-page-turn while it has the links.
@@ -51,10 +52,12 @@
     const backLink = back => `<a class="page-back" href="${back.link.getAttribute('href')}"><i data-lucide="chevron-left"></i>${text(back, 'Previous')}</a>`
     const nextLink = next => `<a class="page-next" href="${next.link.getAttribute('href')}">${text(next, 'Up next')}<i data-lucide="chevron-right"></i></a>`
 
-    // The headings panel is drawn afresh for each page, so watch the new one
-    const panelHeight = new ResizeObserver(([entry]) => {
-        document.body.style.setProperty('--up-next-panel-height', `${entry.target.offsetHeight}px`)
-    })
+    // The headings panel is drawn afresh for each page, so watch the new one; and the pinned link,
+    // which the panel leaves room for (up-next.css)
+    const panelHeight = new ResizeObserver(entries => entries.forEach(({ target }) => {
+        const name = target.matches('.up-next') ? '--up-next-link-height' : '--up-next-panel-height'
+        document.body.style.setProperty(name, `${target.offsetHeight}px`)
+    }))
 
     window.DocsifyUtils.registerPlugin(function (hook, vm) {
         hook.doneEach(function () {
@@ -75,7 +78,9 @@
             if (!next) return
 
             const panel = document.querySelector('.sidebar li[aria-current] > .app-sub-sidebar')
-            if (panel) panelHeight.observe(panel)
+            if (!panel) return
+            panelHeight.observe(panel)
+            panelHeight.observe(section.querySelector(':scope > .up-next'))
         })
     })
 })()

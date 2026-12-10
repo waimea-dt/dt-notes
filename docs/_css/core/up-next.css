@@ -8,7 +8,7 @@
  *           the chevron on the outside. On very wide screens the same Up next link pinned under
  *           the headings panel, hidden otherwise.
  * Vars:     --page-turn-bg, --page-turn-text, --page-turn-label (on .page-turn / .up-next),
- *           --up-next-panel-height (on <body>, set by up-next.js)
+ *           --up-next-panel-height, --up-next-link-height (on <body>, set by up-next.js)
  * Gotchas:  Pinned with position: fixed from inside .content, so nothing above it may transform at
  *           that width (sidebar.css only translates the sidebar, which isn't an ancestor)
  */
@@ -101,10 +101,9 @@
             width: var(--sidebar-toc-width);
         }
 
-        /* shortcut: a fixed share of the window leaves room for the link, as long as it's short;
-           measure the link too if titles start wrapping onto many lines */
+        /* Down to the link: sidebar.css's cap less the link and the gap above it (up-next.js measures it) */
         .sidebar .app-sub-sidebar {
-            max-height: 60vh;
+            max-height: calc(100vh - var(--space-xl) - var(--space-m) - var(--up-next-link-height, 0px));
         }
     }
 }
