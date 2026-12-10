@@ -24,7 +24,7 @@
     --code-output-line-height:   1.2;
 
     /* Editor UI */
-    --code-active-line-back:     color-mix(in srgb, var(--code-color-normal) 10%, transparent);
+    --code-active-line-back:     light-dark(color-mix(in oklab, var(--code-bg-color), var(--text-theme) 8%), color-mix(in srgb, var(--code-color-normal) 10%, transparent));   /* light: a blue step from the code, not grey */
     --code-selection-back:       color-mix(in srgb, var(--text-theme) 40%, transparent);
     --code-matching-color:       var(--text-highlight);
     --code-matching-back:        color-mix(in srgb, var(--code-matching-color) 10%, transparent);

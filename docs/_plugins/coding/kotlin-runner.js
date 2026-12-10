@@ -63,12 +63,27 @@
         })
     }
 
+    // Kotlin Playground's bundled CodeMirror has no active-line add-on: mark the cursor's line
+    // with the add-on's class, which codemirror.css styles while the editor has focus.
+    // shortcut: one cursor only, no multi-selection; use the add-on if the bundle ever ships it
+    function trackActiveLine(cm) {
+        const CLASS = 'CodeMirror-activeline-background'
+        let active = null
+        const update = () => {
+            if (active) cm.removeLineClass(active, 'background', CLASS)
+            active = cm.addLineClass(cm.getCursor().line, 'background', CLASS)
+        }
+        cm.on('cursorActivity', update)
+        update()
+    }
+
     // The editor only holds the editable part of the code (Kotlin Playground keeps the
     // hidden prefix/suffix separately), so the whole editor value can be saved, restored and copied.
     function bindKotlinEditors(containers) {
         containers.forEach(function (container) {
             const cm = container?.querySelector('.CodeMirror')?.CodeMirror
             if (!cm) return
+            trackActiveLine(cm)
             window.DocsifyPersist?.bindEditor(cm, { el: container, type: 'kotlin' })
             window.CodeCopy?.addButton(cm.getWrapperElement(), () => cm.getValue(), 'kotlin')
         })
