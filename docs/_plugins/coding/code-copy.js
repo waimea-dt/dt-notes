@@ -60,7 +60,9 @@
         }
 
         const button = addAction(host, '', () => copyText(group, button.firstChild, getText()), 'code-copy')
-        button.setAttribute('aria-label', 'Copy code')
+        const name = `Copy ${lang || 'code'}`
+        button.dataset.tooltip = name
+        button.setAttribute('aria-label', name)
         button.innerHTML = '<span class="code-copy-status" aria-live="polite"></span>'
     }
 
