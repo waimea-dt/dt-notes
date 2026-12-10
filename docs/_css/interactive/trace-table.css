@@ -21,8 +21,9 @@
     --trace-empty: var(--text-muted);
 
     --trace-line-active: var(--border-highlight);
-    --trace-line-active-bg: var(--bg-highlight);
-    --trace-row-active-bg: var(--bg-highlight);   /* yellow, like the current code line */
+    /* dark: the theme's translucent yellow fades on code's near-black, so mix it stronger (as code.css's line highlight) */
+    --trace-line-active-bg: light-dark(var(--bg-highlight), color-mix(in oklab, var(--trace-bg-code), var(--border-highlight) 28%));
+    --trace-row-active-bg: var(--trace-line-active-bg);   /* yellow, like the current code line */
     --trace-focus: var(--border-theme);
     --trace-true: var(--text-good);
     --trace-false: var(--text-danger);
