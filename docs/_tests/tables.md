@@ -1,4 +1,4 @@
-﻿# Tables
+# Tables
 
 ## Basic Table
 

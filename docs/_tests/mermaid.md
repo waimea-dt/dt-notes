@@ -1,4 +1,4 @@
-﻿# Mermaid
+# Mermaid
 
 ## DFA Flowchart
 

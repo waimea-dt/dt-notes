@@ -1,4 +1,4 @@
-﻿# Hierarchy Demos
+# Hierarchy Demos
 
 ## Basic
 

@@ -1,4 +1,4 @@
-﻿# Computer Screen Mockups
+# Computer Screen Mockups
 
 ## Desktop Monitor
 

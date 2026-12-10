@@ -1,4 +1,4 @@
-﻿# SQL Runner Demo
+# SQL Runner Demo
 
 ## Setup
 

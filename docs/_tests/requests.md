@@ -1,4 +1,4 @@
-﻿# Request Sequence Demos
+# Request Sequence Demos
 
 ## Static
 

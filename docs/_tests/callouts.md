@@ -1,4 +1,4 @@
-﻿# Callouts
+# Callouts
 
 > [!NOTE]
 > This is a note callout with useful information.

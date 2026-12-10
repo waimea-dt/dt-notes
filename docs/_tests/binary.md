@@ -1,4 +1,4 @@
-﻿# Binary Numbers
+# Binary Numbers
 
 ## Default Display
 
@@ -77,7 +77,7 @@ show hex fa0 as colour
 show hex f07 as colour
 ```
 
-Arguing with anonymous strangers on the Internet is a sucker's game because they almost always turn out to beâ€”or to be indistinguishable fromâ€”self-righteous sixteen-year-olds possessing infinite amounts of free time.
+Arguing with anonymous strangers on the Internet is a sucker's game because they almost always turn out to be - or to be indistinguishable from - self-righteous sixteen-year-olds possessing infinite amounts of free time.
 
 ```data
 show-raw hex f07 as colour

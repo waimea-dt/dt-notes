@@ -1,4 +1,4 @@
-﻿# Quizzes
+# Quizzes
 
 Here is a quiz...
 

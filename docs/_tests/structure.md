@@ -1,4 +1,4 @@
-﻿# Structure Demos
+# Structure Demos
 
 ## Web Server
 

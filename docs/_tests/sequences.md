@@ -1,4 +1,4 @@
-﻿# Sequences Demos
+# Sequences Demos
 
 ## Simple
 

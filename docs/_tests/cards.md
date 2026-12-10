@@ -1,4 +1,4 @@
-﻿# Cards
+# Cards
 
 ## Default (20rem)
 
@@ -18,7 +18,7 @@ But the human race did not have even the slightest bit of psychological preparat
 
 # Three
 
-Arguing with anonymous strangers on the Internet is a sucker's game because they almost always turn out to beâ€”or to be indistinguishable fromâ€”self-righteous sixteen-year-olds possessing infinite amounts of free time.
+Arguing with anonymous strangers on the Internet is a sucker's game because they almost always turn out to be - or to be indistinguishable from - self-righteous sixteen-year-olds possessing infinite amounts of free time.
 
 </cards>
 
@@ -84,7 +84,7 @@ But the human race did not have even the slightest bit of psychological preparat
 
 ## Three
 
-Arguing with anonymous strangers on the Internet is a sucker's game because they almost always turn out to beâ€”or to be indistinguishable fromâ€”self-righteous sixteen-year-olds possessing infinite amounts of free time.
+Arguing with anonymous strangers on the Internet is a sucker's game because they almost always turn out to be - or to be indistinguishable from - self-righteous sixteen-year-olds possessing infinite amounts of free time.
 
 </cards>
 

@@ -1,4 +1,4 @@
-﻿# Timeline Demos
+# Timeline Demos
 
 ## Just Dates
 

@@ -1,4 +1,4 @@
-﻿# File List Demos
+# File List Demos
 
 ## Just Files
 

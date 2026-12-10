@@ -1,4 +1,4 @@
-﻿# Logical Operations
+# Logical Operations
 
 ## Logic Gates
 
