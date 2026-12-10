@@ -1,10 +1,11 @@
 /** Plugin Parts (core/utils.js: DocsifyUtils.pluginHeader)
  * Shared building blocks for plugin widgets: wrapper, header, title, subtitle, panel title and stats
  *
- * Scope:    :where(the boxes with nested radii), .markdown-section .plugin-wrapper, .plugin-header, .plugin-header-row, .plugin-title,
+ * Scope:    :where(the boxes with nested radii), :where(the content items), .markdown-section .plugin-wrapper, .plugin-header, .plugin-header-row, .plugin-title,
  *           .plugin-subtitle, .plugin-panel-title, .plugin-stats, .plugin-stat (+ -label, -value,
  *           -status), .toast
- * Features: Nested radii (a smaller --border-radius inside a rounded box), Wrapper box (a tinted panel with a hairline border), header with title and subtitle (and optional controls on the right),
+ * Features: Nested radii (a smaller --border-radius inside a rounded box), content items' radius
+ *           (code, runners, cards...: --border-radius-content on the page), Wrapper box (a tinted panel with a hairline border), header with title and subtitle (and optional controls on the right),
  *           small uppercase panel titles, stat panels (label, value, optional status line),
  *           toast (DocsifyUtils.toast: icon, title and message in the text colour's inverse, bottom
  *           centre, fades in; .toast-good / -error / -warning colour the icon in that state's ink;
@@ -29,7 +30,6 @@
     .docsify-slide-deck,
     .cards-container .card,
     .callout,
-    .flash-cards,
     .quiz,
     .sim-block,
     .cpu-simulator,
@@ -41,8 +41,27 @@
 
     > * {
         --border-radius: var(--border-radius-inside);   /* redefined on purpose: nested radii */
+        --border-radius-content: var(--border-radius-inside);   /* in a box, content items take the nested size too */
         --border-radius-nested: var(--border-radius-xs);   /* a box in here steps down again */
     }
+}
+
+/* Content items: on the page they're rounded less than a full widget (--border-radius-content);
+   inside a rounded box they take its nested size, as above */
+:where(
+    .markdown-section pre[class*="language-"],
+    .codapi-runner,
+    codapi-snippet,
+    .js-run,
+    .kotlin-run,
+    .python-test-container,
+    web-playground,
+    textarea.response,
+    .cards-container .card,
+    .sequence-item,
+    .flash-card
+) {
+    --border-radius: var(--border-radius-content);   /* redefined on purpose: content items */
 }
 
 .markdown-section {

@@ -45,7 +45,7 @@
     padding: var(--space-s) var(--space-m);
     background-color: var(--sequence-block-back-color);
     border: 1px solid var(--sequence-block-border-color);
-    border-radius: var(--border-radius-xs);
+    border-radius: var(--border-radius);
     display: flex;
     flex-direction: column;
     gap: var(--space-m);

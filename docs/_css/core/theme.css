@@ -58,6 +58,7 @@
     --border-radius:        1rem;
     --border-radius-l:      1.25rem;
     --border-radius-nested: var(--border-radius-s);
+    --border-radius-content: var(--border-radius-m);   /* code, runners, cards...: on the page, less round than a widget */
 
     /* Shadows: one colour and strength, three elevations, the shell panels' hairline */
     --shadow-color:     #000;

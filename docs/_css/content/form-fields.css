@@ -16,6 +16,8 @@
         }
 
         &:is(textarea.response) {
+            --form-element-border-radius: var(--border-radius);   /* Docsify's, set on :root: re-read here for the content radius (plugin-parts.css) */
+
             padding: var(--space-s) var(--space-m);
             width: 100%;
             min-width: 10rem;
