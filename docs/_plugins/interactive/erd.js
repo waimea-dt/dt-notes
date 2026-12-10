@@ -523,6 +523,7 @@
             window.DocsifyPersist?.bindEditor(this.editor, {
                 el: this.element,
                 type: 'erd',
+                lang: 'sql',
                 original: this.sql,
                 write: value => {
                     this.editor.setValue(value)

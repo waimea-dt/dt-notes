@@ -110,7 +110,7 @@
                     gutters: ['CodeMirror-linenumbers'],
                 })
 
-                window.DocsifyPersist?.bindEditor(testEditor, { el: container, type: 'python-test', original: testCode })
+                window.DocsifyPersist?.bindEditor(testEditor, { el: container, type: 'python-test', lang: 'python', original: testCode })
 
                 // Get control elements
                 const runBtn = container.querySelector('.python-test-run-btn')

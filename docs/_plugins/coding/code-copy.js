@@ -15,12 +15,23 @@
  * or add a labelled button that only shows with the pill (e.g. the ERD's downloads); its class sets
  * the icon (--code-actions-icon):
  *   window.CodeCopy?.addAction(host, 'Download SVG', onClick, 'erd-download')
+ * and name a language as the label does (css -> CSS, py -> Python):
+ *   window.CodeCopy?.langName(lang)
  */
 
 (function () {
     // Kotlin Playground keeps the <pre> around its editor, which gets its own icon (kotlin-runner.js)
     const SELECTOR = '.markdown-section pre[data-lang]:not([data-lang^="scratch"], .kotlin-run pre)'
     const COPIED_MS = 2000
+
+    // Display names for fence languages, for the label and tooltips; any other shows as written
+    const LANG_NAMES = {
+        bash: 'Bash', cpp: 'C++', csharp: 'C#', css: 'CSS', html: 'HTML', java: 'Java',
+        javascript: 'JavaScript', jinja2: 'Jinja', js: 'JavaScript', json: 'JSON', kotlin: 'Kotlin',
+        markdown: 'Markdown', md: 'Markdown', php: 'PHP', powershell: 'PowerShell', pseudo: 'PseudoCode',
+        py: 'Python', python: 'Python', sql: 'SQL', text: 'Text', typescript: 'TypeScript', yaml: 'YAML',
+    }
+    const langName = lang => LANG_NAMES[lang.toLowerCase()] ?? lang
 
     // host must be positioned (relative): the group sits at its top right
     function actions(host) {
@@ -55,12 +66,12 @@
         if (lang) {
             const label = document.createElement('span')
             label.className = 'code-actions-lang'
-            label.textContent = lang
+            label.textContent = langName(lang)
             group.prepend(label)
         }
 
         const button = addAction(host, '', () => copyText(group, button.firstChild, getText()), 'code-copy')
-        const name = `Copy ${lang || 'code'}`
+        const name = lang ? `Copy ${langName(lang)} code` : 'Copy code'
         button.dataset.tooltip = name
         button.setAttribute('aria-label', name)
         button.innerHTML = '<span class="code-copy-status" aria-live="polite"></span>'
@@ -86,6 +97,6 @@
         })
     }
 
-    window.CodeCopy = { addButton, addAction, actions }
+    window.CodeCopy = { addButton, addAction, actions, langName }
     window.DocsifyUtils.registerPlugin(docsifyCodeCopy)
 })()

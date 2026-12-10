@@ -234,7 +234,7 @@
     }
 
     // The dot and a Clear (✕) or Reset (↺) button, inside a wrapped field's corner
-    function appendFieldActions(wrap, field, item, { action = 'clear', label = 'Clear answer', title = 'Answer cleared' } = {}) {
+    function appendFieldActions(wrap, field, item, { action = 'clear', label = 'Clear your text', title = 'Answer cleared' } = {}) {
         const actions = document.createElement('span')
         actions.className = 'persist-actions'
         actions.append(createDot(), createActionButton(`persist-${action}`, label, () => resetWithUndo(item, title, () => field.focus())))
@@ -277,7 +277,8 @@
         return update
     }
 
-    function bindEditor(cm, { el, type, sub, original = cm.getValue(), read, write }) {
+    // lang names the code in Reset's tooltip; by default the sub-type or type (e.g. 'css', 'python')
+    function bindEditor(cm, { el, type, sub, lang = sub ?? type, original = cm.getValue(), read, write }) {
         const host = cm.getWrapperElement()
         if (host.dataset.persistBound) return
         host.dataset.persistBound = 'true'
@@ -299,7 +300,7 @@
         cm.on('change', item.save)
         window.CodeCopy.actions(host).prepend(
             createDot(),
-            createActionButton('persist-reset', 'Reset code', () => resetWithUndo(item, 'Editor reset', () => cm.focus())),
+            createActionButton('persist-reset', `Reset ${window.CodeCopy.langName(lang)} code back to before your edits`, () => resetWithUndo(item, 'Editor reset', () => cm.focus())),
         )
     }
 
