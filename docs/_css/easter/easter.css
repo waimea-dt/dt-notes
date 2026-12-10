@@ -437,7 +437,7 @@
     --border-radius-l:  0;
 
     *, ::before, ::after {
-        border-radius: 0 !important;   /* beats every plugin's own radius, literal ones included (as the 90s theme); pseudo-elements too: the cards' Explore pill */
+        border-radius: 0 !important;   /* beats every plugin's own radius, literal ones included (as the 90s theme); pseudo-elements too */
     }
 
     --red-fill:     #8f0;  --red-edge: #8f0;  --red-ink: #8f0;   /* errors: the brightest green */

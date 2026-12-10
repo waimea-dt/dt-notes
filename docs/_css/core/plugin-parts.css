@@ -175,7 +175,7 @@
 /* Toast (DocsifyUtils.toast): a popover in the top layer, bottom centre on every screen size */
 .toast {
     --toast-bg: var(--text);   /* near-black on the light theme, near-white on the dark */
-    /* white on a dark background, black on a light one (as --text-on-topic-ink) */
+    /* white on a dark background, black on a light one */
     --toast-text: oklch(from var(--toast-bg) round(1 - l, 1) 0 h);
     --toast-accent: var(--toast-text);
     --toast-action-text: oklch(from var(--text-example) calc(1.3 - l) c h);

@@ -2,10 +2,11 @@
  * Responsive grid of cards for topic menus
  *
  * Scope:    .markdown-section .menu-container
- * Features: Neutral cards; cards linking to a topic or sub-topic in its colour with an "Explore"
- *           pill (core/topic.js marks those links .topic-link and
- *           their topic's classes; theme.css gives them --topic-color / --topic-ink)
- * Vars:     --topic-menu-min-width, --topic-menu-icon-size, --topic-menu-easing
+ * Features: Neutral cards (icon in the page's topic ink); cards linking to a topic or sub-topic in
+ *           its colour (core/topic.js marks those links .topic-link and their topic's classes;
+ *           theme.css gives them --topic-color / --topic-ink); an ink outline and a lift on hover
+ * Vars:     --topic-menu-min-width, --topic-menu-icon-size, --topic-menu-easing, --topic-menu-ink
+ *           (a neutral card's icon and hover outline)
  */
 
 .markdown-section .menu-container {
@@ -87,31 +88,30 @@
             }
         }
 
+        /* Neutral cards: the icon in the page's topic ink, as the sidebar's group icons */
+        &:not(.topic-link) {
+            --topic-menu-ink: var(--text-topic, var(--text-theme));   /* the theme's on pages outside a topic */
+
+            svg.icon {
+                color: var(--topic-menu-ink);
+                opacity: 1;
+            }
+        }
+
         &:hover {
+            outline: 2px solid var(--topic-menu-ink, var(--topic-ink));
             box-shadow: var(--box-shadow-s);
-            transform: translateY(calc(0px - var(--space-xs)));
+            transform: translateY(calc(0px - var(--space-xxs)));
 
             svg.icon {
                 transform: rotate(5deg) scale(1.15);
             }
         }
 
-        /* A topic or sub-topic: its colour, and an "Explore" pill */
+        /* A topic or sub-topic: its colour */
         &.topic-link {
             color: var(--topic-ink);
             background-color: var(--topic-color);
-
-            &::after {
-                content: "Explore →";
-                align-self: flex-start;
-                margin-top: auto;
-                padding: var(--space-xxs) var(--space-m);
-                border-radius: 100vh;
-                font-size: var(--font-size-s);
-                font-weight: 600;
-                color: var(--text-on-topic-ink);
-                background: var(--topic-ink);
-            }
         }
     }
 }
