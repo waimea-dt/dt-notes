@@ -107,7 +107,7 @@
             }
         })
 
-        document.querySelector('.sidebar').after(rail)
+        document.querySelector('.sidebar').before(rail)   // before the panel: tab order follows the screen (WCAG 2.4.3)
         return rail
     }
 

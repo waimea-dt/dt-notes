@@ -2,7 +2,7 @@
  * The rail down the left of every page: home, search, the topic tiles, the other root menu
  * links and the theme toggle
  *
- * Scope:    :root, .rail, :is(.sidebar.show ~ .rail, .rail[data-no-menu])
+ * Scope:    :root, .rail, :is(.rail:has(~ .sidebar.show), .rail[data-no-menu])
  * Features: Panel on the ground colour, Mascot home link, Show-menu button (while the panel is
  *           hidden), Topic tiles (a pip beside the current topic, and a faint short one on hover),
  *           Plain icon links and buttons (also the topic panel's hide button), Theme toggle at the foot
@@ -110,7 +110,7 @@
 
 /* The show-menu button under search: only while the panel is hidden, on a page with a menu
    (data-no-menu from core/rail.js) */
-:is(.sidebar.show ~ .rail, .rail[data-no-menu]) .rail-show {
+:is(.rail:has(~ .sidebar.show), .rail[data-no-menu]) .rail-show {
     display: none;
 }
 
@@ -192,7 +192,7 @@
         transition: opacity var(--duration-medium) ease, visibility 0s var(--duration-medium);
     }
 
-    .sidebar.show ~ .rail {
+    .rail:has(~ .sidebar.show) {
         visibility: visible;
         opacity: 1;
         transition: opacity var(--duration-medium) ease, visibility 0s;
