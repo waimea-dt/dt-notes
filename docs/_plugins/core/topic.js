@@ -11,14 +11,15 @@
  *
  * Marks <body>:    .topic and the topic's slot class (.topic-2...) or .topic-neutral: theme.css
  *                  turns those into --topic-color / --topic-ink and the topic uses.
- *                  --topic-name: the name of the menu the panel shows (a sub-topic with its own
- *                  _sidebar.md, else its topic's root menu label: Computer Science, Useful Tools...)
- *                  as a CSS string for content,
+ *                  --topic-name: the name of the menu the panel shows (the deepest folder on the
+ *                  route with its own _sidebar.md, as the menu above links to it - a sub-topic,
+ *                  or deeper: a course's unit - else the topic's root menu label: Computer
+ *                  Science, Useful Tools...) as a CSS string for content,
  *                  data-topic-icon (the topic's icon from the root menu, as rail.js shows it),
  *                  data-menu-icon / data-menu-home (the icon from that menu's label and its
  *                  landing page: core/rail.js's header),
- *                  data-menu-parent / data-menu-parent-name (the topic, when the panel shows a
- *                  sub-topic's menu: core/rail.js's back link), data-root-page on a page in
+ *                  data-menu-parent / data-menu-parent-name (the menu above, when the panel shows
+ *                  a sub-topic's or deeper menu: core/rail.js's back link), data-root-page on a page in
  *                  the docs root (/_glossary), data-landing-page on a folder's README (and home).
  * Marks .markdown-section: data-hero while the page starts with a home or topic hero
  *                  (content/home.css, core/breadcrumb.css: set here, not :has(), which restyles
@@ -86,19 +87,33 @@
         else document.body.style.removeProperty(prop)
     }
 
-    // The panel shows the sub-topic's own menu when its folder has a _sidebar.md (Docsify falls
-    // back to the topic's otherwise): name the panel after it, with the topic as the way back
-    async function nameMenu(topicFolder, topic, subtopicFolder, subtopic) {
-        const hasOwnMenu = Boolean(subtopic.name) && (await fetchSidebarLinks(`${topicFolder}/${subtopicFolder}`)).length > 0
-        const menu = hasOwnMenu ? subtopic : topic
+    // The menus from the topic down to the one the panel shows: each folder on the route with its own
+    // _sidebar.md (Docsify shows the nearest one up), named as the menu above it links to it.
+    // /courses/200dtd/kaplay/week1 → [DT Courses, 200DTD, Game Dev with Kaplay]
+    async function findMenus(path, topic) {
+        const menus = topic ? [{ folder: folders(path)[0], ...topic }] : []
+        const routeFolders = path.endsWith('/') ? folders(path) : folders(path).slice(0, -1)
+        for (let depth = 2; depth <= routeFolders.length && menus.length; depth++) {
+            const folder = routeFolders.slice(0, depth).join('/')
+            if (!(await fetchSidebarLinks(folder)).length) continue
+            const link = (await fetchSidebarLinks(menus.at(-1).folder)).flat().find(item => item.path === `/${folder}/`)
+            if (link) menus.push({ folder, name: link.text, icon: link.icon, path: link.path })
+        }
+        return menus
+    }
+
+    // Name the panel after the menu it shows, with the menu above it as the way back
+    async function nameMenu(path, topic) {
+        const menus = await findMenus(path, topic)
+        const [parent, menu] = menus.length > 1 ? menus.slice(-2) : [undefined, menus[0]]
         setText('--topic-name', menu?.name)
         if (menu?.icon) document.body.dataset.menuIcon = menu.icon
         else delete document.body.dataset.menuIcon
         if (menu?.path) document.body.dataset.menuHome = menu.path
         else delete document.body.dataset.menuHome
-        if (hasOwnMenu) {
-            document.body.dataset.menuParent = `/${topicFolder}/`
-            document.body.dataset.menuParentName = topic.name
+        if (parent) {
+            document.body.dataset.menuParent = parent.path
+            document.body.dataset.menuParentName = parent.name
         } else {
             delete document.body.dataset.menuParent
             delete document.body.dataset.menuParentName
@@ -140,13 +155,13 @@
 
         // Waits for the sidebars (fetched once, then cached) so the page renders in its colour
         hook.beforeEach(function (content, next) {
-            const [topic, subtopic] = folders(vm.route.path)
-            Promise.all([topicsByFolder(), findSubtopic(topic, subtopic)]).then(async ([topicMap, sub]) => {
+            const [topic] = folders(vm.route.path)
+            topicsByFolder().then(async topicMap => {
                 topics = topicMap
                 mark(document.body, topics.get(topic)?.slot)   // not the sub-topic's shade: only its links show that
                 if (topics.get(topic)?.icon) document.body.dataset.topicIcon = topics.get(topic).icon
                 else delete document.body.dataset.topicIcon
-                await nameMenu(topic, topics.get(topic), subtopic, sub)
+                await nameMenu(vm.route.path, topics.get(topic))
                 document.body.toggleAttribute('data-root-page', isRootPage(vm.route.path))
                 document.body.toggleAttribute('data-landing-page', vm.route.path.endsWith('/'))
                 next(content)
