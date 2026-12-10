@@ -257,30 +257,28 @@
     --code-indent2-color:       color-mix(in srgb, var(--bg-palette-3-fill) 50%, transparent);
     --code-indent3-color:       color-mix(in srgb, var(--bg-palette-5-fill) 50%, transparent);
     --code-indent4-color:       color-mix(in srgb, var(--bg-palette-9-fill) 50%, transparent);
-    --code-indent1-color-light: color-mix(in srgb, var(--bg-palette-1-fill) 20%, transparent);
-    --code-indent2-color-light: color-mix(in srgb, var(--bg-palette-3-fill) 20%, transparent);
-    --code-indent3-color-light: color-mix(in srgb, var(--bg-palette-5-fill) 20%, transparent);
-    --code-indent4-color-light: color-mix(in srgb, var(--bg-palette-9-fill) 20%, transparent);
 
-    /* Gradient pattern for indent levels */
+    /* A full line tall, so the guides join up: an inline background only covers the font's height */
+    display: inline-block;
+    vertical-align: top;
+    height: 1lh;
+
+    /* Gradient pattern for indent levels: each bar fades in from nothing to its colour */
     background-image: linear-gradient(
         to right,
 
-        var(--code-indent1-color-light) 0,
-        var(--code-indent1-color)       calc(4ch - 4px),
-        transparent                     calc(4ch - 4px),
-        transparent                     4ch,
-        var(--code-indent2-color-light) 4ch,
-        var(--code-indent2-color)       calc(8ch - 4px),
-        transparent                     calc(8ch - 4px),
-        transparent                     8ch,
-        var(--code-indent3-color-light) 8ch,
-        var(--code-indent3-color)       calc(12ch - 4px),
-        transparent                     calc(12ch - 4px),
-        transparent                     12ch,
-        var(--code-indent4-color-light) 12ch,
-        var(--code-indent4-color)       calc(16ch - 4px),
-        transparent                     calc(16ch - 4px),
-        transparent                     16ch
+        transparent               0,
+        var(--code-indent1-color) calc(4ch - 4px),
+        transparent               calc(4ch - 4px),
+        transparent               4ch,
+        var(--code-indent2-color) calc(8ch - 4px),
+        transparent               calc(8ch - 4px),
+        transparent               8ch,
+        var(--code-indent3-color) calc(12ch - 4px),
+        transparent               calc(12ch - 4px),
+        transparent               12ch,
+        var(--code-indent4-color) calc(16ch - 4px),
+        transparent               calc(16ch - 4px),
+        transparent               16ch
     );
 }
