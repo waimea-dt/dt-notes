@@ -31,6 +31,7 @@
     .cards-container .card,
     .callout,
     .quiz,
+    .toast,
     .sim-block,
     .cpu-simulator,
     .python-test-container,
@@ -188,9 +189,9 @@
     width: fit-content;
     max-width: 90vw;   /* narrow screens: a margin either side */
     margin: 0 auto;
-    padding: var(--space-xs) var(--space-m);
+    padding: var(--space-s) var(--space-m);
     align-items: center;
-    gap: var(--space-s);
+    gap: var(--space-m);
     font-size: var(--font-size-s);
     color: var(--toast-text);
     background: var(--toast-bg);
