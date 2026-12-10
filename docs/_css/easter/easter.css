@@ -178,22 +178,13 @@
             border-width: 3px;
         }
 
-        .sidebar-nav {
-            position: relative;
-
-            &::after {
-                position: absolute;
-                left: var(--space-m);
-                bottom: var(--space-xs);
-                content: url('../../_assets/eggs/w3c.gif');
-            }
-
-            &::before {
-                position: absolute;
-                left: calc(var(--space-m) + 100px);
-                bottom: var(--space-xs);
-                content: url('../../_assets/eggs/iexplorer.gif');
-            }
+        /* The badges, under the menu: on the panel, as the menu's own ::before / ::after are its
+           scroll fades (core/sidebar.css) */
+        &::after {
+            order: 4;   /* after the menu (sidebar.css orders the panel's parts) */
+            flex-shrink: 0;
+            padding-left: var(--space-xs);
+            content: url('../../_assets/eggs/w3c.gif') "  " url('../../_assets/eggs/iexplorer.gif');
         }
     }
 
