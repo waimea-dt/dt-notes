@@ -33,8 +33,8 @@
  *   - A single Reset / Clear acts at once and offers Undo in a toast.
  *   - A pill at the top right of the page (beside the breadcrumb) shows while anything is edited:
  *     dot, "N saved" and a reset icon. It opens a dialog to reset the whole page; a toast then offers Undo.
- *   - Toasts: Restored (once per page visit, when saved edits come back) and Not saved (once per
- *     session, when storage is blocked or full).
+ *   - Toast: Not saved (once per session, when storage is blocked or full). Restored edits get no
+ *     toast: the dots and the pill say so.
  */
 
 (function () {
@@ -51,10 +51,8 @@
         try { return window.localStorage } catch { return null }
     })()
 
-    // Toasts shown once: restored edits once per page visit, a failed save once per session
-    let restoredShown = false
+    // A failed save is reported once per session
     let saveFailedShown = false
-    window.addEventListener('hashchange', () => { restoredShown = false })
 
     // -------------------------------------------------------------------------
     // Storage
@@ -156,7 +154,6 @@
         if (saved?.base === base && !isOriginal(saved.value)) {
             write(saved.value)
             markEdited(true)
-            showRestored()
         } else if (saved) {
             removeRecord(storageKey)
         }
@@ -190,12 +187,6 @@
         updatePageButton()
 
         return item
-    }
-
-    function showRestored() {
-        if (restoredShown) return
-        restoredShown = true
-        window.DocsifyUtils?.toast({ title: 'Restored', message: 'This page has your saved work. Reset it with the button at top-right', icon: 'history' })
     }
 
     // Resets one item at once; the toast's Undo puts it back
@@ -352,7 +343,7 @@
 
         const summary = describe(edited)
         button.querySelector('.persist-page-count').textContent = edited.length
-        button.dataset.tooltip = `Saved on this device: ${summary}. Click to reset the page`
+        button.dataset.tooltip = `Saved local edits: ${summary}. Click to reset the page`
         button.setAttribute('aria-label', `Reset page: ${summary} saved on this device`)
     }
 
@@ -364,7 +355,7 @@
         button.type = 'button'
         button.className = PAGE_BUTTON_CLASS
         button.hidden = true
-        button.innerHTML = '<span class="persist-dot" aria-hidden="true"></span><span class="persist-page-count"></span><span class="persist-page-word">saved</span>'
+        button.innerHTML = '<span class="persist-dot" aria-hidden="true"></span><span class="persist-page-count"></span><span class="persist-page-word">edits saved</span>'
         button.addEventListener('click', () => confirmPageReset(root))
         root.append(button)
     }
