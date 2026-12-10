@@ -27,7 +27,8 @@
  *                  sub-topic's (#/cs/complexity/, in its shade), so lists of topics show each one in
  *                  its own colour; these links also get .topic-link. Other links to a top-level
  *                  folder (#/history/) are marked neutral. A link to the landing page of the menu
- *                  the panel shows (an Overview item) also gets .menu-home.
+ *                  the panel shows (an Overview item) also gets .menu-home; in the sidebar it
+ *                  gets no topic classes, so it takes the page's colours.
  *
  * Usage in markdown:
  *   No markdown syntax. Style with var(--topic-color) / var(--topic-shade) or the tier 2 topic uses.
@@ -64,14 +65,19 @@
         return { step, name: menu[index].text, icon: menu[index].icon, path: menu[index].path }
     }
 
+    // Clear an element's topic classes and shade step
+    function unmark(el) {
+        el.classList.remove('topic', 'topic-link', ...[...el.classList].filter(c => /^topic-(\d+|neutral|shaded)$/.test(c)))
+        el.style.removeProperty('--topic-step')
+    }
+
     // Mark an element with its topic's classes (theme.css colours them): the slot's, or neutral,
     // and a sub-topic's shade step
     function mark(el, slot, step = 0) {
-        el.classList.remove(...[...el.classList].filter(c => /^topic-(\d+|neutral|shaded)$/.test(c)))
+        unmark(el)
         el.classList.add('topic', slot ? `topic-${slot}` : 'topic-neutral')
         el.classList.toggle('topic-shaded', step > 0)
         if (step > 0) el.style.setProperty('--topic-step', step)
-        else el.style.removeProperty('--topic-step')
     }
 
     // A CSS string custom property (for content: var(...)), or none when there's no text
@@ -106,7 +112,14 @@
             const path = link.getAttribute('href').slice(1).split('?')[0]
             const [topic, subtopic, ...deeper] = folders(path)
             const slot = topics.get(topic)?.slot
-            link.classList.toggle('menu-home', path === document.body.dataset.menuHome)   // the panel's own landing page (Overview)
+            const isMenuHome = path === document.body.dataset.menuHome
+            link.classList.toggle('menu-home', isMenuHome)   // the panel's own landing page (Overview)
+
+            // The panel's Overview: a page of this menu in the page's colours, not a link to another topic
+            if (isMenuHome && link.closest('.sidebar-nav')) {
+                unmark(link)
+                continue
+            }
 
             if (!subtopic) {
                 mark(link, slot)

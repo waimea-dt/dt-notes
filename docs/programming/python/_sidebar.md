@@ -1,5 +1,7 @@
 #### Menu
 
+- [<i data-lucide="info"></i> Overview](/programming/python/)
+
 - <i data-lucide="flag"></i> Getting Started
     - [The Python Language](/programming/python/python.md)
     - [Python Cheatsheet](/programming/python/cheatsheet.md)

@@ -7,7 +7,8 @@
  * Features: Docsify's toggle (phones only: the rail and the panel header toggle it on wider
  *           screens), Panel beside the rail (core/rail.css), Header (the menu's name, a back link
  *           to the topic and the hide button, from core/rail.js), Search box with icon, Links (no
- *           icons on pages), Current page (a pill in the menu's colour), Topic icon tiles and
+ *           icons on pages), Current page (a pill in the menu's colour), Overview (the menu's
+ *           landing page, as a group heading with a gap below), Topic icon tiles and
  *           chevrons (drill down), Group headings (the current page's group tinted, no rules
  *           between), Headings list (under the current page; its own panel on the right on very
  *           wide screens), Scroll fades (core/sidebar-scroll.js), and a thin scrollbar in the menu shown on hover
@@ -525,8 +526,24 @@ body.sticky :is(.sidebar) {
         color: var(--topic-ink);
         font-weight: 700;
 
-        strong {
+        strong,
+        &.menu-home svg {
             color: inherit;   /* the topic colour is hard to read on the pill */
+        }
+    }
+
+    /* The menu's own landing page (Overview, .menu-home from core/topic.js): styled as a group
+       heading (li.group below), a gap from the menu under it */
+    li > a.menu-home[href] {
+        gap: var(--space-xs);
+        margin-bottom: var(--space-s);
+        font-size: 1.1em;   /* as a group heading */
+        font-weight: 700;
+        line-height: 1.1;
+
+        svg {
+            padding-block: 0;   /* no tile here: the row as tall as a page's */
+            color: var(--text-topic);
         }
     }
 
@@ -545,8 +562,7 @@ body.sticky :is(.sidebar) {
             line-height: 1.1;   /* a name that wraps keeps its lines together */
         }
 
-        /* Not on a link to this menu's own landing page (.menu-home, core/topic.js): it opens no other menu */
-        &:not(.menu-home)::after {
+        &::after {
             content: "";
             flex-shrink: 0;
             width: 1em;   /* the chevron scales with the link text */

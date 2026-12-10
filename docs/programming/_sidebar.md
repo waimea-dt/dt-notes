@@ -1,6 +1,7 @@
 #### Menu
 
-- [<i data-lucide="braces"></i> Overview](/programming/)
+- [<i data-lucide="info"></i> Overview](/programming/)
+
 - [<i data-lucide="route"></i> Algorithms](/programming/algorithms/)
 - [<i data-lucide="cpu"></i> Concepts](/programming/general/)
 - [<i data-lucide="brand-python"></i> Python](/programming/python/)
