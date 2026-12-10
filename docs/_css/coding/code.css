@@ -218,29 +218,30 @@
     display: none;
 }
 
-/* Let absolute .line-highlight divs extend beyond the visible scroll area */
+/* Let absolute .line-highlight divs extend beyond the visible scroll area. Isolated, so the
+   highlights (z-index -1) sit on the pre's background, behind the text */
 .markdown-section pre[data-line] {
     overflow: visible;
+    isolation: isolate;
 }
 
-/* Move horizontal scrolling to the code element so text still scrolls */
+/* Move horizontal scrolling to the code element so text still scrolls; no background of its
+   own, so the highlights behind it show */
 .markdown-section pre[data-line] > code {
     display: block;
     overflow-x: auto;
+    background: transparent;
 }
 
+/* Solid, behind the text: a see-through tint over the text greys amber on light blue code */
 .markdown-section pre[data-line] .line-highlight {
-    /* margin-top: 1.5em; */
-    /* padding-block: 0.1em; */
+    z-index: -1;
     width: 100% !important;   /* needed: the page changes without it (checked) */
-    backdrop-filter: brightness(1.2) saturate(1.5);
-    background: linear-gradient(
-        90deg,
-        color-mix(in srgb, var(--code-hl-color) 15%, transparent) 0%,
-        color-mix(in srgb, var(--code-hl-color) 10%, transparent) 80%,
-        transparent 100%
+    background: light-dark(
+        color-mix(in oklab, var(--bg-page), var(--code-hl-color) 20%),
+        color-mix(in oklab, var(--code-bg-color), var(--code-hl-color) 22%)
     );
-    border-left: 0.2rem solid color-mix(in srgb, var(--code-hl-color) 55%, transparent);
+    border-left: 0.2rem solid var(--code-hl-color);
 }
 
 .markdown-section pre[data-line] .line-highlight::before,
