@@ -11,7 +11,7 @@
 
     --wp-panel-label:       var(--text);
     --wp-panel-label-bg:    var(--code-bar-bg);   /* as the runners' Run bars (code.css) */
-    --wp-panel-gutter-bg:   var(--code-border-color);   /* the resize bars: dark enough to spot */
+    --wp-panel-gutter-bg:   var(--wp-panel-label-bg);   /* the resize bars: the headers' colour, framed in the border colour */
 
     --wp-border-color:      var(--code-border-color);   /* one frame for editors, headers and preview, matching code blocks */
     --wp-focus-color:       var(--border-theme);        /* a focused editor, as CodeMirror's border shows elsewhere */
@@ -46,6 +46,7 @@
     /* Horizontal gutter between editors and preview (wide screens only) */
     > .wp-gutter-horizontal {
         cursor: col-resize;
+        border-inline: 1px solid var(--wp-border-color);
     }
 
     /* Editors column */
@@ -65,6 +66,7 @@
         /* Vertical gutter between editor panes (HTML/CSS/JS) */
         > .wp-gutter-vertical {
             cursor: row-resize;
+            border-block: 1px solid var(--wp-border-color);
         }
 
         /* Individual editor pane */

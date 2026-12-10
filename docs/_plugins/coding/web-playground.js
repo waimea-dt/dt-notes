@@ -391,7 +391,7 @@
                 direction: 'vertical',
                 sizes: defaultSizes,
                 minSize: 28,
-                gutterSize: 4,
+                gutterSize: 5,
                 gutterAlign: 'center',
                 gutter: () => createGutter('vertical'),
                 onDragEnd: () => {
