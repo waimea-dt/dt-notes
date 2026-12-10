@@ -44,8 +44,11 @@
         stroke-width: var(--mermaid-line-width--thick);
     }
 
-    /* Terminators (start/end) */
-    .outer-path path {
+    /* Terminators (start/end): newer Mermaid draws the pill as .outer-path; 11.0.2 as a rect
+       rounded by half its height, where a plain rect has no rx and a rounded one rx="5".
+       shortcut: matches pills by their rx; recheck when upgrading Mermaid */
+    .outer-path path,
+    rect[rx]:not([rx="5"]) {
         fill: var(--mermaid-terminator-back-color);
         stroke: var(--mermaid-terminator-color);
     }

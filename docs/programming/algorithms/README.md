@@ -94,7 +94,7 @@ flowchart TD
     done([End])
 
     start --> init --> loop --> more
-    more -- Np --> next
+    more -- No --> next
     more -- Yes ---> show --> done
     next --> largest
     largest -- No --> loop
