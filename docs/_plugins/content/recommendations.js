@@ -268,15 +268,7 @@
         if (!headings.length) return
         addMetadataFilter(container, metadataValues)
 
-        if (window.lucide) {
-            lucide.createIcons({
-                attrs: {
-                    class: ['icon', 'no-zoom'],
-                    'stroke-width': 2,
-                    stroke: 'currentColor',
-                },
-            })
-        }
+        window.DocsifyUtils.createLucideIcons()
     }
 
     function addIcons(li, foundClasses) {

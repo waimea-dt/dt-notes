@@ -22,7 +22,7 @@ Making pages come alive!
 
 ### JavaScript
 
-<i class="ti ti-brand-javascript"></i>
+<i data-lucide="brand-javascript"></i>
 
 [Link](/web/js/intro/about.md)
 

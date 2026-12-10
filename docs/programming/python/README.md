@@ -23,7 +23,7 @@ I love reading Python
 
 ### Python
 
-<i class="ti ti-brand-python"></i>
+<i data-lucide="brand-python"></i>
 
 [Link](/programming/python/python.md)
 

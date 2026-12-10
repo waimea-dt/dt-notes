@@ -1,6 +1,6 @@
 #### Menu
 
-- <i class="ti ti-file-code"></i> Jinja Templates
+- <i data-lucide="file-code"></i> Jinja Templates
     - [What is Jinja?](/web/jinja/jinja.md)
     - [How Do Templates Work?](/web/jinja/templates.md)
 

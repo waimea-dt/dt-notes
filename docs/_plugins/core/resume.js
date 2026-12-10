@@ -20,7 +20,7 @@
     const CLASS_KEY = 'my-class'
 
     // A menu icon as the sidebars write them (stored, so checked before it goes back into the page)
-    const ICON = /^<i (data-lucide="[\w-]+"|class="ti ti-[\w-]+")><\/i>$/
+    const ICON = /^<i data-lucide="[\w-]+"><\/i>$/
 
     // localStorage can be blocked (private modes, strict settings): then the bar stays as written
     function load(key) {

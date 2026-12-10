@@ -1,6 +1,6 @@
 #### Menu
 
-- <i class="ti ti-flask"></i> Flask
+- <i data-lucide="flask-conical"></i> Flask
     - [What is Flask?](/web/flask/flask.md)
     - [How Does Flask Work?](/web/flask/request.md)
 

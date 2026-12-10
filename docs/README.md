@@ -164,7 +164,7 @@ Movies, books and TV shows for nerds
             <a href="https://waimea.school.nz" target="_blank" rel="noopener">Waimea College, Tasman NZ</a>
         </p>
         <p class="home-footer-source">
-            <i class="ti ti-brand-github" aria-hidden="true"></i>
+            <i data-lucide="brand-github"></i>
             <a href="https://github.com/waimea-dt/dt-notes" target="_blank" rel="noopener">waimea-dt/dt-notes</a>
         </p>
     </div>

@@ -22,7 +22,7 @@ Every page starts with a skeleton!
 
 ### HTML
 
-<i class="ti ti-brand-html5"></i>
+<i data-lucide="brand-html5"></i>
 
 [Link](/web/html/intro/about.md)
 

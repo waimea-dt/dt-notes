@@ -22,7 +22,7 @@ Write it once, use it everywhere!
 
 ### Jinja Templates
 
-<i class="ti ti-file-code"></i>
+<i data-lucide="file-code"></i>
 
 [Link](/web/jinja/jinja.md)
 

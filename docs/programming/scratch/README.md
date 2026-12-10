@@ -20,7 +20,7 @@ Snap those **blocks** together and let's create some games!
 
 ### Scratch
 
-<i class="ti ti-cat"></i>
+<i data-lucide="cat"></i>
 
 [Link](/programming/scratch/scratch.md)
 

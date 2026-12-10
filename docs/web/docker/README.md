@@ -22,7 +22,7 @@ Ship it in a box!
 
 ### Docker
 
-<i class="ti ti-brand-docker"></i>
+<i data-lucide="brand-docker"></i>
 
 [Link](/web/docker/docker.md)
 
@@ -32,7 +32,7 @@ Find out what Docker is and why containers are useful
 
 ### Docker Compose
 
-<i class="ti ti-brand-docker"></i>
+<i data-lucide="brand-docker"></i>
 
 [Link](/web/docker/compose.md)
 

@@ -348,12 +348,13 @@
     // -------------------------------------------------------------------------
 
     /**
-     * Render Lucide icon placeholders using the site's standard attributes.
+     * Render Lucide icon placeholders using the site's standard attributes, with the brand icons.
      */
     function createLucideIcons(options = {}) {
         if (!window.lucide?.createIcons) return
 
         window.lucide.createIcons({
+            icons: { ...window.lucide.icons, ...window.BrandIcons },   // core/brand-icons.js
             attrs: {
                 class: ['icon', 'no-zoom'],
                 'stroke-width': 2,

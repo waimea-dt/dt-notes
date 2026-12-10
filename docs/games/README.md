@@ -22,7 +22,7 @@ Ready, Player One?
 
 ### Scratch
 
-<i class="ti ti-cat"></i>
+<i data-lucide="cat"></i>
 
 [Link](/programming/scratch/)
 

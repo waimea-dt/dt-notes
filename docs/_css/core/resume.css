@@ -43,8 +43,7 @@
     .resume-icon {
         display: inline-flex;
 
-        svg,
-        i.ti::before {
+        svg {
             --icon-size: 1.8em;
         }
     }

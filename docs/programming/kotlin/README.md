@@ -22,7 +22,7 @@ Fun fact: Kotlin is named after an **island** in the Baltic Sea!
 
 ### Kotlin
 
-<i class="ti ti-brand-kotlin"></i>
+<i data-lucide="brand-kotlin"></i>
 
 [Link](/programming/kotlin/kotlin.md)
 

@@ -22,7 +22,7 @@ Python, meet the web!
 
 ### Flask
 
-<i class="ti ti-flask"></i>
+<i data-lucide="flask-conical"></i>
 
 [Link](/web/flask/flask.md)
 

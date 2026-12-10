@@ -22,7 +22,7 @@ Let's make it pretty!
 
 ### Cascading Style Sheets (CSS)
 
-<i class="ti ti-brand-css3"></i>
+<i data-lucide="brand-css3"></i>
 
 [Link](/web/css/css.md)
 
@@ -32,7 +32,7 @@ Find out what CSS is and how selectors target HTML elements
 
 ### CSS Properties
 
-<i class="ti ti-brand-css3"></i>
+<i data-lucide="brand-css3"></i>
 
 [Link](/web/css/props.md)
 

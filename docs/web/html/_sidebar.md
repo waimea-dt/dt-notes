@@ -1,6 +1,6 @@
 #### Menu
 
-- <i class="ti ti-brand-html5"></i> HTML
+- <i data-lucide="brand-html5"></i> HTML
     - [What is HTML?](/web/html/intro/about.md)
     - [HTML Example](/web/html/intro/example.md)
 

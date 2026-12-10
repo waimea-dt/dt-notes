@@ -40,7 +40,7 @@ Find out what programming is and why it's such a useful skill to learn
 
 ### Python
 
-<i class="ti ti-brand-python"></i>
+<i data-lucide="brand-python"></i>
 
 [Link](/programming/python/)
 
@@ -50,7 +50,7 @@ Python is great for learning and one of the most widely used in the real world
 
 ### Kotlin
 
-<i class="ti ti-brand-kotlin"></i>
+<i data-lucide="brand-kotlin"></i>
 
 [Link](/programming/kotlin/)
 
@@ -60,7 +60,7 @@ Kotlin is the recommended language for Android app development
 
 ### Scratch
 
-<i class="ti ti-cat"></i>
+<i data-lucide="cat"></i>
 
 [Link](/programming/scratch/)
 

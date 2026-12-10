@@ -245,7 +245,7 @@
             display: none;
         }
 
-        :is(svg, i.ti) {
+        svg {
             width: 1em;
             height: 1em;
             font-size: inherit;
@@ -473,7 +473,7 @@ body.sticky :is(.sidebar) {
                 background: none;
                 pointer-events: none;   /* it's this page: a heading, not a link */
 
-                :is(svg, i.ti) {
+                svg {
                     padding: 0;
                     color: inherit;
                 }
@@ -501,7 +501,7 @@ body.sticky :is(.sidebar) {
             background: var(--bg-widget);
         }
 
-        :is(svg, i.ti) {
+        svg {
             flex-shrink: 0;
             box-sizing: content-box;
             padding: var(--space-xxs);   /* the same box as a topic tile, so link text lines up */
@@ -530,17 +530,12 @@ body.sticky :is(.sidebar) {
         }
     }
 
-    /* Topic links: the icon on a tile in the topic's colour (core/topic.js), and a chevron.
-       Tabler icons (a font) get the same tile, the glyph at the Lucide icons' size. */
+    /* Topic links: the icon on a tile in the topic's colour (core/topic.js), and a chevron */
     li > a.topic-link[href] {
-        :is(svg, i.ti) {
+        svg {
             border-radius: var(--border-radius-s);
             background: var(--topic-color);
             color: var(--topic-ink);
-        }
-
-        i.ti::before {
-            --icon-size: 1.2em;   /* as .lucide.icon (icons.css) */
         }
 
         /* The name as a group heading: on the label, so the icon tile keeps its size */
@@ -599,7 +594,7 @@ body.sticky :is(.sidebar) {
                 font-weight: 800;   /* bold's own 600 would be lighter than the heading */
             }
 
-            :is(svg, i.ti) {
+            svg {
                 flex-shrink: 0;
                 color: var(--text-topic);   /* the page's shade, darker / lighter (theme.css) */
             }

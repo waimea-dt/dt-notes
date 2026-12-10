@@ -111,15 +111,7 @@
             callout.prepend(title)
         }, { selector: '.markdown-section .callout' })
 
-        if (window.lucide) {
-            lucide.createIcons({
-                attrs: {
-                    class: ['icon', 'no-zoom'],
-                    'stroke-width': 2,
-                    stroke: 'currentColor',
-                },
-            })
-        }
+        window.DocsifyUtils.createLucideIcons()
     }
 
     function runCalloutPass() {
