@@ -215,8 +215,11 @@
             this.resetItems()
             this.bindEvents()
 
-            // The up/down buttons work straight away; dragging is added once Sortable has loaded
-            window.DocsifyUtils.withLibraries(['sortable'], [el], () => this.setupDragAndDrop())
+            // The up/down buttons work straight away; dragging is added once Sortable has loaded.
+            // No load-error box (withLibraries): without Sortable the widget still works with the buttons
+            window.DocsifyUtils.loadLibrary('sortable')
+                .then(() => el.isConnected && this.setupDragAndDrop())
+                .catch(error => console.warn('Sortable failed to load: the up/down buttons still work', error))
         }
 
         get hasReferenceList() {

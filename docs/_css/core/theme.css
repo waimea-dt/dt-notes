@@ -440,6 +440,10 @@
     --plugin-label-color:     var(--text-muted);
     --plugin-value-color:     var(--text-theme);
     --plugin-stat-bg:         var(--bg-panel);
+
+    --plugin-error-bg:        var(--bg-error);
+    --plugin-error-border:    var(--border-error);
+    --plugin-error-text:      var(--text-error);
 }
 
 

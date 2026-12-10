@@ -79,7 +79,10 @@
 
         window.DocsifyUtils.loadLibrary('scratchblocks')
             .then(renderScratchBlocks)
-            .catch(error => console.warn('scratchblocks library failed to load', error))
+            .catch(error => {
+                console.warn('scratchblocks library failed to load', error)
+                document.querySelectorAll('.markdown-section pre[data-lang^="scratch"]').forEach(pre => window.DocsifyUtils.showLoadError(pre, 'The Scratch blocks'))
+            })
     }
 
     // pre blocks render block-style; code.language-scratch renders inline in text

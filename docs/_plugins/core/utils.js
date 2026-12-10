@@ -22,6 +22,7 @@
  *   extractMarker(text, marker)         - Remove marker prefix and report match
  *   extractTrailingMarker(text, marker) - Remove marker suffix and report match
  *   renderErrorBox(container, msg, cls) - Render a standard inline error box
+ *   showLoadError(element, what)        - Error box above a widget whose library (from another site) failed to load
  *   toast({ title, message, icon, type, action }) - Brief message at the bottom centre; type good / error /
  *                                         warning colours it; action { label, icon, onClick } adds a
  *                                         button, e.g. Undo (core/plugin-parts.css). Returns the action button.
@@ -233,7 +234,10 @@
         if (!elements.length) return Promise.resolve()
         return loadLibraries(...names)
             .then(() => elements.filter(element => element.isConnected).forEach(init))
-            .catch(error => console.error(`Failed to load ${names.join(', ')}`, error))
+            .catch(error => {
+                console.error(`Failed to load ${names.join(', ')}`, error)
+                elements.forEach(element => showLoadError(element))
+            })
     }
 
     // -------------------------------------------------------------------------
@@ -430,6 +434,15 @@
         error.textContent = String(message || '')
         container.appendChild(error)
         return error
+    }
+
+    // Goes above the element, so whatever it still shows (usually the plain code) stays readable
+    function showLoadError(element, what = 'This part of the page') {
+        if (!element?.isConnected) return
+        const error = document.createElement('div')
+        error.className = 'plugin-error'
+        error.textContent = `${what} couldn't load. Check your connection or try again later.`
+        element.before(error)
     }
 
     const TOAST_MS = 4000
@@ -1220,6 +1233,7 @@
         extractMarker,
         extractTrailingMarker,
         renderErrorBox,
+        showLoadError,
         toast,
         pluginHeader,
         selectSegment,

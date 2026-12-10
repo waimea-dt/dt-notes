@@ -89,6 +89,15 @@
         })
     }
 
+    // No playground: show just the student's code, without the wrapper and the injected semicolons
+    function showPlainCode(codeBlock) {
+        const code = codeBlock.textContent
+        const sample = code.match(/\/\/sampleStart\n([\s\S]*?)\n\/\/sampleEnd/)
+        codeBlock.textContent = (sample ? sample[1] : code).replace(/^(\s*var\s+\w+\s*:\s*[\w<>.]+\?);$/gm, '$1')
+        window.Prism?.highlightElement(codeBlock)
+        codeBlock.classList.remove('kotlin-runner-target')
+    }
+
     function initKotlinRunnerBlocks(root = document) {
         const kotlinCodeSelector = '.kotlin-run pre code.lang-kotlin, .kotlin-run pre code.language-kotlin'
         const kotlinContainers = []
@@ -122,12 +131,19 @@
                 })
                 stripInjectedSemicolons(root)
                 bindKotlinEditors(kotlinContainers)
+                // Without kotlinlang.org's compiler list the playground builds the editor but no Run button
+                kotlinContainers
+                    .filter(container => container && !container.querySelector('.run-button'))
+                    .forEach(container => window.DocsifyUtils.showLoadError(container, 'The Kotlin runner'))
             })
         }).catch(function (err) {
-            kotlinCodeBlocks.forEach(function (codeBlock) {
-                codeBlock.classList.remove('kotlin-runner-target')
-            })
-            if (!(err instanceof DOMException && err.name === 'AbortError')) throw err
+            if (err instanceof DOMException && err.name === 'AbortError') {
+                kotlinCodeBlocks.forEach(codeBlock => codeBlock.classList.remove('kotlin-runner-target'))
+                return
+            }
+            console.error('Kotlin runner failed to load', err)
+            kotlinCodeBlocks.forEach(showPlainCode)
+            kotlinContainers.forEach(container => window.DocsifyUtils.showLoadError(container, 'The Kotlin runner'))
         })
     }
 
