@@ -38,6 +38,9 @@
     --code-control-color--high:  var(--code-color-normal);
     --code-control-back-color:   var(--code-color-back);
     --code-control-info-color:   var(--code-color-muted);
+    --code-run-hover:            var(--text-theme);   /* Run buttons' icon and label on hover */
+    --code-run-icon:             url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'><polygon fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' points='15,10 1,19 1,1'/></svg>");
+    --code-run-icon-hover:       url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'><polygon fill='black' stroke='black' stroke-width='2' stroke-linejoin='round' points='15,10 1,19 1,1'/></svg>");
 
     --code-fg-color:             var(--code-color-normal);
     --code-bg-color:             var(--code-color-back);
@@ -209,6 +212,25 @@
 .token.entity       { cursor: help; }
 
 .token.namespace    { opacity: 0.8; }
+
+
+/* ------------------------------------------------------------- */
+/* Run buttons (codapi, JS, Kotlin): a play icon in the button's text colour, filled on hover.
+   Each runner's CSS sets the button's colours and position: relative, and places the icon */
+:where(.markdown-section :is(codapi-toolbar button, .js-run-button, .kotlin-run .run-button))::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    margin-block: auto;
+    inline-size: 16px;   /* the icon's drawn size, as the SVG's viewBox */
+    block-size: 20px;   /* the icon's drawn size, as the SVG's viewBox */
+    background-color: currentColor;
+    mask: var(--code-run-icon) no-repeat center / contain;
+}
+
+:where(.markdown-section :is(codapi-toolbar button, .js-run-button, .kotlin-run .run-button)):hover::before {
+    mask-image: var(--code-run-icon-hover);
+}
 
 
 /* ------------------------------------------------------------- */

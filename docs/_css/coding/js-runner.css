@@ -25,7 +25,9 @@
         }
     }
 
+    /* Run: the play icon (code.css) at its left */
     .js-run-button {
+        position: relative;
         display: block;
         width: 100%;
         height: 2.1rem;
@@ -41,10 +43,6 @@
         transition: none;
         font-weight: normal;
         background-color: var(--code-bar-bg);
-        background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'><polygon fill='transparent' stroke='%23777' stroke-width='2' stroke-linejoin='round' points='15,10 1,19 1,1'/></svg>");
-        background-repeat: no-repeat;
-        background-size: 16px 20px;
-        background-position: 1.2rem 0.5rem;
         color: var(--code-control-color);
         text-align: left;
         line-height: 1;
@@ -60,9 +58,12 @@
             background-color: var(--code-bar-bg);
         }
 
+        &::before {
+            inset-inline-start: var(--space-m);
+        }
+
         &:hover {
-            background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'><polygon stroke='%2324a7ff' fill='%2324a7ff' stroke-width='2' stroke-linejoin='round' points='15,10 1,19 1,1'/></svg>");
-            color: var(--code-control-color--high);
+            color: var(--code-run-hover);
         }
     }
 

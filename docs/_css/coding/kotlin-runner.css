@@ -71,18 +71,18 @@
                 color: var(--code-fg-color) !important;   /* output panel (shown after Run) over Kotlin Playground's styles: not yet tested without it */
             }
 
+            /* Run: the play icon (code.css) at its left, the label in ::after */
             .run-button {
                 order: 2;
-                position: static;
+                position: relative;
+                inset: auto;   /* the playground's offsets for its own absolute placement: relative would apply them */
                 width: 100%;
                 height: 2.3rem;
                 border: 1px solid var(--code-border-color);
                 border-top: none;
                 border-radius: 0 0 var(--border-radius) var(--border-radius);
                 background-color: var(--code-bar-bg);
-                background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'><polygon fill='transparent' stroke='%23777' stroke-width='2' stroke-linejoin='round' points='15,10 1,19 1,1'/></svg>");
-                background-size: 16px 20px;
-                background-position: 1.2rem 0.5rem;
+                background-image: none;
                 color: var(--code-control-color);
 
                 /* The output panel below takes the rounded corners once it's shown */
@@ -99,19 +99,18 @@
                     }
                 }
 
+                &::before {
+                    inset-inline-start: var(--space-m);
+                }
+
                 &::after {
                     padding-left: var(--space-xxl);
                     content: "Run";
                     line-height: 2;
-                    color: var(--code-control-color);
                 }
 
                 &:hover {
-                    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'><polygon stroke='%2324a7ff' fill='%2324a7ff' stroke-width='2' stroke-linejoin='round' points='15,10 1,19 1,1'/></svg>") !important;   /* output panel (shown after Run) over Kotlin Playground's styles: not yet tested without it */
-
-                    &::after {
-                        color: var(--code-control-color--high);
-                    }
+                    color: var(--code-run-hover);
                 }
             }
 

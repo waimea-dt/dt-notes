@@ -61,17 +61,23 @@
             border-radius: 0;
         }
 
+        /* Run: the play icon (code.css) at its left */
         button {
+            position: relative;
             margin-right: var(--space-m);
             padding-left: 30px;   /* room for the run icon */
             flex: 1;
             height: 1.3em;
             line-height: 1;
             border: none;
-            background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'><polygon fill='transparent' stroke='%23777' stroke-width='2' stroke-linejoin='round' points='15,10 1,19 1,1'/></svg>") no-repeat;
+            background: none;
+
+            &::before {
+                inset-inline-start: 0;
+            }
 
             &:hover {
-                background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'><polygon stroke='%2324a7ff' fill='%2324a7ff' stroke-width='2' stroke-linejoin='round' points='15,10 1,19 1,1'/></svg>");
+                color: var(--code-run-hover);
             }
         }
 
