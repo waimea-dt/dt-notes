@@ -2,7 +2,7 @@
  * Interactive Colour Scheme Designer
  *
  * Scope:    .markdown-section colours
- * Vars:     --cp-border-hover, --cp-label-color, --cp-input-bg, --cp-input-border,
+ * Vars:     --cp-border-hover, --cp-label-color, --cp-input-border, --cp-icon-button-text,
  *           --cp-shadow-sm, … (7 in all)
  * Gotchas:  1× !important is on an interactive state, not yet tested without it
  */
@@ -15,11 +15,11 @@
     --cp-border-hover:      var(--border);
     --cp-label-color:       var(--text);
 
-    --cp-input-bg:          var(--bg-well);
     --cp-input-border:      var(--border);
     --cp-accent:            var(--border-theme);
     --cp-active-bg:         var(--bg-theme-soft);
     --cp-active-text:       var(--text-theme);
+    --cp-icon-button-text:  var(--text-muted);
 
     /* Shadows */
 
@@ -125,12 +125,13 @@
                 }
 
                 .cp-colour-swatch {
-                    width: 50px;
+                    width: 40px;   /* square, the icon buttons' height: these two set the row's height */
                     height: 40px;
+                    padding: 0;   /* no frame round the colour */
                     border: none;
                     border-radius: var(--border-radius-s);
                     cursor: pointer;
-                    background: var(--cp-input-bg);
+                    background: transparent;
                     flex-shrink: 0;
 
                     &:disabled {
@@ -157,7 +158,7 @@
                     min-width: 0;
                     max-width: 10ch;
                     margin-right: auto;
-                    padding: var(--space-xs);
+                    padding: 0 var(--space-xs);   /* no block padding: the swatch sets the row's height, so its gaps stay even */
                     border: none;
                     background: transparent;
                     color: var(--cp-label-color);
@@ -214,10 +215,12 @@
             padding: var(--space-xs);
             border: none;
             background: transparent;
+            color: var(--cp-icon-button-text);   /* the button colour is for a fill: on none it vanishes */
             flex-shrink: 0;
 
-            &:hover {
+            &:hover:not(:disabled) {
                 background: var(--button-bg);
+                color: var(--button-color);
             }
 
             &.active {
