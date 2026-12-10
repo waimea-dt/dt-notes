@@ -230,7 +230,7 @@
         }
 
         .wp-reload {
-            --wp-preview-action-icon: var(--button-icon-reset);
+            --wp-preview-action-icon: var(--button-icon-reload);
         }
 
         /* Shows the layout it switches to: editors left of the preview, or on top of it */

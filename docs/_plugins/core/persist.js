@@ -196,7 +196,7 @@
         focus()
         window.DocsifyUtils?.toast({
             title,
-            icon: 'rotate-ccw',
+            icon: 'rotate-ccw-clock',
             action: { label: 'Undo', icon: 'undo-2', onClick: () => { item.restore(value); focus() } },
         })
     }
@@ -401,7 +401,7 @@
         const undoButton = window.DocsifyUtils?.toast({
             title: 'Page reset',
             message: `${describe(edited)} back to how they started`,
-            icon: 'rotate-ccw',
+            icon: 'rotate-ccw-clock',
             action: { label: 'Undo', icon: 'undo-2', onClick: undo },
         })
         undoButton?.focus()   // the pill it came from is gone: keyboard users land on Undo

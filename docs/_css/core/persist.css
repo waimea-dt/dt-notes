@@ -66,7 +66,7 @@
         }
     }
 
-    .persist-reset { --persist-action-icon: var(--button-icon-reset); }
+    .persist-reset { --persist-action-icon: var(--button-icon-reset-edits); }
     .persist-clear { --persist-action-icon: var(--button-icon-clear); }
 
     /* Editors: the dot and Reset replace the language label while edited */
@@ -169,7 +169,7 @@
             inline-size: var(--space-m);
             block-size: var(--space-m);
             background-color: currentColor;
-            mask: var(--button-icon-reset) center / contain no-repeat;
+            mask: var(--button-icon-reset-edits) center / contain no-repeat;
         }
 
         &:hover,
@@ -230,6 +230,11 @@
             display: flex;
             justify-content: flex-end;
             gap: var(--space-s);
+
+            /* resets edits: their icon, not a widget's reset (buttons.css) */
+            .btn-reset::before {
+                mask-image: var(--button-icon-reset-edits);
+            }
         }
     }
 }
