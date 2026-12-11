@@ -3,6 +3,7 @@
  *
  * Identifies recommendation lists marked with <!-- recommendations --> comment at page top.
  * When marker is found, ALL h2 headings and their following ULs are styled as recommendation lists.
+ * Each item's title (its first line) becomes an h3, under its list's h2.
  * Additional words in the marker become classes on each generated UL, for example
  * <!-- recommendations media --> adds both "recommendations" and "media".
  * Adds classes to list items based on metadata found in sub-lists, and renders a
@@ -206,6 +207,8 @@
             const listItems = Array.from(recommendationList.children).filter(el => el.tagName === 'LI')
 
             listItems.forEach(li => {
+                makeTitleHeading(li)
+
                 // Find nested UL within this LI (sub-list with metadata)
                 const subList = li.querySelector('ul')
                 if (!subList) return
@@ -269,6 +272,30 @@
         addMetadataFilter(container, metadataValues)
 
         window.DocsifyUtils.createLucideIcons()
+    }
+
+    // The card's title as an h3 (under the list's h2): its first paragraph (a loose list), or the
+    // inline content before its first block or cover image (a tight list)
+    function makeTitleHeading(li) {
+        const heading = document.createElement('h3')
+        heading.className = 'recommendations-title'
+        const isContent = node => node.nodeType === Node.ELEMENT_NODE ? !node.matches('.icons') : node.textContent.trim()
+        const first = [...li.childNodes].find(isContent)
+
+        if (first?.nodeName === 'P') {
+            heading.append(...first.childNodes)
+            first.replaceWith(heading)
+            return
+        }
+
+        const STOP = /^(UL|OL|P|DIV|IMG|PRE|TABLE|BLOCKQUOTE)$/
+        let node = first
+        while (node && !STOP.test(node.nodeName)) {
+            const next = node.nextSibling
+            heading.append(node)
+            node = next
+        }
+        if (heading.textContent.trim()) li.insertBefore(heading, node)
     }
 
     function addIcons(li, foundClasses) {
