@@ -281,20 +281,14 @@
         try {
             // Wait until the sound is actually audible so the images stay in sync
             await sleep(getOutputLatencyMs())
-            displayImage('answer.png', 1250)
-            await sleep(1250)
-            displayImage('everything.png', 1500)
-            await sleep(1500)
-            displayImage('life.png', 1000)
-            await sleep(1000)
-            displayImage('universe.png', 1750)
-            await sleep(1750)
-            displayImage('everything.png', 1500)
-            await sleep(1500)
-            displayImage('is.png', 2000)
-            await sleep(2000)
-            displayImage('42.png', 3000)
-            await sleep(3000)
+            const frames = [['answer.png', 1250], ['everything.png', 1500], ['life.png', 1000], ['universe.png', 1750],
+                ['everything.png', 1500], ['is.png', 2000], ['42.png', 3000]]
+            for (const [i, [filename, duration]] of frames.entries()) {
+                // Each stays until the next replaces it: its own timer could clear the overlay a frame before
+                const isLast = i === frames.length - 1
+                displayImage(filename, isLast ? duration : null)
+                await sleep(duration)
+            }
         }
         finally {
             isShowingAnswer = false
@@ -599,9 +593,10 @@
 
         imageWrapper.append(image)
 
-        // Only the latest image's timer survives, so an old one can't remove a new image
+        // Only the latest image's timer survives, so an old one can't remove a new image;
+        // a null duration keeps it until the next image replaces it
         clearTimeout(imageTimer)
-        imageTimer = setTimeout(() => imageWrapper.remove(), duration)
+        if (duration !== null) imageTimer = setTimeout(() => imageWrapper.remove(), duration)
     }
 
     function createAchievementToggle() {
