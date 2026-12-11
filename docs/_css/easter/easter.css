@@ -681,6 +681,8 @@ body.effect-antigravity :is(.markdown-section>header,
 /* The trophy: a faint plain icon at the foot of the rail (core/rail.js), above the theme toggle;
    a click opens the panel (a popover, so the rail's scrolling doesn't clip it) */
 #achievements {
+    margin-bottom: var(--space-xs);   /* a little more room above the theme toggle than the rail's gap */
+
     .achieve-toggle {
         position: relative;
         margin-block: 0;
@@ -696,8 +698,12 @@ body.effect-antigravity :is(.markdown-section>header,
             color: var(--text-palette-6);   /* the palette's amber */
         }
 
+        /* The tap count: absolute even while hidden, or it's a second grid item that pushes the icon up */
         &::after {
             content: "";
+            position: absolute;
+            top: 0;
+            right: 0;   /* inside the tile: the rail's overflow would clip it outside */
             opacity: 0;
             transition: all 250ms;
         }
@@ -706,9 +712,6 @@ body.effect-antigravity :is(.markdown-section>header,
             &::after {
                 opacity: 1;
                 content: attr(data-taps);
-                position: absolute;
-                top: 0;
-                right: 0;   /* inside the tile: the rail's overflow would clip it outside */
                 font-size: 0.6em;
                 width: 1.2em;
                 height: 1.2em;
