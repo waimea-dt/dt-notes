@@ -691,6 +691,11 @@ body.effect-antigravity :is(.markdown-section>header,
             color: var(--text-muted);
         }
 
+        /* Every secret found (easter.js): the trophy in amber, hovered too */
+        &.all-unlocked {
+            color: var(--text-palette-6);   /* the palette's amber */
+        }
+
         &::after {
             content: "";
             opacity: 0;

@@ -599,10 +599,11 @@
         if (duration !== null) imageTimer = setTimeout(() => imageWrapper.remove(), duration)
     }
 
-    function createAchievementToggle() {
+    function createAchievementToggle(allUnlocked) {
         const achieveToggle = document.createElement('button')
         achieveToggle.type = 'button'
         achieveToggle.className = 'rail-button achieve-toggle'
+        achieveToggle.classList.toggle('all-unlocked', allUnlocked)   // every secret found: a gold trophy (easter.css)
         achieveToggle.setAttribute('aria-label', 'Secrets')
         achieveToggle.setAttribute('popovertarget', 'achieve-panel')
         achieveToggle.innerHTML = '<i data-lucide="trophy"></i>'
@@ -669,15 +670,15 @@
         const achieveDiv = document.createElement('div')
         achieveDiv.id = 'achievements'
 
-        const achieveToggle = createAchievementToggle()
+        const achievements = loadAchievements()
+        const numPossible = Object.values(SECRETS).filter(item => item.visible).length
+        const numAchieved = achievements.filter(id => SECRETS[id]?.visible).length   // hidden secrets (reset) aren't in the count
+
+        const achieveToggle = createAchievementToggle(numAchieved === numPossible)
         const achievePanel = document.createElement('div')
         achievePanel.className = 'achieve-list'
         achievePanel.id = 'achieve-panel'
         achievePanel.popover = 'auto'
-
-        const achievements = loadAchievements()
-        const numPossible = Object.values(SECRETS).filter(item => item.visible).length
-        const numAchieved = achievements.length
         const achieveHeading = document.createElement('h4')
         achieveHeading.innerHTML = `
             Secrets Unlocked
