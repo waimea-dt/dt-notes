@@ -20,7 +20,7 @@ This is a list of tried-and-tested tools for coding, databases, design, and medi
 
 <i data-lucide="braces"></i>
 
-[Link](/tools/code-edit.md)
+[Link](/tools/coding.md)
 
 Editors, online playgrounds and source control for writing code
 
@@ -30,7 +30,7 @@ Editors, online playgrounds and source control for writing code
 
 <i data-lucide="database"></i>
 
-[Link](/tools/db-design.md)
+[Link](/tools/databases.md)
 
 Design, edit and generate data for your databases
 
@@ -40,7 +40,7 @@ Design, edit and generate data for your databases
 
 <i data-lucide="paintbrush"></i>
 
-[Link](/tools/des-wire.md)
+[Link](/tools/design.md)
 
 Wireframe, choose colours and pick fonts for your projects
 
@@ -50,7 +50,7 @@ Wireframe, choose colours and pick fonts for your projects
 
 <i data-lucide="image-upscale"></i>
 
-[Link](/tools/image-edit.md)
+[Link](/tools/images.md)
 
 Edit images and create pixel art
 
@@ -60,7 +60,7 @@ Edit images and create pixel art
 
 <i data-lucide="images"></i>
 
-[Link](/tools/media-image.md)
+[Link](/tools/media.md)
 
 Find free images, sounds and game assets to use in your projects
 

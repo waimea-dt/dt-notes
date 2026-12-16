@@ -109,7 +109,7 @@ The brief: a database-backed Streamlit app for a purpose of the student's choice
 
 | Week | Focus | Checkpoint |
 |------|-------|------------|
-| P1 | Design | Purpose and users, ERD, normalisation check, `schema.sql` + seed data (Mockaroo, see `/tools/db-gen.md`), key queries tested in the runner or SQLite Studio |
+| P1 | Design | Purpose and users, ERD, normalisation check, `schema.sql` + seed data (Mockaroo, see `/tools/databases.md`), key queries tested in the runner or SQLite Studio |
 | P2 | Build | `db.py` query functions + Streamlit pages (view/search, add, edit/delete). Peer test #1 |
 | P3 | Test & Refine | Test plan (valid / boundary / invalid input, FK integrity), fixes, polish, reflection and evidence |
 
@@ -208,7 +208,7 @@ Plugin syntax is in `.dev/plugins/plugin-markup.md`. Example pages are in `docs/
     The `▸` marks what the "user typed". The answers are fixed, so students can't type their own in the page; for that (e.g. trying a SQL injection), they run the code locally.
   - So W4 L1-2 can do Predict/Run in the page. The menu app (L3), the build (L4) and all of W5 (Streamlit) run locally.
 - The other widgets are the same as in Kaplay: `<response>`, `<check>`, `<quiz>`, `<drag-drop>` (ordering SQL clauses is a natural fit), `<slides>`, `<github>`, `> [!NOTE|TIP|IMPORTANT|WARNING]` callouts, Lucide icons, and inline code followed by `(sql)` or `(python)`.
-- **Existing reference notes to link to** (don't duplicate them): `/db/db.md`, `/db/normal.md`, `/db/relationship.md`, `/db/crud.md`, `/db/sql/` (cheatsheet, create, foreign, linking, insert, select-simple / where / order / summary / join / values, update, delete, injection). Tool lists: `/tools/db-edit.md` (SQLite Studio is recommended), `/tools/db-design.md` (DrawSQL), `/tools/db-gen.md` (Mockaroo), `/tools/db-online.md`.
+- **Existing reference notes to link to** (don't duplicate them): `/db/db.md`, `/db/normal.md`, `/db/relationship.md`, `/db/crud.md`, `/db/sql/` (cheatsheet, create, foreign, linking, insert, select-simple / where / order / summary / join / values, update, delete, injection). Tool lists: `/tools/databases.md` (incl. SQLite Studio, recommended; DrawSQL; Mockaroo; online SQL practice).
 
 ## 8. Style
 
@@ -261,7 +261,7 @@ Plugin syntax is in `.dev/plugins/plugin-markup.md`. Example pages are in `docs/
 ### Decide before Week 4
 
 6. **The starter repo**: its name and contents (section 5), and the list of provided build topics with their fields (all one parent/child shape).
-7. **The local setup on school machines**: Python version, whether venvs and `pip install streamlit` work on the school network, and which tool students use to view a `.db` file (SQLite Studio, as listed in `/tools/db-edit.md`, or a VS Code extension).
+7. **The local setup on school machines**: Python version, whether venvs and `pip install streamlit` work on the school network, and which tool students use to view a `.db` file (SQLite Studio, as listed in `/tools/databases.md`, or a VS Code extension).
 8. **The connection pattern**: tuples first and then `sqlite3.Row` (needed for `st.dataframe`), or `Row` from the start, plus what `get_connection()` looks like. Both W4 and W5 depend on it.
 
 ### Decide before the project

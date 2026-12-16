@@ -50,7 +50,7 @@ Lighter and darker variations of the primary colour for depth and variety
 > [!TIP]
 > Try the DT Notes [Colour Picker Tool](/ui/colour-pick.md) to explore colours on a simulated website UI
 
-See the [Colour Tools](/tools/des-colour.md) list for some great websites and tools to help you choose colours, and check out these videos for help with colour:
+See the [Colour Tools](/tools/design.md?id=colour) list for some great websites and tools to help you choose colours, and check out these videos for help with colour:
 
 <videoembed playlist-grid id="7PRSqUwAuis,mq8LYj6kRyE,_2LLXnUdUIc,DjA0oiMI3ME,C1rQQ_YpgcI">
 
@@ -61,7 +61,7 @@ Always ensure sufficient **contrast** between text and background:
 - **4.5:1 ratio** minimum for normal text
 - **3:1 ratio** minimum for large text
 
-Test your colours with accessibility checkers (you can find these in browser **developer tools**) and also on the [Accessibility Tools](/tools/des-access.md) page.
+Test your colours with accessibility checkers (you can find these in browser **developer tools**) and also on the [Accessibility Tools](/tools/design.md?id=accessibility) page.
 
 ### Example of Poor Contrast
 
