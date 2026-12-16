@@ -4,19 +4,20 @@
 
 ## Quick Single-Task Tools
 
+- ![Canva logo](_assets/canva.png)
+    [Canva Background Remover](https://www.canva.com/features/background-remover)
+    - **Online**
+    - **Free plan**
+    - **Recommended**
+
+    Removes the background from an image. Needs a Canva account - use your school one, as it's a paid feature on personal accounts.
+
 - ![Adobe logo](_assets/adobe.svg)
     [Adobe Background Remover](https://www.adobe.com/products/firefly/features/remove-background.html)
     - **Online**
     - **Free plan**
 
     Removes the background from an image. Needs an Adobe account - use your school one.
-
-- ![Canva logo](_assets/canva.png)
-    [Canva Background Remover](https://www.canva.com/features/background-remover)
-    - **Online**
-    - **Free plan**
-
-    Removes the background from an image. Needs a Canva account - use your school one, as it's a paid feature on personal accounts.
 
 - ![Image Cropper logo](_assets/10015.png)
     [Image Cropper](https://10015.io/tools/image-cropper)
@@ -33,6 +34,14 @@
     Simple way to resize an image, and it can preserve the aspect ratio.
 
 ## Full Image Editors
+
+- ![Affinity logo](_assets/affinity.svg)
+    [Affinity](https://www.affinity.studio/)
+    - **Recommended**
+    - **Desktop**
+    - **Free**
+
+    Professional photo editing, vector graphics and page layout, all in one app. Needs a Canva account - use your school one. Windows and Mac only.
 
 - ![Graphite logo](_assets/graphite.png)
     [Graphite](https://graphite.art/)
