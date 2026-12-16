@@ -45,11 +45,9 @@
     .recommendations-cover {
         flex: none;
         width: var(--recommendations-cover-width);
-        aspect-ratio: 2 / 3;
-        object-fit: cover;
+        aspect-ratio: auto 2 / 3;   /* 2 / 3 holds the space until the image loads, then its own shape */
         margin: 0;
         border-radius: var(--border-radius-s);
-        box-shadow: var(--box-shadow-m);
     }
 
     .recommendations-body {
