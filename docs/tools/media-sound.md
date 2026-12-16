@@ -8,30 +8,26 @@
     - **Recommended**
     - **Online**
     - **Free**
-    - Huge sound effect library
-    - Community uploaded
-    - Free under Creative Commons
+
+    Huge library of sound effects uploaded by the community, free under Creative Commons licences.
 
 - [Zapsplat](https://www.zapsplat.com/)
     - **Online**
     - **Free**
-    - Free sound effects
-    - Good quality
-    - Easy to search
+
+    Good quality sound effects that are easy to search.
 
 - [Mixkit](https://mixkit.co/free-sound-effects/)
     - **Online**
     - **Free**
-    - Free sound effects and music
-    - No attribution required
-    - High quality
+
+    High quality sound effects and music, with no attribution required.
 
 - [Pixabay Sound Effects](https://pixabay.com/sound-effects/)
     - **Online**
     - **Free**
-    - Growing collection
-    - Free to use
-    - No attribution required
+
+    Growing collection of sound effects, with no attribution required.
 
 
 ## Music
@@ -39,28 +35,23 @@
 - [Incompetech](https://incompetech.com/music/royalty-free/)
     - **Online**
     - **Free**
-    - Royalty-free music
-    - Many genres
-    - Free with attribution
+
+    Popular choice for royalty-free music, with many genres. Free if you credit the creator.
 
 - [Purple Planet Music](https://www.purple-planet.com/)
     - **Online**
     - **Free**
-    - Free music tracks
-    - Many styles
-    - Easy to use
+
+    Music tracks in many styles that are easy to use in your projects.
 
 - [Bensound](https://www.bensound.com/)
     - **Online**
     - **Free**
-    - Royalty-free music
-    - Good quality
-    - Free with attribution
+
+    Good quality royalty-free music. Free if you credit the creator.
 
 - [YouTube Audio Library](https://www.youtube.com/audiolibrary)
     - **Online**
     - **Free**
-    - Free music and sound effects
-    - No attribution required for many tracks
-    - Good for video projects
 
+    Music and sound effects that are good for video projects. Many tracks need no attribution.

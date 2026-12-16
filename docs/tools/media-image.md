@@ -8,30 +8,27 @@
     - **Recommended**
     - **Online**
     - **Free**
-    - Huge collection of icons
-    - Clean and modern style
-    - Free to use
+
+    Huge collection of icons in a clean, modern style.
 
 - [Font Awesome](https://fontawesome.com/)
     - **Online**
     - **Free**
-    - Popular icon library
-    - Free version available
-    - Easy to use in web projects
+
+    Popular icon library that's easy to use in web projects. Has a free version.
 
 - [Heroicons](https://heroicons.com/)
     - **Online**
     - **Free**
-    - Beautiful hand-crafted icons
-    - Made by Tailwind CSS team
-    - Free and open-source
+    - **Open source**
+
+    Beautiful hand-crafted icons from the team behind Tailwind CSS.
 
 - [Flaticon](https://www.flaticon.com/)
     - **Online**
     - **Free**
-    - Huge icon collection
-    - Many styles
-    - Free with attribution
+
+    Huge collection of icons in many styles. Free if you credit the creator.
 
 
 ## Illustrations and Graphics
@@ -39,24 +36,21 @@
 - [The Noun Project](https://nounproject.com)
     - **Online**
     - **Free**
-    - Huge collection of graphics
-    - Simple and clear icons
-    - Free with attribution
+
+    Huge collection of simple, clear icons and graphics. Free if you credit the creator.
 
 - [unDraw](https://undraw.co/)
     - **Recommended**
     - **Online**
     - **Free**
-    - Open-source illustrations
-    - Customisable colours
-    - Free to use
+
+    Open-source illustrations with colours you can customise to match your design.
 
 - [DrawKit](https://drawkit.com/)
     - **Online**
     - **Free**
-    - Free vector illustrations
-    - Good quality
-    - Various styles
+
+    Good quality vector illustrations in various styles.
 
 
 ## Photo Libraries
@@ -65,36 +59,29 @@
     - **Recommended**
     - **Online**
     - **Free**
-    - Huge collection of high-quality images
-    - Free to use
-    - No attribution required
+
+    Huge collection of high-quality photos, with no attribution required.
 
 - [Pexels](https://www.pexels.com/)
     - **Online**
     - **Free**
-    - Collection of images and videos
-    - Free to use
-    - Good search features
+
+    Collection of photos and videos with good search features.
 
 - [Pixabay](https://pixabay.com/)
     - **Online**
     - **Free**
-    - Images, videos, music
-    - Free to use
-    - No attribution required
+
+    Photos, videos and music, with no attribution required.
 
 - [StockSnap](https://stocksnap.io/)
     - **Online**
     - **Free**
-    - Categorised collection
-    - Free to use
-    - High resolution
+
+    High-resolution photos, sorted into categories.
 
 - [ReShot](https://www.reshot.com/)
     - **Online**
     - **Free**
-    - Free illustrations and icons
-    - Unique style
-    - No attribution required
 
-
+    Illustrations and icons with a unique style, and no attribution required.

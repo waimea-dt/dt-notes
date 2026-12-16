@@ -495,16 +495,6 @@
         > :is(.home-hero, .topic-hero) {
             grid-template-columns: minmax(0, 1fr);
         }
-
-        .recommendations {
-            --recommendations-panel-height: auto !important;
-            --recommendations-icon-margin: calc(var(--recommendations-icon-size) + var(--space-m)) !important;
-            --recommendations-icon-width: var(--recommendations-icon-size) !important;
-            --recommendations-icon-direction: column !important;
-            --recommendations-icon-gap: var(--space-xxs) !important;
-            --recommendations-icon-top: auto !important;
-            --recommendations-icon-bottom: var(--space-m) !important;
-        }
     }
 }
 

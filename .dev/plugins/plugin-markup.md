@@ -21,7 +21,7 @@ This site uses Docsify plugins to turn Markdown conventions, fenced code blocks,
 - `<response>`, `<value>`, `<check>`: answer-entry, answer-display, and checkable form fields; options such as `placeholder` and `checked` customize them.
 - `<videoembed id="YOUTUBE_ID">`, `<videoembed playlist id="PLAYLIST_ID">`, `<videoembed playlist-grid id="ID1,ID2">`: responsive YouTube video or playlist.
 - `<github repo="owner/repo">`: repository summary/link panel.
-- `<!-- recommendations -->` (optionally `media`): styles the following recommendation list.
+- `<!-- recommendations -->` (optionally `media`, for items with covers): turns the list after each h2 into recommendation rows. Each item: title link, nested list of bold tags (**Recommended**, **Free**, **Online**...) and any author / year, description paragraph, then an optional list of series links.
 - `!!!` / `!!` markers in table headings or cells: highlight selected columns, rows, or cells.
 - `[!NOTE]`, `[!TIP]`, `[!WARNING]`, etc. in blockquotes: styled callouts.
 - `<coming-soon></coming-soon>`: "Coming soon" box for a page not written yet; text (or simple HTML) inside replaces the default message. Every page linked from a sidebar or menu must exist, so planned pages are stubs holding this tag (the deploy link check enforces it). Remove the tag once the page has content.

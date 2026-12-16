@@ -1,193 +1,90 @@
 # Recommendations Test
 
-Test page for the recommendations plugin that adds semantic classes to recommendation lists.
+<!-- recommendations media -->
+
+Test page for the recommendations plugin: lists of tools, books, films, etc. shown as rows.
 
 ## Usage
 
-Add `<!-- recommendations -->` before any heading that precedes a recommendation list. Add words after `recommendations` to apply variant classes to each generated list:
+Add `<!-- recommendations -->` under the page's h1. The list after every h2 becomes a recommendation list:
 
 ```markdown
+# Python Tools
 <!-- recommendations -->
+
 ## Python IDEs
 
 - [Thonny](https://thonny.org/)
     - **Recommended**
-    - **Beginner friendly**
-    - Simple interface
+    - **Free**
+
+    Perfect for learning Python.
 ```
 
-For example, `<!-- recommendations media -->` adds both `.recommendations` and `.media` to each generated `ul`.
+Words after `recommendations` become classes on each list: use `<!-- recommendations media -->` for items with covers.
 
-## Metadata Keywords
+| Part of an item                                    | Shown as                                    |
+|----------------------------------------------------|---------------------------------------------|
+| Image before the title                             | Cover, on the left                          |
+| Title link                                         | h3, with an icon if it leaves the site      |
+| **Recommended**                                    | Pill by the title                           |
+| Bold keywords, e.g. **Free**, **Online**, **Sci-Fi** | Tag pills (the full list is in the plugin) |
+| Other details, e.g. author and year                | Muted line under the title                  |
+| Paragraph                                          | Description                                 |
+| List after the paragraph                           | Series links, on one line                   |
 
-The following bold keywords are automatically converted to classes:
-
-| Keyword | Class | Styling |
-|---------|-------|---------|
-| **Recommended** | `recommended` | Green border + star icon |
-| **Free** | `free` | Blue border |
-| **Paid** / **Premium** / **Pro** | `paid` / `premium` / `pro` | Amber border |
-| **Beginner friendly** | `beginner-friendly` | Teal border |
-| **Open Source** | `open-source` | - |
-| **Beta** / **Alpha** / **Experimental** | `beta` / `alpha` / `experimental` | Purple border |
-| **Deprecated** | `deprecated` | Red border + badge |
-| **Commercial** / **Enterprise** | `commercial` / `enterprise` | - |
-| **Community Edition** | `community-edition` | - |
-
----
-
-<!-- recommendations -->
-## Example: Code Editors
+## Tools
 
 - [Visual Studio Code](https://code.visualstudio.com/)
     - **Recommended**
+    - **Desktop**
     - **Free**
-    - **Open Source**
-    - Very popular and powerful
-    - 1000s of extensions to customise it
-    - Built-in Git support
 
-- [Sublime Text](https://www.sublimetext.com/)
+    Very popular and powerful. Has thousands of extensions, at least three of which you need.
+
+- [Internal link: no icon](/ui/colour-pick.md)
+    - **Online**
+    - **Open source**
+
+    Links to a page on this site, so there's no external link icon.
+
+- No link at all
     - **Paid**
-    - Fast and lightweight
-    - Great for quick edits
-    - Purchase required for continued use
 
-- [Atom](https://atom.io/)
-    - **Deprecated**
-    - **Free**
-    - Open source editor by GitHub
-    - Archived in 2022
+    Just a title.
 
-- [Nova](https://nova.app/)
-    - **Paid**
-    - Mac only
-    - Beautiful native design
-    - $99 one-time purchase
-
----
-
-<!-- recommendations -->
-## Example: Python IDEs
-
-- [Thonny](https://thonny.org/)
+- [A tool with a very long name that has to wrap on to a second line, at least on a phone *(video)*](https://example.com/)
     - **Recommended**
-    - **Beginner friendly**
-    - **Free**
-    - Simple interface
-    - Built-in debugger with variable view
-    - Perfect for learning Python
+    - **Online**
+    - **Not a keyword**
 
-- [PyCharm Community Edition](https://www.jetbrains.com/pycharm/)
-    - **Free**
-    - Professional IDE from JetBrains
-    - Free Community Edition available
-    - Excellent for larger Python projects
+    Bold text that isn't a keyword stays on the info line.
 
-- [PyCharm Professional](https://www.jetbrains.com/pycharm/)
-    - **Paid**
-    - **Pro**
-    - Full-featured professional version
-    - Web development support
-    - Database tools included
+## Books and Films
 
-- [Spyder](https://www.spyder-ide.org/)
-    - **Free**
-    - Scientific Python IDE
-    - Good for data analysis
-    - Variable explorer
-    - Integrated with Anaconda
+- ![Cryptonomicon cover](../nerdery/_assets/books/cryptonomicon.webp)
+    [Cryptonomicon](https://www.goodreads.com/book/show/816.Cryptonomicon)
 
----
-
-<!-- recommendations -->
-## Example: Experimental Tools
-
-- [Zed Editor](https://zed.dev/)
-    - **Beta**
-    - Clean, fast and modern
-    - GPU-accelerated
-    - Collaborative editing
-    - Still in active development
-
-- [Helix](https://helix-editor.com/)
-    - **Experimental**
-    - **Free**
-    - Terminal-based modal editor
-    - Built in Rust
-    - Vim-like but modernized
-
----
-
-<!-- recommendations -->
-## Example: Game Engines
-
-- [Unity](https://unity.com/)
     - **Recommended**
-    - **Free**
-    - Cross-platform 3D engine
-    - Free for students and hobbyists
-    - Industry standard for mobile games
+    - **Adventure**
+    - **Thriller**
+    - **History**
+    - **Computing**
+    - Neal Stephenson
+    - 1999
 
-- [Unreal Engine](https://www.unrealengine.com/)
-    - **Free**
-    - Cutting-edge graphics
-    - AAA game quality
-    - 5% royalty after $1M revenue
+    Two interconnected storylines, linked by code breaking, computers and gold... Lots of gold.
 
-- [Godot](https://godotengine.org/)
-    - **Recommended**
-    - **Free**
-    - **Open Source**
-    - Lightweight and efficient
-    - MIT licensed
-    - Great for 2D games
+- ![The Baroque Cycle Trilogy cover](../nerdery/_assets/books/baroque-cycle.webp)
+    [The Baroque Cycle Trilogy](https://www.goodreads.com/series/49317-the-baroque-cycle-3-volume)
 
-- [GameMaker Studio 2](https://gamemaker.io/)
-    - **Beginner friendly**
-    - **Paid**
-    - Excellent for 2D games
-    - Drag-and-drop interface
-    - GML scripting language
+    - **Adventure**
+    - **History**
+    - Neal Stephenson
+    - 2003-2004
 
-- [CryEngine](https://www.cryengine.com/)
-    - **Free**
-    - Known for stunning graphics
-    - Steep learning curve
-    - 5% royalty on revenue
+    Conspiracies, royalty, science, pirates, gold, battles and maths.
 
----
-
-## Regular List (no marker)
-
-This list should NOT be styled as a recommendation list:
-
-- Regular list item
-    - Sub-item one
-    - Sub-item two
-- Another item
-    - **Bold text** here won't create classes
-    - Because this isn't marked as a tool list
-
----
-
-## CSS Classes Reference
-
-### List Container Classes
-- `.recommendations` - Added to UL elements following `<!-- recommendations -->` comments
-- `.media` - Added when the marker uses `<!-- recommendations media -->`
-
-### List Item Classes
-- `.has-metadata` - Added to LI elements that have metadata badges
-- `.recommended` - Recommended tools (green border, star icon)
-- `.free` - Free tools (blue border)
-- `.paid`, `.premium`, `.pro` - Paid tools (amber border)
-- `.beginner-friendly` - Beginner-friendly tools (teal border)
-- `.open-source` - Open source tools
-- `.beta`, `.alpha`, `.experimental` - Experimental tools (purple border)
-- `.deprecated` - Deprecated tools (red border, badge)
-- `.commercial`, `.enterprise` - Commercial/enterprise tools
-- `.community-edition` - Community edition tools
-
-### Sub-list Classes
-- `.metadata-badge` - Added to sub-list items that contain metadata keywords
+    1. [Quicksilver](https://www.goodreads.com/book/show/823.Quicksilver) (2003)
+    1. [The Confusion](https://www.goodreads.com/book/show/822.The_Confusion) (2004)
+    1. [The System of the World](https://www.goodreads.com/book/show/116257.The_System_of_the_World) (2004)

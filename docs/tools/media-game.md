@@ -8,31 +8,27 @@
     - **Recommended**
     - **Online**
     - **Free**
-    - Huge collection of game assets
-    - Sprites, backgrounds, tilesets
-    - Free and open licences
+
+    Huge collection of sprites, backgrounds and tilesets for your games, with free and open licences.
 
 - [Itch.io Game Assets](https://itch.io/game-assets/free)
     - **Online**
     - **Free**
-    - Free game assets
-    - Wide variety of styles
-    - Community created
+
+    Game assets created by the community, in a wide variety of styles.
 
 - [Kenney.nl](https://kenney.nl/assets)
     - **Recommended**
     - **Online**
     - **Free**
-    - Huge collection of free assets
-    - Consistent art style
-    - Great for prototyping
+
+    Huge collection of game assets in a consistent art style. Great for prototyping.
 
 - [Craftpix](https://craftpix.net/freebies/)
     - **Online**
     - **Free**
-    - Free game assets
-    - 2D sprites and tilesets
-    - Good quality
+
+    Good quality 2D sprites and tilesets for your games.
 
 
 ## Game Sound Effects
@@ -41,46 +37,38 @@
     - **Recommended**
     - **Online**
     - **Free**
-    - Huge sound effect library
-    - Community uploaded
-    - Free under Creative Commons
+
+    Huge library of sound effects uploaded by the community, free under Creative Commons licences.
 
 - [Zapsplat](https://www.zapsplat.com/)
     - **Online**
     - **Free**
-    - Free sound effects
-    - Good quality
-    - Easy to search
+
+    Good quality sound effects that are easy to search.
 
 - [Mixkit](https://mixkit.co/free-sound-effects/)
     - **Online**
     - **Free**
-    - Free sound effects and music
-    - No attribution required
-    - High quality
+
+    High quality sound effects and music, with no attribution required.
 
 
 ## Game Music
 
 - [Incompetech](https://incompetech.com/music/royalty-free/)
-    - **Popular choice**
     - **Online**
     - **Free**
-    - Royalty-free music
-    - Many genres
-    - Free with attribution
+
+    Popular choice for royalty-free music, with many genres. Free if you credit the creator.
 
 - [Purple Planet Music](https://www.purple-planet.com/)
     - **Online**
     - **Free**
-    - Free game music
-    - Many styles
-    - Easy to use
+
+    Music tracks in many styles that are easy to use in your projects.
 
 - [Bensound](https://www.bensound.com/)
     - **Online**
     - **Free**
-    - Royalty-free music
-    - Good quality
-    - Free with attribution
 
+    Good quality royalty-free music. Free if you credit the creator.

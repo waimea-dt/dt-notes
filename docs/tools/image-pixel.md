@@ -8,24 +8,20 @@
     - **Recommended**
     - **Online**
     - **Free**
-    - Free pixel art editor
-    - Create sprites and animations
-    - Export as sprite sheets
-    - Great for game dev
+
+    Create sprites and animations, then export them as sprite sheets. Great for game dev.
 
 - [Pixilart](https://www.pixilart.com/)
     - **Online**
     - **Free**
-    - Online pixel art tool
-    - Community features
-    - Free to use
+
+    Pixel art editor with a community to share your art with.
 
 - [Lospec Pixel Editor](https://lospec.com/pixel-editor/)
     - **Online**
     - **Free**
-    - Simple and clean
-    - Built-in colour palettes
-    - Free
+
+    Simple and clean pixel art editor with built-in colour palettes.
 
 
 ## Desktop Pixel Art Tools
@@ -33,21 +29,18 @@
 - [Aseprite](https://www.aseprite.org/)
     - **Desktop**
     - **Paid**
-    - Professional pixel art tool
-    - Animation support
-    - Paid (but worth it for serious work)
+
+    Professional pixel art tool with animation support. You have to pay for it, but it's worth it for serious work.
 
 - [LibreSprite](https://libresprite.github.io/)
     - **Desktop**
     - **Free**
-    - Free fork of Aseprite
-    - Good alternative
-    - Open-source
+    - **Open source**
+
+    Free fork of Aseprite, and a good alternative to it.
 
 - [GraphicsGale](https://graphicsgale.com/)
     - **Desktop**
     - **Free**
-    - Free pixel art tool
-    - Animation features
-    - Windows only
 
+    Pixel art tool with animation features. Windows only.

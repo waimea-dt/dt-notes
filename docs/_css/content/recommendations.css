@@ -1,242 +1,177 @@
 /** Recommendations (content/recommendations.js)
- * Styling for recommendation lists with metadata badges
+ * Recommendation lists: rows with a title, an optional cover, a description and tag pills
  *
  * Scope:    .markdown-section .recommendations, .markdown-section .recommendations-filter
- * Features: Individual tool items (each titled by an h3, .recommendations-title), Filtering
- * Vars:     --recommendations-item-bg, --recommendations-border,
- *           --recommendations-border-hover, --recommendations-border-high,
- *           --recommendations-border-high-hover, … (28 in all)
+ * Features: Rows with a line between them, covers (films, books...), a Recommended pill by the title,
+ *           tag pills, a one-line info list (author, year) and series list, filtering
+ * Vars:     Item: --recommendations-line, -muted, -link, -link-underline, -pick-bg / -text,
+ *           -tag-bg / -text, -title-size, -cover-width.
+ *           Filter: --recommendations-filter-width, -icon, -count, -off, -hover, -on
  */
 
 .markdown-section .recommendations {
-    --recommendations-item-bg: var(--plugin-panel-bg);
-    --recommendations-border: var(--plugin-panel-border);
-    --recommendations-border-hover: var(--border-theme);
-    --recommendations-border-high: color-mix(in srgb, var(--border-highlight) 50%, var(--plugin-panel-border));
-    --recommendations-border-high-hover: var(--border-highlight);
+    --recommendations-line: var(--border-line);
     --recommendations-muted: var(--text-muted);
     --recommendations-link: var(--text-theme);
     --recommendations-link-underline: var(--border-line);
-
-    --recommendations-icon-size: 1em;
-    --recommendations-icon-col: var(--border-accent-2);
-    --recommendations-icon-col-hover: var(--text-accent-2);
-    --recommendations-icon-direction: column;
-    --recommendations-icon-gap: var(--space-xxs);
-    --recommendations-icon-margin: calc(var(--recommendations-img-width) + var(--space-m));
-    --recommendations-icon-top: auto;
-    --recommendations-icon-bottom: var(--space-m);
-    --recommendations-icon-width: var(--recommendations-icon-size);
-
-    --recommendations-panel-width: 19rem;
-    --recommendations-panel-height: 10rem;
-
-    --recommendations-img-height: 2.5rem;
-    --recommendations-img-width: 2.5rem;
-    --recommendations-img-radius: 0;
-    --recommendations-img-border: none;
-    --recommendations-img-pos: absolute;
-
+    --recommendations-pick-bg: var(--text);
+    --recommendations-pick-text: var(--bg-page);
+    --recommendations-tag-bg: var(--bg-panel);
+    --recommendations-tag-text: color-mix(in oklab, var(--text) 80%, var(--bg-page));
+    --recommendations-title-size: var(--font-size-l);
+    --recommendations-para-width: 80ch;
+    --recommendations-cover-width: 6rem;
 
     list-style: none;
     padding-left: 0;
-    columns: 1;
-    column-gap: var(--space-l);
-    width: fit-content;
-    max-width: 100%;
 
-    @container (min-width: 38rem) {
-        columns: 2;
-    }
+    &.media {
+        --recommendations-title-size: var(--font-size-l);
 
-    @container (min-width: 50rem) {
-        columns: 3;
-    }
-
-    &.media,
-    &.websites {
-        --recommendations-panel-width: 28rem;
-        --recommendations-panel-height: calc((1 * var(--recommendations-icon-size)) + (3 * var(--space-m)) + var(--recommendations-img-height) + 2px);
-
-        --recommendations-img-height: 12rem;
-        --recommendations-img-width: 8rem;
-        --recommendations-img-radius: var(--border-radius-xs);
-        --recommendations-img-border: 1px solid var(--recommendations-border);
-        --recommendations-img-pos: static;
-
-        --recommendations-icon-margin: 0;
-        --recommendations-icon-top: var(--space-m);
-        --recommendations-icon-bottom: auto;
-
-        columns: 1;
-
-        @container (min-width: 50rem) {
-            columns: 2;
-        }
-
-        @container (min-width: 26rem) {
-            --recommendations-img-pos: absolute;
-            --recommendations-icon-direction: row;
-            --recommendations-icon-gap: var(--space-xs);
-            --recommendations-icon-top: calc((1.5 * var(--space-m) + var(--recommendations-img-height)));
-            --recommendations-icon-margin: calc(var(--recommendations-img-width) + var(--space-m));
-            --recommendations-icon-width: var(--recommendations-img-width);
+        @container (min-width: 38rem) {
+            --recommendations-cover-width: 8rem;
         }
     }
 
-    &.websites {
-        --recommendations-img-height: 10rem;
-        --recommendations-img-width: calc(var(--recommendations-img-height) * 1.33);
-    }
-
-    /* Individual tool items */
-    >li {
-        border: 2px solid var(--recommendations-border);
-        border-radius: var(--border-radius);
-        background-color: var(--recommendations-item-bg);
-        padding: var(--space-m);
-        width: var(--recommendations-panel-width);
-        max-width: 100%;
-        min-height: var(--recommendations-panel-height);
+    > li {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-m);
         margin: 0;
-        break-inside: avoid;
-        margin-bottom: var(--space-l);
-        position: relative;
-        transition: all 250ms;
+        padding-block: var(--space-m);
+        border-top: 1px solid var(--recommendations-line);
+    }
 
-        &:hover {
-            --recommendations-border: var(--recommendations-border-hover);
+    .recommendations-cover {
+        flex: none;
+        width: var(--recommendations-cover-width);
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+        margin: 0;
+        border-radius: var(--border-radius-s);
+        box-shadow: var(--box-shadow-m);
+    }
+
+    .recommendations-body {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+        font-size: var(--font-size-s);
+
+        > * {
+            margin: 0;
         }
 
-        > :first-child {
-            margin-top: 0;
+        > p {
+            max-width: var(--recommendations-para-width);
         }
+    }
 
-        > :last-child {
-            margin-bottom: 0;
-        }
+    .recommendations-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-xxs) var(--space-xs);
+    }
 
-        >h3,
-        >p,
-        >ul,
-        >ol {
-            margin-right: var(--recommendations-icon-margin);
-        }
+    /* An h3 for the outline, but sized as an item's name, not as a page heading */
+    .recommendations-title {
+        margin: 0;
+        font-family: inherit;
+        font-size: var(--recommendations-title-size);
+        font-weight: 700;
+        line-height: 1.2;
+        color: inherit;
 
-        >p {
-            margin-block: var(--space-xs);
-        }
-
-        /* The card's title (an h3 from recommendations.js): as the text, not the page's headings */
-        >h3 {
-            margin-top: 0;
-            margin-bottom: var(--space-xxs);
-            font-family: inherit;
-            font-size: var(--font-size-l);
-            font-weight: 500;
-            line-height: 1.2;
-            color: inherit;
-        }
-
-        >p>a,
-        >h3 a {
-            text-decoration: underline;
-            text-decoration-color: var(--recommendations-link-underline);
+        a {
             color: var(--recommendations-link);
-
-            em {
-                font-weight: normal;
-                font-style: normal;
-                font-variant: all-small-caps;
-                font-size: var(--font-size-s);
-            }
+            text-decoration: none;
 
             &:hover {
                 text-decoration: underline;
             }
         }
 
-        img {
-            width: var(--recommendations-img-width);
-            height: var(--recommendations-img-height);
-            border-radius: var(--recommendations-img-radius);
-            border: var(--recommendations-img-border);
-            position: var(--recommendations-img-pos);
-            top: var(--space-m);
-            right: var(--space-m);
-            margin: 0 auto var(--space-m);
+        em {
+            font-weight: normal;
+            font-style: normal;
+            font-variant: all-small-caps;
         }
 
-        /* Metadata icons (free, paid, online, desktop) */
-        >.icons {
-            width: var(--recommendations-icon-width);
-            display: flex;
-            flex-direction: var(--recommendations-icon-direction);
-            gap: var(--recommendations-icon-gap);
-            justify-content: center;
+        .icon {
+            --icon-size: 0.75em;
 
-            position: absolute;
-            right: var(--space-m);
-            top: var(--recommendations-icon-top);
-            bottom: var(--recommendations-icon-bottom);
+            margin-left: var(--space-xxs);
+            vertical-align: baseline;
+            opacity: 0.7;
+        }
+    }
 
-            .icon {
-                color: var(--recommendations-icon-col);
-                transition: all 250ms;
+    .recommendations-pick,
+    .recommendations-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-xxs);
+        padding: var(--space-xxs) var(--space-xs);
+        border-radius: 999px;
+        font-size: var(--font-size-xs);
+        font-weight: 600;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
 
-                &:hover {
-                    color: var(--recommendations-icon-col-hover);
-                    transform: rotate(-5deg) scale(1.1);
-                }
-            }
+    .recommendations-pick {
+        background: var(--recommendations-pick-bg);
+        color: var(--recommendations-pick-text);
+    }
+
+    .recommendations-tag {
+        background: var(--recommendations-tag-bg);
+        color: var(--recommendations-tag-text);
+    }
+
+    .recommendations-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-xxs);
+    }
+
+    /* Lists shown on one line: "Neal Stephenson · 1999" and "Series: Quicksilver (2003), ..." */
+    .recommendations-info,
+    .recommendations-series {
+        padding: 0;
+        list-style: none;
+
+        > li {
+            display: inline;
+            margin: 0;
+        }
+    }
+
+    .recommendations-info {
+        color: var(--recommendations-muted);
+
+        > li:not(:last-child)::after {
+            content: ' · ';
+        }
+    }
+
+    .recommendations-series {
+        color: var(--recommendations-muted);
+
+        &::before {
+            content: 'Series: ';
         }
 
-        /* Recommended items */
-        &.recommended {
-            --recommendations-border: var(--recommendations-border-high);
-
-            &:hover {
-                --recommendations-border: var(--recommendations-border-high-hover);
-
-                &::before {
-                    transform: scale(1.25) rotate(-15deg);
-                }
-            }
-
-            &::before {
-                content: '★';
-                position: absolute;
-                left: -0.4em;
-                top: -0.5em;
-                color: var(--border-highlight);
-                font-size: var(--font-size-xxl);
-                line-height: 1;
-                z-index: 1;
-                transform: rotate(-10deg);
-                transition: all 250ms;
-            }
+        > li:not(:last-child)::after {
+            content: ', ';
         }
 
-        /* Sub-lists within tool items */
-        >ul,
-        >ol {
-            margin-block: var(--space-xs);
-            display: flex;
-            flex-direction: column;
-
-            &:is(ul) {
-                list-style: square;
-            }
-
-            &:last-child {
-                margin-bottom: 0;
-            }
-
-            >li {
-                font-size: var(--font-size-s);
-                color: var(--recommendations-muted);
-                margin: 0;
-            }
+        a {
+            color: var(--recommendations-link);
+            text-decoration-color: var(--recommendations-link-underline);
         }
     }
 }
@@ -351,10 +286,5 @@
 
 /* Set by the plugin on items that don't match the chosen genre */
 .markdown-section .recommendations > li[data-filtered-out] {
-    opacity: 0;
-    height: 0;
-    min-height: 0;
-    padding: 0;
-    margin: 0;
-    overflow: hidden;
+    display: none;
 }

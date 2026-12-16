@@ -5,59 +5,45 @@
 ## General Code Editors
 
 - [Visual Studio Code](https://code.visualstudio.com/)
-    ![Visual Studio Code logo](_assets/code.svg)
     - **Recommended**
     - **Desktop**
     - **Free**
-    - Very popular and powerful
-    - Customise via extensions
-    - Built-in Git support
+
+    Very popular and powerful code editor with built-in Git support. Extensions let you customise it for almost any language.
 
 - [Zed Editor](https://zed.dev/)
-    ![Zed Editor logo](_assets/zed.webp)
     - **Desktop**
     - **Free**
-    - Clean, fast and modern
-    - Good for web development
-    - Still in development
+
+    Clean, fast and modern editor that's good for web development. It's still in development, so expect regular changes.
 
 
 ## Python IDEs
 
 - [Thonny](https://thonny.org/)
-    ![Thonny logo](_assets/thonny.webp)
     - **Desktop**
     - **Free**
-    - Simple interface
-    - Built-in debugger
-    - Perfect for learning Python
+
+    Perfect for learning Python: the interface is simple and the built-in debugger helps you find your mistakes.
 
 - [Spyder](https://www.spyder-ide.org/)
-    ![Spyder logo](_assets/spyder.webp)
     - **Desktop**
     - **Free**
-    - Scientific Python IDE
-    - Good for data analysis
-    - Variable explorer
+
+    Scientific Python IDE that's good for data analysis. The variable explorer shows you what your data looks like as your code runs.
 
 - [PyCharm](https://www.jetbrains.com/pycharm/)
-    ![PyCharm logo](_assets/pycharm.svg)
     - **Desktop**
     - **Free**
-    - Free Community Edition
-    - Professional IDE from JetBrains
-    - Excellent for larger projects
+
+    Professional IDE from JetBrains, excellent for larger projects. The Community Edition is free.
 
 
 ## Kotlin IDEs
 
 - [IntelliJ IDEA](https://www.jetbrains.com/idea/)
-    ![IntelliJ IDEA logo](_assets/intellij.svg)
     - **Recommended**
     - **Desktop**
     - **Free**
-    - Free Community Edition
-    - Professional IDE from JetBrains
-    - Excellent Kotlin support
 
-
+    Professional IDE from JetBrains with excellent Kotlin support. The Community Edition is free.

@@ -1,16 +1,19 @@
 /**
- * recommendations.js - Enhances lists following marked headings with semantic classes.
+ * recommendations.js - Turns the lists on a marked page into recommendation lists: rows with a title,
+ * an optional cover, a description and tag pills.
  *
- * Identifies recommendation lists marked with <!-- recommendations --> comment at page top.
- * When marker is found, ALL h2 headings and their following ULs are styled as recommendation lists.
- * Each item's title (its first line) becomes an h3, under its list's h2.
- * Additional words in the marker become classes on each generated UL, for example
- * <!-- recommendations media --> adds both "recommendations" and "media".
- * Adds classes to list items based on metadata found in sub-lists, and renders a
- * matching Lucide icon inside a .icons div for non-recommended metadata:
- *   - **Recommended** → adds "recommended" class + star icon (also uses a star badge in CSS)
- *   - **Free** / **Paid** → adds "free"/"paid" class + gift/circle-dollar-sign icon
- *   - **Online** / **Desktop** → adds "online"/"desktop" class + globe/monitor icon
+ * A <!-- recommendations --> comment near the top of the page (before the first h2) marks it: the
+ * list after every h2 becomes a recommendation list. Extra words in the marker become classes on
+ * each list: <!-- recommendations media --> is for films, books, etc. (a cover and larger titles).
+ *
+ * Each item, in order:
+ *   - an image (optional): the cover, on the left
+ *   - the title, usually a link: becomes an h3, with an icon if the link leaves the site
+ *   - a list of details: bold keywords (METADATA below) become tag pills and classes on the item,
+ *     **Recommended** becomes a pill by the title, anything else (author, year) an info line
+ *   - the description, as a paragraph
+ *   - a list of links (optional): the parts of a series, shown on one line
+ *
  * A genre filter is added under the h1. It sets data-filter="<genre|all>" on itself and
  * data-filtered-out on items that don't match.
  *
@@ -18,23 +21,30 @@
  *   # Page Title
  *   <!-- recommendations media -->
  *
- *   ## Python IDEs
- *   - [Thonny](https://thonny.org/)
+ *   ## Adventures
+ *   - ![REAMDE cover](_assets/books/reamde.webp)
+ *       [REAMDE](https://www.goodreads.com/book/show/10552338-reamde)
+ *
  *       - **Recommended**
- *       - **Free**
+ *       - **Thriller**
+ *       - Neal Stephenson
+ *       - 2011
+ *
+ *       A ransomware outbreak becomes a globe-spanning chase.
  */
 
 ;(function () {
     'use strict'
 
-    // Metadata keywords, icons, and tooltips (case-insensitive)
+    // Metadata keywords (lower case, spaces as hyphens), with each one's icon and label
     const METADATA = {
         'recommended': { icon: 'star', title: 'Recommended' },
 
-        'free':        { icon: 'gift',                   title: 'Free App' },
-        'paid':        { icon: 'circle-dollar-sign',     title: 'Paid App' },
-        'online':      { icon: 'globe',                  title: 'Online App' },
-        'desktop':     { icon: 'monitor',                title: 'Desktop App' },
+        'free':        { icon: 'gift',                   title: 'Free' },
+        'paid':        { icon: 'circle-dollar-sign',     title: 'Paid' },
+        'online':      { icon: 'globe',                  title: 'Web' },
+        'desktop':     { icon: 'monitor',                title: 'Desktop' },
+        'open-source': { icon: 'code-xml',               title: 'Open source' },
 
         'hacking':     { icon: 'square-terminal',        title: 'Hacking' },
         'drama':       { icon: 'drama',                  title: 'Drama' },
@@ -191,9 +201,9 @@
         const headings = window.DocsifyUtils.processBlocks('recommendations', heading => {
             heading.classList.add('recommendations-heading')
 
-            // Find the next sibling UL
+            // Find the section's UL (stop at the next h2: that one's list is its own)
             let nextEl = heading.nextElementSibling
-            while (nextEl && nextEl.tagName !== 'UL') {
+            while (nextEl && nextEl.tagName !== 'UL' && nextEl.tagName !== 'H2') {
                 nextEl = nextEl.nextElementSibling
             }
 
@@ -207,63 +217,7 @@
             const listItems = Array.from(recommendationList.children).filter(el => el.tagName === 'LI')
 
             listItems.forEach(li => {
-                makeTitleHeading(li)
-
-                // Find nested UL within this LI (sub-list with metadata)
-                const subList = li.querySelector('ul')
-                if (!subList) return
-
-                // Extract metadata from sub-list items that are bold
-                const subItems = Array.from(subList.children).filter(el => el.tagName === 'LI')
-                const foundClasses = []
-                const itemsToRemove = []
-
-                subItems.forEach(subLi => {
-                    // Check if this item starts with bold text
-                    const firstChild = subLi.firstChild
-                    if (!firstChild) return
-
-                    // Check for <strong> or <em><strong> patterns
-                    let boldText = null
-                    if (firstChild.tagName === 'STRONG') {
-                        boldText = firstChild.textContent
-                    } else if (firstChild.tagName === 'EM' && firstChild.firstChild?.tagName === 'STRONG') {
-                        boldText = firstChild.firstChild.textContent
-                    }
-
-                    if (!boldText) return
-
-                    // Normalize and check against keywords
-                    const normalized = boldText.toLowerCase().trim()
-
-                    // Check exact matches first
-                    if (METADATA[normalized]) {
-                        foundClasses.push(normalized)
-                        itemsToRemove.push(subLi)
-                    }
-                })
-
-                // Add all found classes to the parent LI
-                foundClasses.forEach(cls => {
-                    li.classList.add(cls)
-                    metadataValues.add(cls)
-                })
-
-                if (foundClasses.includes('recommended')) {
-                    li.title = METADATA.recommended.title
-                }
-
-                // Remove metadata items from the sub-list
-                itemsToRemove.forEach(subLi => {
-                    subLi.remove()
-                })
-
-                // If sub-list is now empty, remove it entirely
-                if (subList.children.length === 0) {
-                    subList.remove()
-                }
-
-                addIcons(li, foundClasses)
+                buildItem(li).forEach(tag => metadataValues.add(tag))
             })
         }, { selector: '.markdown-section h2' })
 
@@ -274,58 +228,105 @@
         window.DocsifyUtils.createLucideIcons()
     }
 
-    // The card's title as an h3 (under the list's h2): its first paragraph (a loose list), or the
-    // inline content before its first block or cover image (a tight list)
+    // Builds an item's row: cover | title, info, description, series, tags. Returns its tags.
+    function buildItem(li) {
+        const cover = li.querySelector('img')
+        cover?.remove()
+
+        makeTitleHeading(li)
+
+        const body = document.createElement('div')
+        body.className = 'recommendations-body'
+        body.append(...li.childNodes)
+        li.append(body)
+
+        if (cover) {
+            cover.classList.add('recommendations-cover')
+            li.prepend(cover)
+        }
+
+        // The first list holds the details, any other the parts of a series
+        const [details, ...series] = body.querySelectorAll(':scope > ul, :scope > ol')
+        series.forEach(list => list.classList.add('recommendations-series'))
+
+        const tags = details ? extractTags(details) : []
+        li.classList.add(...tags)
+
+        if (tags.includes('recommended')) {
+            body.querySelector('.recommendations-header')?.append(createPill('recommended'))
+        }
+
+        const pillTags = tags.filter(tag => tag !== 'recommended')
+        if (pillTags.length) {
+            const tagList = document.createElement('div')
+            tagList.className = 'recommendations-tags'
+            tagList.append(...pillTags.map(createPill))
+            body.append(tagList)
+        }
+
+        return tags
+    }
+
+    // Takes the keyword items out of a details list; what's left is the info line
+    function extractTags(details) {
+        const tags = []
+
+        Array.from(details.children).forEach(detail => {
+            const bold = detail.querySelector(':scope > strong:first-child, :scope > em:first-child > strong')
+            const tag = bold?.textContent.trim().toLowerCase().replace(/\s+/g, '-')
+            if (!METADATA[tag]) return
+
+            tags.push(tag)
+            detail.remove()
+        })
+
+        if (details.children.length) details.classList.add('recommendations-info')
+        else details.remove()
+
+        return tags
+    }
+
+    function createPill(tag) {
+        const pill = document.createElement('span')
+        pill.className = tag === 'recommended' ? 'recommendations-pick' : 'recommendations-tag'
+        pill.append(createIcon(METADATA[tag].icon), METADATA[tag].title)
+        return pill
+    }
+
+    function createIcon(name) {
+        const icon = document.createElement('i')
+        icon.setAttribute('data-lucide', name)
+        icon.setAttribute('aria-hidden', 'true')
+        return icon
+    }
+
+    // The item's title as an h3 (under the list's h2), in a header row: its first paragraph (a loose
+    // list), or the inline content before its first block (a tight list)
     function makeTitleHeading(li) {
+        const header = document.createElement('div')
+        header.className = 'recommendations-header'
         const heading = document.createElement('h3')
         heading.className = 'recommendations-title'
-        const isContent = node => node.nodeType === Node.ELEMENT_NODE ? !node.matches('.icons') : node.textContent.trim()
-        const first = [...li.childNodes].find(isContent)
+        header.append(heading)
+
+        const first = [...li.childNodes].find(node => node.nodeType === Node.ELEMENT_NODE || node.textContent.trim())
 
         if (first?.nodeName === 'P') {
             heading.append(...first.childNodes)
-            first.replaceWith(heading)
-            return
+            first.replaceWith(header)
+        } else {
+            const STOP = /^(UL|OL|P|DIV|PRE|TABLE|BLOCKQUOTE)$/
+            let node = first
+            while (node && !STOP.test(node.nodeName)) {
+                const next = node.nextSibling
+                heading.append(node)
+                node = next
+            }
+            if (heading.textContent.trim()) li.insertBefore(header, node)
         }
 
-        const STOP = /^(UL|OL|P|DIV|IMG|PRE|TABLE|BLOCKQUOTE)$/
-        let node = first
-        while (node && !STOP.test(node.nodeName)) {
-            const next = node.nextSibling
-            heading.append(node)
-            node = next
-        }
-        if (heading.textContent.trim()) li.insertBefore(heading, node)
-    }
-
-    function addIcons(li, foundClasses) {
-        let icons = li.querySelector(':scope > .icons')
-        const metadataWithIcons = foundClasses
-            .filter(cls => cls !== 'recommended')
-            .map(cls => METADATA[cls])
-            .filter(metadata => metadata?.icon)
-
-        if (!metadataWithIcons.length) return
-
-        if (!icons) {
-            icons = document.createElement('div')
-            icons.className = 'icons'
-            li.prepend(icons)
-        }
-
-        metadataWithIcons.forEach(metadata => {
-            if (icons.querySelector(`[data-lucide="${metadata.icon}"]`)) return
-
-            // Lucide replaces the <i> with an <svg>, so the title lives on a wrapper span
-            // (SVG "title" attributes don't trigger native tooltips, only <title> elements do)
-            const wrap = document.createElement('span')
-            if (metadata.title) wrap.title = metadata.title
-
-            const icon = document.createElement('i')
-            icon.setAttribute('data-lucide', metadata.icon)
-            wrap.appendChild(icon)
-            icons.appendChild(wrap)
-        })
+        const link = heading.querySelector('a')
+        if (link && link.origin !== location.origin) link.append(createIcon('external-link'))
     }
 
     const docsifyRecommendations = function (hook) {
