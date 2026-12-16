@@ -5,7 +5,7 @@
 ## Adventures
 
 - ![Cryptonomicon cover](_assets/books/cryptonomicon.webp)
-    [Cryptonomicon](hhttps://www.goodreads.com/book/show/816.Cryptonomicon)
+    [Cryptonomicon](https://www.goodreads.com/book/show/816.Cryptonomicon)
 
     - **Adventure**
     - **Thriller**
@@ -335,7 +335,7 @@
     3. [The Waste Lands](https://www.goodreads.com/book/show/34084.The_Waste_Lands) (1991)
     4. [Wizard and Glass](https://www.goodreads.com/book/show/5096.Wizard_and_Glass) (1997)
     6. [Wolves of the Calla](https://www.goodreads.com/book/show/4978.Wolves_of_the_Calla) (2003)
-    7. [Song of Sussanah](https://www.goodreads.com/book/show/5093.Song_of_Susannah) (2004)
+    7. [Song of Susannah](https://www.goodreads.com/book/show/5093.Song_of_Susannah) (2004)
     8. [The Dark Tower](https://www.goodreads.com/book/show/5091.The_Dark_Tower) (2004)
     5. [The Wind Through the Keyhole](https://www.goodreads.com/book/show/12341557-the-wind-through-the-keyhole) (2012)
 
