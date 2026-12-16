@@ -12,6 +12,7 @@
     - **War**
     - **History**
     - **Computing**
+    - **Recommended**
     - Neal Stephenson
     - 1999
 
@@ -50,6 +51,7 @@
     - **History**
     - **Science**
     - **Thriller**
+    - **Recommended**
     - Neal Stephenson
     - 2003-2004
 
@@ -81,6 +83,7 @@
     - **Adventure**
     - **Comedy**
     - **Science**
+    - **Recommended**
     - Andy Weir
     - 2011
 
@@ -94,6 +97,7 @@
     - **Adventure**
     - **Drama**
     - **Science**
+    - **Recommended**
     - Andy Weir
     - 2021
 
@@ -187,6 +191,7 @@
     - **Adventure**
     - **War**
     - **Philosophy**
+    - **Recommended**
     - Orson Scott Card
     - 1985-2021
 
@@ -269,6 +274,7 @@
     - **Sci-Fi**
     - **Adventure**
     - **Society**
+    - **Recommended**
     - Neal Stephenson
     - 1995
 
@@ -284,6 +290,7 @@
     - **Mystery**
     - **Science**
     - **Philosophy**
+    - **Recommended**
     - Neal Stephenson
     - 2008
 
@@ -298,6 +305,7 @@
     - **Fantasy**
     - **Adventure**
     - **Drama**
+    - **Recommended**
     - Philip Pullman
     - 1995-2000
 
@@ -314,6 +322,7 @@
     - **Fantasy**
     - **Adventure**
     - **War**
+    - **Recommended**
     - J.R.R. Tolkien
     - 1937-1955
 
@@ -416,6 +425,7 @@
     - **Computing**
     - **History**
     - **Factual**
+    - **Recommended**
     - Katie Hafner, Matthew Lyon
     - 1996
 
@@ -502,6 +512,7 @@
 
     - **Philosophy**
     - **Drama**
+    - **Recommended**
     - Jostein Gaarder
     - 1991
 

@@ -10,6 +10,7 @@
     - **Hacking**
     - **Computing**
     - **Thriller**
+    - **Recommended**
     - 1983
 
     A teenage hacker accidentally connects to a military computer and almost triggers World War III. Awesome 80s tech.
@@ -166,6 +167,7 @@
     - **Thriller**
     - **Drama**
     - **History**
+    - **Recommended**
     - 1995
 
     The tense and thrilling true story of the three Apollo 13 astronauts and NASA engineers who work together to bring the crippled spacecraft safely back to Earth after an explosion mid-flight.
@@ -193,6 +195,7 @@
     - **Horror**
     - **Action**
     - **Thriller**
+    - **Recommended**
     - 1979-2024
 
     A classic space horror series, each movies is different, but each is terrifying in its own way; minimal lighting and confined spaces add to the tension and fear.
@@ -213,12 +216,14 @@
     - **Action**
     - **Adventure**
     - **Drama**
-    - 2021-2024
+    - **Recommended**
+    - 2021-2026
 
     A massive desert-world epic about power, prophecy, and survival; warring factions, betrayal, giant sand worms, epic visuals. A really great adaption of the books.
 
     - [Dune: Part 1](https://www.imdb.com/title/tt1160419/) (2021)
     - [Dune: Part 2](https://www.imdb.com/title/tt15239678/) (2024)
+    - [Dune: Part 3](https://www.imdb.com/title/tt31378509) (2026)
 
 - ![Arrival poster](_assets/movies/arrival.webp)
     [Arrival](https://www.imdb.com/title/tt2543164/)
@@ -286,6 +291,7 @@
     - **Comedy**
     - **Drama**
     - **Science**
+    - **Recommended**
     - 2015
 
     A great survival story about a astronaut stranded on Mars, trying to stay alive and stay sane. The book is even better than this movie adaption.
@@ -346,6 +352,7 @@
     - **Action**
     - **Adventure**
     - **War**
+    - **Recommended**
     - 2013
 
     A strategic military sci-fi story about genius, pressure, and the cost of winning. The book this is based on is amazing, and they did well to capture it.
@@ -375,6 +382,7 @@
     - **Thriller**
     - **Dystopia**
     - **Hacking**
+    - **Recommended**
     - 1999-2021
 
     A mind-bending cyberpunk series about reality, choice, and whether humans are still in control. These movies had such a huge impact on films that followed, and each one has much depth and clever detail. Brilliant.
@@ -391,6 +399,7 @@
     - **Sci-Fi**
     - **Action**
     - **Dystopia**
+    - **Recommended**
     - 1988
 
     A landmark cyberpunk anime with explosive energy, huge ideas, and a gorgeous futuristic city. The cinematography and story-telling is so good.
@@ -414,6 +423,7 @@
     - **Drama**
     - **Crime**
     - **Dystopia**
+    - **Recommended**
     - 1982 / 2017
 
     Rain-soaked, moody, and full of big questions about humanity, memory, and identity. The incredible style of the original movie has been copied so many times, but the original stands the test of time. Note that the original 1982 cinema cut had a terrible, cheesy ;happy ending' tacked on - watch the director's cut!
@@ -452,6 +462,7 @@
     - **Action**
     - **Gaming**
     - **Dystopia**
+    - **Recommended**
     - 2018
 
     A fast, flashy virtual-reality adventure with endless 80s computer / gaming references and huge world-building energy. Super fun, and the book is even more nerdy.
@@ -547,6 +558,7 @@
     - **Adventure**
     - **Action**
     - **Drama**
+    - **Recommended**
     - 2001-2003
 
     A sweeping epic of friendship, courage, and a quest that decides the fate of Middle-Earth. Such a cultural touchstone that has influenced generations of story tellers since, painstakingly, beautifully rendered on-screen.
@@ -563,6 +575,7 @@
     - **Comedy**
     - **Romance**
     - **Dystopia**
+    - **Recommended**
     - 2020
 
     A charming post-apocalypse adventure about finding your way home and learning to live again. Funny and fun, with great graphics.
@@ -616,6 +629,7 @@
     - **Sci-Fi**
     - **Thriller**
     - **Zombie**
+    - **Recommended**
     - 2013
 
     A fast-moving zombie blockbuster about global panic, survival, and the cost of keeping humanity together. Brutal at times; the zombie hordes are done so well.
@@ -639,6 +653,7 @@
     - **Action**
     - **Crime**
     - **Thriller**
+    - **Recommended**
     - 2003-2004
 
     A stylish revenge epic that mixes samurai energy, comic-book attitude, and pure cinematic flair. Tarantino is a master story-teller, and the visuals here are a treat.
@@ -668,6 +683,7 @@
     - **Romance**
     - **Fantasy**
     - **Gaming**
+    - **Recommended**
     - 2010
 
     A fast, stylish video-game movie with killer music, sharp jokes, and a lot of heart. Every nerd can empathise with the central character.
@@ -678,6 +694,7 @@
     - **Comedy**
     - **Horror**
     - **Zombie**
+    - **Recommended**
     - 2004
 
     Two hapless, every day mates find themselves in the midst of a zombie apocalypse. Obviously the pub will be the safest place to be.
