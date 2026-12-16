@@ -1,4 +1,4 @@
- # Brilliant Nerdy TV Shows *<i data-lucide="tv"></i>*
+ # Brilliant Nerdy TV Shows
 
 <!-- recommendations media -->
 

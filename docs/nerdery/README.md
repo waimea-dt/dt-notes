@@ -1,4 +1,4 @@
-# Nerdy Brain Food *<i data-lucide="brain"></i>*
+# Nerdy Brain Food
 
 <speak>
 

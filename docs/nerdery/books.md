@@ -1,4 +1,4 @@
-# Brilliant Nerdy Books *<i data-lucide="book"></i>*
+# Brilliant Nerdy Books
 
 <!-- recommendations media -->
 

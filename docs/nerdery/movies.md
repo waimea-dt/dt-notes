@@ -1,4 +1,4 @@
-# Fantastic Nerdy Movies *<i data-lucide="clapperboard"></i>*
+# Fantastic Nerdy Movies
 
 <!-- recommendations media -->
 

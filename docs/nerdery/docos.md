@@ -1,4 +1,4 @@
- # Brilliant Nerdy Documentaries *<i data-lucide="eye"></i>*
+ # Brilliant Nerdy Documentaries
 
 <!-- recommendations media -->
 
