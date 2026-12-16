@@ -4,7 +4,8 @@
 
 ## Wireframing
 
-- [Penpot](https://www.penpot.app/)
+- ![Penpot logo](_assets/penpot.svg)
+    [Penpot](https://www.penpot.app/)
     - **Recommended**
     - **Online**
     - **Free**
@@ -12,7 +13,8 @@
 
     Create complex layouts and designs, then turn them into interactive prototypes.
 
-- [Figma](https://www.figma.com/)
+- ![Figma logo](_assets/figma.svg)
+    [Figma](https://www.figma.com/)
     - **Online**
 
     Powerful and popular tool for complex layouts, designs and interactive prototypes. Education 'pro' accounts are free.

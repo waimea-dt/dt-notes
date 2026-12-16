@@ -1,11 +1,12 @@
 /** Recommendations (content/recommendations.js)
- * Recommendation lists: rows with a title, an optional cover, a description and tag pills
+ * Recommendation lists: rows with a logo tile or a cover, a title, a description and tag pills
  *
  * Scope:    .markdown-section .recommendations, .markdown-section .recommendations-filter
- * Features: Rows with a line between them, covers (films, books...), a Recommended pill by the title,
+ * Features: Rows with a line between them, logo tiles (the first letter if there's no logo), covers (films, books...), a Recommended pill by the title,
  *           tag pills, a one-line info list (author, year) and series list, filtering
  * Vars:     Item: --recommendations-line, -muted, -link, -link-underline, -pick-bg / -text,
- *           -tag-bg / -text, -title-size, -cover-width.
+ *           -tag-bg / -text, -title-size, -cover-width,
+ *           -tile-size, -tile-bg / -text.
  *           Filter: --recommendations-filter-width, -icon, -count, -off, -hover, -on
  */
 
@@ -21,6 +22,9 @@
     --recommendations-title-size: var(--font-size-l);
     --recommendations-para-width: 80ch;
     --recommendations-cover-width: 6rem;
+    --recommendations-tile-size: 3.5rem;
+    --recommendations-tile-bg: var(--bg-theme);
+    --recommendations-tile-text: var(--text-theme);
 
     list-style: none;
     padding-left: 0;
@@ -48,6 +52,27 @@
         aspect-ratio: auto 2 / 3;   /* 2 / 3 holds the space until the image loads, then its own shape */
         margin: 0;
         border-radius: var(--border-radius-s);
+    }
+
+    .recommendations-tile {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: var(--recommendations-tile-size);
+        height: var(--recommendations-tile-size);
+        border-radius: var(--border-radius-m);
+        background: var(--recommendations-tile-bg);
+        color: var(--recommendations-tile-text);
+        font-size: var(--font-size-xxl);
+        font-weight: 700;
+        line-height: 1;
+
+        img {
+            width: 65%;
+            height: 65%;
+            object-fit: contain;
+            margin: 0;
+        }
     }
 
     .recommendations-body {

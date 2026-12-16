@@ -27,6 +27,7 @@
     - [Video Embeds](/_tests/video-embed.md)
     - [GitHub Repo Links](/_tests/github-repo.md)
     - [Recommendations](/_tests/recommendations.md)
+    - [Recommendations (Media)](/_tests/recommendations-media.md)
 
 - <i data-lucide="mouse-pointer-click"></i> Activities
     - [Quizzes](/_tests/quiz.md)

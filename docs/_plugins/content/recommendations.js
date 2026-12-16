@@ -1,13 +1,14 @@
 /**
  * recommendations.js - Turns the lists on a marked page into recommendation lists: rows with a title,
- * an optional cover, a description and tag pills.
+ * a logo tile or a cover, a description and tag pills.
  *
  * A <!-- recommendations --> comment near the top of the page (before the first h2) marks it: the
  * list after every h2 becomes a recommendation list. Extra words in the marker become classes on
  * each list: <!-- recommendations media --> is for films, books, etc. (a cover and larger titles).
  *
  * Each item, in order:
- *   - an image (optional): the cover, on the left
+ *   - an image (optional), on the left: the logo on a tile (the title's first letter if there's
+ *     no image), or on a media list the cover
  *   - the title, usually a link: becomes an h3, with an icon if the link leaves the site
  *   - a list of details: bold keywords (METADATA below) become tag pills and classes on the item,
  *     **Recommended** becomes a pill by the title, anything else (author, year) an info line
@@ -228,10 +229,10 @@
         window.DocsifyUtils.createLucideIcons()
     }
 
-    // Builds an item's row: cover | title, info, description, series, tags. Returns its tags.
+    // Builds an item's row: tile or cover | title, info, description, series, tags. Returns its tags.
     function buildItem(li) {
-        const cover = li.querySelector('img')
-        cover?.remove()
+        const image = li.querySelector('img')
+        image?.remove()
 
         makeTitleHeading(li)
 
@@ -240,9 +241,11 @@
         body.append(...li.childNodes)
         li.append(body)
 
-        if (cover) {
-            cover.classList.add('recommendations-cover')
-            li.prepend(cover)
+        if (!li.parentElement.classList.contains('media')) {
+            li.prepend(createTile(image, body.querySelector('.recommendations-title')))
+        } else if (image) {
+            image.classList.add('recommendations-cover')
+            li.prepend(image)
         }
 
         // The first list holds the details, any other the parts of a series
@@ -265,6 +268,15 @@
         }
 
         return tags
+    }
+
+    // A tool's logo on a tile, or its first letter if there's no logo
+    function createTile(logo, title) {
+        const tile = document.createElement('span')
+        tile.className = 'recommendations-tile'
+        tile.setAttribute('aria-hidden', 'true')   // decoration: the title is right beside it
+        tile.append(logo ?? title?.textContent.trim().charAt(0).toUpperCase() ?? '')
+        return tile
     }
 
     // Takes the keyword items out of a details list; what's left is the info line

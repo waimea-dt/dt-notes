@@ -4,38 +4,44 @@
 
 ## Code Editors and IDEs
 
-- [Visual Studio Code](https://code.visualstudio.com/)
+- ![Visual Studio Code logo](_assets/code.svg)
+    [Visual Studio Code](https://code.visualstudio.com/)
     - **Recommended**
     - **Desktop**
     - **Free**
 
     Very popular and powerful code editor with built-in Git support. Extensions let you customise it for almost any language.
 
-- [Zed Editor](https://zed.dev/)
+- ![Zed Editor logo](_assets/zed.webp)
+    [Zed Editor](https://zed.dev/)
     - **Desktop**
     - **Free**
 
     Clean, fast and modern editor that's good for web development. It's still in development, so expect regular changes.
 
-- [Thonny](https://thonny.org/)
+- ![Thonny logo](_assets/thonny.webp)
+    [Thonny](https://thonny.org/)
     - **Desktop**
     - **Free**
 
     Perfect for learning Python: the interface is simple and the built-in debugger helps you find your mistakes.
 
-- [Spyder](https://www.spyder-ide.org/)
+- ![Spyder logo](_assets/spyder.webp)
+    [Spyder](https://www.spyder-ide.org/)
     - **Desktop**
     - **Free**
 
     Scientific Python IDE that's good for data analysis. The variable explorer shows you what your data looks like as your code runs.
 
-- [PyCharm](https://www.jetbrains.com/pycharm/)
+- ![PyCharm logo](_assets/pycharm.svg)
+    [PyCharm](https://www.jetbrains.com/pycharm/)
     - **Desktop**
     - **Free**
 
     Professional Python IDE from JetBrains, excellent for larger projects. The Community Edition is free.
 
-- [IntelliJ IDEA](https://www.jetbrains.com/idea/)
+- ![IntelliJ IDEA logo](_assets/intellij.svg)
+    [IntelliJ IDEA](https://www.jetbrains.com/idea/)
     - **Recommended**
     - **Desktop**
     - **Free**
@@ -78,7 +84,8 @@
 
 ## Git and Code Hosting
 
-- [Git](https://git-scm.com/)
+- ![Git logo](_assets/git.svg)
+    [Git](https://git-scm.com/)
     - **Recommended**
     - **Free**
     - **Open source**
@@ -104,7 +111,8 @@
 
     Code hosting for open-source projects, run by a non-profit based in Germany.
 
-- [GitHub Desktop](https://desktop.github.com/)
+- ![GitHub Desktop logo](_assets/github-desktop.svg)
+    [GitHub Desktop](https://desktop.github.com/)
     - **Recommended**
     - **Desktop**
     - **Free**
