@@ -146,6 +146,7 @@
     - **Science**
     - **History**
     - **Comedy**
+    - **Recommended**
     - 1988-1993
 
     Tim Hunkin takes everyday machines apart and explains how they work with wit, curiosity and wonderfully improvised models. A pretty old show, but really well done and genuinely informative.

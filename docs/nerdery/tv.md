@@ -11,6 +11,7 @@
     - **Fantasy**
     - **Drama**
     - **Action**
+    - **Recommended**
     - 2021-2024
 
     Two sisters are pulled onto opposite sides of a conflict between the wealthy and troubled cities of Piltover and Zaun. Stunning animation, superb soundtrack, and real emotional depth. Brilliant.
@@ -44,6 +45,7 @@
     - **Fantasy**
     - **Adventure**
     - **Comedy**
+    - **Recommended**
     - 2010-2018
 
     '*Adventure Time, come on, grab your friends; we'll go to very distant lands...*'
@@ -59,6 +61,7 @@
     - **Horror**
     - **Fantasy**
     - **Comedy**
+    - **Recommended**
     - 2019-
 
     A superb collection of animated short stories with a diverse range of themes. Some of the animation is just brilliant, and the stories go from weird, through hilarious to terrifying.
@@ -72,6 +75,7 @@
     - **Fantasy**
     - **Adventure**
     - **Drama**
+    - **Recommended**
     - 2019-2022
 
     Lyra crosses parallel worlds in a battle involving daemons, powerful institutions and the nature of Dust. This BBC adaption of Philip Pullman's masterful books is so well done.
@@ -258,6 +262,7 @@
     - **Thriller**
     - **Society**
     - **Dystopia**
+    - **Recommended**
     - 2011-
 
     Dark, sharp standalone stories about technology, society and the uncomfortable parts of being human. Some of these will stay with you forever; really brilliant at times.
@@ -272,6 +277,7 @@
     - **Hacking**
     - **Thriller**
     - **Drama**
+    - **Recommended**
     - 2015-2019
 
     A gifted but isolated hacker is drawn into a plan to bring down the financial system. This show is so good, genuinely capturing the world of hacking in a dark and rich storyline.
@@ -291,6 +297,7 @@
 
     - **Comedy**
     - **Computing**
+    - **Recommended**
     - 2006-2013
 
     '*Hello, IT... Have you tried turning it off and on again?*'
