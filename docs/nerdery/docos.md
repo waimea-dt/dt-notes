@@ -39,6 +39,7 @@
 
     - **Computing**
     - **History**
+    - **Technology**
     - 2018
 
    Tells the story of the 1990 Apple spin-off that pioneered early smartphone concepts before failing commercially, but also launching the careers of several industry visionaries. Amazing story.
@@ -50,6 +51,7 @@
     - **Hacking**
     - **Spy**
     - **Society**
+    - **Technology**
     - 2016
 
     Investigates how a joint U.S. and Israeli cyberattack using the Stuxnet malware sabotaged Iran's nuclear program and exposed the unregulated reality of global cyber warfare.
@@ -80,6 +82,7 @@
 
     - **Space**
     - **History**
+    - **Technology**
     - 1989
 
     Merges real NASA footage and astronaut interviews from multiple Apollo missions into a single, mesmerizing journey to the moon. Extraordinary.
@@ -122,6 +125,7 @@
     [Particle Fever](https://www.imdb.com/title/tt1385956/)
 
     - **Science**
+    - **Technology**
     - 2013
 
     A really gripping documentary that follows scientists during the launch of the Large Hadron Collider. It captures the intensity of discovering the Higgs boson.
@@ -146,6 +150,7 @@
     - **Science**
     - **History**
     - **Comedy**
+    - **Technology**
     - **Recommended**
     - 1988-1993
 

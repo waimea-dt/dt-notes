@@ -83,6 +83,7 @@
     - **Adventure**
     - **Comedy**
     - **Science**
+    - **Technology**
     - **Recommended**
     - Andy Weir
     - 2011
@@ -141,6 +142,7 @@
     - **Thriller**
     - **Adventure**
     - **Science**
+    - **Technology**
     - Neal Stephenson
     - 2015
 
@@ -263,6 +265,7 @@
     - **Adventure**
     - **Hacking**
     - **Dystopia**
+    - **Technology**
     - Neal Stephenson
     - 1992
 
@@ -274,6 +277,7 @@
     - **Sci-Fi**
     - **Adventure**
     - **Society**
+    - **Technology**
     - **Recommended**
     - Neal Stephenson
     - 1995

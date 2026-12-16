@@ -79,6 +79,7 @@
         'science':     { icon: 'atom',                   title: 'Science' },
         'gaming':      { icon: 'gamepad-2',              title: 'Gaming' },
         'computing':   { icon: 'computer',               title: 'Computing' },
+        'technology':  { icon: 'cog',                    title: 'Technology' },
     }
 
     const ALL = 'all'

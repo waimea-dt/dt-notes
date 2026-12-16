@@ -145,6 +145,7 @@
     - **Space**
     - **History**
     - **Factual**
+    - **Technology**
     - 2019
 
     An amazing documentary using restored archival footage and original audio recordings to vividly recreate humanity's first moon landing mission in 1969 without modern narration or interviews. Stunning
@@ -156,6 +157,7 @@
     - **Drama**
     - **Biography**
     - **History**
+    - **Technology**
     - 2018
 
     Follows astronaut Neil Armstrong as he copes with personal grief and intense training during the dangerous decade leading up to the historic 1969 Apollo 11 moon landing.
@@ -167,6 +169,7 @@
     - **Thriller**
     - **Drama**
     - **History**
+    - **Technology**
     - **Recommended**
     - 1995
 
@@ -291,6 +294,7 @@
     - **Comedy**
     - **Drama**
     - **Science**
+    - **Technology**
     - **Recommended**
     - 2015
 
@@ -411,6 +415,7 @@
     - **Sci-Fi**
     - **Action**
     - **Hacking**
+    - **Technology**
     - 1995
 
     A smart and atmospheric cyberpunk anime about identity, memory, and what makes a person real. Another animated classic.
@@ -462,6 +467,7 @@
     - **Action**
     - **Gaming**
     - **Dystopia**
+    - **Technology**
     - **Recommended**
     - 2018
 
@@ -507,6 +513,7 @@
     - **Sci-Fi**
     - **Drama**
     - **Thriller**
+    - **Technology**
     - 2015
 
     A tense, intimate AI thriller that asks whether a machine can really think, feel, or deceive.

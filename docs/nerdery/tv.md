@@ -170,6 +170,7 @@
     - **Mystery**
     - **Thriller**
     - **Drama**
+    - **Technology**
     - 2022-2025
 
     Employees at a mysterious company separate their work memories from their outside lives, with unsettling results. Clever, beautifully staged and great acting.
@@ -180,6 +181,7 @@
     - **Sci-Fi**
     - **Drama**
     - **Dystopia**
+    - **Technology**
     - 2017
 
     Based on the stories by Philip K. Dick, Electric Dreams is a series of standalone sci-fi stories. Superb cast, deep storylines, twists and turns. Really good.
@@ -262,6 +264,7 @@
     - **Thriller**
     - **Society**
     - **Dystopia**
+    - **Technology**
     - **Recommended**
     - 2011-
 
