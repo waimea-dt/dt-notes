@@ -21,7 +21,7 @@
     - **Animated**
     - **Mystery**
     - **Comedy**
-    - **Horror**
+    - **Fantasy**
     - 2012-2016
 
     Twins spend a strange summer uncovering supernatural secrets in a small Oregon town. A great show with mystery, comedy, and real depth. Every episode is packed with background secrets, hidden messages, and ciphers. Fun!
@@ -80,6 +80,7 @@
 - ![Watchmen poster](_assets/tv/watchmen.webp)
     [Watchmen](https://www.imdb.com/title/tt7049682/)
 
+    - **Sci-Fi**
     - **Drama**
     - **Mystery**
     - **Thriller**
@@ -93,8 +94,11 @@
 
     - **Sci-Fi**
     - **Action**
+    - **Adventure**
+    - **Comedy**
     - **Drama**
     - **Dystopia**
+    - **Gaming**
     - 2024
 
     A sheltered vault dweller leaves enters a brutal wasteland where old-world secrets abound. Adventure awaits and secrets are discovered. Fun take on the videogame world.
@@ -136,6 +140,7 @@
 
     - **Fantasy**
     - **Drama**
+    - **History**
     - **War**
     - 2015
 
@@ -150,6 +155,7 @@
     - **Sci-Fi**
     - **Horror**
     - **Thriller**
+    - **Mystery**
     - 2016-2025
 
     Friends, families and a gifted young girl face supernatural threats emerging from a hidden dimension. Brilliant story-telling, atmospheric and a cultural phenomenon.
@@ -171,7 +177,6 @@
     - **Sci-Fi**
     - **Drama**
     - **Dystopia**
-    - **Action**
     - 2017
 
     Based on the stories by Philip K. Dick, Electric Dreams is a series of standalone sci-fi stories. Superb cast, deep storylines, twists and turns. Really good.
@@ -238,7 +243,7 @@
 
     - **Sci-Fi**
     - **Space**
-    - **Dystopia**
+    - **Thriller**
     - **Drama**
     - **Mystery**
     - 2015-2022
@@ -252,6 +257,7 @@
     - **Drama**
     - **Thriller**
     - **Society**
+    - **Dystopia**
     - 2011-
 
     **<i data-lucide="triangle-alert"></i> R18**
@@ -275,7 +281,6 @@
 - ![Halt and Catch Fire poster](_assets/tv/halt-and-catch-fire.webp)
     [Halt and Catch Fire](https://www.imdb.com/title/tt2543312/)
 
-    - **Hacking**
     - **Drama**
     - **History**
     - **Computing**
@@ -303,7 +308,6 @@
     - **Drama**
     - **History**
     - **Thriller**
-    - **Factual**
     - 2019
 
     A devastating account of the nuclear disaster and the people who fought to contain its consequences. Really impressive production covering an incident that impacted all of Europe.

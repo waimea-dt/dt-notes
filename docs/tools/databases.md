@@ -8,21 +8,21 @@
     [Draw SQL](https://drawsql.app)
     - **Recommended**
     - **Online**
-    - **Free**
+    - **Free plan**
 
     Design your database by drawing the tables and links. Simple to use and well presented.
 
 - ![Database Diagrams logo](_assets/database-diagrams.png)
     [Database Diagrams](https://app.quickdatabasediagrams.com)
     - **Online**
-    - **Free**
+    - **Free plan**
 
     Generates database diagrams from the **code** you type in the sidebar.
 
 - ![DB Diagrams logo](_assets/db-diagrams.png)
     [DB Diagrams](https://dbdiagram.io)
     - **Online**
-    - **Free**
+    - **Free plan**
 
     Generates database diagrams from the **code** you type in the sidebar.
 
@@ -67,30 +67,35 @@
     [SQLite Online](https://sqliteonline.com/)
     - **Recommended**
     - **Online**
+    - **Free plan**
 
     Run SQLite queries in your browser with no account needed. Great for quick tests.
 
 - ![SQL Fiddle logo](_assets/sql-fiddle.png)
     [SQL Fiddle](http://sqlfiddle.com/)
     - **Online**
+    - **Free**
 
     Test SQL queries on several different database engines, and share them with others.
 
 - ![DB Fiddle logo](_assets/db-fiddle.png)
     [DB Fiddle](https://www.db-fiddle.com/)
     - **Online**
+    - **Free**
 
     Modern SQL playground with a clean interface and support for multiple databases.
 
 - ![SQLZoo logo](_assets/sqlzoo.png)
     [SQLZoo](https://sqlzoo.net/)
     - **Online**
+    - **Free**
 
     Interactive SQL tutorials where you learn by doing. Good for beginners.
 
 - ![SQL Bolt logo](_assets/sql-bolt.png)
     [SQL Bolt](https://sqlbolt.com/)
     - **Online**
+    - **Free**
 
     Step-by-step SQL lessons with clear explanations and interactive exercises.
 
@@ -100,6 +105,7 @@
     [Mockaroo](https://www.mockaroo.com/)
     - **Recommended**
     - **Online**
+    - **Free plan**
 
     Generates realistic test data with many field types, and exports it to CSV, JSON or SQL. Free for up to 1000 rows.
 
@@ -114,6 +120,7 @@
 - [JSONPlaceholder](https://jsonplaceholder.typicode.com/)
     - **Online**
     - **Free**
+    - **Open source**
 
     Fake REST API that's great for learning, and good for testing web apps.
 
@@ -121,16 +128,19 @@
     [Random User Generator](https://randomuser.me/)
     - **Online**
     - **Free**
+    - **Open source**
 
     API that generates random user data, good for testing.
 
 - [Lorem Ipsum Generator](https://www.lipsum.com/)
     - **Online**
+    - **Free**
 
     Generates standard lorem ipsum placeholder text, with as many paragraphs as you need.
 
 - ![Placeholder.com logo](_assets/placeholder.svg)
     [Placeholder.com](https://placeholder.com/)
     - **Online**
+    - **Free**
 
     Generates placeholder images in the size and colours you choose. Good for web dev practice.

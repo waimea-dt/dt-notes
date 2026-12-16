@@ -45,6 +45,7 @@
         'recommended': { icon: 'star', title: 'Recommended' },
 
         'free':        { icon: 'gift',                   title: 'Free' },
+        'free-plan':   { icon: 'badge-dollar-sign',      title: 'Free Plan' },
         'paid':        { icon: 'circle-dollar-sign',     title: 'Paid' },
         'online':      { icon: 'globe',                  title: 'Online' },
         'desktop':     { icon: 'monitor',                title: 'Desktop' },

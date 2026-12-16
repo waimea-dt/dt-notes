@@ -9,8 +9,6 @@
 
     - **Gaming**
     - **Computing**
-    - **History**
-    - **Factual**
     - 2012
 
     Explores the history, culture, and evolution of video games from their early arcade origins into a massive global industry. Really interesting.
@@ -21,7 +19,6 @@
     - **Gaming**
     - **Computing**
     - **History**
-    - **Factual**
     - 2020
 
     A nostalgic journey through the golden age of video games, chronicling how visionary pioneers built a multi-billion-dollar industry from the pixel up.
@@ -31,7 +28,8 @@
 
     - **Computing**
     - **Hacking**
-    - **Factual**
+    - **Biography**
+    - **Society**
     - 2014
 
     The extraordinary life, groundbreaking tech contributions, and tragic federal prosecution of programming prodigy and open-access activist Aaron Swartz. Such a sad story.
@@ -41,7 +39,6 @@
 
     - **Computing**
     - **History**
-    - **Factual**
     - 2018
 
    Tells the story of the 1990 Apple spin-off that pioneered early smartphone concepts before failing commercially, but also launching the careers of several industry visionaries. Amazing story.
@@ -51,8 +48,8 @@
 
     - **Computing**
     - **Hacking**
+    - **Spy**
     - **Society**
-    - **Factual**
     - 2016
 
     Investigates how a joint U.S. and Israeli cyberattack using the Stuxnet malware sabotaged Iran's nuclear program and exposed the unregulated reality of global cyber warfare.
@@ -61,8 +58,7 @@
     [AlphaGo](https://www.imdb.com/title/tt6700846/)
 
     - **Computing**
-    - **Factual**
-    - **Drama**
+    - **Science**
     - 2017
 
     Chronicles the historic match between Go champion Lee Sedol and Google DeepMind's artificial intelligence program, AlphaGo. Surprisingly tense.
@@ -72,7 +68,6 @@
 
     - **Computing**
     - **History**
-    - **Factual**
     - 1992
 
     Explores the history of digital computing, from massive early vacuum-tube machines to personal computers, artificial intelligence, and global networks. An old show, but worth tracking down.
@@ -85,7 +80,6 @@
 
     - **Space**
     - **History**
-    - **Factual**
     - 1989
 
     Merges real NASA footage and astronaut interviews from multiple Apollo missions into a single, mesmerizing journey to the moon. Extraordinary.
@@ -98,9 +92,7 @@
 - ![Planet Earth Series poster](_assets/docos/planet-earth.webp)
     Planet Earth Series
 
-    - **Adventure**
     - **Science**
-    - **Factual**
     - **Nature**
     - 2001-2024
 
@@ -121,7 +113,6 @@
 
     - **Science**
     - **Nature**
-    - **Factual**
     - 1964
 
     This UK TV show has created some of the best science-focussed TV for years. Always well produced, always interesting, and covering every topic that has impacted humanity for the past six decades.
@@ -130,8 +121,6 @@
     [Particle Fever](https://www.imdb.com/title/tt1385956/)
 
     - **Science**
-    - **Drama**
-    - **Factual**
     - 2013
 
     A really gripping documentary that follows scientists during the launch of the Large Hadron Collider. It captures the intensity of discovering the Higgs boson.
@@ -141,8 +130,8 @@
     and [Cosmos: A Spacetime Odyssey](https://www.imdb.com/title/tt2395695/)
 
     - **Science**
+    - **Space**
     - **Nature**
-    - **Factual**
     - 1981 / 2014
 
     Two amazing documentary series, the original hosted by Carl Sagan, and the later one hosted by Neil deGrasse Tyson. They explore the laws of nature, humanity's historic quest for scientific knowledge, and our place within the universe.
@@ -153,10 +142,9 @@
 - ![The Secret Life of Machines poster](_assets/docos/the-secret-life-of-machines.webp)
     [The Secret Life of Machines](https://www.imdb.com/title/tt0431571/)
 
+    - **Science**
     - **History**
     - **Comedy**
-    - **Science**
-    - **Factual**
     - 1988-1993
 
     Tim Hunkin takes everyday machines apart and explains how they work with wit, curiosity and wonderfully improvised models. A pretty old show, but really well done and genuinely informative.

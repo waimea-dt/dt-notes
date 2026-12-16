@@ -9,6 +9,7 @@
 
     - **Adventure**
     - **Thriller**
+    - **War**
     - **History**
     - **Computing**
     - Neal Stephenson
@@ -22,6 +23,8 @@
     - **Action**
     - **Thriller**
     - **Hacking**
+    - **Gaming**
+    - **Spy**
     - Neal Stephenson
     - 2011
 
@@ -60,9 +63,8 @@
 - ![The Wasp Factory cover](_assets/books/wasp-factory.webp)
     [The Wasp Factory](https://www.goodreads.com/en/book/show/567678.The_Wasp_Factory)
 
-    - **Action**
-    - **Thriller**
     - **Horror**
+    - **Drama**
     - Iain Banks
     - 1984
 
@@ -115,8 +117,9 @@
 
     - **Sci-Fi**
     - **Space**
-    - **Adventure**
+    - **Mystery**
     - **Drama**
+    - **Science**
     - Liu Cixin
     - 2006-2010
 
@@ -253,6 +256,8 @@
     - **Sci-Fi**
     - **Action**
     - **Adventure**
+    - **Hacking**
+    - **Dystopia**
     - Neal Stephenson
     - 1992
 
@@ -263,6 +268,7 @@
 
     - **Sci-Fi**
     - **Adventure**
+    - **Society**
     - Neal Stephenson
     - 1995
 
@@ -274,10 +280,10 @@
     [Anathem](https://www.goodreads.com/book/show/2845024-anathem)
 
     - **Sci-Fi**
-    - **Space**
     - **Adventure**
     - **Mystery**
     - **Science**
+    - **Philosophy**
     - Neal Stephenson
     - 2008
 
@@ -380,7 +386,8 @@
     [Jonathan Strange & Mr. Norrell](https://www.goodreads.com/book/show/14201.Jonathan_Strange_Mr_Norrell)
 
     - **Fantasy**
-    - **Adventure**
+    - **History**
+    - **War**
     - Susanna Clarke
     - 2004
 
@@ -421,6 +428,7 @@
     [Hackers: Heroes of the Computer Revolution](https://www.goodreads.com/en/book/show/56829.Hackers)
 
     - **Computing**
+    - **Hacking**
     - **History**
     - **Factual**
     - Steven Levy
@@ -433,9 +441,11 @@
     [The Cuckoo's Egg](https://www.goodreads.com/book/show/18154.The_Cuckoo_s_Egg)
 
     - **Computing**
+    - **Hacking**
+    - **Spy**
+    - **Crime**
     - **History**
     - **Factual**
-    - **Crime**
     - Clifford Stoll
     - 1989
 
@@ -460,6 +470,7 @@
     [Cult of the Dead Cow](https://www.goodreads.com/en/book/show/42283862-cult-of-the-dead-cow)
 
     - **Computing**
+    - **Hacking**
     - **History**
     - **Factual**
     - Joseph Menn
@@ -512,7 +523,8 @@
     [The Emperor's New Mind](https://www.goodreads.com/book/show/140377651-the-emporer-s-new-mind)
 
     - **Science**
-    - **History**
+    - **Philosophy**
+    - **Computing**
     - **Factual**
     - Roger Penrose
     - 1989

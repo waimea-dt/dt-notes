@@ -8,7 +8,7 @@
     [War Games](https://www.imdb.com/title/tt0086567/)
 
     - **Hacking**
-    - **War**
+    - **Computing**
     - **Thriller**
     - 1983
 
@@ -17,11 +17,11 @@
 - ![Sneakers poster](_assets/movies/sneakers.webp)
     [Sneakers](https://www.imdb.com/title/tt0105435/)
 
+    - **Hacking**
+    - **Spy**
     - **Crime**
     - **Comedy**
-    - **Mystery**
     - **Thriller**
-    - **Hacking**
     - 1992
 
     A team of eccentric security experts and former hackers are forced by the government to steal a universal code-breaking device, but end up in an international conspiracy.
@@ -42,8 +42,10 @@
 
     - **Sci-Fi**
     - **Action**
-    - **Hacking**
     - **Adventure**
+    - **Computing**
+    - **Hacking**
+    - **Gaming**
     - 1982
 
     Another great 80s movie, one of the first to use computer graphics. It's a neon-drenched digital adventure, good vs bad, lots of computing reference easter eggs.
@@ -51,8 +53,9 @@
 - ![Micro Men poster](_assets/movies/micro-men.webp)
     [Micro Men](https://www.imdb.com/title/tt1459467/)
 
-    - **History**
     - **Drama**
+    - **Biography**
+    - **History**
     - **Computing**
     - 2009
 
@@ -63,9 +66,10 @@
 
     - **Thriller**
     - **Drama**
+    - **Biography**
     - **Computing**
     - **Hacking**
-    - **Crime**
+    - **Spy**
     - 2016
 
     The true story of a whistleblower, a computer technician who uncovered illegal government mass surveillance, leaked classified documents to journalists, and becomes a fugitive.
@@ -78,8 +82,10 @@
 
     - **Drama**
     - **Biography**
+    - **History**
     - **Thriller**
     - **War**
+    - **Computing**
     - 2014
 
     A tense, human story about Alan Turing, Bletchley Park, and the codebreaking effort that changed history.
@@ -88,9 +94,9 @@
     [The Hunt for Red October](https://www.imdb.com/title/tt0099810/)
 
     - **War**
+    - **Spy**
     - **Thriller**
     - **Action**
-    - **Drama**
     - 1990
 
     A tense Cold War submarine thriller full of strategy, suspicion, and nerve-rattling pressure.
@@ -125,6 +131,8 @@
 
     - **Space**
     - **Drama**
+    - **Biography**
+    - **History**
     - **Computing**
     - 2016
 
@@ -145,8 +153,8 @@
 
     - **Space**
     - **Drama**
+    - **Biography**
     - **History**
-    - **Factual**
     - 2018
 
     Follows astronaut Neil Armstrong as he copes with personal grief and intense training during the dangerous decade leading up to the historic 1969 Apollo 11 moon landing.
@@ -157,7 +165,7 @@
     - **Space**
     - **Thriller**
     - **Drama**
-    - **Factual**
+    - **History**
     - 1995
 
     The tense and thrilling true story of the three Apollo 13 astronauts and NASA engineers who work together to bring the crippled spacecraft safely back to Earth after an explosion mid-flight.
@@ -172,7 +180,6 @@
     - **Sci-Fi**
     - **Space**
     - **Drama**
-    - **Thriller**
     - **Mystery**
     - 1968
 
@@ -219,7 +226,7 @@
     - **Sci-Fi**
     - **Space**
     - **Drama**
-    - **Thriller**
+    - **Mystery**
     - 2016
 
     A smart, emotional sci-fi film about language, time, and the human cost of first contact. The styling of the alien ships and the aliens is so well done.
@@ -231,6 +238,7 @@
     - **Space**
     - **Adventure**
     - **Drama**
+    - **Science**
     - 2014
 
     A huge, emotional space adventure about love, survival, and humanity's future beyond Earth. Takes a couple of viewings to follow it properly.
@@ -240,7 +248,6 @@
 
     - **Sci-Fi**
     - **Space**
-    - **Adventure**
     - **Drama**
     - **Mystery**
     - 2009
@@ -254,6 +261,7 @@
     - **Space**
     - **Action**
     - **War**
+    - **Comedy**
     - 1997
 
     A satirical military sci-fi film packed with bugs, bravado, and a very big bug problem. Loosely based on Robert A. Heinlein's 1959 novel, but reframed brilliantly.
@@ -274,9 +282,10 @@
 
     - **Sci-Fi**
     - **Space**
-    - **Comedy**
     - **Adventure**
+    - **Comedy**
     - **Drama**
+    - **Science**
     - 2015
 
     A great survival story about a astronaut stranded on Mars, trying to stay alive and stay sane. The book is even better than this movie adaption.
@@ -288,6 +297,7 @@
     - **Space**
     - **Adventure**
     - **Drama**
+    - **Science**
     - 2026
 
     A lone astronaut wakes far from Earth with one impossible mission: save humanity. Along the way, he makes a pretty cool friend. Fantastic movie, even better book.
@@ -299,6 +309,7 @@
     - **Space**
     - **Drama**
     - **Mystery**
+    - **Science**
     - 1997
 
     A thoughtful, inspiring look at the search for alien life and what it means to be human. The book it is based on has more depth, but still a good movie.
@@ -307,7 +318,7 @@
     [Edge of Tomorrow](https://www.imdb.com/title/tt1631867/)
 
     - **Sci-Fi**
-    - **Space**
+    - **War**
     - **Action**
     - **Thriller**
     - **Adventure**
@@ -322,6 +333,7 @@
     - **Space**
     - **Action**
     - **Adventure**
+    - **Comedy**
     - 1997
 
     A wildly colourful space opera full of strange creatures, big ideas, memorable quotes, and very 90s flair. It's as close to a comic book as you can get in a movie.
@@ -333,6 +345,7 @@
     - **Space**
     - **Action**
     - **Adventure**
+    - **War**
     - 2013
 
     A strategic military sci-fi story about genius, pressure, and the cost of winning. The book this is based on is amazing, and they did well to capture it.
@@ -346,7 +359,6 @@
     - **Sci-Fi**
     - **Action**
     - **Thriller**
-    - **Horror**
     - 1984-2003
 
     A relentless machine from the future, the possible end of humanity at the hands of AI machines, chases, time travel... these movies helped define the action sci-fi genre.
@@ -389,6 +401,7 @@
     - **Animated**
     - **Sci-Fi**
     - **Action**
+    - **Hacking**
     - 1995
 
     A smart and atmospheric cyberpunk anime about identity, memory, and what makes a person real. Another animated classic.
@@ -400,6 +413,7 @@
     - **Action**
     - **Drama**
     - **Crime**
+    - **Dystopia**
     - 1982 / 2017
 
     Rain-soaked, moody, and full of big questions about humanity, memory, and identity. The incredible style of the original movie has been copied so many times, but the original stands the test of time. Note that the original 1982 cinema cut had a terrible, cheesy ;happy ending' tacked on - watch the director's cut!
@@ -437,6 +451,7 @@
     - **Adventure**
     - **Action**
     - **Gaming**
+    - **Dystopia**
     - 2018
 
     A fast, flashy virtual-reality adventure with endless 80s computer / gaming references and huge world-building energy. Super fun, and the book is even more nerdy.
@@ -470,8 +485,7 @@
     - **Sci-Fi**
     - **Action**
     - **Thriller**
-    - **Comedy**
-    - **Dystopia**
+    - **Society**
     - 2009
 
     A gritty, inventive alien-invasion story that mixes action with sharp social commentary. The look and feel of this is so real. Clever movie.
@@ -493,6 +507,7 @@
     - **Action**
     - **Drama**
     - **Thriller**
+    - **Mystery**
     - 2009
 
     A layered superhero story with big ideas, messy morals, and a lot of political weight. An Set during an alternative history Cold War, the graphic novel this is based on is captured beautifully in the film.
@@ -543,10 +558,11 @@
 - ![Love and Monsters poster](_assets/movies/love-and-monsters.webp)
     [Love and Monsters](https://www.imdb.com/title/tt2222042/)
 
-    - **Fantasy**
+    - **Sci-Fi**
     - **Adventure**
     - **Comedy**
     - **Romance**
+    - **Dystopia**
     - 2020
 
     A charming post-apocalypse adventure about finding your way home and learning to live again. Funny and fun, with great graphics.
@@ -662,8 +678,6 @@
     [Shaun of the Dead](https://www.imdb.com/title/tt0365748/)
 
     - **Comedy**
-    - **Action**
-    - **Sci-Fi**
     - **Horror**
     - **Zombie**
     - 2004
@@ -674,6 +688,7 @@
     [Free Guy](https://www.imdb.com/title/tt6264654/)
 
     - **Gaming**
+    - **Sci-Fi**
     - **Comedy**
     - **Action**
     - **Adventure**

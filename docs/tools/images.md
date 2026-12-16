@@ -6,7 +6,6 @@
 
 - ![Remove Background logo](_assets/canva.png)
     [Remove Background](https://remove.bg)
-    - **Recommended**
     - **Online**
 
     Really simple and effective background remover. Takes any image format and gives you a PNG.
@@ -14,12 +13,14 @@
 - ![Image Cropper logo](_assets/10015.png)
     [Image Cropper](https://10015.io/tools/image-cropper)
     - **Online**
+    - **Free**
 
     Simple way to crop an image, with various aspect ratios to choose from.
 
 - ![Image Resizer logo](_assets/10015.png)
     [Image Resizer](https://10015.io/tools/image-resizer)
     - **Online**
+    - **Free**
 
     Simple way to resize an image, and it can preserve the aspect ratio.
 
@@ -44,23 +45,23 @@
 
 - ![Krita logo](_assets/krita.svg)
     [Krita](https://krita.org/)
-    - **Free**
     - **Desktop**
+    - **Free**
     - **Open source**
 
     Digital painting and illustration app that's great for game art.
 
 - ![Paint.NET logo](_assets/paint-net.png)
     [Paint.NET](https://www.getpaint.net/)
-    - **Free**
     - **Desktop**
+    - **Free**
 
     Simple but powerful image editor. Windows only.
 
 - ![GIMP logo](_assets/gimp.svg)
     [GIMP](https://www.gimp.org/)
-    - **Free**
     - **Desktop**
+    - **Free**
     - **Open source**
 
     Professional image editor, similar to Photoshop. Works cross-platform.
@@ -72,6 +73,7 @@
     - **Recommended**
     - **Online**
     - **Free**
+    - **Open source**
 
     Create sprites and animations, then export them as sprite sheets. Great for game dev.
 
