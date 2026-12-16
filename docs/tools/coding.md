@@ -4,12 +4,20 @@
 
 ## Code Editors and IDEs
 
+- ![VSCodium logo](_assets/vscodium.svg)
+    [VSCodium](https://vscodium.com/)
+    - **Recommended**
+    - **Desktop**
+    - **Free**
+    - **Open source**
+
+    The same editor as Visual Studio Code, but without Microsoft's branding and tracking. Most extensions work, but a few of Microsoft's own aren't available.
+
 - ![Visual Studio Code logo](_assets/code.svg)
     [Visual Studio Code](https://code.visualstudio.com/)
     - **Recommended**
     - **Desktop**
     - **Free**
-    - **Open source**
 
     Very popular and powerful code editor with built-in Git support. Extensions let you customise it for almost any language.
 
