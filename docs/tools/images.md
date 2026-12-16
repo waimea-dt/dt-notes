@@ -4,11 +4,19 @@
 
 ## Quick Single-Task Tools
 
-- ![Remove Background logo](_assets/canva.png)
-    [Remove Background](https://remove.bg)
+- ![Adobe logo](_assets/adobe.svg)
+    [Adobe Background Remover](https://www.adobe.com/products/firefly/features/remove-background.html)
     - **Online**
+    - **Free plan**
 
-    Really simple and effective background remover. Takes any image format and gives you a PNG.
+    Removes the background from an image. Needs an Adobe account - use your school one.
+
+- ![Canva logo](_assets/canva.png)
+    [Canva Background Remover](https://www.canva.com/features/background-remover)
+    - **Online**
+    - **Free plan**
+
+    Removes the background from an image. Needs a Canva account - use your school one, as it's a paid feature on personal accounts.
 
 - ![Image Cropper logo](_assets/10015.png)
     [Image Cropper](https://10015.io/tools/image-cropper)
