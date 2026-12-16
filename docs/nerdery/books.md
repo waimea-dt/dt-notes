@@ -230,7 +230,7 @@
     - **Mystery**
     - **Drama**
     - James S.A. Corey
-    - 1987-2012
+    - 2011-2021
 
     A great series about humanity colonizing the solar system and nearly tearing itself apart over politics and a dangerous alien substance. A small crew on a ship named the Rocinante fights to survive these wars and save the human race.
 
