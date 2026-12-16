@@ -23,8 +23,8 @@
     --recommendations-tag-text: color-mix(in oklab, var(--text) 80%, var(--bg-page));
     --recommendations-tag-bg-on: var(--bg-theme-soft);
     --recommendations-tag-text-on: var(--text-theme);
-    --recommendations-warning-bg: var(--bg-warning);
-    --recommendations-warning-text: var(--text-warning);
+    --recommendations-warning-bg: var(--bg-warning-fill);
+    --recommendations-warning-text: var(--text-on-fill);
     --recommendations-title-size: var(--font-size-l);
     --recommendations-para-width: 80ch;
     --recommendations-cover-width: 6rem;
