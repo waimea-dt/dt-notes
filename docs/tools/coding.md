@@ -50,34 +50,40 @@
 
 ## Online Editors and Playgrounds
 
-- [Replit](https://replit.com/)
+- ![Replit logo](_assets/replit.svg)
+    [Replit](https://replit.com/)
     - **Recommended**
     - **Online**
 
     Write and run code in many languages, including Python and HTML/CSS/JS. You can also code together with other people.
 
-- [PythonAnywhere](https://www.pythonanywhere.com/)
+- ![PythonAnywhere logo](_assets/pythonanywhere.svg)
+    [PythonAnywhere](https://www.pythonanywhere.com/)
     - **Online**
 
     Python editor and REPL that can also host a single Flask app. Student and teacher accounts are available.
 
-- [Python Tutor](https://pythontutor.com/)
+- ![Python Tutor logo](_assets/python.svg)
+    [Python Tutor](https://pythontutor.com/)
     - **Online**
 
     Steps through your Python code line by line, showing the variables and memory as it goes. Great for learning how code really works.
 
-- [CodePen](https://codepen.io/)
+- ![CodePen logo](_assets/codepen.svg)
+    [CodePen](https://codepen.io/)
     - **Recommended**
     - **Online**
 
     HTML, CSS and JS playground that shows a live preview as you type, so it's great for experimenting. A huge community shares examples to learn from.
 
-- [JSFiddle](https://jsfiddle.net/)
+- ![JSFiddle logo](_assets/jsfiddle.svg)
+    [JSFiddle](https://jsfiddle.net/)
     - **Online**
 
     Simple and quick way to try out some HTML, CSS and JS, and easy to share with others.
 
-- [StackBlitz](https://stackblitz.com/)
+- ![StackBlitz logo](_assets/stackblitz.svg)
+    [StackBlitz](https://stackblitz.com/)
     - **Online**
 
     Full web development environment in your browser. Supports frameworks, so it's good for larger projects.
@@ -92,20 +98,23 @@
 
     The version control system that tracks every change to your code, so you can always get back to when it worked.
 
-- [GitHub](https://github.com/)
+- ![GitHub logo](_assets/github.svg)
+    [GitHub](https://github.com/)
     - **Recommended**
     - **Online**
     - **Free**
 
     Host your code in public or private repos and work on it with others. Education accounts are available.
 
-- [GitLab](https://gitlab.com/)
+- ![GitLab logo](_assets/gitlab.svg)
+    [GitLab](https://gitlab.com/)
     - **Online**
     - **Free**
 
     Alternative to GitHub with more DevOps features. Free for public and private repos.
 
-- [Codeberg](https://codeberg.org/)
+- ![Codeberg logo](_assets/codeberg.svg)
+    [Codeberg](https://codeberg.org/)
     - **Online**
     - **Free**
 
@@ -119,18 +128,21 @@
 
     Use Git without the command line. It has a simple visual interface, is easy to use and works cross-platform.
 
-- [Git - The Simple Guide](https://rogerdudler.github.io/git-guide/)
+- ![Git - The Simple Guide logo](_assets/git.svg)
+    [Git - The Simple Guide](https://rogerdudler.github.io/git-guide/)
     - **Recommended**
     - **Online**
 
     Overview of the Git basics that's clear and easy to follow.
 
-- [Brief Intro to Git *(video)*](https://www.youtube.com/watch?v=r8jQ9hVA2qs)
+- ![Brief Intro to Git logo](_assets/youtube.svg)
+    [Brief Intro to Git *(video)*](https://www.youtube.com/watch?v=r8jQ9hVA2qs)
     - **Online**
 
     Video introduction to the basics of Git that's simple to follow.
 
-- [Git Guide](https://github.com/git-guides)
+- ![Git Guide logo](_assets/github.svg)
+    [Git Guide](https://github.com/git-guides)
     - **Online**
 
     Official guides from GitHub, good for learning the Git basics.

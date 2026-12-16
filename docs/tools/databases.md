@@ -4,20 +4,23 @@
 
 ## Database Design
 
-- [Draw SQL](https://drawsql.app)
+- ![Draw SQL logo](_assets/draw-sql.png)
+    [Draw SQL](https://drawsql.app)
     - **Recommended**
     - **Online**
     - **Free**
 
     Design your database by drawing the tables and links. Simple to use and well presented.
 
-- [Database Diagrams](https://app.quickdatabasediagrams.com)
+- ![Database Diagrams logo](_assets/database-diagrams.png)
+    [Database Diagrams](https://app.quickdatabasediagrams.com)
     - **Online**
     - **Free**
 
     Generates database diagrams from the **code** you type in the sidebar.
 
-- [DB Diagrams](https://dbdiagram.io)
+- ![DB Diagrams logo](_assets/db-diagrams.png)
+    [DB Diagrams](https://dbdiagram.io)
     - **Online**
     - **Free**
 
@@ -25,7 +28,8 @@
 
 ## Database Editors
 
-- [SQLite Studio](https://sqlitestudio.pl/)
+- ![SQLite Studio logo](_assets/sqlite-studio.png)
+    [SQLite Studio](https://sqlitestudio.pl/)
     - **Recommended**
     - **Desktop**
     - **Free**
@@ -33,21 +37,24 @@
 
     Feature-rich manager for SQLite databases. Imports and exports data too.
 
-- [DB Browser for SQLite](https://sqlitebrowser.org/)
+- ![DB Browser for SQLite logo](_assets/db-browser.svg)
+    [DB Browser for SQLite](https://sqlitebrowser.org/)
     - **Desktop**
     - **Free**
     - **Open source**
 
     Visual editor for creating, editing and querying SQLite databases. Works cross-platform.
 
-- [DBeaver Community Edition](https://dbeaver.io/)
+- ![DBeaver Community Edition logo](_assets/dbeaver.svg)
+    [DBeaver Community Edition](https://dbeaver.io/)
     - **Desktop**
     - **Free**
     - **Open source**
 
     Universal database tool that works with SQLite, MySQL, PostgreSQL and more. Includes a visual query builder.
 
-- [HeidiSQL](https://www.heidisql.com/)
+- ![HeidiSQL logo](_assets/heidisql.png)
+    [HeidiSQL](https://www.heidisql.com/)
     - **Desktop**
     - **Free**
     - **Open source**
@@ -56,41 +63,48 @@
 
 ## Online SQL Practice
 
-- [SQLite Online](https://sqliteonline.com/)
+- ![SQLite Online logo](_assets/sqlite-online.png)
+    [SQLite Online](https://sqliteonline.com/)
     - **Recommended**
     - **Online**
 
     Run SQLite queries in your browser with no account needed. Great for quick tests.
 
-- [SQL Fiddle](http://sqlfiddle.com/)
+- ![SQL Fiddle logo](_assets/sql-fiddle.png)
+    [SQL Fiddle](http://sqlfiddle.com/)
     - **Online**
 
     Test SQL queries on several different database engines, and share them with others.
 
-- [DB Fiddle](https://www.db-fiddle.com/)
+- ![DB Fiddle logo](_assets/db-fiddle.png)
+    [DB Fiddle](https://www.db-fiddle.com/)
     - **Online**
 
     Modern SQL playground with a clean interface and support for multiple databases.
 
-- [SQLZoo](https://sqlzoo.net/)
+- ![SQLZoo logo](_assets/sqlzoo.png)
+    [SQLZoo](https://sqlzoo.net/)
     - **Online**
 
     Interactive SQL tutorials where you learn by doing. Good for beginners.
 
-- [SQL Bolt](https://sqlbolt.com/)
+- ![SQL Bolt logo](_assets/sql-bolt.png)
+    [SQL Bolt](https://sqlbolt.com/)
     - **Online**
 
     Step-by-step SQL lessons with clear explanations and interactive exercises.
 
 ## Test Data and Placeholders
 
-- [Mockaroo](https://www.mockaroo.com/)
+- ![Mockaroo logo](_assets/mockaroo.png)
+    [Mockaroo](https://www.mockaroo.com/)
     - **Recommended**
     - **Online**
 
     Generates realistic test data with many field types, and exports it to CSV, JSON or SQL. Free for up to 1000 rows.
 
-- [GenerateData.com](https://generatedata.com/)
+- ![GenerateData.com logo](_assets/generatedata.png)
+    [GenerateData.com](https://generatedata.com/)
     - **Online**
     - **Free**
     - **Open source**
@@ -103,7 +117,8 @@
 
     Fake REST API that's great for learning, and good for testing web apps.
 
-- [Random User Generator](https://randomuser.me/)
+- ![Random User Generator logo](_assets/random-user.png)
+    [Random User Generator](https://randomuser.me/)
     - **Online**
     - **Free**
 
@@ -114,7 +129,8 @@
 
     Generates standard lorem ipsum placeholder text, with as many paragraphs as you need.
 
-- [Placeholder.com](https://placeholder.com/)
+- ![Placeholder.com logo](_assets/placeholder.svg)
+    [Placeholder.com](https://placeholder.com/)
     - **Online**
 
     Generates placeholder images in the size and colours you choose. Good for web dev practice.
