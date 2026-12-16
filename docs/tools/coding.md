@@ -42,7 +42,7 @@
     - **Desktop**
     - **Free plan**
 
-    Professional Python IDE from JetBrains, excellent for larger projects. The Community Edition is free.
+    Professional Python IDE from JetBrains, excellent for larger projects. The core features are free.
 
 - ![IntelliJ IDEA logo](_assets/intellij.svg)
     [IntelliJ IDEA](https://www.jetbrains.com/idea/)
@@ -50,7 +50,7 @@
     - **Desktop**
     - **Free plan**
 
-    Professional IDE from JetBrains with excellent Kotlin support. The Community Edition is free.
+    Professional IDE from JetBrains with excellent Kotlin support. The core features are free.
 
 ## Online Editors and Playgrounds
 

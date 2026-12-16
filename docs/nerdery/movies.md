@@ -428,7 +428,7 @@
     - **Thriller**
     - **Sci-Fi**
     - **Drama**
-    - 2000
+    - 2006
 
     A near-future movie that is bleak. Globally, women have become infertile, but a miraculous pregnancy leads to a tense and terrifying journey. The camerawork and action pieces are really well done.
 
@@ -628,7 +628,7 @@
     - **Sci-Fi**
     - **Drama**
     - **Zombie**
-    - 2013
+    - 2002
 
     A mysterious, incurable virus spreads throughout the United Kingdom and a group of survivors try to find sanctuary. This movie changed the zombie genre, replacing the typical shuffling corpses with fast, terrifying infected.
 

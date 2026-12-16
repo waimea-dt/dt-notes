@@ -11,7 +11,7 @@
     - **Computing**
     - 2012
 
-    Explores the history, culture, and evolution of video games from their early arcade origins into a massive global industry. Really interesting.
+    Follows the developers of Super Meat Boy, Fez and Braid as they pour everything they have into making and releasing their own games. Really interesting.
 
 - ![High Score poster](_assets/docos/high-score.webp)
     [High Score](https://www.imdb.com/title/tt12759400/)
