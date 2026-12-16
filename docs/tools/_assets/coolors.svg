@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="17.5 23 146 146">
+  <linearGradient id="stripes" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="200" y2="0">
+    <stop offset=".25" stop-color="#0066ff"/><stop offset=".25" stop-color="#0083fe"/>
+    <stop offset=".385" stop-color="#0083fe"/><stop offset=".385" stop-color="#00a0fd"/>
+    <stop offset=".52" stop-color="#00a0fd"/><stop offset=".52" stop-color="#00bcfc"/>
+    <stop offset=".655" stop-color="#00bcfc"/><stop offset=".655" stop-color="#00d9fb"/>
+  </linearGradient>
+  <path d="M138.5 66A52.8 52.8 0 1 0 138.5 126" fill="none" stroke="url(#stripes)" stroke-width="40.5" stroke-linecap="round"/>
+</svg>

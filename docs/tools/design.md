@@ -37,6 +37,23 @@
 
     Design the 'flow' between the screens of your UI.
 
+## Sketching
+
+- ![Excalidraw logo](_assets/excalidraw.svg)
+    [Excalidraw](https://excalidraw.com/)
+    - **Free**
+    - **Open source**
+    - **Recommended**
+
+    Whiteboard with a hand-drawn look. Great for quick sketches of layouts, diagrams and ideas, with no account needed.
+
+- ![tldraw logo](_assets/tldraw.svg)
+    [tldraw](https://www.tldraw.com/)
+    - **Free**
+
+    Simple, fast whiteboard for sketches and diagrams, with no account needed. Share a link to draw together.
+
+
 ## Colour
 
 - ![DT Notes Colour Picker logo](../_assets/macs/macintosh-happy-icon.webp)
@@ -72,13 +89,13 @@
 
     Colour schemes from Google's Material Design system.
 
-- ![Coolors logo](_assets/coolors.png)
+- ![Coolors logo](_assets/coolors.svg)
     [Coolors](https://coolors.co)
     - **Free plan**
 
     Palette generator that can use a variety of colour schemes.
 
-- ![Color Hunt logo](_assets/color-hunt.png)
+- ![Color Hunt logo](_assets/color-hunt.svg)
     [Color Hunt](https://colorhunt.co)
     - **Free**
 
@@ -120,7 +137,8 @@
 
 ## Accessibility
 
-- Browser Dev Tools
+- ![Browser Dev Tools logo](_assets/dev-tools.svg)
+    Browser Dev Tools
     - **Free**
 
     Built in to every browser: look for the **Accessibility** tab. Can simulate colour blindness.
