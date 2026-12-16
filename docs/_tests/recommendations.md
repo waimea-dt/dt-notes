@@ -21,6 +21,8 @@ Add `<!-- recommendations -->` under the page's h1. The list after every h2 beco
     Perfect for learning Python.
 ```
 
+The filter pills under the h1 come from the tags: Recommended, then the most common first. More than eight, and the rest go in a "More" menu (try it on the [movies page](/nerdery/movies.md)). Scroll down and the filter becomes a bar at the top.
+
 Words after `recommendations` become classes on each list: use `<!-- recommendations media -->` for items with covers ([test page](/_tests/recommendations-media.md)).
 
 | Part of an item                                    | Shown as                                    |

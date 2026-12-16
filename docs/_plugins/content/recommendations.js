@@ -15,8 +15,11 @@
  *   - the description, as a paragraph
  *   - a list of links (optional): the parts of a series, shown on one line
  *
- * A genre filter is added under the h1. It sets data-filter="<genre|all>" on itself and
- * data-filtered-out on items that don't match.
+ * A filter is added under the h1: a pill per tag (Recommended, then the most common first), with the
+ * rest in a "More" menu if there are too many. Once the pills scroll away, a bar sticks to the top:
+ * it shows the current filter and opens a menu of all the tags. An item's own tag pills filter too.
+ * Every one of these buttons has data-filter-tag="<tag|all>"; items that don't match, and headings
+ * and lists left with no items, get data-filtered-out.
  *
  * Usage:
  *   # Page Title
@@ -43,9 +46,9 @@
 
         'free':        { icon: 'gift',                   title: 'Free' },
         'paid':        { icon: 'circle-dollar-sign',     title: 'Paid' },
-        'online':      { icon: 'globe',                  title: 'Web' },
+        'online':      { icon: 'globe',                  title: 'Online' },
         'desktop':     { icon: 'monitor',                title: 'Desktop' },
-        'open-source': { icon: 'code-xml',               title: 'Open source' },
+        'open-source': { icon: 'code-xml',               title: 'Open-Source' },
 
         'hacking':     { icon: 'square-terminal',        title: 'Hacking' },
         'drama':       { icon: 'drama',                  title: 'Drama' },
@@ -76,97 +79,175 @@
         'computing':   { icon: 'computer',               title: 'Computing' },
     }
 
-    function addMetadataFilter(container, metadataValues) {
-        container.querySelectorAll('.recommendations-filter').forEach(filter => filter.remove())
+    const ALL = 'all'
+    const MAX_PILLS = 7   // more tags than this go in the "More" menu
 
-        const firstHeading = container.querySelector('h1')
-        if (!firstHeading || metadataValues.size === 0) return
+    function addFilter(container) {
+        const pageTitle = container.querySelector('h1')
+        const items = [...container.querySelectorAll('.recommendations > li')]
+        const tags = countTags(items)
+        if (!pageTitle || !tags.length) return
 
-        const recommendationItems = Array.from(container.querySelectorAll('.recommendations > li'))
+        const all = { tag: ALL, label: 'All', count: items.length }
 
-        const details = document.createElement('details')
-        details.open = false
-        details.classList.add('recommendations-filter')
-        details.innerHTML = '<summary>Filter</summary>'
+        // A menu for a single tag would take as much room as its pill
+        const pillCount = tags.length > MAX_PILLS + 1 ? MAX_PILLS : tags.length
 
-        const filterContainer = document.createElement('div')
-        filterContainer.className = 'recommendations-filter-list'
+        const pills = document.createElement('div')
+        pills.className = 'recommendations-filter'
+        pills.setAttribute('role', 'group')
+        pills.setAttribute('aria-label', 'Filter by tag')
+        pills.append(...[all, ...tags.slice(0, pillCount)].map(createFilterButton))
+        if (pillCount < tags.length) {
+            pills.append(...createMenu('recommendations-more', 'More', tags.slice(pillCount)))
+        }
 
-        const offLabel = document.createElement('label')
-        const offInput = document.createElement('input')
-        const offIconWrapper = document.createElement('span')
-        const offIcon = document.createElement('i')
+        const bar = createBar([all, ...tags])
+        pageTitle.after(pills, bar)
 
-        offInput.type = 'radio'
-        offInput.name = 'recommendations-filter'
-        offInput.value = 'all'
-        offInput.checked = true
-        offIconWrapper.className = 'recommendations-filter-icon'
-        offIconWrapper.setAttribute('aria-hidden', 'true')
-        offIcon.setAttribute('data-lucide', 'circle-off')
-        offIconWrapper.append(offIcon)
-        offLabel.append(offInput, offIconWrapper, 'Off')
-        appendFilterCount(offLabel, recommendationItems.length)
-        filterContainer.append(offLabel)
+        new IntersectionObserver(([entry]) => {
+            bar.hidden = entry.isIntersecting || entry.boundingClientRect.top > 0
+        }).observe(pills)
 
-        Array.from(metadataValues)
-            .sort((first, second) => METADATA[first].title.localeCompare(METADATA[second].title))
-            .forEach(genre => {
-                const label = document.createElement('label')
-                const input = document.createElement('input')
-                const icon = document.createElement('i')
-                const iconName = METADATA[genre].icon
-
-                input.type = 'radio'
-                input.name = 'recommendations-filter'
-                input.value = genre
-                label.append(input)
-
-                if (iconName) {
-                    const iconWrapper = document.createElement('span')
-                    iconWrapper.className = 'recommendations-filter-icon'
-                    iconWrapper.setAttribute('aria-hidden', 'true')
-                    icon.setAttribute('data-lucide', iconName)
-                    iconWrapper.append(icon)
-                    label.append(iconWrapper)
-                }
-
-                label.append(METADATA[genre].title)
-                const genreCount = recommendationItems.filter(item => item.classList.contains(genre)).length
-                appendFilterCount(label, genreCount)
-                filterContainer.append(label)
-            })
-
-        details.append(filterContainer)
-        firstHeading.parentElement.insertBefore(details, firstHeading.nextSibling)
-
-        applyFilter(details, recommendationItems, 'all')
-        filterContainer.addEventListener('change', event => {
-            applyFilter(details, recommendationItems, event.target.value)
-        })
+        applyFilter(container, ALL)
     }
 
-    // Shows the filter state with data- attributes: page-wide :has() rules restyle the whole page
-    function applyFilter(filter, items, genre) {
-        filter.dataset.filter = genre
-        items.forEach(item => {
-            item.toggleAttribute('data-filtered-out', genre !== 'all' && !item.classList.contains(genre))
-        })
+    // The tags in use, each with its number of items: Recommended, then the most common first
+    function countTags(items) {
+        return Object.keys(METADATA)
+            .map(tag => ({
+                tag,
+                label: METADATA[tag].title,
+                count: items.filter(item => item.classList.contains(tag)).length,
+            }))
+            .filter(({ count }) => count)
+            .sort((a, b) => (b.tag === 'recommended') - (a.tag === 'recommended') || b.count - a.count)
     }
 
-    function appendFilterCount(label, count) {
-        const countSpan = document.createElement('span')
-        countSpan.className = 'recommendations-filter-count'
-        countSpan.textContent = `(${count})`
-        label.append(countSpan)
+    function createFilterButton({ tag, label, count }) {
+        const button = document.createElement('button')
+        button.type = 'button'
+        button.dataset.filterTag = tag
+        button.append(label, createSpan('recommendations-filter-count', count))
+        return button
     }
 
-    function closeFilterOnOutsideClick(event) {
-        if (!(event.target instanceof Element) || event.target.closest('.recommendations-filter')) return
+    // A button and the menu it opens: a popover, so Esc and a click outside close it
+    function createMenu(id, label, tags) {
+        const opener = document.createElement('button')
+        opener.type = 'button'
+        opener.className = 'recommendations-menu-open'
+        opener.setAttribute('popovertarget', id)
+        opener.append(createSpan('recommendations-menu-label', label), createIcon('chevron-down'))
 
-        document.querySelectorAll('.recommendations-filter[open]').forEach(filter => {
-            filter.open = false
+        const menu = document.createElement('div')
+        menu.id = id
+        menu.className = 'recommendations-menu'
+        menu.popover = 'auto'
+        menu.setAttribute('role', 'group')
+        menu.setAttribute('aria-label', 'Filter by tag')
+        menu.append(...tags.map(createFilterButton))
+
+        return [opener, menu]
+    }
+
+    function createBar(tags) {
+        const bar = document.createElement('div')
+        bar.className = 'recommendations-bar'
+        bar.hidden = true
+
+        const clear = document.createElement('button')
+        clear.type = 'button'
+        clear.className = 'recommendations-bar-clear'
+        clear.dataset.filterTag = ALL
+        clear.setAttribute('aria-label', 'Clear filter')
+        clear.append(createIcon('x'))
+
+        const pill = document.createElement('div')
+        pill.className = 'recommendations-bar-pill'
+        pill.append(
+            createIcon('funnel'),
+            createSpan('recommendations-bar-label'),
+            clear,
+            createSpan('recommendations-bar-count'),
+            ...createMenu('recommendations-all', 'Filter', tags)
+        )
+        bar.append(pill)
+        return bar
+    }
+
+    function createSpan(className, text = '') {
+        const span = document.createElement('span')
+        span.className = className
+        span.textContent = text
+        return span
+    }
+
+    function applyFilter(container, tag) {
+        const items = [...container.querySelectorAll('.recommendations > li')]
+        const isShown = item => tag === ALL || item.classList.contains(tag)
+        items.forEach(item => item.toggleAttribute('data-filtered-out', !isShown(item)))
+
+        container.querySelectorAll('.recommendations-heading').forEach(heading => {
+            const list = findList(heading)
+            if (!list) return
+            const isEmpty = ![...list.children].some(isShown)
+            heading.toggleAttribute('data-filtered-out', isEmpty)
+            list.toggleAttribute('data-filtered-out', isEmpty)
         })
+
+        container.querySelectorAll('[data-filter-tag]:not(.recommendations-bar-clear)').forEach(button => {
+            button.setAttribute('aria-pressed', button.dataset.filterTag === tag)
+        })
+
+        showFilterState(container, tag, items.length, items.filter(isShown).length)
+    }
+
+    // What the bar and the More button say
+    function showFilterState(container, tag, total, shown) {
+        const isFiltered = tag !== ALL
+        const label = METADATA[tag]?.title
+
+        const bar = container.querySelector('.recommendations-bar')
+        bar.querySelector('.recommendations-bar-label').textContent = isFiltered ? label : 'Showing all'
+        bar.querySelector('.recommendations-bar-count').textContent = isFiltered ? `${shown} of ${total}` : total
+        bar.querySelector('.recommendations-bar-clear').hidden = !isFiltered
+        bar.querySelector('.recommendations-menu-label').textContent = isFiltered ? 'Change' : 'Filter'
+
+        const more = container.querySelector('.recommendations-filter .recommendations-menu-open')
+        if (!more) return
+        const isInMenu = Boolean(container.querySelector(`#recommendations-more [data-filter-tag="${tag}"]`))
+        more.classList.toggle('active', isInMenu)
+        more.querySelector('.recommendations-menu-label').textContent = isInMenu ? `More: ${label}` : 'More'
+    }
+
+    // Any filter button: a pill, a menu option, the bar's clear button or an item's own tag
+    function onFilterClick(event) {
+        const button = event.target instanceof Element && event.target.closest('[data-filter-tag]')
+        if (!button) return
+
+        const container = button.closest('.markdown-section')
+        const item = button.closest('.recommendations > li')
+        const bar = button.closest('.recommendations-bar')
+        const topBefore = item?.getBoundingClientRect().top
+
+        // Clicking the tag that's on turns it off
+        const isOn = button.getAttribute('aria-pressed') === 'true'
+        applyFilter(container, isOn ? ALL : button.dataset.filterTag)
+        button.closest('[popover]')?.hidePopover()
+
+        // Items above may have gone: keep the clicked one in place, or from the bar go to the first result
+        if (item) container.closest('.content').scrollBy({ top: item.getBoundingClientRect().top - topBefore, behavior: 'instant' })
+        if (bar) container.querySelector('.recommendations-heading:not([data-filtered-out])')?.scrollIntoView()
+    }
+
+    // The list in a heading's section (none if the next h2 comes first)
+    function findList(heading) {
+        let next = heading.nextElementSibling
+        while (next && next.tagName !== 'UL' && next.tagName !== 'H2') {
+            next = next.nextElementSibling
+        }
+        return next?.tagName === 'UL' ? next : null
     }
 
     function processRecommendations() {
@@ -196,40 +277,30 @@
 
         if (!markerClasses) return
 
-        const metadataValues = new Set()
-
         // Process ALL h2 headings in the page
         const headings = window.DocsifyUtils.processBlocks('recommendations', heading => {
             heading.classList.add('recommendations-heading')
 
-            // Find the section's UL (stop at the next h2: that one's list is its own)
-            let nextEl = heading.nextElementSibling
-            while (nextEl && nextEl.tagName !== 'UL' && nextEl.tagName !== 'H2') {
-                nextEl = nextEl.nextElementSibling
-            }
-
-            if (!nextEl || nextEl.tagName !== 'UL') return
+            const recommendationList = findList(heading)
+            if (!recommendationList) return
 
             // Mark this as a recommendation list and apply any marker variants.
-            const recommendationList = nextEl
             recommendationList.classList.add('recommendations', ...markerClasses)
 
             // Process each top-level LI
             const listItems = Array.from(recommendationList.children).filter(el => el.tagName === 'LI')
 
-            listItems.forEach(li => {
-                buildItem(li).forEach(tag => metadataValues.add(tag))
-            })
+            listItems.forEach(buildItem)
         }, { selector: '.markdown-section h2' })
 
         // Nothing new (a repeat run): keep the filter already built
         if (!headings.length) return
-        addMetadataFilter(container, metadataValues)
+        addFilter(container)
 
         window.DocsifyUtils.createLucideIcons()
     }
 
-    // Builds an item's row: tile or cover | title, info, description, series, tags. Returns its tags.
+    // Builds an item's row: tile or cover | title, info, description, series, tags
     function buildItem(li) {
         const image = li.querySelector('img')
         image?.remove()
@@ -266,8 +337,6 @@
             tagList.append(...pillTags.map(createPill))
             body.append(tagList)
         }
-
-        return tags
     }
 
     // A tool's logo on a tile, or its first letter if there's no logo
@@ -298,9 +367,15 @@
         return tags
     }
 
+    // Recommended is a label; any other tag is a button that filters by it
     function createPill(tag) {
-        const pill = document.createElement('span')
-        pill.className = tag === 'recommended' ? 'recommendations-pick' : 'recommendations-tag'
+        const isPick = tag === 'recommended'
+        const pill = document.createElement(isPick ? 'span' : 'button')
+        pill.className = isPick ? 'recommendations-pick' : 'recommendations-tag'
+        if (!isPick) {
+            pill.type = 'button'
+            pill.dataset.filterTag = tag
+        }
         pill.append(createIcon(METADATA[tag].icon), METADATA[tag].title)
         return pill
     }
@@ -342,7 +417,7 @@
     }
 
     const docsifyRecommendations = function (hook) {
-        document.addEventListener('click', closeFilterOnOutsideClick)
+        document.addEventListener('click', onFilterClick)
 
         hook.doneEach(function () {
             processRecommendations()

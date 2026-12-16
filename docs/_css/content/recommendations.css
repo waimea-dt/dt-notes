@@ -1,13 +1,15 @@
 /** Recommendations (content/recommendations.js)
  * Recommendation lists: rows with a logo tile or a cover, a title, a description and tag pills
  *
- * Scope:    .markdown-section .recommendations, .markdown-section .recommendations-filter
+ * Scope:    .markdown-section .recommendations, .markdown-section .recommendations-filter (the pills
+ *           under the title), .recommendations-bar (the stuck bar), .recommendations-menu (popovers)
  * Features: Rows with a line between them, logo tiles (the first letter if there's no logo), covers (films, books...), a Recommended pill by the title,
  *           tag pills, a one-line info list (author, year) and series list, filtering
  * Vars:     Item: --recommendations-line, -muted, -link, -link-underline, -pick-bg / -text,
- *           -tag-bg / -text, -title-size, -cover-width,
+ *           -tag-bg / -text (+ -on), -title-size, -cover-width,
  *           -tile-size, -tile-bg / -text.
- *           Filter: --recommendations-filter-width, -icon, -count, -off, -hover, -on
+ *           Filter: --recommendations-filter-text, -muted, -border, -hover, -on-bg / -on-text, -panel
+ * Gotchas:  The menus use CSS anchor positioning; without it they open in the middle of the window
  */
 
 .markdown-section .recommendations {
@@ -19,6 +21,8 @@
     --recommendations-pick-text: var(--bg-page);
     --recommendations-tag-bg: var(--bg-panel);
     --recommendations-tag-text: color-mix(in oklab, var(--text) 80%, var(--bg-page));
+    --recommendations-tag-bg-on: var(--bg-theme-soft);
+    --recommendations-tag-text-on: var(--text-theme);
     --recommendations-title-size: var(--font-size-l);
     --recommendations-para-width: 80ch;
     --recommendations-cover-width: 6rem;
@@ -150,9 +154,18 @@
         color: var(--recommendations-pick-text);
     }
 
+    /* A button: filters by its tag */
     .recommendations-tag {
+        margin: 0;
+        border: none;
         background: var(--recommendations-tag-bg);
         color: var(--recommendations-tag-text);
+
+        &:hover,
+        &[aria-pressed="true"] {
+            background: var(--recommendations-tag-bg-on);
+            color: var(--recommendations-tag-text-on);
+        }
     }
 
     .recommendations-tags {
@@ -201,113 +214,167 @@
 
 /* FILTERING ===================================================== */
 
-.markdown-section .recommendations-filter {
-    --recommendations-filter-width: 8rem;
-    --recommendations-filter-icon:  var(--text-accent-2);
-    --recommendations-filter-count: var(--text-muted);
-    --recommendations-filter-off:   var(--text-muted);
-    --recommendations-filter-hover: var(--text-theme);
-    --recommendations-filter-on:    var(--text);
+.markdown-section :is(.recommendations-filter, .recommendations-bar) {
+    --recommendations-filter-text: var(--text);
+    --recommendations-filter-muted: var(--text-muted);
+    --recommendations-filter-border: var(--border-line);
+    --recommendations-filter-hover: var(--bg-panel);
+    --recommendations-filter-on-bg: var(--text);
+    --recommendations-filter-on-text: var(--bg-page);
+    --recommendations-filter-panel: var(--bg-page);
 
-    position: sticky;
-    top: calc(-1 * var(--space-xs));
-    z-index: 1;
-    padding: var(--space-s) var(--space-m);
     font-size: var(--font-size-s);
-    margin-inline: clamp(0px, 5vw, 5vw);
 
-    &[open] {
-        box-shadow: var(--box-shadow-m);
-    }
-
-    summary {
-        background-color: inherit;
-        padding: var(--space-s) var(--space-m);
-        color: var(--recommendations-filter-off);
-
-        &::marker {
-            color: inherit;
-        }
-
-        [open]>&:hover,
-        &:hover {
-            background-color: inherit;
-        }
-
-        &::after {
-            content: " OFF";
-        }
-    }
-
-    /* data-filter is set by the plugin (the chosen genre, or "all") */
-    &:not([data-filter="all"]) summary {
-        color: var(--recommendations-filter-on);
-        &::after {
-            content: " ON";
-            color: var(--recommendations-filter-hover);
-        }
-    }
-
-    .recommendations-filter-list {
-        margin-top: var(--space-m);
+    button {
         display: inline-flex;
-        gap: var(--space-xxs) var(--space-l);
-        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-xs);
+        margin: 0;
+        padding: var(--space-xxs) var(--space-s);
+        border: 1px solid var(--recommendations-filter-border);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--recommendations-filter-text);
+        font-weight: 600;
 
-        label {
-            text-wrap: nowrap;
-            min-width: var(--recommendations-filter-width);
-            display: inline-flex;
-            align-items: center;
-            gap: var(--space-xxs);
-            cursor: pointer;
+        &:hover {
+            background: var(--recommendations-filter-hover);
+            border-color: var(--recommendations-filter-border);
+            color: var(--recommendations-filter-text);
+        }
 
-            svg {
-                color: var(--recommendations-filter-icon);
-                transition: all 250ms;
-            }
+        &[aria-pressed="true"],
+        &.active {
+            background: var(--recommendations-filter-on-bg);
+            border-color: var(--recommendations-filter-on-bg);
+            color: var(--recommendations-filter-on-text);
+        }
 
-            &:hover {
-                color: var(--recommendations-filter-hover);
+        &[hidden] {
+            display: none;
+        }
 
-                svg {
-                    transform: scale(1.2) rotate(-5deg);
-                }
-            }
-
-            input {
-                display: none;
-            }
-
-            .recommendations-filter-icon {
-                display: inline-flex;
-                width: 1.2em;
-                height: 1.2em;
-            }
-
-            .recommendations-filter-count {
-                color: var(--recommendations-filter-count);
-                font-weight: 400;
-                font-size: var(--font-size-xs);
-            }
-
-            &:has(input:checked) {
-                color: var(--recommendations-filter-on);
-                font-weight: 600;
-
-                svg {
-                    color: var(--recommendations-filter-hover);
-                }
-            }
+        + button {
+            margin-left: 0;   /* Docsify spaces neighbouring buttons; the gap does that here */
         }
     }
 
-    &:not([data-filter="all"]) .recommendations-filter-list {
-        color: var(--recommendations-filter-off);
+    .recommendations-filter-count {
+        font-weight: 400;
     }
 }
 
-/* Set by the plugin on items that don't match the chosen genre */
-.markdown-section .recommendations > li[data-filtered-out] {
+/* A pill per tag, under the page title */
+.markdown-section .recommendations-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-block: var(--margin-block);
+}
+
+/* Once the pills have scrolled away: one large pill, stuck to the top. The bar has no height,
+   so showing it moves nothing */
+.markdown-section .recommendations-bar {
+    position: sticky;
+    top: var(--space-s);
+    z-index: 2;
+    height: 0;
+    margin: 0;
+
+    @media screen and (max-width: 640px) {
+        margin-left: var(--space-l);   /* clear of the menu button, top left (sidebar.css) */
+    }
+}
+
+.markdown-section .recommendations-bar-pill {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-m);
+    border: 1px solid var(--recommendations-filter-border);
+    border-radius: 999px;
+    background: var(--recommendations-filter-panel);
+    box-shadow: var(--box-shadow-l);
+
+    .recommendations-bar-label {
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .recommendations-bar-count {
+        color: var(--recommendations-filter-muted);
+        white-space: nowrap;
+
+        @container (max-width: 26rem) {
+            display: none;   /* no room on a phone beside a long tag */
+        }
+    }
+
+    > .icon {
+        flex-shrink: 0;
+    }
+
+    .recommendations-bar-clear {
+        padding: var(--space-xxs);
+        border-color: transparent;
+        background: var(--recommendations-filter-hover);
+    }
+
+    .recommendations-menu-open {
+        margin-left: auto;
+    }
+}
+
+/* The tags in a panel, under the button that opens it (a popover's button is its anchor) */
+.markdown-section .recommendations-menu {
+    width: min(32rem, 90vw);
+    padding: var(--space-xs);
+    border: 1px solid var(--recommendations-filter-border);
+    border-radius: var(--border-radius);
+    background: var(--recommendations-filter-panel);
+    box-shadow: var(--box-shadow-l);
+
+    /* Only while open: a display here would beat the popover's own display: none when closed */
+    &:popover-open {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+        gap: var(--space-xxs);
+    }
+
+    /* Older browsers show it in the middle of the window */
+    @supports (position-area: bottom) {
+        margin: var(--space-xs) 0;
+        position-area: bottom span-left;
+        position-try-fallbacks: bottom;
+    }
+
+    button {
+        justify-content: space-between;
+        border-color: transparent;
+        border-radius: var(--border-radius-s);
+
+        &:hover {
+            border-color: transparent;
+        }
+    }
+}
+
+/* The More menu goes under the whole row of pills, from its left edge */
+.markdown-section .recommendations-filter {
+    anchor-name: --recommendations-pills;
+
+    .recommendations-menu {
+        position-anchor: --recommendations-pills;
+        position-area: bottom span-right;
+    }
+}
+
+/* Links to a heading (On this page) stop below the stuck bar */
+.markdown-section .recommendations-heading {
+    scroll-margin-top: var(--space-xxxl);
+}
+
+/* Set by the plugin on what doesn't match the chosen tag */
+.markdown-section :is(.recommendations, .recommendations > li, .recommendations-heading)[data-filtered-out] {
     display: none;
 }
