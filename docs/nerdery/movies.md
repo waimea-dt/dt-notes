@@ -635,12 +635,11 @@
 - ![Kill Bill poster](_assets/movies/kill-bill.webp)
     Kill Bill
 
+    - **R18**
     - **Action**
     - **Crime**
     - **Thriller**
     - 2003-2004
-
-    **<i data-lucide="triangle-alert"></i> R18**
 
     A stylish revenge epic that mixes samurai energy, comic-book attitude, and pure cinematic flair. Tarantino is a master story-teller, and the visuals here are a treat.
 
@@ -653,12 +652,11 @@
 - ![Kick-Ass poster](_assets/movies/kick-ass.webp)
     [Kick-Ass](https://www.imdb.com/title/tt1250777/)
 
+    - **R18**
     - **Action**
     - **Comedy**
     - **Crime**
     - 2010
-
-    **<i data-lucide="triangle-alert"></i> R18**
 
     A funny, chaotic superhero story that turns the idea of being a hero into absolute chaos. Fun and funny in equal measure.
 

@@ -6,7 +6,7 @@
  * Features: Rows with a line between them, logo tiles (the first letter if there's no logo), covers (films, books...), a Recommended pill by the title,
  *           tag pills, a one-line info list (author, year) and series list, filtering
  * Vars:     Item: --recommendations-line, -muted, -link, -link-underline, -pick-bg / -text,
- *           -tag-bg / -text (+ -on), -title-size, -cover-width,
+ *           -tag-bg / -text (+ -on), -warning-bg / -text, -title-size, -cover-width,
  *           -tile-size, -tile-bg / -text.
  *           Filter: --recommendations-filter-text, -muted, -border, -hover, -on-bg / -on-text, -panel
  * Gotchas:  The menus use CSS anchor positioning; without it they open in the middle of the window
@@ -23,6 +23,8 @@
     --recommendations-tag-text: color-mix(in oklab, var(--text) 80%, var(--bg-page));
     --recommendations-tag-bg-on: var(--bg-theme-soft);
     --recommendations-tag-text-on: var(--text-theme);
+    --recommendations-warning-bg: var(--bg-warning);
+    --recommendations-warning-text: var(--text-warning);
     --recommendations-title-size: var(--font-size-l);
     --recommendations-para-width: 80ch;
     --recommendations-cover-width: 6rem;
@@ -37,7 +39,7 @@
         --recommendations-title-size: var(--font-size-l);
 
         @container (min-width: 38rem) {
-            --recommendations-cover-width: 8rem;
+            --recommendations-cover-width: 7rem;
         }
     }
 
@@ -56,6 +58,12 @@
         aspect-ratio: auto 2 / 3;   /* 2 / 3 holds the space until the image loads, then its own shape */
         margin: 0;
         border-radius: var(--border-radius-s);
+        /* A border as a filter, so it follows the shape of a transparent cover */
+        filter:
+            drop-shadow( 1px  1px var(--recommendations-line))
+            drop-shadow(-1px -1px var(--recommendations-line))
+            drop-shadow( 1px -1px var(--recommendations-line))
+            drop-shadow(-1px  1px var(--recommendations-line));
     }
 
     .recommendations-tile {
@@ -81,6 +89,7 @@
 
     .recommendations-body {
         flex: 1;
+        align-self: stretch;   /* as tall as the cover, so the tags can sit at the bottom */
         min-width: 0;
         display: flex;
         flex-direction: column;
@@ -137,6 +146,7 @@
     }
 
     .recommendations-pick,
+    .recommendations-warning,
     .recommendations-tag {
         display: inline-flex;
         align-items: center;
@@ -152,6 +162,11 @@
     .recommendations-pick {
         background: var(--recommendations-pick-bg);
         color: var(--recommendations-pick-text);
+    }
+
+    .recommendations-warning {
+        background: var(--recommendations-warning-bg);
+        color: var(--recommendations-warning-text);
     }
 
     /* A button: filters by its tag */
@@ -172,6 +187,7 @@
         display: flex;
         flex-wrap: wrap;
         gap: var(--space-xxs);
+        margin-top: auto;
     }
 
     /* Lists shown on one line: "Neal Stephenson · 1999" and "Series: Quicksilver (2003), ..." */

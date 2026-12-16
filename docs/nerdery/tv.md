@@ -53,14 +53,13 @@
 - ![Love, Death & Robots poster](_assets/tv/love-death-robots.webp)
     [Love, Death & Robots](https://www.imdb.com/title/tt9561862/)
 
+    - **R18**
     - **Animated**
     - **Sci-Fi**
     - **Horror**
     - **Fantasy**
     - **Comedy**
     - 2019-
-
-    **<i data-lucide="triangle-alert"></i> R18**
 
     A superb collection of animated short stories with a diverse range of themes. Some of the animation is just brilliant, and the stories go from weird, through hilarious to terrifying.
 
@@ -253,14 +252,13 @@
 - ![Black Mirror poster](_assets/tv/black-mirror.webp)
     [Black Mirror](https://www.imdb.com/title/tt2085059/)
 
+    - **R18**
     - **Sci-Fi**
     - **Drama**
     - **Thriller**
     - **Society**
     - **Dystopia**
     - 2011-
-
-    **<i data-lucide="triangle-alert"></i> R18**
 
     Dark, sharp standalone stories about technology, society and the uncomfortable parts of being human. Some of these will stay with you forever; really brilliant at times.
 

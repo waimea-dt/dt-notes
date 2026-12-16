@@ -43,6 +43,7 @@
     // Metadata keywords (lower case, spaces as hyphens), with each one's icon and label
     const METADATA = {
         'recommended': { icon: 'star', title: 'Recommended' },
+        'r18':         { icon: 'triangle-alert', title: 'R18', isWarning: true },   // a label, not a filter
 
         'free':        { icon: 'gift',                   title: 'Free' },
         'free-plan':   { icon: 'badge-dollar-sign',      title: 'Free Plan' },
@@ -81,7 +82,7 @@
     }
 
     const ALL = 'all'
-    const MAX_PILLS = 7   // more tags than this go in the "More" menu
+    const MAX_PILLS = 6   // more tags than this go in the "More" menu
 
     function addFilter(container) {
         const pageTitle = container.querySelector('h1')
@@ -116,6 +117,7 @@
     // The tags in use, each with its number of items: Recommended, then the most common first
     function countTags(items) {
         return Object.keys(METADATA)
+            .filter(tag => !METADATA[tag].isWarning)
             .map(tag => ({
                 tag,
                 label: METADATA[tag].title,
@@ -368,16 +370,19 @@
         return tags
     }
 
-    // Recommended is a label; any other tag is a button that filters by it
+    // Recommended and warnings are labels; any other tag is a button that filters by it
     function createPill(tag) {
-        const isPick = tag === 'recommended'
-        const pill = document.createElement(isPick ? 'span' : 'button')
-        pill.className = isPick ? 'recommendations-pick' : 'recommendations-tag'
-        if (!isPick) {
+        const { icon, title, isWarning } = METADATA[tag]
+        const isLabel = tag === 'recommended' || isWarning
+        const pill = document.createElement(isLabel ? 'span' : 'button')
+        if (isLabel) {
+            pill.className = isWarning ? 'recommendations-warning' : 'recommendations-pick'
+        } else {
+            pill.className = 'recommendations-tag'
             pill.type = 'button'
             pill.dataset.filterTag = tag
         }
-        pill.append(createIcon(METADATA[tag].icon), METADATA[tag].title)
+        pill.append(createIcon(icon), title)
         return pill
     }
 
