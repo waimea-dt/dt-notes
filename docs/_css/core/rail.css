@@ -4,8 +4,8 @@
  *
  * Scope:    :root, .rail, :is(.rail:has(~ .sidebar.show), .rail[data-no-menu])
  * Features: Panel on the ground colour, Mascot home link, Show-menu button (while the panel is
- *           hidden), Topic tiles (a pip beside the current topic, and a faint short one on hover),
- *           Plain icon links and buttons (also the topic panel's hide button), Theme toggle at the foot
+ *           hidden), Topic tiles (on the topic's colour), Pip beside the current tile or
+ *           link (a faint short one on hover), Plain icon links and buttons (also the topic panel's hide button), Theme toggle at the foot
  * Vars:     --rail-width, --rail-tile (the tiles' and buttons' size; also the panel's hide button),
  *           --rail-tile-min (how short the tiles and links get before the rail scrolls),
  *           --rail-rows (on each group, from rail.js), --rail-gap
@@ -114,10 +114,8 @@
     display: none;
 }
 
-/* Topic tiles: the icon on the topic's colour; a pip beside it marks the current topic (two-thirds
-   of the tile tall) or the hovered one (a faint third), growing out from the middle */
+/* Topic tiles: the icon on the topic's colour */
 .rail .rail-tile {
-    position: relative;
     display: grid;
     place-items: center;
     width: var(--rail-tile);   /* its height: the row's (.rail-topics) */
@@ -128,6 +126,12 @@
     &:hover {
         color: var(--topic-ink);   /* not Docsify's link hover colour */
     }
+}
+
+/* A pip beside a tile or link marks the current one (two-thirds of its height) or the hovered one
+   (a faint third), growing out from the middle */
+.rail :is(.rail-tile, .rail-link) {
+    position: relative;
 
     /* The pip: a pill midway between the rail's edge and the tile, no height until wanted */
     &::before {

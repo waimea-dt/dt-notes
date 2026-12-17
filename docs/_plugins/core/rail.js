@@ -4,7 +4,7 @@
  * The rail, top to bottom: the mascot (home), search, a tile per topic (the root _sidebar.md's
  * menu before its first ---, coloured by position as in core/topic.js), plain icons for the
  * root menu's other links, then the theme toggle (core/theme-toggle.js adds it to .rail-end).
- * The current topic's tile has a ring.
+ * The current topic's tile or link has a pip beside it.
  *
  * The topic panel is Docsify's sidebar: a topic's menu lists its sub-topics, a sub-topic's its
  * own pages. The panel's header names the menu beside its icon on a tile (as on the menu's row in
@@ -26,7 +26,7 @@
     const { fetchSidebarLinks, currentSidebarItem, createLucideIcons, escapeHtml } = window.DocsifyUtils
 
     const wideScreen = window.matchMedia('(min-width: 641px)')
-    const topicFolder = path => path.split('/').filter(Boolean)[0] ?? ''
+    const topicFolder = path => path.replace(/\.md$/, '').split('/').filter(Boolean)[0] ?? ''   // the menu links /_glossary.md, the route is /_glossary
     const isPanelOpen = () => document.querySelector('.sidebar')?.classList.contains('show')
 
     // Docsify's toggle keeps its state and aria-expanded in step, so open and close through it
