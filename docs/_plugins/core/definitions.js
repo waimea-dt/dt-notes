@@ -193,6 +193,9 @@
 
     // Process content after each page render
     hook.afterEach(function (html, next) {
+      // The glossary page already shows every definition
+      if (vm.route.file === options.glossaryPath) return next(html)
+
       // Wait for glossary to load if it's still loading
       if (glossaryLoadPromise && !glossaryLoaded) {
         glossaryLoadPromise.then(() => {
