@@ -10,8 +10,9 @@
  *   - an image (optional), on the left: the logo on a tile (the title's first letter if there's
  *     no image), or on a media list the cover
  *   - the title, usually a link: becomes an h3, with an icon if the link leaves the site
- *   - a list of details: bold keywords (METADATA below) become tag pills and classes on the item,
- *     **Recommended** becomes a pill by the title, anything else (author, year) an info line
+ *   - a list of details: bold keywords (METADATA below) become tag pills (in alphabetical order,
+ *     warnings first) and classes on the item, **Recommended** becomes a pill by the title,
+ *     anything else (author, year) an info line
  *   - the description, as a paragraph
  *   - a list of links (optional): the parts of a series, shown on one line
  *
@@ -334,13 +335,19 @@
             body.querySelector('.recommendations-header')?.append(createPill('recommended'))
         }
 
-        const pillTags = tags.filter(tag => tag !== 'recommended')
+        const pillTags = tags.filter(tag => tag !== 'recommended').sort(byLabel)
         if (pillTags.length) {
             const tagList = document.createElement('div')
             tagList.className = 'recommendations-tags'
             tagList.append(...pillTags.map(createPill))
             body.append(tagList)
         }
+    }
+
+    // Warnings first, then alphabetical by the label shown
+    function byLabel(a, b) {
+        const [first, second] = [METADATA[a], METADATA[b]]
+        return Boolean(second.isWarning) - Boolean(first.isWarning) || first.title.localeCompare(second.title)
     }
 
     // A tool's logo on a tile, or its first letter if there's no logo
