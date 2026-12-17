@@ -19,7 +19,6 @@
     --pagination-border-width: 2px;
 
     --pagination-link-color: var(--text-accent-2);
-    --pagination-current-color: var(--text-theme);
     --pagination-current-border: var(--text-theme);
     --pagination-current-bg: var(--border-theme);
 
