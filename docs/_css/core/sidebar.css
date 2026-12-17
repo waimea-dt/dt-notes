@@ -457,31 +457,11 @@ body.sticky :is(.sidebar) {
     }
 
     /* A page in the docs root (/_glossary, core/topic.js) gets the root menu, which the rail
-       already shows: keep only the page, as a group heading (li.group below) over its headings */
+       already shows: keep only the page, over its headings */
     body[data-root-page] & {
         > ul > li:not([aria-current]),
         > hr {
             display: none;
-        }
-
-        li[aria-current] {
-            margin-top: var(--space-xs);
-            padding-top: var(--sidebar-group-spacing);
-            border-top: var(--sidebar-group-border);
-
-            > a.page-link[href] {
-                gap: var(--space-xs);
-                padding: var(--space-xs);
-                font-weight: 700;
-                color: var(--text);
-                background: none;
-                pointer-events: none;   /* it's this page: a heading, not a link */
-
-                svg {
-                    padding: 0;
-                    color: inherit;
-                }
-            }
         }
     }
 
